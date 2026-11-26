@@ -66,14 +66,14 @@ button.removeTheme(ButtonVariants.primary)
 check(button.hasTheme(ButtonVariants.small))
 ```
 
-`addTheme` / `removeTheme` / `hasTheme` / `themes` 挂在 `ThemePropertyMixin` 上，而不是 `HTMLElement`：
+`addTheme` / `removeTheme` / `hasTheme` / `setTheme` 挂在 `ThemePropertyMixin` 上，而不是 `HTMLElement`：
 只有真的会渲染 `theme` 属性的组件才实现它。
 
-这些都只是同一个访问器 `themeAttr` 的简写：它是 `ktjs-wrapper-kit` 的
-`TokenListAttribute<ThemeVariant>`，codec 把一个变体写成它的 `name`。所以属性对象本身也能用——
-`themeAttr.add(ButtonVariants.primary)`、`themeAttr.tokens = listOf("acme-brand")`；`values`（类型化）和
-`tokens`（原始字符串）是同一段文本的两个视图。类型化的 `add` / `remove` / `toggle` 不会丢掉原始 token，
-只有 `setTheme(ThemeVariant…)` 会整体替换列表。
+它们只收 `ThemeVariant`，没有任何一个收 `String`：词汇表属于类型，词表外的 token 写成
+`ThemeVariant("my-token")`，而不是裸字面量。这些都只是同一个访问器 `themeAttr` 的简写：它是
+`ktjs-wrapper-kit` 的 `TokenListAttribute<ThemeVariant>`，codec 把一个变体写成它的 `name`。所以属性
+对象本身也能用（`themeAttr.add(ButtonVariants.primary)`）；`values`（类型化）和 `tokens`（原始字符串）
+是同一段文本的两个视图，类型化的 `add` / `remove` 不会丢掉原始 token，只有 `setTheme` 会整体替换列表。
 
 ## 主题：Lumo 工具类
 

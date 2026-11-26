@@ -29,6 +29,7 @@ import io.github.shijianjs.ktjs.vaadin.checkboxgroup.createCheckboxGroup
 import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import web.dom.clickEvent
 import web.events.addHandler
+import io.github.shijianjs.ktjs.vaadin.checkboxgroup.CheckboxGroupVariants
 
 internal class CheckboxGroupPage : DemoPage() {
     private val texts = Binder(checkboxGroupTexts)
@@ -48,7 +49,7 @@ internal class CheckboxGroupPage : DemoPage() {
         val basic = SectionBlock.NAME { show() }
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
-        val group = createCheckboxGroup().addTheme("vertical")
+        val group = createCheckboxGroup().addTheme(CheckboxGroupVariants.vertical)
         texts.bind(group, { it.groupLabel }) { group.label = it }
         texts.bind(group, { it.groupHelper }) { group.helperText = it }
         group.dataset["test"] = "checkbox-group"
@@ -117,7 +118,7 @@ internal class CheckboxGroupPage : DemoPage() {
         val plain = createCheckboxGroup()
         texts.bind(plain, { it.label }) { plain.label = it }
         texts.bind(plain, { it.helper }) { plain.helperText = it }
-        val languages = createCheckboxGroup().addTheme("vertical")
+        val languages = createCheckboxGroup().addTheme(CheckboxGroupVariants.vertical)
         texts.bind(languages, { it.label }) { languages.label = it }
         texts.bind(languages, { it.helper }) { languages.helperText = it }
         val tooltip = createTooltip().apply { slot = "tooltip" }
@@ -134,7 +135,7 @@ internal class CheckboxGroupPage : DemoPage() {
 
         val states = SectionBlock.NAME { show() }
         texts.bind(states.heading) { it.statesHeading }
-        val readonlyGroup = createCheckboxGroup().addTheme("vertical")
+        val readonlyGroup = createCheckboxGroup().addTheme(CheckboxGroupVariants.vertical)
         texts.bind(readonlyGroup, { it.readonly }) { readonlyGroup.label = it }
         readonlyGroup.readonly = true
         readonlyGroup.value = arrayOf("a")
@@ -143,7 +144,7 @@ internal class CheckboxGroupPage : DemoPage() {
         val optionB = createCheckbox { value = "b" }
         texts.bind(optionB) { it.optionB }
         readonlyGroup.append(optionA, optionB)
-        val disabledGroup = createCheckboxGroup().addTheme("vertical")
+        val disabledGroup = createCheckboxGroup().addTheme(CheckboxGroupVariants.vertical)
         texts.bind(disabledGroup, { it.disabled }) { disabledGroup.label = it }
         disabledGroup.disabled = true
         val engineering = createCheckbox { value = "engineering" }

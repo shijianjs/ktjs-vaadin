@@ -34,6 +34,7 @@ import io.github.shijianjs.ktjs.vaadin.textarea.createTextArea
 import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import web.dom.clickEvent
 import web.events.addHandler
+import io.github.shijianjs.ktjs.vaadin.textarea.TextAreaVariants
 
 internal class TextAreaPage : DemoPage() {
     private val texts = Binder(textAreaTexts)
@@ -198,7 +199,7 @@ internal class TextAreaPage : DemoPage() {
         val styledArea = area { it.label }
         texts.bind(styledArea, { it.helperText }) { styledArea.helperText = it }
         texts.bind(styledArea, { it.value }) { styledArea.value = it }
-        styledArea.addTheme("align-right", "small", "helper-above-field")
+        styledArea.addTheme(TextAreaVariants.alignRight, TextAreaVariants.small, TextAreaVariants.helperAbove)
         styledArea.style.setProperty("width", "100%")
         styles.body.append(exampleBox(null, styledArea))
         body.append(styles.root)

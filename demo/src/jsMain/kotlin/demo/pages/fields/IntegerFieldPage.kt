@@ -29,6 +29,7 @@ import io.github.shijianjs.ktjs.vaadin.integerfield.IntegerFieldEvents
 import io.github.shijianjs.ktjs.vaadin.integerfield.createIntegerField
 import web.dom.clickEvent
 import web.events.addHandler
+import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldVariants
 
 internal class IntegerFieldPage : DemoPage() {
     private val texts = Binder(integerFieldTexts)
@@ -128,7 +129,7 @@ internal class IntegerFieldPage : DemoPage() {
         texts.bind(styles.heading) { it.stylesHeading }
         texts.bind(styles.hint) { it.stylesHint }
         quantity.value = "42"
-        quantity.addTheme("align-right", "small", "helper-above-field")
+        quantity.addTheme(TextFieldVariants.alignRight, TextFieldVariants.small, TextFieldVariants.helperAbove)
         styles.body.append(exampleBox(null, quantity))
         body.append(styles.root)
 

@@ -37,6 +37,8 @@ import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import web.dom.clickEvent
 import web.events.addHandler
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
+import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldVariants
 
 internal class TextFieldPage : DemoPage() {
     private val texts = Binder(textFieldTexts)
@@ -164,7 +166,7 @@ internal class TextFieldPage : DemoPage() {
             manualStatus = if (codeField.validate()) "valid" else "invalid"
             showManual()
         }
-        val resetButton = createButton().addTheme("tertiary")
+        val resetButton = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(resetButton) { it.reset }
         resetButton.clickEvent.addHandler {
             codeField.clear()
@@ -239,16 +241,16 @@ internal class TextFieldPage : DemoPage() {
         val styledField = field { it.label }
         texts.bind(styledField, { it.helperText }) { styledField.helperText = it }
         texts.bind(styledField, { it.value }) { styledField.value = it }
-        styledField.addTheme("align-right", "small", "helper-above-field")
+        styledField.addTheme(TextFieldVariants.alignRight, TextFieldVariants.small, TextFieldVariants.helperAbove)
         styles.body.append(
             exampleBox(null, caption { it.stylesCaption }, styledField),
             exampleBox(
                 null,
                 caption { it.alignmentCaption },
                 kitRow(
-                    createTextField { label = "align-left"; value = "1234" }.addTheme("align-left"),
-                    createTextField { label = "align-center"; value = "1234" }.addTheme("align-center"),
-                    createTextField { label = "align-right"; value = "1234" }.addTheme("align-right"),
+                    createTextField { label = "align-left"; value = "1234" }.addTheme(TextFieldVariants.alignLeft),
+                    createTextField { label = "align-center"; value = "1234" }.addTheme(TextFieldVariants.alignCenter),
+                    createTextField { label = "align-right"; value = "1234" }.addTheme(TextFieldVariants.alignRight),
                 ),
             ),
         )

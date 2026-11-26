@@ -31,6 +31,7 @@ import io.github.shijianjs.ktjs.vaadin.slider.createSlider
 import web.dom.clickEvent
 import web.events.addHandler
 import kotlin.js.JsAny
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 
 internal class AvatarGroupPage : DemoPage() {
     private val texts = Binder(avatarGroupTexts)
@@ -104,7 +105,7 @@ internal class AvatarGroupPage : DemoPage() {
         val baseMembers = listOf(groupItem(), groupItem(name = "Ada Lovelace"), groupItem(name = "Grace Hopper"))
         localised.maxItemsVisible = 2.0
         localised.items = baseMembers.toTypedArray()
-        memberToggle.addTheme("tertiary")
+        memberToggle.addTheme(ButtonVariants.tertiary)
         memberToggle.clickEvent.addHandler {
             hasExtraMember = !hasExtraMember
             localised.items = (if (hasExtraMember) baseMembers + extraMember else baseMembers).toTypedArray()

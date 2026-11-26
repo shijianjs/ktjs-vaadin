@@ -43,6 +43,8 @@ import io.github.shijianjs.ktjs.vaadin.switch.SwitchEvents
 import io.github.shijianjs.ktjs.vaadin.switch.createSwitch
 import web.dom.clickEvent
 import web.events.addHandler
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
+import io.github.shijianjs.ktjs.vaadin.theme.ThemeVariant
 
 internal class LoginPage : DemoPage() {
     private val texts = Binder(loginTexts)
@@ -137,7 +139,7 @@ internal class LoginPage : DemoPage() {
         texts.bind(loginOverlay, { it.overlayDescription }) { loginOverlay.description = it }
         loginOverlay.noAutofocus = true
         loginOverlay.listen(LoginFormEvents.login) { loginOverlay.opened = false }
-        val openLogin = createButton { }.addTheme("primary").apply {
+        val openLogin = createButton { }.addTheme(ButtonVariants.primary).apply {
             clickEvent.addHandler { loginOverlay.opened = true }
         }
         texts.bind(openLogin) { it.openOverlay }
@@ -222,7 +224,7 @@ internal class LoginPage : DemoPage() {
         texts.bind(rich.hint) { it.richHint }
         val richForm = createLoginForm()
         richForm.noAutofocus = true
-        richForm.addTheme("dark")
+        richForm.addTheme(ThemeVariant("dark"))
         // A full-bleed gradient behind the form: the login page's own backdrop, nothing else uses it.
         val richHost =
             HtmlTagName.div().apply {
@@ -261,7 +263,7 @@ internal class LoginPage : DemoPage() {
      * a successful submit closes it again because `LoginOverlay` has no close control of its own.
      */
     private fun openOverlay(overlay: LoginOverlayElement): ButtonElement =
-        createButton { }.addTheme("tertiary").apply {
+        createButton { }.addTheme(ButtonVariants.tertiary).apply {
             overlay.listen(LoginFormEvents.login) { overlay.opened = false }
             clickEvent.addHandler { overlay.opened = true }
         }

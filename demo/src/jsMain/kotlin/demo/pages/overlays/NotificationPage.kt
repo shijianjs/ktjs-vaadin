@@ -39,6 +39,11 @@ import web.dom.document
 import web.events.addHandler
 import web.html.HTMLElement
 import web.keyboard.KeyboardEvent
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
+import io.github.shijianjs.ktjs.vaadin.horizontallayout.HorizontalLayoutVariants
+import io.github.shijianjs.ktjs.vaadin.notification.NotificationVariants
+import io.github.shijianjs.ktjs.vaadin.notification.NotificationVariant
+import io.github.shijianjs.ktjs.vaadin.theme.name
 
 internal class NotificationPage : DemoPage() {
     private val texts = Binder(notificationTexts)
@@ -131,7 +136,7 @@ internal class NotificationPage : DemoPage() {
         val positions = SectionBlock.NAME { show() }
         texts.bind(positions.heading) { it.positionsHeading }
         texts.bind(positions.hint) { it.positionsHint }
-        val topEndButton = createButton().addTheme("tertiary")
+        val topEndButton = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(topEndButton) { it.topEnd }
         topEndButton.clickEvent.addHandler {
             Notification.show(
@@ -142,7 +147,7 @@ internal class NotificationPage : DemoPage() {
                 },
             )
         }
-        val topCenterButton = createButton().addTheme("tertiary")
+        val topCenterButton = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(topCenterButton) { it.topCenter }
         topCenterButton.clickEvent.addHandler {
             Notification.show(
@@ -153,7 +158,7 @@ internal class NotificationPage : DemoPage() {
                 },
             )
         }
-        val bottomCenterButton = createButton().addTheme("tertiary")
+        val bottomCenterButton = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(bottomCenterButton) { it.bottomCenterDefault }
         bottomCenterButton.clickEvent.addHandler {
             Notification.show(texts.current.bottomCenterMessage)
@@ -182,7 +187,7 @@ internal class NotificationPage : DemoPage() {
                 kitRow(
                     *positionNames
                         .map { name ->
-                            createButton { textContent = name }.addTheme("tertiary small").apply {
+                            createButton { textContent = name }.addTheme(ButtonVariants.tertiary, ButtonVariants.small).apply {
                                 clickEvent.addHandler {
                                     Notification.show(
                                         name,
@@ -204,24 +209,24 @@ internal class NotificationPage : DemoPage() {
         // The buttons are collected into one row below.
         val themeRow = kitRow()
         themes.body.append(themeRow)
-        fun addThemeButton(theme: String, message: (NotificationTexts) -> String) {
-            val button = createButton { textContent = theme }.addTheme(theme)
+        fun addThemeButton(theme: NotificationVariant, message: (NotificationTexts) -> String) {
+            val button = createButton { textContent = theme.name }.addTheme(theme)
             button.clickEvent.addHandler {
                 Notification.show(
                     message(texts.current),
                     unsafeJso<NotificationShowOptions> {
-                        this.theme = theme
+                        this.theme = theme.name
                         position = "bottom-end"
                     },
                 )
             }
             themeRow.append(button)
         }
-        addThemeButton("success") { it.saved }
-        addThemeButton("error") { it.saveFailed }
-        addThemeButton("contrast") { it.contrast }
-        addThemeButton("info") { it.info }
-        addThemeButton("warning") { it.warning }
+        addThemeButton(NotificationVariants.success) { it.saved }
+        addThemeButton(NotificationVariants.error) { it.saveFailed }
+        addThemeButton(NotificationVariants.contrast) { it.contrast }
+        addThemeButton(NotificationVariants.info) { it.info }
+        addThemeButton(NotificationVariants.warning) { it.warning }
         body.append(themes.root)
 
         val persistent = SectionBlock.NAME { show() }
@@ -237,7 +242,7 @@ internal class NotificationPage : DemoPage() {
         val showPersistent = createButton()
         texts.bind(showPersistent) { it.showPersistent }
         showPersistent.clickEvent.addHandler { persistentNote.opened = true }
-        val hidePersistent = createButton().addTheme("tertiary")
+        val hidePersistent = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(hidePersistent) { it.close }
         hidePersistent.clickEvent.addHandler { persistentNote.opened = false }
         persistent.body.append(exampleBox(null, kitRow(showPersistent, hidePersistent, persistentNote)))
@@ -248,7 +253,7 @@ internal class NotificationPage : DemoPage() {
         texts.bind(rich.hint) { it.richHint }
         successNote.duration = 0.0
         successNote.position = "middle"
-        successNote.addTheme("success")
+        successNote.addTheme(NotificationVariants.success)
         row(successBar) { copy, bar ->
             bar.append(createIcon { icon = "vaadin:check-circle" })
             bar.append(HtmlTagName.span { textContent = copy.submitted })
@@ -259,7 +264,7 @@ internal class NotificationPage : DemoPage() {
 
         failedNote.duration = 0.0
         failedNote.position = "middle"
-        failedNote.addTheme("error")
+        failedNote.addTheme(NotificationVariants.error)
         row(failedBar) { copy, bar ->
             bar.append(createIcon { icon = "vaadin:warning" })
             bar.append(HtmlTagName.span { textContent = copy.reportFailed })
@@ -277,13 +282,13 @@ internal class NotificationPage : DemoPage() {
         }
         mentionNote.renderer = { root, _ -> root.append(mentionBar) }
 
-        val showRich = createButton().addTheme("success")
+        val showRich = createButton().addTheme(ButtonVariants.success)
         texts.bind(showRich) { it.showRich }
         showRich.clickEvent.addHandler { successNote.opened = true }
-        val showFailed = createButton().addTheme("error")
+        val showFailed = createButton().addTheme(ButtonVariants.error)
         texts.bind(showFailed) { it.errorShort }
         showFailed.clickEvent.addHandler { failedNote.opened = true }
-        val showMention = createButton().addTheme("tertiary")
+        val showMention = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(showMention) { it.mentionShort }
         showMention.clickEvent.addHandler { mentionNote.opened = true }
         rich.body.append(
@@ -321,7 +326,7 @@ internal class NotificationPage : DemoPage() {
 
         retryNote.duration = 0.0
         retryNote.position = "middle"
-        retryNote.addTheme("error")
+        retryNote.addTheme(NotificationVariants.error)
         row(retryBar) { copy, bar ->
             bar.append(HtmlTagName.span { textContent = copy.reportFailed })
             actionButton(bar, copy.retry) {
@@ -332,13 +337,13 @@ internal class NotificationPage : DemoPage() {
         }
         retryNote.renderer = { root, _ -> root.append(retryBar) }
 
-        val showUndo = createButton().addTheme("tertiary")
+        val showUndo = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(showUndo) { it.undoNotification }
         showUndo.clickEvent.addHandler { undoNote.opened = true }
-        val showLink = createButton().addTheme("tertiary")
+        val showLink = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(showLink) { it.linkNotification }
         showLink.clickEvent.addHandler { linkNote.opened = true }
-        val showRetry = createButton().addTheme("error")
+        val showRetry = createButton().addTheme(ButtonVariants.error)
         texts.bind(showRetry) { it.retryNotification }
         showRetry.clickEvent.addHandler { retryNote.opened = true }
         actions.body.append(
@@ -406,10 +411,10 @@ internal class NotificationPage : DemoPage() {
         }
         badNote.renderer = { root, _ -> root.append(badBar) }
 
-        val showGood = createButton().addTheme("tertiary")
+        val showGood = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(showGood) { it.showRecommended }
         showGood.clickEvent.addHandler { goodNote.opened = true }
-        val showBad = createButton().addTheme("tertiary")
+        val showBad = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(showBad) { it.showDiscouraged }
         showBad.clickEvent.addHandler { badNote.opened = true }
         lengths.body.append(
@@ -430,7 +435,7 @@ internal class NotificationPage : DemoPage() {
      * a function standing outside the page component.
      */
     private fun bar(): HTMLElement {
-        val bar = createHorizontalLayout { addTheme("spacing") }
+        val bar = createHorizontalLayout { addTheme(HorizontalLayoutVariants.spacing) }
         bar.style.setProperty("align-items", "center")
         bar.style.setProperty("min-width", "300px")
         return bar

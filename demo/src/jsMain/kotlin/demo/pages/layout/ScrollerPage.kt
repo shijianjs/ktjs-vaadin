@@ -34,6 +34,8 @@ import web.cssom.px
 import web.html.HTMLHeadingElement
 import web.html.HTMLImageElement
 import web.html.HtmlTagName
+import io.github.shijianjs.ktjs.vaadin.horizontallayout.HorizontalLayoutVariants
+import io.github.shijianjs.ktjs.vaadin.scroller.ScrollerVariants
 
 internal class ScrollerPage : DemoPage() {
     private val texts = Binder(scrollerTexts)
@@ -64,7 +66,7 @@ internal class ScrollerPage : DemoPage() {
         val basic = SectionBlock.NAME { show() }
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
-        val scroller = createScroller().addTheme("overflow-indicators")
+        val scroller = createScroller().addTheme(ScrollerVariants.overflowIndicators)
         scroller.dataset["test"] = "scroller"
         scroller.style.setProperty("max-height", "18rem")
         scroller.append(eventMarkdown)
@@ -105,7 +107,7 @@ internal class ScrollerPage : DemoPage() {
         horizontalScroller.append(
             createHorizontalLayout().apply {
                 style.setProperty("display", "inline-flex")
-                addTheme("padding", "spacing")
+                addTheme(HorizontalLayoutVariants.padding, HorizontalLayoutVariants.spacing)
                 append(*actions.toTypedArray())
             },
         )

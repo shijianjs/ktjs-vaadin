@@ -12,6 +12,8 @@ import io.github.shijianjs.ktjs.vaadin.button.createButton
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import web.dom.clickEvent
 import web.events.addHandler
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
+import io.github.shijianjs.ktjs.vaadin.theme.name
 
 /**
  * `<vaadin-demo-variant-log>`: one button per theme variant, and a log of which one was clicked.
@@ -35,13 +37,13 @@ class VariantLog : CustomElementAdapter() {
         defaultButton.clickEvent.addHandler { log.add("click · " + defaultButton.textContent) }
         val themed =
             listOf(
-                "primary" to listOf("primary"),
-                "tertiary" to listOf("tertiary"),
-                "tertiary-inline" to listOf("tertiary-inline"),
-                "contrast" to listOf("contrast"),
-            ).map { (label, themes) ->
-                createButton { textContent = label }.addTheme(*themes.toTypedArray()).apply {
-                    clickEvent.addHandler { log.add("click · $label") }
+                ButtonVariants.primary,
+                ButtonVariants.tertiary,
+                ButtonVariants.tertiaryInline,
+                ButtonVariants.contrast,
+            ).map { variant ->
+                createButton { textContent = variant.name }.addTheme(variant).apply {
+                    clickEvent.addHandler { log.add("click · " + variant.name) }
                 }
             }
         val buttons = row(*listOf(defaultButton).plus(themed).toTypedArray())

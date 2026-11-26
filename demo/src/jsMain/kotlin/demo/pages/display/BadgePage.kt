@@ -40,6 +40,9 @@ import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLElement
 import demo.pages.overlays.ariaLabel
+import io.github.shijianjs.ktjs.vaadin.badge.BadgeVariants
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
+import io.github.shijianjs.ktjs.vaadin.badge.BadgeVariant
 
 // ---------------------------------------------------------------------------------------------
 // Badge
@@ -75,12 +78,12 @@ private const val SIMULATED_PERMISSIONS =
     ]
     """
 
-/** A text badge; [themes] are theme variants such as `success` or `success filled`. */
-private fun textBadge(text: String, vararg themes: String): BadgeElement =
+/** A text badge; [themes] are theme variants such as `BadgeVariants.success` or `BadgeVariants.filled`. */
+private fun textBadge(text: String, vararg themes: BadgeVariant): BadgeElement =
     createBadge { textContent = text }.addTheme(*themes)
 
 /** An icon badge; the icon sits in the `icon` slot and the label in a span, so the label can be rebound. */
-private fun iconBadge(icon: String, vararg themes: String): BadgeElement =
+private fun iconBadge(icon: String, vararg themes: BadgeVariant): BadgeElement =
     createBadge().addTheme(*themes).also { badge ->
         badge.append(createIcon { this.icon = icon }.also { it.slot = "icon" })
         badge.append(HtmlTagName.span())
@@ -279,10 +282,10 @@ internal class BadgePage : DemoPage() {
             }
         val themes =
             when (status) {
-                "completed" -> arrayOf("success", "filled")
-                "in-progress" -> arrayOf("filled")
-                "on-hold" -> arrayOf("warning", "filled")
-                else -> arrayOf("error", "filled")
+                "completed" -> arrayOf(BadgeVariants.success, BadgeVariants.filled)
+                "in-progress" -> arrayOf(BadgeVariants.filled)
+                "on-hold" -> arrayOf(BadgeVariants.warning, BadgeVariants.filled)
+                else -> arrayOf(BadgeVariants.error, BadgeVariants.filled)
             }
         return textBadge(text, *themes)
     }
@@ -290,11 +293,11 @@ internal class BadgePage : DemoPage() {
     private fun permissionBadge(granted: Boolean): BadgeElement {
         val copy = texts.current
         return if (granted) {
-            iconBadge("vaadin:check", "success", "icon-only").also { badge ->
+            iconBadge("vaadin:check", BadgeVariants.success, BadgeVariants.iconOnly).also { badge ->
                 texts.bind(badge.labelSpan(), { it.confirmed }) { badge.labelSpan().textContent = it }
             }
         } else {
-            iconBadge("vaadin:close", "error", "icon-only").also { badge ->
+            iconBadge("vaadin:close", BadgeVariants.error, BadgeVariants.iconOnly).also { badge ->
                 texts.bind(badge.labelSpan(), { it.cancelled }) { badge.labelSpan().textContent = it }
             }
         }
@@ -334,7 +337,7 @@ internal class BadgePage : DemoPage() {
         selectedProfessions.add(key)
         val copy = texts.current
         val label = copy.professionName(key)
-        val clear = createButton().addTheme("tertiary")
+        val clear = createButton().addTheme(ButtonVariants.tertiary)
         clear.ariaLabel = copy.clearFilter(label)
         clear.title = copy.clearFilter(label)
         clear.style.setProperty("height", "1.5rem")
@@ -375,11 +378,11 @@ internal class BadgePage : DemoPage() {
         numeric.dataset["test"] = "badge"
         val pendingBadge = textBadge("")
         texts.bind(pendingBadge) { it.pending }
-        val confirmedBadge = textBadge("", "success")
+        val confirmedBadge = textBadge("", BadgeVariants.success)
         texts.bind(confirmedBadge) { it.confirmed }
-        val warningBadge = textBadge("", "warning")
+        val warningBadge = textBadge("", BadgeVariants.warning)
         texts.bind(warningBadge) { it.warning }
-        val deniedBadge = textBadge("", "error")
+        val deniedBadge = textBadge("", BadgeVariants.error)
         texts.bind(deniedBadge) { it.denied }
         labelSection.body.append(
             exampleBox(null, kitRow(pendingBadge, confirmedBadge, warningBadge, deniedBadge, numeric)),
@@ -390,7 +393,7 @@ internal class BadgePage : DemoPage() {
         val colour = SectionBlock.NAME { show() }
         texts.bind(colour.heading) { it.colourHeading }
         texts.bind(colour.hint) { it.colourHint }
-        fun badgeSet(vararg themes: String): HTMLElement {
+        fun badgeSet(vararg themes: BadgeVariant): HTMLElement {
             val row = kitRow()
             val list =
                 listOf<(BadgeTexts) -> String>(
@@ -399,11 +402,11 @@ internal class BadgePage : DemoPage() {
                     { it.warning },
                     { it.denied },
                 )
-            val extraThemes = listOf("", "success", "warning", "error")
+            val extraThemes = listOf(null, BadgeVariants.success, BadgeVariants.warning, BadgeVariants.error)
             list.forEachIndexed { index, copy ->
                 val badge = textBadge("")
                 val theme = extraThemes[index]
-                badge.addTheme(*(if (theme.isEmpty()) themes else themes + theme).toList().toTypedArray())
+                badge.addTheme(*(if (theme == null) themes else themes + theme).toList().toTypedArray())
                 texts.bind(badge, copy) { badge.textContent = it }
                 row.append(badge)
             }
@@ -415,7 +418,7 @@ internal class BadgePage : DemoPage() {
         texts.bind(filledCaption, { it.filledCaption }) { filledCaption.textContent = it }
         colour.body.append(
             exampleBox(null, kitCol(defaultCaption, badgeSet())),
-            exampleBox(null, kitCol(filledCaption, badgeSet("filled"))),
+            exampleBox(null, kitCol(filledCaption, badgeSet(BadgeVariants.filled))),
         )
         body.append(colour.root)
 
@@ -427,10 +430,10 @@ internal class BadgePage : DemoPage() {
             val row = kitRow()
             val copies =
                 listOf<(BadgeTexts) -> String>({ it.pending }, { it.confirmed }, { it.warning }, { it.denied })
-            val themes = listOf("", "success", "warning", "error")
+            val themes = listOf(null, BadgeVariants.success, BadgeVariants.warning, BadgeVariants.error)
             icons.forEachIndexed { index, icon ->
                 val badge = iconBadge(icon)
-                if (themes[index].isNotEmpty()) badge.addTheme(themes[index])
+                themes[index]?.let { badge.addTheme(it) }
                 texts.bind(badge.labelSpan(), copies[index]) { badge.labelSpan().textContent = it }
                 row.append(badge)
             }
@@ -457,9 +460,9 @@ internal class BadgePage : DemoPage() {
             permissionColumn({ it.comment }) { it.comment },
             permissionColumn({ it.edit }) { it.edit },
         )
-        val confirmedOnly = iconBadge("vaadin:check", "success", "icon-only")
+        val confirmedOnly = iconBadge("vaadin:check", BadgeVariants.success, BadgeVariants.iconOnly)
         texts.bind(confirmedOnly.labelSpan(), { it.confirmed }) { confirmedOnly.labelSpan().textContent = it }
-        val cancelledOnly = iconBadge("vaadin:close", "error", "icon-only")
+        val cancelledOnly = iconBadge("vaadin:close", BadgeVariants.error, BadgeVariants.iconOnly)
         texts.bind(cancelledOnly.labelSpan(), { it.cancelled }) { cancelledOnly.labelSpan().textContent = it }
         val permissionsCaption = HtmlTagName.p()
         texts.bind(permissionsCaption, { it.permissionsCaption }) { permissionsCaption.textContent = it }
@@ -473,7 +476,7 @@ internal class BadgePage : DemoPage() {
         val numberSection = SectionBlock.NAME { show() }
         texts.bind(numberSection.heading) { it.numberHeading }
         texts.bind(numberSection.hint) { it.numberHint }
-        fun numberBadge(number: Double, copy: (BadgeTexts) -> String, vararg themes: String): BadgeElement {
+        fun numberBadge(number: Double, copy: (BadgeTexts) -> String, vararg themes: BadgeVariant): BadgeElement {
             val badge = createBadge { this.number = number }
             if (themes.isNotEmpty()) badge.addTheme(*themes)
             texts.bind(badge, copy) { badge.textContent = it }
@@ -484,8 +487,8 @@ internal class BadgePage : DemoPage() {
                 null,
                 kitRow(
                     numberBadge(12.0, { it.newMessages }),
-                    numberBadge(3.0, { it.completed }, "success"),
-                    numberBadge(1.0, { it.failed }, "error"),
+                    numberBadge(3.0, { it.completed }, BadgeVariants.success),
+                    numberBadge(1.0, { it.failed }, BadgeVariants.error),
                 ),
             ),
         )
@@ -499,8 +502,8 @@ internal class BadgePage : DemoPage() {
             exampleBox(
                 null,
                 kitRow(
-                    numberBadge(12.0, { it.newMessages }, "number-only"),
-                    numberBadge(3.0, { it.alerts }, "error", "number-only"),
+                    numberBadge(12.0, { it.newMessages }, BadgeVariants.numberOnly),
+                    numberBadge(3.0, { it.alerts }, BadgeVariants.error, BadgeVariants.numberOnly),
                 ),
             ),
         )
@@ -551,7 +554,7 @@ internal class BadgePage : DemoPage() {
             texts.bind(label, copy) { label.textContent = it }
             tab.append(label)
             tab.append(
-                createBadge { number = count }.addTheme("filled", "number-only").also { badge ->
+                createBadge { number = count }.addTheme(BadgeVariants.filled, BadgeVariants.numberOnly).also { badge ->
                     texts.bind(badge, { copy -> copy.unreadMessages }) { badge.textContent = it }
                 },
             )
@@ -570,18 +573,18 @@ internal class BadgePage : DemoPage() {
         val dot = SectionBlock.NAME { show() }
         texts.bind(dot.heading) { it.dotHeading }
         texts.bind(dot.hint) { it.dotHint }
-        val download = createButton().addTheme("icon")
+        val download = createButton().addTheme(ButtonVariants.icon)
         texts.bind(download, { it.downloads }) { download.ariaLabel = it }
         download.append(createIcon { icon = "lumo:download" })
-        val completed = createBadge { number = 3.0 }.addTheme("dot", "success")
+        val completed = createBadge { number = 3.0 }.addTheme(BadgeVariants.dot, BadgeVariants.success)
         texts.bind(completed) { it.completedLower }
         completed.slot = "suffix"
         completed.style.setProperty("position", "absolute")
         completed.style.setProperty("top", "0.3em")
         completed.style.setProperty("right", "0.3em")
         download.append(completed)
-        fun dotBadge(copy: (BadgeTexts) -> String, vararg themes: String): BadgeElement {
-            val badge = textBadge("", "dot", *themes)
+        fun dotBadge(copy: (BadgeTexts) -> String, vararg themes: BadgeVariant): BadgeElement {
+            val badge = textBadge("", BadgeVariants.dot, *themes)
             texts.bind(badge, copy) { badge.textContent = it }
             return badge
         }
@@ -590,9 +593,9 @@ internal class BadgePage : DemoPage() {
                 null,
                 kitRow(
                     dotBadge({ it.pending }),
-                    dotBadge({ it.confirmed }, "success"),
-                    dotBadge({ it.warning }, "warning"),
-                    dotBadge({ it.denied }, "error"),
+                    dotBadge({ it.confirmed }, BadgeVariants.success),
+                    dotBadge({ it.warning }, BadgeVariants.warning),
+                    dotBadge({ it.denied }, BadgeVariants.error),
                     download,
                 ),
             ),
@@ -605,7 +608,7 @@ internal class BadgePage : DemoPage() {
         texts.bind(live.hint) { it.liveHint }
         val liveBadge = createBadge { number = 0.0 }
         liveBadge.dataset["test"] = "badge-live"
-        val addOne = createButton().addTheme("tertiary")
+        val addOne = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(addOne) { it.addOne }
         addOne.clickEvent.addHandler { liveBadge.number += 1.0 }
         live.body.append(exampleBox(null, kitRow(liveBadge, addOne)))

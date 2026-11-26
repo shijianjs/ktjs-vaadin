@@ -21,6 +21,7 @@ import demo.bi
 import demo.ui.Images
 import demo.ui.PageFrame
 import demo.ui.PageMeta
+import io.github.shijianjs.ktjs.vaadin.avatar.AvatarVariants
 
 internal class AvatarPage : DemoPage() {
     private val texts = Binder(avatarTexts)
@@ -114,11 +115,11 @@ internal class AvatarPage : DemoPage() {
             exampleBox(
                 null,
                 kitRow(
-                    createAvatar { name = "Ada Lovelace" }.addTheme("xlarge"),
-                    createAvatar { name = "Ada Lovelace" }.addTheme("large"),
+                    createAvatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.xlarge),
+                    createAvatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.large),
                     createAvatar { name = "Ada Lovelace" },
-                    createAvatar { name = "Ada Lovelace" }.addTheme("small"),
-                    createAvatar { name = "Ada Lovelace" }.addTheme("xsmall"),
+                    createAvatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.small),
+                    createAvatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.xsmall),
                 ),
             ),
         )

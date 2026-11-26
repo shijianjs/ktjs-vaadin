@@ -30,6 +30,8 @@ import web.html.HTMLElement
 import web.html.HtmlTagName
 import web.cssom.ClassName
 import io.github.shijianjs.ktjs.dom.css.dsl.className
+import io.github.shijianjs.ktjs.vaadin.badge.BadgeVariants
+import io.github.shijianjs.ktjs.vaadin.card.CardVariants
 
 internal class CardPage : DemoPage() {
 
@@ -101,7 +103,7 @@ internal class CardPage : DemoPage() {
         suffixCard.append(
             CardSlotText.NAME { show("title", "") }.also { node -> texts.bind(node, { it.lapland }) { node.textContent = it } },
             CardSlotText.NAME { show("subtitle", "") }.also { node -> texts.bind(node, { it.exoticNorth }) { node.textContent = it } },
-            createBadge().addTheme("success").apply {
+            createBadge().addTheme(BadgeVariants.success).apply {
                 slot = "header-suffix"
                 texts.bind(this, { it.arctic }) { textContent = it }
             },
@@ -163,9 +165,9 @@ internal class CardPage : DemoPage() {
                 null,
                 Grid.NAME { show(260); add(createCard { cardTitle = "Default" }.apply {
                         append(HtmlTagName.div().also { node -> texts.bind(node, { it.defaultCardText }) { node.textContent = it } })
-                    }, createCard { cardTitle = "Outlined" }.addTheme("outlined").apply {
+                    }, createCard { cardTitle = "Outlined" }.addTheme(CardVariants.outlined).apply {
                         append(HtmlTagName.div().also { node -> texts.bind(node, { it.outlinedCardText }) { node.textContent = it } })
-                    }, createCard { cardTitle = "Elevated" }.addTheme("elevated").apply {
+                    }, createCard { cardTitle = "Elevated" }.addTheme(CardVariants.elevated).apply {
                         append(HtmlTagName.div().also { node -> texts.bind(node, { it.elevatedCardText }) { node.textContent = it } })
                     }) },
             ),
@@ -176,7 +178,7 @@ internal class CardPage : DemoPage() {
         texts.bind(combined.heading, { it.combinedHeading }) { combined.heading.textContent = it }
         texts.bind(combined.hint, { it.combinedHint }) { combined.hint.textContent = it }
         val combinedCard = createCard()
-        combinedCard.addTheme("outlined", "elevated", "horizontal", "cover-media")
+        combinedCard.addTheme(CardVariants.outlined, CardVariants.elevated, CardVariants.horizontal, CardVariants.coverMedia)
         combinedCard.style.setProperty("max-width", "34rem")
         combinedCard.append(
             CardMediaImage.NAME { show(null) },
@@ -185,7 +187,7 @@ internal class CardPage : DemoPage() {
             HtmlTagName.div().also { node -> texts.bind(node, { it.shortText }) { node.textContent = it } },
         )
         val stretchCard = createCard()
-        stretchCard.addTheme("stretch-media")
+        stretchCard.addTheme(CardVariants.stretchMedia)
         stretchCard.append(
             CardMediaImage.NAME { show(null) },
             CardSlotText.NAME { show("title", "") }.also { node -> texts.bind(node, { it.lapland }) { node.textContent = it } },
@@ -193,7 +195,7 @@ internal class CardPage : DemoPage() {
             HtmlTagName.div().also { node -> texts.bind(node, { it.shortText }) { node.textContent = it } },
         )
         val horizontalCard = createCard()
-        horizontalCard.addTheme("horizontal")
+        horizontalCard.addTheme(CardVariants.horizontal)
         horizontalCard.append(
             createAvatar {}.apply {
                 slot = "media"

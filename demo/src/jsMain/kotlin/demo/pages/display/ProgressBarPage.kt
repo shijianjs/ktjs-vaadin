@@ -35,6 +35,7 @@ import web.events.addHandler
 import web.dom.ElementId
 import web.html.HtmlTagName
 import demo.ui.MUTED_SMALL
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 
 // ---------------------------------------------------------------------------------------------
 // Progress bar
@@ -76,13 +77,13 @@ internal class ProgressBarPage : DemoPage() {
             }
         val readout = Readout("value = 35")
         val increase =
-            createButton { textContent = "+10" }.addTheme("tertiary").apply {
+            createButton { textContent = "+10" }.addTheme(ButtonVariants.tertiary).apply {
                 clickEvent.addHandler {
                     progress.value = (progress.value + 10.0).coerceAtMost(progress.max)
                     readout.set("value = ${progress.value}")
                 }
             }
-        reset.addTheme("tertiary")
+        reset.addTheme(ButtonVariants.tertiary)
         reset.clickEvent.addHandler {
             progress.value = 0.0
             readout.set("value = 0.0")

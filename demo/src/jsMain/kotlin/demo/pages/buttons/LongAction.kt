@@ -11,6 +11,7 @@ import io.github.shijianjs.ktjs.vaadin.progressbar.createProgressBar
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import web.dom.clickEvent
 import web.events.addHandler
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 
 /**
  * `<vaadin-demo-long-action>`: a primary action that disables itself while a simulated job runs.
@@ -19,7 +20,7 @@ import web.events.addHandler
  * second click cannot arrive because the button is disabled for exactly as long as the bar moves.
  */
 class LongAction : CustomElementAdapter() {
-    private val perform = createButton().addTheme("primary")
+    private val perform = createButton().addTheme(ButtonVariants.primary)
 
     private val progress = createProgressBar { value = 0.0 }.apply { style.setProperty("flex", "1") }
 

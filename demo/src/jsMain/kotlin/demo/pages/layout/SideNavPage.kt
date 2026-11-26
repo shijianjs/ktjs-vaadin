@@ -49,6 +49,8 @@ import io.github.shijianjs.ktjs.vaadin.sidenav.createSideNav
 import io.github.shijianjs.ktjs.vaadin.sidenav.createSideNavItem
 import io.github.shijianjs.ktjs.vaadin.verticallayout.createVerticalLayout
 import web.location.location
+import io.github.shijianjs.ktjs.vaadin.badge.BadgeVariants
+import io.github.shijianjs.ktjs.vaadin.verticallayout.VerticalLayoutVariants
 
 internal class SideNavPage : DemoPage() {
     private val texts = Binder(sideNavTexts)
@@ -94,7 +96,7 @@ internal class SideNavPage : DemoPage() {
             }
 
         fun badgeSuffix(copy: (SideNavTexts) -> String): io.github.shijianjs.ktjs.vaadin.badge.BadgeElement {
-            val badge = createBadge { number = 12.0 }.addTheme("filled", "number-only")
+            val badge = createBadge { number = 12.0 }.addTheme(BadgeVariants.filled, BadgeVariants.numberOnly)
             badge.slot = "suffix"
             texts.bind(badge, copy) { badge.ariaLabel = it }
             return badge
@@ -141,7 +143,7 @@ internal class SideNavPage : DemoPage() {
             navOf(
                 item({ it.inbox }, "vaadin:envelope", "/inbox") { append(badgeSuffix { it.unreadMessages }) },
                 item({ it.calendar }, "vaadin:calendar", "/calendar") {
-                    val badge = createBadge().addTheme("error", "icon-only")
+                    val badge = createBadge().addTheme(BadgeVariants.error, BadgeVariants.iconOnly)
                     badge.slot = "suffix"
                     texts.bind(badge, { it.upcomingAppointment }) { badge.ariaLabel = it }
                     badge.append(createIcon { icon = "vaadin:bell" }.apply { slot = "icon" })
@@ -208,7 +210,7 @@ internal class SideNavPage : DemoPage() {
             exampleBox(
                 null,
                 createVerticalLayout().apply {
-                    addTheme("spacing")
+                    addTheme(VerticalLayoutVariants.spacing)
                     style.setProperty("width", "100%")
                     append(messagesNav, adminNav, collapsed.root)
                 },

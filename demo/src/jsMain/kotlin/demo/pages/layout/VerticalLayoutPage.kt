@@ -26,6 +26,7 @@ import demo.bi
 import demo.ui.PageFrame
 import demo.ui.PageMeta
 import io.github.shijianjs.ktjs.vaadin.verticallayout.createVerticalLayout
+import io.github.shijianjs.ktjs.vaadin.verticallayout.VerticalLayoutVariants
 
 internal class VerticalLayoutPage : DemoPage() {
     private val texts = Binder(verticalLayoutTexts)
@@ -61,7 +62,7 @@ internal class VerticalLayoutPage : DemoPage() {
             exampleBox(
                 "theme=\"spacing padding\"",
                 createVerticalLayout().apply {
-                    addTheme("spacing", "padding")
+                    addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
                     append(box(), box(), box())
                 },
             ),
@@ -75,7 +76,7 @@ internal class VerticalLayoutPage : DemoPage() {
             exampleBox(
                 "justify-content: center",
                 createVerticalLayout().apply {
-                    addTheme("spacing", "padding")
+                    addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
                     style.setProperty("height", "12rem")
                     style.setProperty("justify-content", "center")
                     append(box(), box(), box())
@@ -91,7 +92,7 @@ internal class VerticalLayoutPage : DemoPage() {
             exampleBox(
                 "align-items: center",
                 createVerticalLayout().apply {
-                    addTheme("spacing", "padding")
+                    addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
                     style.setProperty("align-items", "center")
                     append(box(), box(), box())
                 },
@@ -106,7 +107,7 @@ internal class VerticalLayoutPage : DemoPage() {
             exampleBox(
                 null,
                 createVerticalLayout().apply {
-                    addTheme("spacing", "padding")
+                    addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
                     style.setProperty("align-items", "start")
                     append(
                         box().apply { style.setProperty("align-self", "end") },
@@ -126,7 +127,7 @@ internal class VerticalLayoutPage : DemoPage() {
                 null,
                 caption { it.withoutSpacing },
                 createVerticalLayout().apply {
-                    addTheme("padding")
+                    addTheme(VerticalLayoutVariants.padding)
                     append(box(), box(), box())
                 },
             ),
@@ -134,7 +135,7 @@ internal class VerticalLayoutPage : DemoPage() {
                 null,
                 caption { it.withSpacing },
                 createVerticalLayout().apply {
-                    addTheme("spacing", "padding")
+                    addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
                     append(box(), box(), box())
                 },
             ),
@@ -149,7 +150,7 @@ internal class VerticalLayoutPage : DemoPage() {
                 null,
                 caption { it.withoutPadding },
                 createVerticalLayout().apply {
-                    addTheme("spacing")
+                    addTheme(VerticalLayoutVariants.spacing)
                     append(box(), box(), box())
                 },
             ),
@@ -157,7 +158,7 @@ internal class VerticalLayoutPage : DemoPage() {
                 null,
                 caption { it.withPadding },
                 createVerticalLayout().apply {
-                    addTheme("padding", "spacing")
+                    addTheme(VerticalLayoutVariants.padding, VerticalLayoutVariants.spacing)
                     append(box(), box(), box())
                 },
             ),
@@ -175,7 +176,7 @@ internal class VerticalLayoutPage : DemoPage() {
                     inlineStyle.border = Border(1.px, LineStyle.dashed, `var`(LumoCustomProperties.CONTRAST_30PCT))
                     append(
                         createVerticalLayout().apply {
-                            addTheme("spacing", "padding")
+                            addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
                             append(box(), box(), box())
                         },
                     )
@@ -188,7 +189,7 @@ internal class VerticalLayoutPage : DemoPage() {
                     inlineStyle.border = Border(1.px, LineStyle.dashed, `var`(LumoCustomProperties.CONTRAST_30PCT))
                     append(
                         createVerticalLayout().apply {
-                            addTheme("margin", "spacing", "padding")
+                            addTheme(VerticalLayoutVariants.margin, VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
                             append(box(), box(), box())
                         },
                     )
@@ -205,7 +206,7 @@ internal class VerticalLayoutPage : DemoPage() {
                 null,
                 caption { it.withoutWrap },
                 createVerticalLayout().apply {
-                    addTheme("spacing", "padding")
+                    addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
                     style.setProperty("height", "10rem")
                     style.setProperty("align-items", "stretch")
                     append(box(), box(), box(), box())
@@ -215,7 +216,7 @@ internal class VerticalLayoutPage : DemoPage() {
                 null,
                 caption { it.withWrap },
                 createVerticalLayout().apply {
-                    addTheme("wrap", "spacing", "padding")
+                    addTheme(VerticalLayoutVariants.wrap, VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
                     style.setProperty("height", "10rem")
                     style.setProperty("align-items", "stretch")
                     append(box(), box(), box(), box())

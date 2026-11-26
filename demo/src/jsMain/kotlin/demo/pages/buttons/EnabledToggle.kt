@@ -11,6 +11,7 @@ import io.github.shijianjs.ktjs.vaadin.button.createButton
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import web.dom.clickEvent
 import web.events.addHandler
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 
 /**
  * `<vaadin-demo-enabled-toggle>`: a button that can be disabled live, its switch, and the state readout.
@@ -19,7 +20,7 @@ import web.events.addHandler
  * so every label is a named setter that re-renders the two nodes it owns, never the whole tree.
  */
 class EnabledToggle : CustomElementAdapter() {
-    private val target = createButton().addTheme("primary")
+    private val target = createButton().addTheme(ButtonVariants.primary)
 
     private val toggle = createButton()
 

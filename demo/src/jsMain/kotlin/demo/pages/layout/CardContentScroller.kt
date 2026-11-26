@@ -9,6 +9,7 @@ import io.github.shijianjs.ktjs.vaadin.scroller.ScrollerElement
 import io.github.shijianjs.ktjs.vaadin.scroller.createScroller
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import web.html.HtmlTagName
+import io.github.shijianjs.ktjs.vaadin.scroller.ScrollerVariants
 
 /**
  * `<demo-card-content-scroller>`: the scrolling variant of the card's content slot.
@@ -20,7 +21,7 @@ internal class CardContentScroller : CustomElementAdapter(), CardTranslatable {
     private val text = HtmlTagName.div()
 
     private val scroller: ScrollerElement =
-        createScroller { addTheme("overflow-indicators") }.apply {
+        createScroller { addTheme(ScrollerVariants.overflowIndicators) }.apply {
             style.setProperty("max-height", "100px")
             style.setProperty("min-height", "100%")
             append(text)

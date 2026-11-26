@@ -69,6 +69,10 @@ import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import web.dom.ElementId
 import web.dom.clickEvent
 import web.events.addHandler
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
+import io.github.shijianjs.ktjs.vaadin.checkboxgroup.CheckboxGroupVariants
+import io.github.shijianjs.ktjs.vaadin.popover.PopoverVariants
+import io.github.shijianjs.ktjs.vaadin.tabsheet.TabSheetVariants
 
 internal class PopoverPage : DemoPage() {
     private val texts = Binder(popoverTexts)
@@ -83,7 +87,7 @@ internal class PopoverPage : DemoPage() {
 
     private val positionSelect = createSelect()
 
-    private val arrowPopover = createPopover { addTheme("arrow") }
+    private val arrowPopover = createPopover { addTheme(PopoverVariants.arrow) }
 
     private val arrowMessage = HtmlTagName.div()
 
@@ -95,11 +99,11 @@ internal class PopoverPage : DemoPage() {
 
     private val discountButton = createButton()
 
-    private val openModalButton = createButton().addTheme("tertiary")
+    private val openModalButton = createButton().addTheme(ButtonVariants.tertiary)
 
     private val cvvField = createIntegerField { label = "CVV" }
 
-    private val cvvPopover = createPopover { addTheme("arrow") }
+    private val cvvPopover = createPopover { addTheme(PopoverVariants.arrow) }
 
     private val rangeInput = createTextField { readonly = true }
 
@@ -115,7 +119,7 @@ internal class PopoverPage : DemoPage() {
 
     private val allList = createMessageList()
 
-    private val markAllRead = createButton().addTheme("small")
+    private val markAllRead = createButton().addTheme(ButtonVariants.small)
 
     private val panelHeadingNode = HtmlTagName.h4()
 
@@ -123,26 +127,26 @@ internal class PopoverPage : DemoPage() {
 
     private val allTab = createTab { id = ElementId("all-tab") }
 
-    private val userPopover = createPopover { addTheme("no-padding") }
+    private val userPopover = createPopover { addTheme(PopoverVariants.noPadding) }
 
-    private val avatarButton = createButton().addTheme("icon", "tertiary")
+    private val avatarButton = createButton().addTheme(ButtonVariants.icon, ButtonVariants.tertiary)
 
     private val menuLinks = kitCol()
 
     private val columnsPopover = createPopover()
 
-    private val columnGroup = createCheckboxGroup { addTheme("vertical") }
+    private val columnGroup = createCheckboxGroup { addTheme(CheckboxGroupVariants.vertical) }
 
     private val columnHeaders =
         mutableListOf<Triple<GridColumnElement, (PopoverTexts) -> String, (PopoverTexts) -> String>>()
 
-    private val columnsButton = createButton().addTheme("icon", "tertiary")
+    private val columnsButton = createButton().addTheme(ButtonVariants.icon, ButtonVariants.tertiary)
 
     private val configureColumns = HtmlTagName.strong()
 
-    private val showAllButton = createButton().addTheme("small")
+    private val showAllButton = createButton().addTheme(ButtonVariants.small)
 
-    private val resetButton = createButton().addTheme("small")
+    private val resetButton = createButton().addTheme(ButtonVariants.small)
 
     init {
         frame.mount(this)
@@ -150,7 +154,7 @@ internal class PopoverPage : DemoPage() {
         val basic = SectionBlock.NAME { show() }
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
-        val trigger = createButton().addTheme("primary")
+        val trigger = createButton().addTheme(ButtonVariants.primary)
         texts.bind(trigger) { it.clickToOpen }
         trigger.id = ElementId("popover-trigger")
         trigger.dataset["test"] = "popover-trigger"
@@ -169,7 +173,7 @@ internal class PopoverPage : DemoPage() {
         val positioning = SectionBlock.NAME { show() }
         texts.bind(positioning.heading) { it.positionHeading }
         texts.bind(positioning.hint) { it.positionHint }
-        val positionTarget = createButton().addTheme("primary")
+        val positionTarget = createButton().addTheme(ButtonVariants.primary)
         texts.bind(positionTarget) { it.open }
         positionTarget.id = ElementId("popover-position-target")
         texts.bind(positionSelect, { it.position }) { positionSelect.label = it }
@@ -302,7 +306,7 @@ internal class PopoverPage : DemoPage() {
         val notificationBell = newIconButton("lumo:bell")
         texts.bind(notificationBell, { it.notifications }) { notificationBell.ariaLabel = it }
         notificationBell.id = ElementId("popover-notifications-trigger")
-        val notificationsPopover = createPopover { addTheme("arrow", "no-padding") }
+        val notificationsPopover = createPopover { addTheme(PopoverVariants.arrow, PopoverVariants.noPadding) }
         notificationsPopover.`for` = "popover-notifications-trigger"
         notificationsPopover.modal = true
         notificationsPopover.width = "300px"
@@ -325,7 +329,7 @@ internal class PopoverPage : DemoPage() {
         texts.bind(allTab, { it.all }) { allTab.textContent = it }
         val tabs = createTabs { append(unreadTab, allTab) }
         tabs.slot = "tabs"
-        val tabSheet = createTabSheet { addTheme("small", "no-padding", "no-border") }
+        val tabSheet = createTabSheet { addTheme(TabSheetVariants.tabsSmall, TabSheetVariants.noPadding, TabSheetVariants.noBorder) }
         tabSheet.append(tabs)
         tabSheet.append(HtmlTagName.div { append(unreadList) }.apply { setAttribute("tab", "unread-tab") })
         tabSheet.append(HtmlTagName.div { append(allList) }.apply { setAttribute("tab", "all-tab") })
@@ -443,7 +447,7 @@ internal class PopoverPage : DemoPage() {
     }
 
     private fun newIconButton(icon: String): io.github.shijianjs.ktjs.vaadin.button.ButtonElement =
-        createButton { textContent = "" }.addTheme("icon", "tertiary").also { node ->
+        createButton { textContent = "" }.addTheme(ButtonVariants.icon, ButtonVariants.tertiary).also { node ->
             node.append(createIcon { this.icon = icon })
         }
 

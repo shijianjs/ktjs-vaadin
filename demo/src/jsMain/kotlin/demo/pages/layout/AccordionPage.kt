@@ -34,6 +34,11 @@ import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
+import io.github.shijianjs.ktjs.vaadin.horizontallayout.HorizontalLayoutVariants
+import io.github.shijianjs.ktjs.vaadin.verticallayout.VerticalLayoutVariants
+import io.github.shijianjs.ktjs.vaadin.details.DetailsVariants
+import io.github.shijianjs.ktjs.vaadin.theme.ThemeVariant
 
 internal class AccordionPage : DemoPage() {
     private val texts = Binder(accordionTexts)
@@ -74,11 +79,11 @@ internal class AccordionPage : DemoPage() {
             headingNode.slot = "summary"
             val titleNode = HtmlTagName.span()
             texts.bind(titleNode, copy) { titleNode.textContent = it }
-            headingNode.append(createHorizontalLayout { addTheme("spacing") }.apply { append(titleNode, icon) })
-            val button: ButtonElement = createButton { }.addTheme("primary")
+            headingNode.append(createHorizontalLayout { addTheme(HorizontalLayoutVariants.spacing) }.apply { append(titleNode, icon) })
+            val button: ButtonElement = createButton { }.addTheme(ButtonVariants.primary)
             texts.bind(button, action) { button.textContent = it }
             button.clickEvent.addHandler { onAction() }
-            panel.append(headingNode, createVerticalLayout { addTheme("spacing") }.apply { append(form, button) })
+            panel.append(headingNode, createVerticalLayout { addTheme(VerticalLayoutVariants.spacing) }.apply { append(form, button) })
             return panel
         }
 
@@ -135,10 +140,10 @@ internal class AccordionPage : DemoPage() {
         texts.bind(themes.heading) { it.themesHeading }
         texts.bind(themes.hint) { it.themesHint }
         themes.body.append(
-            exampleBox("filled", infoAccordion(theme = "filled")),
-            exampleBox("no-padding", infoAccordion(theme = "no-padding")),
-            exampleBox("reverse", infoAccordion(theme = "reverse")),
-            exampleBox("small", infoAccordion(theme = "small")),
+            exampleBox("filled", infoAccordion(theme = DetailsVariants.filled)),
+            exampleBox("no-padding", infoAccordion(theme = DetailsVariants.noPadding)),
+            exampleBox("reverse", infoAccordion(theme = DetailsVariants.reverse)),
+            exampleBox("small", infoAccordion(theme = DetailsVariants.small)),
         )
         body.append(themes.root)
 
@@ -154,7 +159,7 @@ internal class AccordionPage : DemoPage() {
     }
 
     /** Three information panels with the content of the upstream basic example. */
-    private fun infoAccordion(theme: String? = null, disabledIndexes: IntArray = intArrayOf()): AccordionElement =
+    private fun infoAccordion(theme: ThemeVariant? = null, disabledIndexes: IntArray = intArrayOf()): AccordionElement =
         createAccordion().apply {
             for (index in 0..2) {
                 val panel = createAccordionPanel()

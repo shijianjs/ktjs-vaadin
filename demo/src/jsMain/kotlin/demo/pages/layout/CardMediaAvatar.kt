@@ -6,6 +6,7 @@ import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
 import io.github.shijianjs.ktjs.vaadin.avatar.AvatarElement
 import io.github.shijianjs.ktjs.vaadin.avatar.createAvatar
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
+import io.github.shijianjs.ktjs.vaadin.avatar.AvatarVariants
 
 /**
  * `<demo-card-media-avatar>`: the card example's media slot, filled with a large initials avatar.
@@ -14,7 +15,7 @@ import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
  * child, so the element hides which component the slot was filled with.
  */
 internal class CardMediaAvatar : CustomElementAdapter() {
-    private val avatar: AvatarElement = createAvatar().addTheme("large")
+    private val avatar: AvatarElement = createAvatar().addTheme(AvatarVariants.large)
 
     init {
         attachShadowRoot().append(avatar)

@@ -47,6 +47,8 @@ import web.cssom.`var`
 import web.cssom.rem
 import web.html.HTMLElement
 import web.html.HtmlTagName
+import io.github.shijianjs.ktjs.vaadin.menubar.MenuBarVariants
+import io.github.shijianjs.ktjs.vaadin.menubar.MenuBarVariant
 
 internal class MenuBarPage : DemoPage() {
     private val texts = Binder(menuBarTexts)
@@ -225,7 +227,7 @@ internal class MenuBarPage : DemoPage() {
                 componentItem(menuBarItemElement(label = copy.duplicate, icon = "copy")),
             )
         }
-        iconBar.addTheme("icon")
+        iconBar.addTheme(MenuBarVariants.icon)
         val iconOnlyBar = createMenuBar()
         items(iconOnlyBar) { copy ->
             arrayOf(
@@ -246,7 +248,7 @@ internal class MenuBarPage : DemoPage() {
                 componentItem(menuBarItemElement(label = copy.duplicate, icon = "copy")),
             )
         }
-        iconOnlyBar.addTheme("tertiary-inline")
+        iconOnlyBar.addTheme(MenuBarVariants.tertiaryInline)
         val comboBar = createMenuBar()
         items(comboBar) { copy ->
             arrayOf(
@@ -262,7 +264,7 @@ internal class MenuBarPage : DemoPage() {
                 ),
             )
         }
-        comboBar.addTheme("icon", "primary")
+        comboBar.addTheme(MenuBarVariants.icon, MenuBarVariants.primary)
         val iconsWithTextCaption = HtmlTagName.p()
         texts.bind(iconsWithTextCaption, { it.iconsWithText }) { iconsWithTextCaption.textContent = it }
         val iconOnlyCaption = HtmlTagName.p()
@@ -354,7 +356,7 @@ internal class MenuBarPage : DemoPage() {
         val indicators = SectionBlock.NAME { show() }
         texts.bind(indicators.heading) { it.indicatorsHeading }
         texts.bind(indicators.hint) { it.indicatorsHint }
-        val indicatorBar = createMenuBar().addTheme("dropdown-indicators")
+        val indicatorBar = createMenuBar().addTheme(MenuBarVariants.dropdownIndicators)
         items(indicatorBar) { sharedMenuItems(it) }
         indicators.body.append(exampleBox(null, indicatorBar))
         body.append(indicators.root)
@@ -377,7 +379,7 @@ internal class MenuBarPage : DemoPage() {
         val rightAligned = SectionBlock.NAME { show() }
         texts.bind(rightAligned.heading) { it.rightAlignedHeading }
         texts.bind(rightAligned.hint) { it.rightAlignedHint }
-        val rightBar = createMenuBar().addTheme("end-aligned")
+        val rightBar = createMenuBar().addTheme(MenuBarVariants.alignEnd)
         items(rightBar) { sharedMenuItems(it) }
         rightBar.style.setProperty("width", "100%")
         rightAligned.body.append(exampleBox(null, rightBar))
@@ -387,21 +389,21 @@ internal class MenuBarPage : DemoPage() {
         val styles = SectionBlock.NAME { show() }
         texts.bind(styles.heading) { it.stylesHeading }
         texts.bind(styles.hint) { it.stylesHint }
-        fun menuBarVariant(copy: (MenuBarTexts) -> String, vararg themes: String): HTMLElement {
+        fun menuBarVariant(copy: (MenuBarTexts) -> String, vararg variants: MenuBarVariant): HTMLElement {
             val bar = createMenuBar()
             items(bar) { copyTexts ->
                 menuItems("""[{"text": "${copy(copyTexts)}", "children": [{"text": "${copyTexts.itemText}"}]}]""")
             }
-            return bar.addTheme(*themes)
+            return bar.addTheme(*variants)
         }
         styles.body.append(
             exampleBox(
                 null,
                 kitRow(
                     menuBarVariant({ it.defaultVariant }),
-                    menuBarVariant({ it.tertiaryVariant }, "tertiary"),
-                    menuBarVariant({ it.primaryVariant }, "primary"),
-                    menuBarVariant({ it.smallVariant }, "small"),
+                    menuBarVariant({ it.tertiaryVariant }, MenuBarVariants.tertiary),
+                    menuBarVariant({ it.primaryVariant }, MenuBarVariants.primary),
+                    menuBarVariant({ it.smallVariant }, MenuBarVariants.small),
                 ),
             ),
         )
@@ -451,7 +453,7 @@ internal class MenuBarPage : DemoPage() {
                 },
             )
         }
-        tooltipBar.addTheme("icon")
+        tooltipBar.addTheme(MenuBarVariants.icon)
         tooltipBar.append(createTooltip().apply { slot = "tooltip" })
         tooltips.body.append(exampleBox(null, tooltipBar))
         body.append(tooltips.root)

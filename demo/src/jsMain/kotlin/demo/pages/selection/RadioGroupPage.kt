@@ -40,6 +40,7 @@ import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import web.dom.clickEvent
 import web.events.addHandler
+import io.github.shijianjs.ktjs.vaadin.radiogroup.RadioGroupVariants
 
 internal class RadioGroupPage : DemoPage() {
     private val texts = Binder(radioGroupTexts)
@@ -78,7 +79,7 @@ internal class RadioGroupPage : DemoPage() {
         val basic = SectionBlock.NAME { show() }
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
-        val group = createRadioGroup().addTheme("vertical")
+        val group = createRadioGroup().addTheme(RadioGroupVariants.vertical)
         texts.bind(group, { it.plan }) { group.label = it }
         group.value = "standard"
         group.dataset["test"] = "radio-group"
@@ -99,7 +100,7 @@ internal class RadioGroupPage : DemoPage() {
         val defaults = SectionBlock.NAME { show() }
         texts.bind(defaults.heading) { it.defaultsHeading }
         texts.bind(defaults.hint) { it.defaultsHint }
-        val repeat = createRadioGroup().addTheme("vertical")
+        val repeat = createRadioGroup().addTheme(RadioGroupVariants.vertical)
         texts.bind(repeat, { it.repeat }) { repeat.label = it }
         fun repeatOption(value: String, copy: (RadioGroupTexts) -> String, checked: Boolean = false) {
             val node = createRadioButton { this.value = value }
@@ -117,7 +118,7 @@ internal class RadioGroupPage : DemoPage() {
         val orientation = SectionBlock.NAME { show() }
         texts.bind(orientation.heading) { it.orientationHeading }
         texts.bind(orientation.hint) { it.orientationHint }
-        val horizontal = createRadioGroup().addTheme("horizontal")
+        val horizontal = createRadioGroup().addTheme(RadioGroupVariants.horizontal)
         texts.bind(horizontal, { it.status }) { horizontal.label = it }
         horizontal.value = "pending"
         fun option(parent: io.github.shijianjs.ktjs.vaadin.radiogroup.RadioGroupElement, value: String, copy: (RadioGroupTexts) -> String) {
@@ -128,7 +129,7 @@ internal class RadioGroupPage : DemoPage() {
         option(horizontal, "pending") { it.pending }
         option(horizontal, "submitted") { it.submitted }
         option(horizontal, "confirmed") { it.confirmed }
-        val vertical = createRadioGroup().addTheme("vertical")
+        val vertical = createRadioGroup().addTheme(RadioGroupVariants.vertical)
         texts.bind(vertical, { it.travelClass }) { vertical.label = it }
         option(vertical, "economy") { it.economy }
         option(vertical, "business") { it.business }
@@ -139,7 +140,7 @@ internal class RadioGroupPage : DemoPage() {
         val features = SectionBlock.NAME { show() }
         texts.bind(features.heading) { it.featuresHeading }
         texts.bind(features.hint) { it.featuresHint }
-        val labeled = createRadioGroup().addTheme("vertical")
+        val labeled = createRadioGroup().addTheme(RadioGroupVariants.vertical)
         texts.bind(labeled, { it.label }) { labeled.label = it }
         texts.bind(labeled, { it.helperText }) { labeled.helperText = it }
         val tooltip = createTooltip().apply { slot = "tooltip" }
@@ -160,13 +161,13 @@ internal class RadioGroupPage : DemoPage() {
         payment.required = true
         option(payment, "card") { it.card }
         option(payment, "transfer") { it.bankTransfer }
-        val readOnly = createRadioGroup().addTheme("vertical")
+        val readOnly = createRadioGroup().addTheme(RadioGroupVariants.vertical)
         texts.bind(readOnly, { it.readOnly }) { readOnly.label = it }
         readOnly.value = "yes"
         readOnly.readonly = true
         option(readOnly, "yes") { it.yes }
         option(readOnly, "no") { it.no }
-        val disabled = createRadioGroup().addTheme("vertical")
+        val disabled = createRadioGroup().addTheme(RadioGroupVariants.vertical)
         texts.bind(disabled, { it.disabled }) { disabled.label = it }
         disabled.value = "inProgress"
         disabled.disabled = true
@@ -187,7 +188,7 @@ internal class RadioGroupPage : DemoPage() {
         val customOption = SectionBlock.NAME { show() }
         texts.bind(customOption.heading) { it.customOptionHeading }
         texts.bind(customOption.hint) { it.customOptionHint }
-        val cardGroup = createRadioGroup().addTheme("vertical")
+        val cardGroup = createRadioGroup().addTheme(RadioGroupVariants.vertical)
         texts.bind(cardGroup, { it.paymentMethod }) { cardGroup.label = it }
         val visa = createRadioButton { value = "visa" }
         val visaBox = kitCol()
@@ -222,7 +223,7 @@ internal class RadioGroupPage : DemoPage() {
         val alternative = SectionBlock.NAME { show() }
         texts.bind(alternative.heading) { it.alternativeHeading }
         texts.bind(alternative.hint) { it.alternativeHint }
-        val replyGroup = createRadioGroup().addTheme("horizontal")
+        val replyGroup = createRadioGroup().addTheme(RadioGroupVariants.horizontal)
         texts.bind(replyGroup, { it.replyBehavior }) { replyGroup.label = it }
         option(replyGroup, "reply") { it.reply }
         option(replyGroup, "replyAll") { it.replyAll }
@@ -235,7 +236,7 @@ internal class RadioGroupPage : DemoPage() {
         val presentation = SectionBlock.NAME { show() }
         texts.bind(presentation.heading) { it.presentationHeading }
         texts.bind(presentation.hint) { it.presentationHint }
-        val accounts = createRadioGroup().addTheme("vertical")
+        val accounts = createRadioGroup().addTheme(RadioGroupVariants.vertical)
         texts.bind(accounts, { it.paymentMethod }) { accounts.label = it }
         accounts.value = "1"
         people(3).forEachIndexed { index, person ->
@@ -260,7 +261,7 @@ internal class RadioGroupPage : DemoPage() {
         val styles = SectionBlock.NAME { show() }
         texts.bind(styles.heading) { it.stylesHeading }
         texts.bind(styles.hint) { it.stylesHint }
-        val styled = createRadioGroup().addTheme("helper-above-field", "vertical")
+        val styled = createRadioGroup().addTheme(RadioGroupVariants.helperAbove, RadioGroupVariants.vertical)
         texts.bind(styled, { it.label }) { styled.label = it }
         texts.bind(styled, { it.helperText }) { styled.helperText = it }
         listOf("Item 1", "Item 2", "Item 3").forEach { label ->

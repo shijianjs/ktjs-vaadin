@@ -37,6 +37,7 @@ import web.cssom.`var`
 import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 
 // ---------------------------------------------------------------------------------------------
 // Icon (single icon: name, size, colour, fonts, svg literal)
@@ -52,7 +53,7 @@ internal class IconPage : DemoPage() {
 
     private val iconReadout = Readout("icon = lumo:user")
 
-    private val nextIcon = createButton().addTheme("tertiary")
+    private val nextIcon = createButton().addTheme(ButtonVariants.tertiary)
 
     private val iconNames = listOf("lumo:user", "lumo:bell", "vaadin:user", "vaadin:bell")
 

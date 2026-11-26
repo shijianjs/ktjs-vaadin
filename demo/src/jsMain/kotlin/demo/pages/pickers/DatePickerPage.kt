@@ -46,6 +46,8 @@ import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HtmlTagName
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
+import io.github.shijianjs.ktjs.vaadin.datepicker.DatePickerVariants
 
 internal class DatePickerPage : DemoPage() {
     private val texts = Binder(datePickerTexts)
@@ -330,10 +332,10 @@ internal class DatePickerPage : DemoPage() {
         autoPicker.listen(DatePickerEvents.openedChanged) {
             autoOpened.set("opened = ${autoPicker.opened}")
         }
-        val openButton = createButton().addTheme("tertiary")
+        val openButton = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(openButton) { it.open }
         openButton.clickEvent.addHandler { autoPicker.open() }
-        val closeButton = createButton().addTheme("tertiary")
+        val closeButton = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(closeButton) { it.close }
         closeButton.clickEvent.addHandler { autoPicker.close() }
         autoOpen.body.append(
@@ -490,7 +492,7 @@ internal class DatePickerPage : DemoPage() {
         texts.bind(styledPicker, { it.label }) { styledPicker.label = it }
         texts.bind(styledPicker, { it.helperText }) { styledPicker.helperText = it }
         styledPicker.value = "2020-06-12"
-        styledPicker.addTheme("align-right", "small", "helper-above-field")
+        styledPicker.addTheme(DatePickerVariants.alignRight, DatePickerVariants.small, DatePickerVariants.helperAbove)
         styles.body.append(exampleBox(null, styledPicker))
         body.append(styles.root)
 

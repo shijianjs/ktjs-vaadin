@@ -79,18 +79,22 @@ GitHub Pages 一棵树三块：根是 `docs`，`/demo/` 是 demo，`/api/` 是 D
 
 `theme` 属性只有实现了 `ThemePropertyMixin` 的组件才渲染（button、layout、card、field、overlay…），
 所以读写不挂在 `HTMLElement` 上，而是挂在标记接口本身：`themable-mixin/ThemeVariants.kt` 提供
-`themes`（读 / 整体替换）、`hasTheme`、`setTheme(vararg)`、`addTheme(vararg)`、`removeTheme(vararg)`，
-外加 `themeAttr`（`TokenListAttribute<ThemeVariant>`，需要直接操作属性对象时用）。
-上游 `ThemePropertyMixin` 只**观察** `theme` 属性、把它传进 shadow DOM 的私有 `_theme`，没有公开属性
-可赋值 —— 所以这里操作的是属性：空格分隔、去重、空值即 `removeAttribute`。
+`themeAttr`（`TokenListAttribute<ThemeVariant>`，唯一存取点）与四个简写 `hasTheme`、`setTheme(vararg)`、
+`addTheme(vararg)`、`removeTheme(vararg)`。上游 `ThemePropertyMixin` 只**观察** `theme` 属性、把它传进
+shadow DOM 的私有 `_theme`，没有公开属性可赋值 —— 所以这里操作的是属性：空格分隔、去重、空值即
+`removeAttribute`。
 
-只有一份实现：`themeAttr` 是 `ktjs-wrapper-kit` 的 `TokenListAttribute` 加一个
-`TokenCodec<ThemeVariant>`（`encode` = `variant.name`，`decode` 接受任何 token），上面那些函数全是它的
-简写。`themeAttr.tokens` 是原始字符串、`themeAttr.values` 是类型化变体，同一段文本两个视图；类型化的
-`add` / `remove` / `toggle` 保留原始 token，只有 `setTheme(ThemeVariant…)` 整体替换。
-不要再手写 split / join 的存取器。
+**这些函数一律只收 `ThemeVariant`，不收也不要 `String`**：没有任何 `themes` 之类的字符串存取器。
 
-后续加同类"外挂"API 时按同一判据：能力属于哪个上游接口，就挂在那条接口上，不要挂在 `HTMLElement`
+- 词汇表内的 token 用组件常量：`addTheme(ButtonVariants.primary)`。
+- 词表外的自定义 token 在写 API 时用工厂包一下：`addTheme(ThemeVariant("my-token"))`；
+  只有直接操作属性对象时才碰字符串（`themeAttr.tokens` / `themeAttr.addTokens`）。
+- 实现只有一份：`themeAttr` 是 `ktjs-wrapper-kit` 的 `TokenListAttribute` 加一个
+  `TokenCodec<ThemeVariant>`（`encode` = `variant.name`，`decode` 接受任何 token），上面四个函数全是它的
+  简写。`themeAttr.tokens` 是原始字符串、`themeAttr.values` 是类型化变体，同一段文本两个视图；类型化的
+  `add` / `remove` 保留原始 token，只有 `setTheme` 整体替换。
+
+新增同类"外挂"API 时按同一判据：能力属于哪个上游接口，就挂在那条接口上，不要挂在 `HTMLElement`
 上——那样每个元素都凭空多出它并不渲染的能力。
 
 ### 类型化变体：跟着组件走
@@ -106,7 +110,7 @@ Java API 里有定义**。所以照 Flow 的 `*Variant` 枚举生成，落点是
   常量声明成带初始化的 `val`（`val small: MenuBarVariant = MenuBarVariant("small")`），不是
   `inline val … get()`：token 是静态字面量，重复访问时没有任何东西要算，对象初始化时建一次就够。
 - 运行时变体**就是**那串文本（`ThemeVariant.name`），所以它能和任意自定义 token 混用：
-  `addTheme(ButtonVariants.primary)` 与 `addTheme("my-token")` 写进同一个属性。
+  `addTheme(ButtonVariants.primary)` 与 `addTheme(ThemeVariant("my-token"))` 写进同一个属性。
 - `ThemeVariant` 本身**不是** `sealed`：Kotlin 要求 sealed 类型的子类型与它同模块同包，而变体分散在
   各组件的包里。闭包性由常量对象提供——一个组件的词汇表就是它那份 `XxxVariants`。
 - 上游 `@Deprecated` 的别名不生成（它们只为二进制兼容存在，且多个别名重复了同一个 token）。

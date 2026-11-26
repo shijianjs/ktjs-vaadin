@@ -8,6 +8,7 @@ import io.github.shijianjs.ktjs.vaadin.button.createButton
 import io.github.shijianjs.ktjs.vaadin.icon.createIcon
 import web.dom.clickEvent
 import web.events.addHandler
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 
         /**
          * `<vaadin-demo-close-icon>`: the cross button the notification examples put into their `end` slot.
@@ -17,7 +18,7 @@ import web.events.addHandler
          */
 
 internal class CloseIcon : CustomElementAdapter() {
-    private val button = createButton { textContent = "" }.addTheme("icon")
+    private val button = createButton { textContent = "" }.addTheme(ButtonVariants.icon)
     private val icon = createIcon { icon = "lumo:cross" }
 
     init {

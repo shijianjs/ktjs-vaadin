@@ -29,6 +29,9 @@ import io.github.shijianjs.ktjs.vaadin.tabs.createTabs
 import io.github.shijianjs.ktjs.vaadin.tabsheet.TabSheetEvents
 import io.github.shijianjs.ktjs.vaadin.tabsheet.createTabSheet
 import web.dom.ElementId
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
+import io.github.shijianjs.ktjs.vaadin.theme.ThemeVariant
+import io.github.shijianjs.ktjs.vaadin.tabsheet.TabSheetVariants
 
 internal class TabSheetPage : DemoPage() {
     private val texts = Binder(tabSheetTexts)
@@ -39,7 +42,7 @@ internal class TabSheetPage : DemoPage() {
     private val basicParts = demoTabSheet("tabsheet-basic")
     private val lazyParts = demoTabSheet("tabsheet-lazy", mountPanels = false)
     private val adornedParts = demoTabSheet("tabsheet-adorned")
-    private val borderedParts = demoTabSheet("tabsheet-bordered", theme = "bordered")
+    private val borderedParts = demoTabSheet("tabsheet-bordered", theme = TabSheetVariants.bordered)
 
     private val closeAll: ButtonElement = createButton()
 
@@ -85,7 +88,7 @@ internal class TabSheetPage : DemoPage() {
         closeAll.slot = "prefix"
         adornedParts.sheet.append(closeAll)
         addTab.slot = "suffix"
-        addTab.addTheme("icon")
+        addTab.addTheme(ButtonVariants.icon)
         addTab.append(createIcon { icon = "vaadin:plus" })
         adornedParts.sheet.append(addTab)
         prefixSuffix.body.append(exampleBox(null, adornedParts.sheet))
@@ -190,7 +193,7 @@ internal class TabSheetPage : DemoPage() {
          */
         private fun demoTabSheet(
             key: String,
-            theme: String? = null,
+            theme: ThemeVariant? = null,
             mountPanels: Boolean = true,
         ): SheetParts {
             val sheet = createTabSheet()

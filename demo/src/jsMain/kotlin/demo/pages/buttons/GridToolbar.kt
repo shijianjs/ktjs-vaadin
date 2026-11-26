@@ -21,6 +21,7 @@ import kotlin.js.JsAny
 import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HtmlTagName
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 
 /**
  * `<vaadin-demo-grid-toolbar>`: a grid with a selection column, and the toolbar that depends on it.
@@ -42,7 +43,7 @@ class GridToolbar : CustomElementAdapter() {
 
     private val resetPassword = createButton()
 
-    private val deleteUser = createButton().addTheme("error")
+    private val deleteUser = createButton().addTheme(ButtonVariants.error)
 
     private val readout = Readout("")
 

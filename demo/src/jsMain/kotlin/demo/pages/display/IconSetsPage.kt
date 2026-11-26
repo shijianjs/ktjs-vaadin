@@ -42,6 +42,7 @@ import web.svg.SVGGElement
 import web.svg.SVG_NAMESPACE
 import web.svg.SvgTagName
 import demo.ui.MUTED_SMALL
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 
 // ---------------------------------------------------------------------------------------------
 // Icon sets (registration, sprites, accessibility, padding, generator)
@@ -72,7 +73,7 @@ internal class IconSetsPage : DemoPage() {
         val vaadinSet = SectionBlock.NAME { show() }
         texts.bind(vaadinSet.heading) { it.vaadinHeading }
         texts.bind(vaadinSet.hint) { it.vaadinHint }
-        vaadinButton.addTheme("icon")
+        vaadinButton.addTheme(ButtonVariants.icon)
         vaadinButton.append(createIcon { icon = "vaadin:bell" })
         vaadinSet.body.append(
             exampleBox(
@@ -91,7 +92,7 @@ internal class IconSetsPage : DemoPage() {
         val lumoSet = SectionBlock.NAME { show() }
         texts.bind(lumoSet.heading) { it.lumoHeading }
         texts.bind(lumoSet.hint) { it.lumoHint }
-        lumoButton.addTheme("icon")
+        lumoButton.addTheme(ButtonVariants.icon)
         lumoButton.append(createIcon { icon = "lumo:bell" })
         lumoSet.body.append(
             exampleBox(
@@ -127,7 +128,7 @@ internal class IconSetsPage : DemoPage() {
         val accessibility = SectionBlock.NAME { show() }
         texts.bind(accessibility.heading) { it.a11yHeading }
         texts.bind(accessibility.hint) { it.a11yHint }
-        closeButton.addTheme("icon")
+        closeButton.addTheme(ButtonVariants.icon)
         closeButton.append(createIcon { icon = "vaadin:close" })
         favourite.icon = "vaadin:star"
         favourite.role = AriaRole.img

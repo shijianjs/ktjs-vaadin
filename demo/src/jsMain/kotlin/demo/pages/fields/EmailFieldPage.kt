@@ -27,6 +27,7 @@ import io.github.shijianjs.ktjs.vaadin.icon.createIcon
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
 import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import web.html.HTMLParagraphElement
+import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldVariants
 
 internal class EmailFieldPage : DemoPage() {
     private val texts = Binder(emailFieldTexts)
@@ -153,7 +154,7 @@ internal class EmailFieldPage : DemoPage() {
         texts.bind(styles.heading) { it.stylesHeading }
         texts.bind(styles.hint) { it.stylesHint }
         val styledField =
-            createEmailField { value = "foo@bar.com" }.addTheme("align-right", "small", "helper-above-field")
+            createEmailField { value = "foo@bar.com" }.addTheme(TextFieldVariants.alignRight, TextFieldVariants.small, TextFieldVariants.helperAbove)
         texts.bind(styledField, { it.label }) { styledField.label = it }
         texts.bind(styledField, { it.helperText }) { styledField.helperText = it }
         styles.body.append(exampleBox(null, styledField))

@@ -41,6 +41,7 @@ import web.dom.clickEvent
 import web.cssom.em
 import web.cssom.px
 import web.events.addHandler
+import io.github.shijianjs.ktjs.vaadin.combobox.ComboBoxVariants
 
 internal class ComboBoxPage : DemoPage() {
     private val texts = Binder(comboBoxTexts)
@@ -282,7 +283,7 @@ internal class ComboBoxPage : DemoPage() {
         texts.bind(styles.heading) { it.stylesHeading }
         texts.bind(styles.hint) { it.stylesHint }
         val styled = field { items = jsArray("""["Value"]"""); value = "Value" }
-        styled.addTheme("align-right", "small", "helper-above-field")
+        styled.addTheme(ComboBoxVariants.alignRight, ComboBoxVariants.small, ComboBoxVariants.helperAbove)
         texts.bind(styled, { it.label }) { styled.label = it }
         texts.bind(styled, { it.helper }) { styled.helperText = it }
         styles.body.append(exampleBox(null, styled))

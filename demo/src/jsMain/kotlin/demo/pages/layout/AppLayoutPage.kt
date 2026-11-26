@@ -49,6 +49,8 @@ import web.events.addHandler
 import web.html.HTMLElement
 import web.html.HTMLParagraphElement
 import web.html.HtmlTagName
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
+import io.github.shijianjs.ktjs.vaadin.grid.GridVariants
 
 private val english: AppLayoutTexts =
     AppLayoutTexts(
@@ -206,7 +208,7 @@ internal class AppLayoutPage : DemoPage() {
         texts.bind(sideNavbar.captionNode) { it.dashboard }
         sideLayout.append(sideNavbar, drawer(), content { it.dashboardContent })
         val placementReadout = Readout("primarySection = drawer")
-        val placementButton = createButton().addTheme("tertiary").apply {
+        val placementButton = createButton().addTheme(ButtonVariants.tertiary).apply {
             clickEvent.addHandler {
                 val next =
                     if (sideLayout.primarySection == AppLayoutPrimarySections.drawer) {
@@ -246,7 +248,7 @@ internal class AppLayoutPage : DemoPage() {
         val fullLayout = boxedAppLayout("100%")
         val fullGrid = appPeopleGrid(20, allRowsVisible = false).apply {
             style.setProperty("height", "100%")
-            addTheme("no-border")
+            addTheme(GridVariants.noBorder)
         }
         fullLayout.append(
             navTitle { it.fixedHeight },

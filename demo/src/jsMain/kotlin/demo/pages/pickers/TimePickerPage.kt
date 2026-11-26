@@ -35,6 +35,8 @@ import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLAnchorElement
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
+import io.github.shijianjs.ktjs.vaadin.timepicker.TimePickerVariants
 
 // ---------------------------------------------------------------------------------------------
 // Time picker
@@ -71,9 +73,9 @@ internal class TimePickerPage : DemoPage() {
 
     private val openedReadout = Readout.NAME { show("opened = false") }
 
-    private val openButton = createButton().addTheme("tertiary")
+    private val openButton = createButton().addTheme(ButtonVariants.tertiary)
 
-    private val closeButton = createButton().addTheme("tertiary")
+    private val closeButton = createButton().addTheme(ButtonVariants.tertiary)
 
     private val validatedPicker = createTimePicker {
         value = "08:30"
@@ -109,7 +111,7 @@ internal class TimePickerPage : DemoPage() {
     private val disabledPicker = createTimePicker().apply { disabled = true }
 
     private val styledPicker = createTimePicker { value = "07:00" }.apply {
-        addTheme("align-right", "small", "helper-above-field")
+        addTheme(TimePickerVariants.alignRight, TimePickerVariants.small, TimePickerVariants.helperAbove)
     }
 
     private val plainPicker = createTimePicker()

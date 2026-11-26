@@ -60,6 +60,8 @@ import io.github.shijianjs.ktjs.dom.css.dsl.invoke
 import io.github.shijianjs.ktjs.dom.css.dsl.tag
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.cssom.ClassName
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
+import io.github.shijianjs.ktjs.vaadin.menubar.MenuBarVariants
 
 /** One menu entry: a label, optionally disabled, with a submenu, a class or a tooltip. */
 private fun entry(
@@ -208,7 +210,7 @@ internal class ContextMenuPage : DemoPage() {
                 entry(copy.delete, className = "custom"),
             )
         }
-        val actionsButton = createButton().addTheme("tertiary")
+        val actionsButton = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(actionsButton) { it.actions }
         classMenu.append(actionsButton)
         classNames.body.append(exampleBox(null, classMenu))
@@ -266,7 +268,7 @@ internal class ContextMenuPage : DemoPage() {
         val leftClick = SectionBlock.NAME { show() }
         texts.bind(leftClick.heading) { it.leftClickHeading }
         texts.bind(leftClick.hint) { it.leftClickHint }
-        val clickActions = createButton().addTheme("tertiary")
+        val clickActions = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(clickActions) { it.actions }
         clickMenu.openOn = "click"
         clickMenu.listenOn = clickActions
@@ -369,7 +371,7 @@ internal class ContextMenuPage : DemoPage() {
                 width = "4rem"
                 flexGrow = 0.0
                 renderer = { container, _, _ ->
-                    val menuBar = createMenuBar { addTheme("tertiary") }
+                    val menuBar = createMenuBar { addTheme(MenuBarVariants.tertiary) }
                     menuBar.items = fileItemsBuilder(texts.current).unsafeCast<Array<MenuBarItem>>()
                     container.append(menuBar)
                 }

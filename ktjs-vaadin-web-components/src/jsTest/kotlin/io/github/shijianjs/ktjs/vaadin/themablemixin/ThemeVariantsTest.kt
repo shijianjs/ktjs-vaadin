@@ -440,33 +440,38 @@ class ThemeVariantsTest {
     }
 
     // One `theme` attribute, two vocabularies: typed variants and raw tokens are the same list, so
-    // `themes`, `themeAttr.values` and the DOM text can never disagree.
+    // `themeAttr.tokens`, `themeAttr.values` and the DOM text can never disagree. A custom token is
+    // still a `ThemeVariant` when it is written typed, and a raw string only on `themeAttr` itself.
+
+    /** A token no component vocabulary documents, e.g. a third-party one. */
+    private fun custom(token: String): ThemeVariant = ThemeVariant(token)
 
     @Test
     fun `typed and raw tokens share one attribute`() {
         val button = createButton()
         button.addTheme(ButtonVariants.primary)
-        button.addTheme("acme-brand")
+        button.addTheme(custom("acme-brand"))
 
         assertEquals("primary acme-brand", button.getAttribute("theme"))
-        assertEquals(listOf("primary", "acme-brand"), button.themes)
-        assertEquals(listOf(ButtonVariants.primary, ThemeVariant("acme-brand")), button.themeAttr.values)
+        assertEquals(listOf("primary", "acme-brand"), button.themeAttr.tokens)
+        assertEquals(listOf(ButtonVariants.primary, custom("acme-brand")), button.themeAttr.values)
         assertTrue(button.hasTheme(ButtonVariants.primary))
-        assertTrue(button.hasTheme("acme-brand"))
+        assertTrue(button.hasTheme(custom("acme-brand")))
     }
 
     @Test
-    fun `a typed write keeps custom tokens`() {
-        val button = createButton().apply { addTheme("acme-brand") }
+    fun `a custom token set from the attribute survives a typed write`() {
+        val button = createButton()
+        button.themeAttr.addTokens("acme-brand")
         button.addTheme(ButtonVariants.primary, ButtonVariants.small)
 
         assertEquals("acme-brand primary small", button.getAttribute("theme"))
-        assertEquals(3, button.themes.size)
+        assertEquals(3, button.themeAttr.tokens.size)
     }
 
     @Test
     fun `setting typed variants replaces the whole theme`() {
-        val button = createButton().apply { addTheme("acme-brand") }
+        val button = createButton().apply { themeAttr.addTokens("acme-brand") }
         button.setTheme(ButtonVariants.primary, ButtonVariants.small)
 
         assertEquals("primary small", button.getAttribute("theme"))
@@ -474,33 +479,33 @@ class ThemeVariantsTest {
     }
 
     @Test
-    fun `setting raw tokens normalises the text`() {
-        val button = createButton().apply { addTheme("acme-brand") }
-        button.setTheme("primary  small", "primary")
+    fun `writing raw tokens normalises the text`() {
+        val button = createButton().apply { themeAttr.addTokens("acme-brand") }
+        button.themeAttr.tokens = listOf("primary  small", "primary")
 
         assertEquals("primary small", button.getAttribute("theme"))
-        assertEquals(listOf("primary", "small"), button.themes)
+        assertEquals(listOf("primary", "small"), button.themeAttr.tokens)
     }
 
     @Test
     fun `removing a typed variant leaves the other tokens`() {
         val button = createButton().apply {
             addTheme(ButtonVariants.primary)
-            addTheme("acme-brand")
+            addTheme(custom("acme-brand"))
         }
         button.removeTheme(ButtonVariants.primary)
 
         assertEquals("acme-brand", button.getAttribute("theme"))
         assertFalse(button.hasTheme(ButtonVariants.primary))
-        assertTrue(button.hasTheme("acme-brand"))
+        assertTrue(button.hasTheme(custom("acme-brand")))
     }
 
     @Test
-    fun `setting no tokens removes the attribute`() {
+    fun `setting no variants removes the attribute`() {
         val button = createButton().apply { addTheme(ButtonVariants.primary) }
         button.setTheme()
 
         assertEquals(null, button.getAttribute("theme"))
-        assertTrue(button.themes.isEmpty())
+        assertTrue(button.themeAttr.tokens.isEmpty())
     }
 }

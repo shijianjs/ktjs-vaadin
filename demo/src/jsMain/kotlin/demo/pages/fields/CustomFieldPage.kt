@@ -37,6 +37,9 @@ import web.html.HTMLInputElement
 import web.html.InputType
 import web.html.text as inputText
 import web.html.HtmlTagName
+import io.github.shijianjs.ktjs.vaadin.customfield.CustomFieldVariants
+import io.github.shijianjs.ktjs.vaadin.select.SelectVariants
+import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldVariants
 
 internal class CustomFieldPage : DemoPage() {
     private val texts = Binder(customFieldTexts)
@@ -130,11 +133,11 @@ internal class CustomFieldPage : DemoPage() {
         val styles = SectionBlock.NAME { show() }
         texts.bind(styles.heading) { it.stylesHeading }
         texts.bind(styles.hint) { it.stylesHint }
-        val price = createCustomField().addTheme("small", "helper-above-field")
+        val price = createCustomField().addTheme(CustomFieldVariants.small, CustomFieldVariants.helperAbove)
         texts.bind(price, { it.price }) { price.label = it }
         texts.bind(price, { it.priceHelper }) { price.helperText = it }
         price.dataset["test"] = "custom-field-styles"
-        val amount = createTextField().addTheme("small")
+        val amount = createTextField().addTheme(TextFieldVariants.small)
         texts.bind(amount, { it.amount }) { amount.accessibleName = it }
         val currency =
             createSelect {
@@ -149,7 +152,7 @@ internal class CustomFieldPage : DemoPage() {
                         unsafeJso<SelectItemData> { label = "USD"; value = "usd" },
                     )
                 value = "usd"
-            }.addTheme("small")
+            }.addTheme(SelectVariants.small)
         texts.bind(currency, { it.currency }) { currency.accessibleName = it }
         currency.style.setProperty("width", "6em")
         price.append(kitRow(amount, currency))

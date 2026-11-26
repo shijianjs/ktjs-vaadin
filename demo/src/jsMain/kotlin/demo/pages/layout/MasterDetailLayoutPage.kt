@@ -52,6 +52,8 @@ import web.html.HTMLElement
 import web.html.HTMLParagraphElement
 import web.cssom.ClassName
 import demo.ui.MUTED_SMALL
+import io.github.shijianjs.ktjs.vaadin.avatar.AvatarVariants
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 
 internal class MasterDetailLayoutPage : DemoPage() {
     private val texts = Binder(masterDetailLayoutTexts)
@@ -117,7 +119,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
                 createAvatar {
                     name = person.displayName
                     img = person.pictureUrl
-                }.addTheme("small"),
+                }.addTheme(AvatarVariants.small),
                 kitCol(HtmlTagName.span {
                            className = MASTER_LIST_NAME
                            textContent = person.displayName
@@ -187,7 +189,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         texts.bind(orientedDetail) { it.detail }
         oriented.append(orientedMaster, orientedDetail)
         val orientationReadout = Readout("orientation = horizontal")
-        val orientationButton = createButton().addTheme("tertiary").apply {
+        val orientationButton = createButton().addTheme(ButtonVariants.tertiary).apply {
             clickEvent.addHandler {
                 oriented.orientation =
                     if (oriented.orientation == MasterDetailLayoutOrientations.horizontal) {
@@ -276,7 +278,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
             inlineStyle.padding = `var`(LumoCustomProperties.SPACE_M)
         }
         texts.bind(placeholderDetail) { it.adaDetails }
-        detailToggle.addTheme("tertiary")
+        detailToggle.addTheme(ButtonVariants.tertiary)
         texts.bind(detailToggle) { detailToggleCopy(it) }
         detailToggle.clickEvent.addHandler {
             detailShown = !detailShown

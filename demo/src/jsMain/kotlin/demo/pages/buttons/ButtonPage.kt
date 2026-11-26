@@ -37,6 +37,8 @@ import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import web.html.HTMLElement
 import web.html.HtmlTagName
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
+import io.github.shijianjs.ktjs.vaadin.theme.name
 
 /**
  * The same page on kit blocks.
@@ -95,15 +97,15 @@ internal class ButtonPage : DemoPage() {
 
     private val lastNameField = createTextField { value = "Smith" }
 
-    private val createAccountButton = createButton().addTheme("primary")
+    private val createAccountButton = createButton().addTheme(ButtonVariants.primary)
 
-    private val cancelButton = createButton().addTheme("secondary")
+    private val cancelButton = createButton()
 
-    private val dialogDeleteButton = createButton().addTheme("error")
+    private val dialogDeleteButton = createButton().addTheme(ButtonVariants.error)
 
     private val dialogCancelButton = createButton().apply { slot = "end" }
 
-    private val dialogCreateButton = createButton().addTheme("primary").apply { slot = "end" }
+    private val dialogCreateButton = createButton().addTheme(ButtonVariants.primary).apply { slot = "end" }
 
     private val variantCaption = texts.bind(exampleCaption(), { it.variantsHintCaption })
 
@@ -179,9 +181,9 @@ internal class ButtonPage : DemoPage() {
         texts.bind(section.hint, { it.disabledHint })
         // The three disabled variants carry the variant names themselves — those are the values, not copy.
         val disabledVariants = kitRow(
-            createButton { textContent = "primary" }.addTheme("primary").apply { disabled = true },
-            createButton { textContent = "secondary" }.addTheme("secondary").apply { disabled = true },
-            createButton { textContent = "tertiary" }.addTheme("tertiary").apply { disabled = true },
+            createButton { textContent = "primary" }.addTheme(ButtonVariants.primary).apply { disabled = true },
+            createButton { textContent = "secondary" }.apply { disabled = true },
+            createButton { textContent = "tertiary" }.addTheme(ButtonVariants.tertiary).apply { disabled = true },
         )
         section.body.append(exampleBox(null, kitCol(disabledVariants, enabledToggle)))
         return section.root
@@ -239,9 +241,9 @@ internal class ButtonPage : DemoPage() {
             exampleBox(
                 null,
                 kitRow(
-                    createButton { textContent = "Large" }.addTheme("large"),
-                    createButton { textContent = "Normal" }.addTheme("normal"),
-                    createButton { textContent = "Small" }.addTheme("small"),
+                    createButton { textContent = "Large" }.addTheme(ButtonVariants.large),
+                    createButton { textContent = "Normal" },
+                    createButton { textContent = "Small" }.addTheme(ButtonVariants.small),
                 ),
             ),
         )
@@ -253,11 +255,11 @@ internal class ButtonPage : DemoPage() {
         texts.bind(section.heading, { it.stylesTitle })
         texts.bind(section.hint, { it.stylesHint })
         val variants = kitRow(
-            createButton { textContent = "Primary" }.addTheme("primary"),
-            createButton { textContent = "Secondary" }.addTheme("secondary"),
-            createButton { textContent = "Tertiary" }.addTheme("tertiary"),
-            createButton { textContent = "Tertiary inline" }.addTheme("tertiary-inline"),
-            createButton { textContent = "Contrast" }.addTheme("contrast"),
+            createButton { textContent = "Primary" }.addTheme(ButtonVariants.primary),
+            createButton { textContent = "Secondary" },
+            createButton { textContent = "Tertiary" }.addTheme(ButtonVariants.tertiary),
+            createButton { textContent = "Tertiary inline" }.addTheme(ButtonVariants.tertiaryInline),
+            createButton { textContent = "Contrast" }.addTheme(ButtonVariants.contrast),
         )
         section.body.append(
             exampleBox(null, variants),
@@ -271,14 +273,14 @@ internal class ButtonPage : DemoPage() {
         texts.bind(section.heading, { it.coloursTitle })
         texts.bind(section.hint, { it.coloursHint })
         // The variant names are the captions here; they are the same word in both languages.
-        for (variant in listOf("success", "warning", "error")) {
+        for (variant in listOf(ButtonVariants.success, ButtonVariants.warning, ButtonVariants.error)) {
             section.body.append(
                 exampleBox(
-                    variant,
+                    variant.name,
                     kitRow(
-                        createButton { textContent = "Primary" }.addTheme("primary", variant),
-                        createButton { textContent = "Secondary" }.addTheme("secondary", variant),
-                        createButton { textContent = "Tertiary" }.addTheme("tertiary", variant),
+                        createButton { textContent = "Primary" }.addTheme(ButtonVariants.primary, variant),
+                        createButton { textContent = "Secondary" }.addTheme(variant),
+                        createButton { textContent = "Tertiary" }.addTheme(ButtonVariants.tertiary, variant),
                     ),
                 ),
             )

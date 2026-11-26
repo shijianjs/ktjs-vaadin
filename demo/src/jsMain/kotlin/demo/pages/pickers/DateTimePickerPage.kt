@@ -37,6 +37,7 @@ import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLElement
 import web.html.HtmlTagName
+import io.github.shijianjs.ktjs.vaadin.datetimepicker.DateTimePickerVariants
 
 internal class DateTimePickerPage : DemoPage() {
     private val texts = Binder(dateTimePickerTexts)
@@ -370,7 +371,7 @@ internal class DateTimePickerPage : DemoPage() {
         texts.bind(styledPicker, { it.label }) { styledPicker.label = it }
         texts.bind(styledPicker, { it.helperText }) { styledPicker.helperText = it }
         styledPicker.value = "2020-06-12T12:30"
-        styledPicker.addTheme("align-right", "small", "helper-above-field")
+        styledPicker.addTheme(DateTimePickerVariants.alignRight, DateTimePickerVariants.small, DateTimePickerVariants.helperAbove)
         styles.body.append(exampleBox(null, styledPicker))
         body.append(styles.root)
 

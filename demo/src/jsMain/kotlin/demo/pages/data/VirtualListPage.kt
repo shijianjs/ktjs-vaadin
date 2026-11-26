@@ -32,6 +32,9 @@ import io.github.shijianjs.ktjs.vaadin.virtuallist.VirtualListElement
 import io.github.shijianjs.ktjs.vaadin.virtuallist.createVirtualList
 import web.dom.clickEvent
 import web.events.addHandler
+import io.github.shijianjs.ktjs.vaadin.avatar.AvatarVariants
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
+import io.github.shijianjs.ktjs.vaadin.verticallayout.VerticalLayoutVariants
 
 internal class VirtualListPage : DemoPage() {
     private val texts = Binder(virtualListTexts)
@@ -80,7 +83,7 @@ internal class VirtualListPage : DemoPage() {
                     }, HtmlTagName.span {
                         textContent = person.phone
                     })
-                    addTheme("spacing")
+                    addTheme(VerticalLayoutVariants.spacing)
                 },
             )
 
@@ -91,7 +94,7 @@ internal class VirtualListPage : DemoPage() {
                     }, HtmlTagName.span {
                         textContent = person.profession
                     }, details)
-                    addTheme("spacing")
+                    addTheme(VerticalLayoutVariants.spacing)
                 }
             val card =
                 createHorizontalLayout().apply {
@@ -99,10 +102,10 @@ internal class VirtualListPage : DemoPage() {
                         createAvatar {
                             name = person.fullName
                             img = person.photo
-                        }.addTheme("xlarge"),
+                        }.addTheme(AvatarVariants.xlarge),
                         text,
                     )
-                    addTheme("spacing", "margin")
+                    addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.margin)
                 }
             container.replaceChildren(card)
         }
@@ -130,12 +133,12 @@ internal class VirtualListPage : DemoPage() {
                     kitRow(
                         createButton {
                             textContent = english.goToFirst
-                            addTheme("tertiary")
+                            addTheme(ButtonVariants.tertiary)
                             clickEvent.addHandler { jumpList.scrollToIndex(0.0) }
                         },
                         createButton {
                             textContent = english.goTo300
-                            addTheme("tertiary")
+                            addTheme(ButtonVariants.tertiary)
                             clickEvent.addHandler { jumpList.scrollToIndex(299.0) }
                         },
                     ),

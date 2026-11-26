@@ -33,6 +33,7 @@ import io.github.shijianjs.ktjs.vaadin.passwordfield.createPasswordField
 import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import web.dom.clickEvent
 import web.events.addHandler
+import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldVariants
 
 internal class PasswordFieldPage : DemoPage() {
     private val texts = Binder(passwordFieldTexts)
@@ -161,7 +162,7 @@ internal class PasswordFieldPage : DemoPage() {
         val styledField = field { it.label }
         texts.bind(styledField, { it.helperText }) { styledField.helperText = it }
         styledField.value = "Ex@mplePassw0rd"
-        styledField.addTheme("align-right", "small", "helper-above-field")
+        styledField.addTheme(TextFieldVariants.alignRight, TextFieldVariants.small, TextFieldVariants.helperAbove)
         styles.body.append(exampleBox(null, styledField))
         body.append(styles.root)
 

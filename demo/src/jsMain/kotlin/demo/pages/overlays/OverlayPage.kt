@@ -25,6 +25,7 @@ import io.github.shijianjs.ktjs.vaadin.button.createButton
 import io.github.shijianjs.ktjs.vaadin.overlay.createOverlay
 import web.dom.clickEvent
 import web.events.addHandler
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 
 internal class OverlayPage : DemoPage() {
     private val texts = Binder(overlayTexts)
@@ -71,7 +72,7 @@ internal class OverlayPage : DemoPage() {
         modelessClose.clickEvent.addHandler { modelessOverlay.opened = false }
         modelessContent.append(modelessClose)
         modelessOverlay.renderer = { root, _, _ -> root.append(modelessContent) }
-        openModeless.addTheme("tertiary")
+        openModeless.addTheme(ButtonVariants.tertiary)
         openModeless.clickEvent.addHandler { modelessOverlay.opened = true }
         modeless.body.append(exampleBox(null, kitRow(openModeless, modelessOverlay)))
         body.append(modeless.root)
@@ -92,7 +93,7 @@ internal class OverlayPage : DemoPage() {
         sizedClose.clickEvent.addHandler { sizedOverlay.opened = false }
         longContent.append(sizedClose)
         sizedOverlay.renderer = { root, _, _ -> root.append(longContent) }
-        openSized.addTheme("tertiary")
+        openSized.addTheme(ButtonVariants.tertiary)
         openSized.clickEvent.addHandler {
             // `setBounds` writes to the overlay's internal parts, which exist only once the element
             // has been upgraded and opened.

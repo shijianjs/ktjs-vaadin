@@ -39,6 +39,9 @@ import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldElement
 import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import web.html.HTMLSpanElement
+import io.github.shijianjs.ktjs.vaadin.badge.BadgeVariants
+import io.github.shijianjs.ktjs.vaadin.horizontallayout.HorizontalLayoutVariants
+import io.github.shijianjs.ktjs.vaadin.details.DetailsVariants
 
 /** A combo box over a fixed list of countries, labelled through `item-label-path`. */
 internal fun countryComboBox(label: String): ComboBoxElement =
@@ -124,10 +127,10 @@ internal class DetailsPage : DemoPage() {
         customDetails.dataset["test"] = "details-custom-summary"
         val summaryNode = createDetailsSummary()
         summaryNode.slot = "summary"
-        errorBadge.addTheme("error")
+        errorBadge.addTheme(BadgeVariants.error)
         errorBadge.append(createIcon { icon = "vaadin:exclamation-circle" }.apply { slot = "icon" }, errorsSuffix)
         summaryNode.append(
-            createHorizontalLayout { addTheme("spacing") }.apply {
+            createHorizontalLayout { addTheme(HorizontalLayoutVariants.spacing) }.apply {
                 style.setProperty("align-items", "center")
                 append(summaryHeading, errorBadge)
             },
@@ -164,7 +167,7 @@ internal class DetailsPage : DemoPage() {
         val themes = SectionBlock.NAME { show() }
         texts.bind(themes.heading) { it.themesHeading }
         texts.bind(themes.hint) { it.themesHint }
-        val themeNames = listOf("filled", "reverse", "small")
+        val themeNames = listOf(DetailsVariants.filled, DetailsVariants.reverse, DetailsVariants.small)
         themedDetails.forEachIndexed { index, details ->
             details.opened = true
             details.addTheme(themeNames[index])

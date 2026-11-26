@@ -27,6 +27,7 @@ import io.github.shijianjs.ktjs.vaadin.grid.GridColumnElement
 import io.github.shijianjs.ktjs.vaadin.grid.createGridColumn
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldElement
 import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
+import io.github.shijianjs.ktjs.vaadin.grid.GridVariant
 
 // region Event detail readers
 
@@ -124,10 +125,10 @@ internal fun dragGrid(items: MutableList<Person>, onDragStart: (Int) -> Unit): G
     return grid
 }
 
-internal fun themedGrid(theme: String): GridElement {
+internal fun themedGrid(variant: GridVariant): GridElement {
     val grid = newGrid("11rem")
     grid.fill(people(4))
-    grid.addTheme(theme)
+    grid.addTheme(variant)
     val nameColumn = createGridColumn {
         path = "firstName"
     }

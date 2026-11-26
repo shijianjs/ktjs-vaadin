@@ -30,6 +30,7 @@ import io.github.shijianjs.ktjs.vaadin.checkboxgroup.CheckboxGroupEvents
 import io.github.shijianjs.ktjs.vaadin.checkboxgroup.createCheckboxGroup
 import web.dom.clickEvent
 import web.events.addHandler
+import io.github.shijianjs.ktjs.vaadin.checkboxgroup.CheckboxGroupVariants
 
 internal class CheckboxPage : DemoPage() {
     private val texts = Binder(checkboxTexts)
@@ -46,7 +47,7 @@ internal class CheckboxPage : DemoPage() {
 
     private val requiredResult = Readout("")
 
-    private val exportGroup = createCheckboxGroup().addTheme("vertical")
+    private val exportGroup = createCheckboxGroup().addTheme(CheckboxGroupVariants.vertical)
 
     private val exportReadout = Readout("")
 
@@ -109,7 +110,7 @@ internal class CheckboxPage : DemoPage() {
         texts.bind(indeterminate.hint) { it.indeterminateHint }
         val users = people(3)
         val selectAll = check { it.notifyUsers }
-        val userGroup = createCheckboxGroup().addTheme("vertical")
+        val userGroup = createCheckboxGroup().addTheme(CheckboxGroupVariants.vertical)
         texts.bind(userGroup, { it.usersToNotify }) { userGroup.label = it }
         userGroup.append(
             *users.map { person ->
@@ -137,14 +138,14 @@ internal class CheckboxPage : DemoPage() {
         val orientation = SectionBlock.NAME { show() }
         texts.bind(orientation.heading) { it.orientationHeading }
         texts.bind(orientation.hint) { it.orientationHint }
-        val permissions = createCheckboxGroup().addTheme("horizontal")
+        val permissions = createCheckboxGroup().addTheme(CheckboxGroupVariants.horizontal)
         texts.bind(permissions, { it.permissions }) { permissions.label = it }
         permissions.append(
             option("read") { it.read },
             option("edit") { it.edit },
             option("delete") { it.delete },
         )
-        val days = createCheckboxGroup().addTheme("vertical")
+        val days = createCheckboxGroup().addTheme(CheckboxGroupVariants.vertical)
         texts.bind(days, { it.workingDays }) { days.label = it }
         listOf(
             "monday" to { copy: CheckboxTexts -> copy.monday },
@@ -159,7 +160,7 @@ internal class CheckboxPage : DemoPage() {
             texts.bind(node, copy) { node.textContent = it }
             days.append(node)
         }
-        val manufacturers = createCheckboxGroup().addTheme("vertical")
+        val manufacturers = createCheckboxGroup().addTheme(CheckboxGroupVariants.vertical)
         texts.bind(manufacturers, { it.manufacturer }) { manufacturers.label = it }
         manufacturers.append(
             *listOf("Akuchi", "Broek", "Wulf").mapIndexed { index, name ->
@@ -169,7 +170,7 @@ internal class CheckboxPage : DemoPage() {
                 }
             }.toTypedArray(),
         )
-        val statuses = createCheckboxGroup().addTheme("vertical")
+        val statuses = createCheckboxGroup().addTheme(CheckboxGroupVariants.vertical)
         texts.bind(statuses, { it.status }) { statuses.label = it }
         statuses.append(
             option("0") { it.inProgress },
@@ -202,7 +203,7 @@ internal class CheckboxPage : DemoPage() {
         val styles = SectionBlock.NAME { show() }
         texts.bind(styles.heading) { it.stylesHeading }
         texts.bind(styles.hint) { it.stylesHint }
-        val styled = createCheckboxGroup().addTheme("helper-above-field", "vertical")
+        val styled = createCheckboxGroup().addTheme(CheckboxGroupVariants.helperAbove, CheckboxGroupVariants.vertical)
         texts.bind(styled, { it.label }) { styled.label = it }
         texts.bind(styled, { it.helperText }) { styled.helperText = it }
         styled.append(

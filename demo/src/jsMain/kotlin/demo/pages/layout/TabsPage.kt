@@ -34,6 +34,10 @@ import io.github.shijianjs.ktjs.vaadin.tabs.TabsEvents
 import io.github.shijianjs.ktjs.vaadin.tabs.createTab
 import io.github.shijianjs.ktjs.vaadin.tabs.createTabs
 import web.cssom.ClassName
+import io.github.shijianjs.ktjs.vaadin.badge.BadgeVariants
+import io.github.shijianjs.ktjs.vaadin.tabs.TabVariants
+import io.github.shijianjs.ktjs.vaadin.tabs.TabsVariants
+import io.github.shijianjs.ktjs.vaadin.theme.name
 
 internal class TabsPage : DemoPage() {
     private val texts = Binder(tabsTexts)
@@ -106,7 +110,7 @@ internal class TabsPage : DemoPage() {
                 { it.products },
                 { it.tasks },
             ).apply {
-                addTheme("hide-scroll-buttons")
+                addTheme(TabsVariants.hideScrollButtons)
                 dataset["test"] = "tabs-hide-scroll-buttons"
                 style.setProperty("max-width", "100%")
                 style.setProperty("width", "400px")
@@ -150,7 +154,7 @@ internal class TabsPage : DemoPage() {
         texts.bind(icons.hint) { it.iconsHint }
         fun iconTab(icon: String, copy: (TabsTexts) -> String, onTop: Boolean): TabElement =
             createTab().apply {
-                if (onTop) addTheme("icon-on-top")
+                if (onTop) addTheme(TabVariants.iconOnTop)
                 val span = HtmlTagName.span()
                 texts.bind(span, copy) { span.textContent = it }
                 append(createIcon { this.icon = icon }, span)
@@ -180,7 +184,7 @@ internal class TabsPage : DemoPage() {
             texts.bind(span, copy) { span.textContent = it }
             badgeTabs.append(
                 createTab {
-                    append(span, createBadge { number = count }.addTheme("filled"))
+                    append(span, createBadge { number = count }.addTheme(BadgeVariants.filled))
                 },
             )
         }
@@ -194,13 +198,14 @@ internal class TabsPage : DemoPage() {
         val themes = SectionBlock.NAME { show() }
         texts.bind(themes.heading) { it.themesHeading }
         texts.bind(themes.hint) { it.themesHint }
-        listOf("centered", "equal-width-tabs", "minimal", "small").forEach { theme ->
+        listOf(TabsVariants.centered, TabsVariants.equalWidthTabs, TabsVariants.minimal, TabsVariants.small)
+            .forEach { variant ->
             themes.body.append(
                 exampleBox(
-                    theme,
+                    variant.name,
                     tabsOf({ it.details }, { it.payment }, { it.shipping }).apply {
-                        addTheme(theme)
-                        dataset["test"] = "tabs-theme-$theme"
+                        addTheme(variant)
+                        dataset["test"] = "tabs-theme-${variant.name}"
                     },
                 ),
             )

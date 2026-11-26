@@ -37,6 +37,7 @@ import web.html.HTMLElement
 import web.html.HtmlTagName
 import demo.ui.SMALL
 import demo.ui.MUTED_SMALL
+import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldVariants
 
 internal class NumberFieldPage : DemoPage() {
     private val texts = Binder(numberFieldTexts)
@@ -298,7 +299,7 @@ internal class NumberFieldPage : DemoPage() {
         val styled = number { it.label }
         texts.bind(styled, { it.helperText }) { styled.helperText = it }
         styled.value = "123.45"
-        styled.addTheme("align-right", "small", "helper-above-field")
+        styled.addTheme(TextFieldVariants.alignRight, TextFieldVariants.small, TextFieldVariants.helperAbove)
         styles.body.append(exampleBox(null, styled))
         body.append(styles.root)
 

@@ -42,6 +42,7 @@ import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import web.dom.clickEvent
 import web.cssom.px
 import web.events.addHandler
+import io.github.shijianjs.ktjs.vaadin.select.SelectVariants
 
 internal class SelectPage : DemoPage() {
     private val texts = Binder(selectTexts)
@@ -238,7 +239,7 @@ internal class SelectPage : DemoPage() {
         val styles = SectionBlock.NAME { show() }
         texts.bind(styles.heading) { it.stylesHeading }
         texts.bind(styles.hint) { it.stylesHint }
-        val styled = createSelect { value = "recent" }.addTheme("align-right", "small", "helper-above-field")
+        val styled = createSelect { value = "recent" }.addTheme(SelectVariants.alignRight, SelectVariants.small, SelectVariants.helperAbove)
         texts.bind(styled, { it.label }) { styled.label = it }
         texts.bind(styled, { it.helperText }) { styled.helperText = it }
         styled.items = selectItems(SORT_ITEMS_JSON)

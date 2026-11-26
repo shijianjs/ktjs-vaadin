@@ -117,7 +117,7 @@ internal fun newGrid(height: String = "18rem"): GridElement =
  */
 internal class GridHeader : CustomElementAdapter() {
     private val labelNode = HtmlTagName.span()
-    private val mark = createIcon { }.addTheme("small")
+    private val mark = createIcon { }
 
     init {
         attachShadowRoot().append(kitRow(labelNode, mark))

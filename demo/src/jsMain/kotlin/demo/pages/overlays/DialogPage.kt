@@ -34,6 +34,8 @@ import io.github.shijianjs.ktjs.vaadin.textarea.createTextArea
 import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import web.dom.clickEvent
 import web.events.addHandler
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
+import io.github.shijianjs.ktjs.vaadin.dialog.DialogVariants
 
 internal class DialogPage : DemoPage() {
     private val texts = Binder(dialogTexts)
@@ -82,7 +84,7 @@ internal class DialogPage : DemoPage() {
                 paragraphOf { it.basicContent },
                 paragraphOf { it.basicEscape },
             )
-        val closeButton = button { it.close }.addTheme("primary")
+        val closeButton = button { it.close }.addTheme(ButtonVariants.primary)
         closeButton.clickEvent.addHandler { dialog.opened = false }
         dialog.renderer = { root, _ -> root.append(content) }
         dialog.footerRenderer = { root, _ -> root.append(closeButton) }
@@ -122,7 +124,7 @@ internal class DialogPage : DemoPage() {
         employeeForm.append(first, last)
         val cancelButton = button { it.cancel }
         cancelButton.clickEvent.addHandler { formDialog.opened = false }
-        val addButton = button { it.add }.addTheme("primary")
+        val addButton = button { it.add }.addTheme(ButtonVariants.primary)
         addButton.clickEvent.addHandler { formDialog.opened = false }
         formDialog.renderer = { root, _ -> root.append(employeeForm) }
         formDialog.footerRenderer = { root, _ -> root.append(cancelButton, addButton) }
@@ -152,9 +154,9 @@ internal class DialogPage : DemoPage() {
         modelessClose.clickEvent.addHandler { modelessDialog.opened = false }
         modelessDialog.renderer = { root, _ -> root.append(modelessContent) }
         modelessDialog.footerRenderer = { root, _ -> root.append(modelessClose) }
-        val openCustom = button { it.openCustomSize }.addTheme("tertiary")
+        val openCustom = button { it.openCustomSize }.addTheme(ButtonVariants.tertiary)
         openCustom.clickEvent.addHandler { configured.opened = true }
-        val openModeless = button { it.openModeless }.addTheme("tertiary")
+        val openModeless = button { it.openModeless }.addTheme(ButtonVariants.tertiary)
         openModeless.clickEvent.addHandler { modelessDialog.opened = true }
 
         options.body.append(
@@ -189,7 +191,7 @@ internal class DialogPage : DemoPage() {
         noteForm.append(noteTitle, noteArea)
         val noteCancel = button { it.cancel }
         noteCancel.clickEvent.addHandler { noteDialog.opened = false }
-        val noteAdd = button { it.addNote }.addTheme("primary")
+        val noteAdd = button { it.addNote }.addTheme(ButtonVariants.primary)
         noteAdd.clickEvent.addHandler { noteDialog.opened = false }
         noteDialog.renderer = { root, _ -> root.append(noteForm) }
         noteDialog.footerRenderer = { root, _ -> root.append(noteCancel, noteAdd) }
@@ -203,7 +205,7 @@ internal class DialogPage : DemoPage() {
         texts.bind(headerSection.hint) { it.headerHint }
         val user = people(1).first()
         title(userDialog) { it.userDetails }
-        val headerClose = createButton { textContent = "" }.addTheme("tertiary icon").apply {
+        val headerClose = createButton { textContent = "" }.addTheme(ButtonVariants.tertiary, ButtonVariants.icon).apply {
             append(createIcon { icon = "lumo:cross" })
             clickEvent.addHandler { userDialog.opened = false }
         }
@@ -235,14 +237,14 @@ internal class DialogPage : DemoPage() {
             deleteDialog.headerTitle = it
         }
         val deleteText = paragraphOf { it.deleteQuestion }
-        val deleteButton = button { it.delete }.addTheme("primary", "error")
+        val deleteButton = button { it.delete }.addTheme(ButtonVariants.primary, ButtonVariants.error)
         deleteButton.style.setProperty("margin-inline-end", "auto")
         deleteButton.clickEvent.addHandler { deleteDialog.opened = false }
-        val keepButton = button { it.cancel }.addTheme("tertiary")
+        val keepButton = button { it.cancel }.addTheme(ButtonVariants.tertiary)
         keepButton.clickEvent.addHandler { deleteDialog.opened = false }
         deleteDialog.renderer = { root, _ -> root.append(deleteText) }
         deleteDialog.footerRenderer = { root, _ -> root.append(deleteButton, keepButton) }
-        val openDelete = button { it.deleteUser }.addTheme("error")
+        val openDelete = button { it.deleteUser }.addTheme(ButtonVariants.error)
         openDelete.clickEvent.addHandler { deleteDialog.opened = true }
         footerSection.body.append(exampleBox(null, kitRow(openDelete, deleteDialog)))
         body.append(footerSection.root)
@@ -251,11 +253,11 @@ internal class DialogPage : DemoPage() {
         texts.bind(noPaddingSection.heading) { it.noPaddingHeading }
         texts.bind(noPaddingSection.hint) { it.noPaddingHint }
         title(filterDialog) { it.filterTitle }
-        filterDialog.addTheme("no-padding")
+        filterDialog.addTheme(DialogVariants.noPadding)
         val filterGrid = personGrid(withSelection = true)
         filterGrid.bindHeaders(texts, { it.firstName }, { it.lastName }, { it.email }, { it.professionHeader })
         filterDialog.renderer = { root, _ -> root.append(filterGrid.grid) }
-        val filterButton = button { it.filter }.addTheme("primary")
+        val filterButton = button { it.filter }.addTheme(ButtonVariants.primary)
         filterButton.clickEvent.addHandler { filterDialog.opened = false }
         filterDialog.footerRenderer = { root, _ -> root.append(filterButton) }
         val openFilter = button { it.openFilter }

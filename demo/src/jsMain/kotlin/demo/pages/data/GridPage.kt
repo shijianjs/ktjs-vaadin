@@ -72,6 +72,10 @@ import kotlin.js.JsAny
 import kotlin.js.js
 import web.html.HTMLElement
 import web.pointer.PointerEvent
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
+import io.github.shijianjs.ktjs.vaadin.grid.GridVariants
+import io.github.shijianjs.ktjs.vaadin.badge.BadgeVariants
+import io.github.shijianjs.ktjs.vaadin.theme.name
 
 /**
  * `<vaadin-demo-grid-page>`: every grid example of the docs, from basic usage to lazy columns.
@@ -344,7 +348,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
             flexGrow = 0.0
             renderer = { root, _, _ ->
                 val copy = texts.current
-                root.append(createButton { textContent = copy.edit }.addTheme("tertiary-inline"))
+                root.append(createButton { textContent = copy.edit }.addTheme(ButtonVariants.tertiaryInline))
             }
         }
         frozenGrid.append(
@@ -549,10 +553,10 @@ internal class GridPage : DemoPage(), GridTranslatable {
         }
         header(pagedName) { it.columnName }
         pagedGrid.append(pagedName, createGridColumn { path = "email" }, createGridColumn { path = "profession" })
-        val firstButton = createButton { textContent = "«" }.addTheme("small icon")
-        val previousButton = createButton { textContent = "‹" }.addTheme("small icon")
-        val nextButton = createButton { textContent = "›" }.addTheme("small icon")
-        val lastButton = createButton { textContent = "»" }.addTheme("small icon")
+        val firstButton = createButton { textContent = "«" }.addTheme(ButtonVariants.small, ButtonVariants.icon)
+        val previousButton = createButton { textContent = "‹" }.addTheme(ButtonVariants.small, ButtonVariants.icon)
+        val nextButton = createButton { textContent = "›" }.addTheme(ButtonVariants.small, ButtonVariants.icon)
+        val lastButton = createButton { textContent = "»" }.addTheme(ButtonVariants.small, ButtonVariants.icon)
         val pageSizeLabel = textNode({ it.pageSize })
 
         fun slicePage() {
@@ -610,7 +614,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
                 val copy = texts.current
                 val personId = itemId(model.item)
                 root.append(
-                    createButton { textContent = "" }.addTheme("error tertiary icon").apply {
+                    createButton { textContent = "" }.addTheme(ButtonVariants.error, ButtonVariants.tertiary, ButtonVariants.icon).apply {
                         ariaLabel = copy.remove
                         append(createIcon { icon = "vaadin:trash" })
                         clickEvent.addHandler {
@@ -626,7 +630,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         header(inviteManage) { it.columnManage }
         inviteGrid.append(inviteName, createGridColumn { path = "email" }, createGridColumn { path = "address.phone" }, inviteManage)
         inviteGrid.toggleAttribute("hidden", true)
-        val inviteButton = createButton().addTheme("primary")
+        val inviteButton = createButton().addTheme(ButtonVariants.primary)
         texts.bind(inviteButton, { it.sendInvite }) { inviteButton.textContent = it }
         inviteButton.clickEvent.addHandler {
             val id = invitedCombo.value.toIntOrNull() ?: return@addHandler
@@ -701,13 +705,13 @@ internal class GridPage : DemoPage(), GridTranslatable {
             showSortState()
         }
 
-        val ascendingButton = createButton().addTheme("tertiary")
+        val ascendingButton = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(ascendingButton, { it.ascending }) { ascendingButton.textContent = it }
         ascendingButton.clickEvent.addHandler { applyDirection(SortState.ASCENDING) }
-        val descendingButton = createButton().addTheme("tertiary")
+        val descendingButton = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(descendingButton, { it.descending }) { descendingButton.textContent = it }
         descendingButton.clickEvent.addHandler { applyDirection(SortState.DESCENDING) }
-        val clearButton = createButton().addTheme("tertiary")
+        val clearButton = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(clearButton, { it.clear }) { clearButton.textContent = it }
         clearButton.clickEvent.addHandler { applyDirection(SortState.NONE) }
 
@@ -742,7 +746,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         // Details open on the active item.
         val clickGrid = grid()
         clickGrid.fill(people(5))
-        clickGrid.addTheme("row-stripes")
+        clickGrid.addTheme(GridVariants.rowStripes)
         val clickName = createGridColumn { path = "displayName" }
         header(clickName) { it.columnName }
         clickGrid.append(clickName, createGridColumn { path = "profession" })
@@ -770,7 +774,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
                 val copy = texts.current
                 val open = model.detailsOpened == true
                 root.append(
-                    createButton { textContent = "" }.addTheme("tertiary icon").apply {
+                    createButton { textContent = "" }.addTheme(ButtonVariants.tertiary, ButtonVariants.icon).apply {
                         ariaLabel = copy.toggleDetails
                         ariaExpanded = if (open) AriaExpanded.`true` else AriaExpanded.`false`
                         append(createIcon { icon = if (open) "vaadin:angle-down" else "vaadin:angle-right" })
@@ -855,7 +859,8 @@ internal class GridPage : DemoPage(), GridTranslatable {
             renderer = { root, _, model ->
                 val status = itemText(model.item, "status")
                 root.append(
-                    createBadge { textContent = status }.addTheme(if (status == "Available") "success" else "error"),
+                    createBadge { textContent = status }
+                        .addTheme(if (status == "Available") BadgeVariants.success else BadgeVariants.error),
                 )
             }
         }
@@ -917,19 +922,19 @@ internal class GridPage : DemoPage(), GridTranslatable {
         scrollGrid.append(scrollName)
         val scrollLog = EventLog(4)
 
-        val goFirst = createButton().addTheme("tertiary")
+        val goFirst = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(goFirst, { it.goRow1 }) { goFirst.textContent = it }
         goFirst.clickEvent.addHandler {
             scrollGrid.scrollToIndex(0.0)
             scrollLog.add("scrollToIndex(0)")
         }
-        val goFiftieth = createButton().addTheme("tertiary")
+        val goFiftieth = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(goFiftieth, { it.goRow50 }) { goFiftieth.textContent = it }
         goFiftieth.clickEvent.addHandler {
             scrollGrid.scrollToIndex(49.0)
             scrollLog.add("scrollToIndex(49)")
         }
-        val goLast = createButton().addTheme("tertiary")
+        val goLast = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(goLast, { it.goRow200 }) { goLast.textContent = it }
         goLast.clickEvent.addHandler {
             scrollGrid.scrollToIndex(199.0)
@@ -1104,18 +1109,24 @@ internal class GridPage : DemoPage(), GridTranslatable {
         val styling = section({ it.stylingHeading }, { it.stylingHint })
 
         val variantColumns =
-            listOf("row-stripes", "no-row-borders", "column-borders", "no-border", "compact")
+            listOf(
+                GridVariants.rowStripes,
+                GridVariants.noRowBorders,
+                GridVariants.columnBorders,
+                GridVariants.noBorder,
+                GridVariants.compact,
+            )
         styling.body.append(
             exampleBox(
                 null,
                 caption { it.variantsCaption },
-                Grid.NAME { show(260); add(*variantColumns.map { theme -> kitCol(paragraph(theme), themedGrid(theme)) }.toTypedArray()) },
+                Grid.NAME { show(260); add(*variantColumns.map { variant -> kitCol(paragraph(variant.name), themedGrid(variant)) }.toTypedArray()) },
             ),
         )
 
         val wrapped = grid("12rem")
         wrapped.fill(people(5))
-        wrapped.addTheme("wrap-cell-content")
+        wrapped.addTheme(GridVariants.wrapCellContent)
         val wrappedAddress = createGridColumn {
             renderer = { root, _, model ->
                 root.textContent =

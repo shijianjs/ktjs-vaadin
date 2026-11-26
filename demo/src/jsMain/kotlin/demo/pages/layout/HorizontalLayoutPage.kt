@@ -25,6 +25,7 @@ import demo.bi
 import demo.ui.PageFrame
 import demo.ui.PageMeta
 import io.github.shijianjs.ktjs.vaadin.horizontallayout.createHorizontalLayout
+import io.github.shijianjs.ktjs.vaadin.horizontallayout.HorizontalLayoutVariants
 
 internal class HorizontalLayoutPage : DemoPage() {
     private val texts = Binder(horizontalLayoutTexts)
@@ -55,7 +56,7 @@ internal class HorizontalLayoutPage : DemoPage() {
             exampleBox(
                 "theme=\"spacing padding\"",
                 createHorizontalLayout().apply {
-                    addTheme("spacing", "padding")
+                    addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                     append(item(1), item(2), item(3))
                 },
             ),
@@ -69,7 +70,7 @@ internal class HorizontalLayoutPage : DemoPage() {
             exampleBox(
                 "align-items: center",
                 createHorizontalLayout().apply {
-                    addTheme("spacing", "padding")
+                    addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                     style.setProperty("height", "7rem")
                     style.setProperty("align-items", "center")
                     append(item(1, "2.5rem"), item(2), item(3, "4rem"))
@@ -78,7 +79,7 @@ internal class HorizontalLayoutPage : DemoPage() {
             exampleBox(
                 "align-items: end",
                 createHorizontalLayout().apply {
-                    addTheme("spacing", "padding")
+                    addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                     style.setProperty("height", "7rem")
                     style.setProperty("align-items", "end")
                     append(item(1, "2.5rem"), item(2), item(3, "4rem"))
@@ -94,7 +95,7 @@ internal class HorizontalLayoutPage : DemoPage() {
             exampleBox(
                 null,
                 createHorizontalLayout().apply {
-                    addTheme("spacing", "padding")
+                    addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                     style.setProperty("height", "8rem")
                     style.setProperty("align-items", "stretch")
                     append(
@@ -123,14 +124,14 @@ internal class HorizontalLayoutPage : DemoPage() {
             exampleBox(
                 "slot=\"middle\" / slot=\"end\"",
                 createHorizontalLayout().apply {
-                    addTheme("spacing", "padding")
+                    addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                     append(startBox, middleBox, endBox)
                 },
             ),
             exampleBox(
                 "justify-content: center",
                 createHorizontalLayout().apply {
-                    addTheme("spacing", "padding")
+                    addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                     style.setProperty("justify-content", "center")
                     append(item(1), item(2), item(3))
                 },
@@ -146,7 +147,7 @@ internal class HorizontalLayoutPage : DemoPage() {
                 null,
                 label { it.withoutSpacing },
                 createHorizontalLayout().apply {
-                    addTheme("padding")
+                    addTheme(HorizontalLayoutVariants.padding)
                     append(item(1), item(2), item(3))
                 },
             ),
@@ -154,7 +155,7 @@ internal class HorizontalLayoutPage : DemoPage() {
                 null,
                 label { it.withSpacing },
                 createHorizontalLayout().apply {
-                    addTheme("spacing", "padding")
+                    addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                     append(item(1), item(2), item(3))
                 },
             ),
@@ -169,7 +170,7 @@ internal class HorizontalLayoutPage : DemoPage() {
                 null,
                 label { it.withoutPadding },
                 createHorizontalLayout().apply {
-                    addTheme("spacing")
+                    addTheme(HorizontalLayoutVariants.spacing)
                     append(item(1), item(2), item(3))
                 },
             ),
@@ -177,7 +178,7 @@ internal class HorizontalLayoutPage : DemoPage() {
                 null,
                 label { it.withPadding },
                 createHorizontalLayout().apply {
-                    addTheme("padding", "spacing")
+                    addTheme(HorizontalLayoutVariants.padding, HorizontalLayoutVariants.spacing)
                     append(item(1), item(2), item(3))
                 },
             ),
@@ -195,7 +196,7 @@ internal class HorizontalLayoutPage : DemoPage() {
                     inlineStyle.border = Border(1.px, LineStyle.dashed, `var`(LumoCustomProperties.CONTRAST_30PCT))
                     append(
                         createHorizontalLayout().apply {
-                            addTheme("spacing", "padding")
+                            addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                             append(item(1), item(2), item(3))
                         },
                     )
@@ -208,7 +209,7 @@ internal class HorizontalLayoutPage : DemoPage() {
                     inlineStyle.border = Border(1.px, LineStyle.dashed, `var`(LumoCustomProperties.CONTRAST_30PCT))
                     append(
                         createHorizontalLayout().apply {
-                            addTheme("margin", "spacing", "padding")
+                            addTheme(HorizontalLayoutVariants.margin, HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                             append(item(1), item(2), item(3))
                         },
                     )
@@ -225,7 +226,7 @@ internal class HorizontalLayoutPage : DemoPage() {
                 null,
                 label { it.withoutWrap },
                 createHorizontalLayout().apply {
-                    addTheme("spacing", "margin", "padding")
+                    addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.margin, HorizontalLayoutVariants.padding)
                     style.setProperty("width", "22rem")
                     append(item(1), item(2), item(3), item(4), item(5))
                 },
@@ -234,7 +235,7 @@ internal class HorizontalLayoutPage : DemoPage() {
                 null,
                 label { it.withWrap },
                 createHorizontalLayout().apply {
-                    addTheme("wrap", "spacing", "margin", "padding")
+                    addTheme(HorizontalLayoutVariants.wrap, HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.margin, HorizontalLayoutVariants.padding)
                     style.setProperty("width", "22rem")
                     append(item(1), item(2), item(3), item(4), item(5))
                 },
@@ -248,7 +249,7 @@ internal class HorizontalLayoutPage : DemoPage() {
         fun group(slot: String?, copy: (HorizontalLayoutTexts) -> String, count: Int): HTMLElement =
             createHorizontalLayout().apply {
                 if (slot != null) this.slot = slot
-                addTheme("spacing", "padding")
+                addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                 repeat(count) {
                     val node = Box.NAME { show("") }
                     texts.bind(node, copy) { text -> node.textContent = text }
@@ -259,7 +260,7 @@ internal class HorizontalLayoutPage : DemoPage() {
             exampleBox(
                 null,
                 createHorizontalLayout().apply {
-                    addTheme("spacing", "padding", "wrap")
+                    addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding, HorizontalLayoutVariants.wrap)
                     append(
                         group(null, { it.start }, 2),
                         group("middle", { it.middle }, 3),
@@ -277,7 +278,7 @@ internal class HorizontalLayoutPage : DemoPage() {
             exampleBox(
                 "flex-grow: 1",
                 createHorizontalLayout().apply {
-                    addTheme("padding", "spacing")
+                    addTheme(HorizontalLayoutVariants.padding, HorizontalLayoutVariants.spacing)
                     append(
                         item(1).apply { style.setProperty("flex-grow", "1") },
                         item(2),

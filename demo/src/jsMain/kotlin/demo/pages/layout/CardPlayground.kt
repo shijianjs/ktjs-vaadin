@@ -18,6 +18,10 @@ import io.github.shijianjs.ktjs.vaadin.select.createSelect
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import web.html.HTMLElement
 import web.html.HtmlTagName
+import io.github.shijianjs.ktjs.vaadin.badge.BadgeVariants
+import io.github.shijianjs.ktjs.vaadin.card.CardVariants
+import io.github.shijianjs.ktjs.vaadin.checkboxgroup.CheckboxGroupVariants
+import io.github.shijianjs.ktjs.vaadin.card.CardVariant
 
 /**
  * `<demo-card-playground>`: the interactive card of the card page — the preview on the left, the slot,
@@ -33,7 +37,7 @@ internal class CardPlayground : CustomElementAdapter(), CardTranslatable {
 
     private val playground: CardElement = createCard().apply {
         dataset["test"] = "card-playground"
-        addTheme("outlined", "elevated", "cover-media")
+        addTheme(CardVariants.outlined, CardVariants.elevated, CardVariants.coverMedia)
         style.setProperty("max-width", "24rem")
     }
 
@@ -52,7 +56,7 @@ internal class CardPlayground : CustomElementAdapter(), CardTranslatable {
 
     private val subtitleNode = CardSlotText.NAME { show("subtitle", "") }
 
-    private val suffixBadge = createBadge().addTheme("success").apply { slot = "header-suffix" }
+    private val suffixBadge = createBadge().addTheme(BadgeVariants.success).apply { slot = "header-suffix" }
 
     private val footerButton = createButton().apply { slot = "footer" }
 
@@ -104,7 +108,7 @@ internal class CardPlayground : CustomElementAdapter(), CardTranslatable {
             )
         playground.append(*nodes.values.toTypedArray())
 
-        val slotGroup = createCheckboxGroup().addTheme("vertical")
+        val slotGroup = createCheckboxGroup().addTheme(CheckboxGroupVariants.vertical)
         cardTexts.bind(slotGroup, { it.slotsLabel }) { slotGroup.label = it }
         val mediaSlotBox = playgroundCheckbox("media", "")
         cardTexts.bind(mediaSlotBox, { it.mediaSlot }) { mediaSlotBox.label = it }
@@ -134,7 +138,7 @@ internal class CardPlayground : CustomElementAdapter(), CardTranslatable {
             }
         cardTexts.bind(contentSelect, { it.contentLabel }) { contentSelect.label = it }
 
-        val themeGroup = createCheckboxGroup().addTheme("vertical")
+        val themeGroup = createCheckboxGroup().addTheme(CheckboxGroupVariants.vertical)
         cardTexts.bind(themeGroup, { it.themeLabel }) { themeGroup.label = it }
         themeGroup.append(
             playgroundCheckbox("outlined", "Outlined"),
@@ -162,7 +166,9 @@ internal class CardPlayground : CustomElementAdapter(), CardTranslatable {
         slotGroup.listen(CheckboxGroupEvents.valueChanged) { syncSlots() }
         syncSlots()
 
-        themeGroup.listen(CheckboxGroupEvents.valueChanged) { playground.addTheme(*themeGroup.value) }
+        themeGroup.listen(CheckboxGroupEvents.valueChanged) {
+            playground.addTheme(*themeGroup.value.map(::CardVariant).toTypedArray())
+        }
 
         mediaSelect.listen(SelectEvents.valueChanged) {
             val next = mediaNodes[mediaSelect.value.toIntOrNull() ?: 0]

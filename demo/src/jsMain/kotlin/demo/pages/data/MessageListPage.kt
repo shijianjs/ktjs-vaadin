@@ -41,6 +41,7 @@ import io.github.shijianjs.ktjs.dom.css.dsl.tag
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.cssom.ClassName
 import web.cssom.ident
+import io.github.shijianjs.ktjs.vaadin.messagelist.MessageListVariants
 
 internal class MessageListPage : DemoPage() {
     private val texts = Binder(messageTexts)
@@ -160,7 +161,7 @@ internal class MessageListPage : DemoPage() {
         texts.bind(bubbleSection.heading) { it.bubbleHeading }
         texts.bind(bubbleSection.hint) { it.bubbleHint }
         val bubbles =
-            list(configure = { addTheme("bubble") }) { copy ->
+            list(configure = { addTheme(MessageListVariants.bubble) }) { copy ->
                 arrayOf(
                     message(
                         text = copy.bubbleAsk,
@@ -191,7 +192,7 @@ internal class MessageListPage : DemoPage() {
         texts.bind(oneToOneSection.hint) { it.oneToOneHint }
         val oneToOne =
             list(configure = {
-                addTheme("bubble", "one-to-one")
+                addTheme(MessageListVariants.bubble, MessageListVariants.oneToOne)
                 markdown = true
             }) { copy ->
                 arrayOf(

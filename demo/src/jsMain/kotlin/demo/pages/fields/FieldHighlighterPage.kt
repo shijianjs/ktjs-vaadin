@@ -35,6 +35,7 @@ import web.cssom.pct
 import web.html.HTMLAnchorElement
 import web.dom.clickEvent
 import web.events.addHandler
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 
 /**
  * The page on kit blocks.
@@ -71,9 +72,9 @@ internal class FieldHighlighterPage : DemoPage() {
 
     private val addAlice: ButtonElement = createButton()
 
-    private val addBob: ButtonElement = createButton().addTheme("tertiary")
+    private val addBob: ButtonElement = createButton().addTheme(ButtonVariants.tertiary)
 
-    private val removeAll: ButtonElement = createButton().addTheme("tertiary")
+    private val removeAll: ButtonElement = createButton().addTheme(ButtonVariants.tertiary)
 
     private val aiField: TextFieldElement = createTextField().apply { inlineStyle.width = 100.pct }
 

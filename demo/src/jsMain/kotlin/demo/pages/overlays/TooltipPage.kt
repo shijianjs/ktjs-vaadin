@@ -38,6 +38,7 @@ import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLElement
 import web.cssom.ClassName
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 
 internal class TooltipPage : DemoPage() {
     private val texts = Binder(tooltipTexts)
@@ -103,7 +104,7 @@ internal class TooltipPage : DemoPage() {
         val manualTooltip = createTooltip { manual = true }
         texts.bind(manualTooltip, { it.exactPhrase }) { manualTooltip.text = it }
         manualTooltip.slot = "tooltip"
-        val infoButton = createButton { textContent = "" }.addTheme("tertiary").apply {
+        val infoButton = createButton { textContent = "" }.addTheme(ButtonVariants.tertiary).apply {
             style.setProperty("padding", "0")
             style.setProperty("border", "0")
             style.setProperty("min-width", "0")
@@ -145,11 +146,11 @@ internal class TooltipPage : DemoPage() {
         texts.bind(generated.heading) { it.generatedHeading }
         texts.bind(generated.hint) { it.generatedHint }
         val generatedTargets = mutableListOf<HTMLElement>()
-        val chart = createButton { }.addTheme("tertiary")
+        val chart = createButton { }.addTheme(ButtonVariants.tertiary)
         texts.bind(chart) { it.chart }
-        val table = createButton { }.addTheme("tertiary")
+        val table = createButton { }.addTheme(ButtonVariants.tertiary)
         texts.bind(table) { it.table }
-        val map = createButton { }.addTheme("tertiary")
+        val map = createButton { }.addTheme(ButtonVariants.tertiary)
         texts.bind(map) { it.map }
         listOf(chart, table, map).forEachIndexed { index, element ->
             element.id = ElementId("tooltip-generated-$index")
@@ -172,7 +173,7 @@ internal class TooltipPage : DemoPage() {
         texts.bind(positions.hint) { it.positionsHint }
         val positionedButtons = mutableListOf<HTMLElement>()
         listOf("top", "bottom", "start", "end").forEachIndexed { index, position ->
-            val element = IconButton.NAME { show(position, "lumo:info-circle") }.apply { addTheme("tertiary") }
+            val element = IconButton.NAME { show(position, "lumo:info-circle") }.apply { addTheme(ButtonVariants.tertiary) }
             element.id = ElementId("tooltip-position-$index")
             val positioned = createTooltip { text = position }
             positioned.`for` = "tooltip-position-$index"

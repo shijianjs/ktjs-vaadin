@@ -68,14 +68,16 @@ button.removeTheme(ButtonVariants.primary)
 check(button.hasTheme(ButtonVariants.small))
 ```
 
-`addTheme` / `removeTheme` / `hasTheme` / `themes` hang off `ThemePropertyMixin`, not off
+`addTheme` / `removeTheme` / `hasTheme` / `setTheme` hang off `ThemePropertyMixin`, not off
 `HTMLElement`: only components that actually render the `theme` attribute implement it.
 
-They are shorthand over one accessor, `themeAttr`, a `TokenListAttribute<ThemeVariant>` from
-`ktjs-wrapper-kit` with a codec that spells a variant as its `name`. So the attribute object is
-usable too — `themeAttr.add(ButtonVariants.primary)`, `themeAttr.tokens = listOf("acme-brand")` — and
-`values` (typed) and `tokens` (raw strings) are two views of the same text. Raw tokens survive a typed
-`add` / `remove` / `toggle`; only `setTheme(ThemeVariant…)` replaces the whole list.
+They all take `ThemeVariant` and nothing takes a `String`: the vocabulary belongs to the type, so a
+token outside it is spelled `ThemeVariant("my-token")` instead of a bare literal. They are shorthand
+over one accessor, `themeAttr`, a `TokenListAttribute<ThemeVariant>` from `ktjs-wrapper-kit` with a
+codec that spells a variant as its `name`. The attribute object therefore works too
+(`themeAttr.add(ButtonVariants.primary)`), `values` (typed) and `tokens` (raw strings) are two views of
+the same text, and raw tokens survive a typed `add` / `remove`; only `setTheme` replaces the whole
+list.
 
 ## Theming: Lumo utility classes
 

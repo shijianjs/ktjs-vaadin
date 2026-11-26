@@ -45,6 +45,9 @@ import demo.ui.SMALL
 import demo.ui.MUTED_SMALL
 import io.github.shijianjs.ktjs.dom.css.dsl.className
 import io.github.shijianjs.ktjs.dom.css.dsl.invoke
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
+import io.github.shijianjs.ktjs.vaadin.card.CardVariants
+import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldVariants
 
 /**
  * The same page on kit blocks.
@@ -64,9 +67,9 @@ internal class ThemingPage : DemoPage() {
 
     private val lightButton = createButton()
 
-    private val darkButton = createButton().addTheme("primary")
+    private val darkButton = createButton().addTheme(ButtonVariants.primary)
 
-    private val toggleButton = createButton().addTheme("tertiary")
+    private val toggleButton = createButton().addTheme(ButtonVariants.tertiary)
 
     private val compactField = createTextField()
 
@@ -189,12 +192,12 @@ internal class ThemingPage : DemoPage() {
         texts.bind(section.hint, { it.variantsHint })
         texts.bind(compactField, { it.smallLabel }) { text -> compactField.label = text }
         texts.bind(compactField, { it.smallPlaceholder }) { text -> compactField.placeholder = text }
-        compactField.addTheme("small")
+        compactField.addTheme(TextFieldVariants.small)
         helperField.label = "helper-above-field"
         texts.bind(helperField, { it.helperText }) { text -> helperField.helperText = text }
-        helperField.addTheme("helper-above-field")
+        helperField.addTheme(TextFieldVariants.helperAbove)
         texts.bind(elevatedCard, { it.cardTitle }) { text -> elevatedCard.cardTitle = text }
-        elevatedCard.addTheme("elevated")
+        elevatedCard.addTheme(CardVariants.elevated)
         texts.bind(cardText, { it.cardText })
         elevatedCard.append(cardText)
         section.body.append(

@@ -55,6 +55,8 @@ import web.events.Event
 import web.events.addHandler
 import web.html.HtmlTagName
 import demo.ui.MUTED
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
+import io.github.shijianjs.ktjs.vaadin.upload.UploadFileListVariants
 
 internal class UploadPage : DemoPage() {
     private val texts = Binder(uploadTexts)
@@ -183,7 +185,7 @@ internal class UploadPage : DemoPage() {
         uploadAll.listen(UploadEvents.uploadSuccess) { refreshReadout() }
         val startAll = createButton { textContent = "" }
         texts.bind(startAll) { it.uploadAllFiles }
-        startAll.addTheme("primary")
+        startAll.addTheme(ButtonVariants.primary)
         startAll.clickEvent.addHandler { uploadAll.uploadFiles() }
         val caption = HtmlTagName.p()
         texts.bind(caption, { it.uploadAllCaption }) { caption.textContent = it }
@@ -320,7 +322,7 @@ internal class UploadPage : DemoPage() {
 
         val primaryButton = createButton { textContent = "" }
         texts.bind(primaryButton) { it.uploadPdf }
-        primaryButton.addTheme("primary")
+        primaryButton.addTheme(ButtonVariants.primary)
         primaryButton.slot = "add-button"
         val buttonUpload = mockedUpload {
             maxFiles = 1.0
@@ -384,7 +386,7 @@ internal class UploadPage : DemoPage() {
         upload.listen(UploadEvents.uploadError) { log.add("upload-error") }
         val start = createButton { textContent = "" }
         texts.bind(start) { it.startUpload }
-        start.addTheme("primary")
+        start.addTheme(ButtonVariants.primary)
         start.clickEvent.addHandler { upload.uploadFiles() }
         listeners.body.append(exampleBox(null, kitCol(upload, start, log.root)))
         body.append(listeners.root)
@@ -570,7 +572,7 @@ internal class UploadPage : DemoPage() {
         thumbnailsButton.manager = thumbnailsManager
         val thumbnailsList = createUploadFileList()
         thumbnailsList.manager = thumbnailsManager
-        thumbnailsList.addTheme("thumbnails")
+        thumbnailsList.addTheme(UploadFileListVariants.thumbnails)
         fullWidth(thumbnailsList)
         val thumbnailsCaption = HtmlTagName.p()
         texts.bind(thumbnailsCaption, { it.thumbnailsCaption }) { thumbnailsCaption.textContent = it }

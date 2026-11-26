@@ -7,9 +7,11 @@ import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
 import io.github.shijianjs.ktjs.vaadin.button.createButton
 import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
+import io.github.shijianjs.ktjs.vaadin.theme.ThemeVariant
 
 internal class IconButton : CustomElementAdapter() {
-    private val button = createButton { textContent = "" }.apply { addTheme("icon") }
+    private val button = createButton { textContent = "" }.apply { addTheme(ButtonVariants.icon) }
 
     init {
         attachShadowRoot().append(button)
@@ -22,9 +24,9 @@ internal class IconButton : CustomElementAdapter() {
         iconNames.forEach { button.append(createIcon { icon = it }) }
     }
 
-    /** Adds [themes] to the wrapped button, not to the host. */
-    fun addTheme(vararg themes: String) {
-        button.themeAttr.addTokens(*themes)
+    /** Adds [variants] to the wrapped button, not to the host. */
+    fun addTheme(vararg variants: ThemeVariant) {
+        button.addTheme(*variants)
     }
 
     companion object : IconButtonDefaultReference()

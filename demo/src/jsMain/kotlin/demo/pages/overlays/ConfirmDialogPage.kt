@@ -28,6 +28,7 @@ import io.github.shijianjs.ktjs.vaadin.confirmdialog.ConfirmDialogEvents
 import io.github.shijianjs.ktjs.vaadin.confirmdialog.createConfirmDialog
 import web.dom.clickEvent
 import web.events.addHandler
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 
 internal class ConfirmDialogPage : DemoPage() {
     private val texts = Binder(confirmDialogTexts)
@@ -76,7 +77,7 @@ internal class ConfirmDialogPage : DemoPage() {
         }
         confirm.listen(ConfirmDialogEvents.closed) { log.add("closed") }
 
-        val openButton = createButton().addTheme("error").apply {
+        val openButton = createButton().addTheme(ButtonVariants.error).apply {
             clickEvent.addHandler {
                 confirm.opened = true
                 lastStatus = null
@@ -109,7 +110,7 @@ internal class ConfirmDialogPage : DemoPage() {
             threeLog.add(texts.current, { copy -> copy.logCancelBack })
         }
 
-        val openThree = createButton().addTheme("tertiary").apply {
+        val openThree = createButton().addTheme(ButtonVariants.tertiary).apply {
             clickEvent.addHandler { threeWayDialog.opened = true }
         }
         texts.bind(openThree) { it.openThree }
@@ -137,7 +138,7 @@ internal class ConfirmDialogPage : DemoPage() {
             lastDeleteStatus = { copy -> copy.canceled }
             showDeleteStatus()
         }
-        val deleteReport = createButton().addTheme("error").apply {
+        val deleteReport = createButton().addTheme(ButtonVariants.error).apply {
             clickEvent.addHandler { deleteDialog.opened = true }
         }
         texts.bind(deleteReport) { it.deleteReport }
@@ -162,7 +163,7 @@ internal class ConfirmDialogPage : DemoPage() {
         val exportMessage = paragraph()
         texts.bind(exportMessage) { it.exportMessage }
         exportDialog.append(exportMessage)
-        val exportReport = createButton().addTheme("tertiary").apply {
+        val exportReport = createButton().addTheme(ButtonVariants.tertiary).apply {
             clickEvent.addHandler { exportDialog.opened = true }
         }
         texts.bind(exportReport) { it.exportReport }

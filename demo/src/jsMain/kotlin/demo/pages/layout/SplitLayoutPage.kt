@@ -23,6 +23,8 @@ import io.github.shijianjs.ktjs.vaadin.splitlayout.SplitLayoutOrientations
 import io.github.shijianjs.ktjs.vaadin.splitlayout.createSplitLayout
 import web.dom.clickEvent
 import web.events.addHandler
+import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
+import io.github.shijianjs.ktjs.vaadin.splitlayout.SplitLayoutVariants
 
 internal class SplitLayoutPage : DemoPage() {
     private val texts = Binder(splitLayoutTexts)
@@ -84,12 +86,12 @@ internal class SplitLayoutPage : DemoPage() {
         texts.bind(themes.heading) { it.themesHeading }
         texts.bind(themes.hint) { it.themesHint }
         val minimal = createSplitLayout().apply {
-            addTheme("minimal")
+            addTheme(SplitLayoutVariants.minimal)
             style.setProperty("max-height", "17rem")
             append(SplitMaster.NAME(), SplitDetail.NAME())
         }
         val small = createSplitLayout().apply {
-            addTheme("small")
+            addTheme(SplitLayoutVariants.small)
             style.setProperty("max-height", "17rem")
             append(SplitMaster.NAME(), SplitDetail.NAME())
         }
@@ -109,7 +111,7 @@ internal class SplitLayoutPage : DemoPage() {
         }
         val detail = SplitDetail.NAME()
         collapseButton.dataset["test"] = "split-collapse-button"
-        collapseButton.addTheme("icon", "tertiary")
+        collapseButton.addTheme(ButtonVariants.icon, ButtonVariants.tertiary)
         collapseButton.style.setProperty("float", "right")
         var collapsed = false
         fun applyCollapsed() {
