@@ -1,7 +1,7 @@
 package demo.pages.layout
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -83,7 +83,7 @@ internal class TabsPage : DemoPage() {
         tabs.listen(TabsEvents.selectedChanged) {
             log.add(texts.current.selectedChanged(tabs.selected.toInt()))
         }
-        basic.body.append(exampleBox(null, kitCol(tabs, log.root)))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(tabs, log.root) }) })
         body.append(basic.root)
 
         val states = SectionBlock.NAME { show() }
@@ -92,7 +92,7 @@ internal class TabsPage : DemoPage() {
         val stateTabs = tabsOf({ it.selected }, { it.unselected })
         stateTabs.dataset["test"] = "tabs-states"
         stateTabs.append(tab { it.disabled }.also { it.disabled = true })
-        states.body.append(exampleBox(null, stateTabs))
+        states.body.append(ExampleBox.NAME { add(stateTabs) })
         body.append(states.root)
 
         val orientationSection = SectionBlock.NAME { show() }
@@ -135,21 +135,9 @@ internal class TabsPage : DemoPage() {
                 inlineStyle.width = 240.px
             }
         orientationSection.body.append(
-            exampleBox(
-                null,
-                newCaption { it.horizontalCaption },
-                horizontalTabs,
-            ),
-            exampleBox(
-                null,
-                newCaption { it.hiddenCaptions },
-                hiddenScrollTabs,
-            ),
-            exampleBox(
-                null,
-                newCaption { it.verticalCaption },
-                verticalTabs,
-            ),
+            ExampleBox.NAME { add(newCaption { it.horizontalCaption }, horizontalTabs) },
+            ExampleBox.NAME { add(newCaption { it.hiddenCaptions }, hiddenScrollTabs) },
+            ExampleBox.NAME { add(newCaption { it.verticalCaption }, verticalTabs) },
         )
         body.append(orientationSection.root)
 
@@ -193,9 +181,9 @@ internal class TabsPage : DemoPage() {
             )
         }
         icons.body.append(
-            exampleBox(null, newCaption { it.iconsHorizontalCaption }, iconTabs),
-            exampleBox(null, newCaption { it.iconsVerticalCaption }, verticalIconTabs),
-            exampleBox(null, newCaption { it.badgesCaption }, badgeTabs),
+            ExampleBox.NAME { add(newCaption { it.iconsHorizontalCaption }, iconTabs) },
+            ExampleBox.NAME { add(newCaption { it.iconsVerticalCaption }, verticalIconTabs) },
+            ExampleBox.NAME { add(newCaption { it.badgesCaption }, badgeTabs) },
         )
         body.append(icons.root)
 
@@ -205,13 +193,10 @@ internal class TabsPage : DemoPage() {
         listOf(TabsVariants.centered, TabsVariants.equalWidthTabs, TabsVariants.minimal, TabsVariants.small)
             .forEach { variant ->
             themes.body.append(
-                exampleBox(
-                    variant.name,
-                    tabsOf({ it.details }, { it.payment }, { it.shipping }).apply {
+                ExampleBox.NAME { show(variant.name); add(tabsOf({ it.details }, { it.payment }, { it.shipping }).apply {
                         addTheme(variant)
                         dataset["test"] = "tabs-theme-${variant.name}"
-                    },
-                ),
+                    }) },
             )
         }
         body.append(themes.root)
@@ -222,7 +207,7 @@ internal class TabsPage : DemoPage() {
         val focusTabs = tabsOf({ it.details }, { it.payment }, { it.shipping })
         focusTabs.dataset["test"] = "tabs-focus-ring"
         focusTabs.firstElementChild?.setAttribute("focus-ring", "")
-        focus.body.append(exampleBox(null, focusTabs))
+        focus.body.append(ExampleBox.NAME { add(focusTabs) })
         body.append(focus.root)
 
         val switching = SectionBlock.NAME { show() }
@@ -234,7 +219,7 @@ internal class TabsPage : DemoPage() {
         contentPages += "shipping" to { copy: TabsTexts -> copy.shipping }
         contentPages.forEach { (_, copy) -> contentTabs.append(tab(copy)) }
         contentTabs.listen(TabsEvents.selectedChanged) { showContent() }
-        switching.body.append(exampleBox(null, kitCol(contentTabs, content)))
+        switching.body.append(ExampleBox.NAME { add(Col.NAME { add(contentTabs, content) }) })
         body.append(switching.root)
 
         applyTranslation(Langs.EN)

@@ -1,8 +1,8 @@
 package demo.pages.selection
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -71,7 +71,7 @@ internal class CheckboxGroupPage : DemoPage() {
         group.listen(CheckboxGroupEvents.valueChanged) {
             readout.set("value = ", joinValues(group.value).ifEmpty { "[]" })
         }
-        basic.body.append(exampleBox(null, kitCol(group, readout.root)))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(group, readout.root) }) })
         body.append(basic.root)
 
         val preset = SectionBlock.NAME { show() }
@@ -109,7 +109,7 @@ internal class CheckboxGroupPage : DemoPage() {
             lastResult = { copy -> copy.selectedPrefix to values }
             showResult()
         }
-        preset.body.append(exampleBox(null, kitCol(skills, kitRow(validateButton, result.root))))
+        preset.body.append(ExampleBox.NAME { add(Col.NAME { add(skills, Row.NAME { add(validateButton, result.root) }) }) })
         body.append(preset.root)
 
         val features = SectionBlock.NAME { show() }
@@ -130,7 +130,7 @@ internal class CheckboxGroupPage : DemoPage() {
         val item3 = createCheckbox { value = "3" }
         texts.bind(item3) { it.item3 }
         languages.append(tooltip, item1, item2, item3)
-        features.body.append(exampleBox(null, kitCol(plain, languages)))
+        features.body.append(ExampleBox.NAME { add(Col.NAME { add(plain, languages) }) })
         body.append(features.root)
 
         val states = SectionBlock.NAME { show() }
@@ -154,7 +154,7 @@ internal class CheckboxGroupPage : DemoPage() {
         val marketing = createCheckbox { value = "marketing" }
         texts.bind(marketing) { it.marketing }
         disabledGroup.append(engineering, humanResources, marketing)
-        states.body.append(exampleBox(null, kitRow(readonlyGroup, disabledGroup)))
+        states.body.append(ExampleBox.NAME { add(Row.NAME { add(readonlyGroup, disabledGroup) }) })
         body.append(states.root)
 
         applyTranslation(Langs.EN)

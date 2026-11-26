@@ -5,8 +5,8 @@ import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import web.cssom.AlignItems
@@ -105,13 +105,9 @@ internal class DetailsPage : DemoPage() {
         basicDetails.opened = true
         basicDetails.dataset["test"] = "details"
         basicDetails.append(
-            kitCol(
-                HtmlTagName.span { textContent = "Sophia Williams" },
-                HtmlTagName.span { textContent = "sophia.williams@company.com" },
-                HtmlTagName.span { textContent = "(501) 555-9128" },
-            ),
+            Col.NAME { add(HtmlTagName.span { textContent = "Sophia Williams" }, HtmlTagName.span { textContent = "sophia.williams@company.com" }, HtmlTagName.span { textContent = "(501) 555-9128" }) },
         )
-        basic.body.append(exampleBox(null, basicDetails))
+        basic.body.append(ExampleBox.NAME { add(basicDetails) })
         body.append(basic.root)
 
         val contentSection = SectionBlock.NAME { show() }
@@ -119,7 +115,7 @@ internal class DetailsPage : DemoPage() {
         texts.bind(contentSection.hint) { it.contentHint }
 
         contentSection.body.append(
-            exampleBox(null, kitCol(analytics.details, customers.details, finances.details)),
+            ExampleBox.NAME { add(Col.NAME { add(analytics.details, customers.details, finances.details) }) },
         )
         body.append(contentSection.root)
 
@@ -155,7 +151,7 @@ internal class DetailsPage : DemoPage() {
             )
         form.append(addressField, zipField, cityField, countryField)
         customDetails.append(summaryNode, form)
-        summarySection.body.append(exampleBox(null, customDetails))
+        summarySection.body.append(ExampleBox.NAME { add(customDetails) })
         body.append(summarySection.root)
 
         val disabledSection = SectionBlock.NAME { show() }
@@ -163,7 +159,7 @@ internal class DetailsPage : DemoPage() {
         texts.bind(disabledSection.hint) { it.disabledHint }
         disabledDetails.disabled = true
         disabledDetails.append(bulletList(MEMBERS))
-        disabledSection.body.append(exampleBox(null, disabledDetails))
+        disabledSection.body.append(ExampleBox.NAME { add(disabledDetails) })
         body.append(disabledSection.root)
 
         val themes = SectionBlock.NAME { show() }
@@ -175,9 +171,9 @@ internal class DetailsPage : DemoPage() {
             details.addTheme(themeNames[index])
             details.append(bulletList(MEMBERS))
         }
-        themes.body.append(exampleBox("filled", themedDetails[0]))
-        themes.body.append(exampleBox("reverse", themedDetails[1]))
-        themes.body.append(exampleBox("small", themedDetails[2]))
+        themes.body.append(ExampleBox.NAME { show("filled"); add(themedDetails[0]) })
+        themes.body.append(ExampleBox.NAME { show("reverse"); add(themedDetails[1]) })
+        themes.body.append(ExampleBox.NAME { show("small"); add(themedDetails[2]) })
         body.append(themes.root)
 
         applyTranslation(Langs.EN)
@@ -299,7 +295,7 @@ internal class DetailsPage : DemoPage() {
         private fun linkGroup(itemCount: Int): LinkGroup {
             val anchors = List(itemCount) { kitAnchor("", "#/details") }
             val details = createDetails { opened = true }
-            details.append(kitCol(*anchors.toTypedArray()))
+            details.append(Col.NAME { add(*anchors.toTypedArray()) })
             return LinkGroup(details, anchors)
         }
     }

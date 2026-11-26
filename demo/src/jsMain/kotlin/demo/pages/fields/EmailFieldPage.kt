@@ -1,8 +1,8 @@
 package demo.pages.fields
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -88,10 +88,10 @@ internal class EmailFieldPage : DemoPage() {
         }
         emailField.listen(EmailFieldEvents.input) { syncValidity() }
         emailField.listen(EmailFieldEvents.change) { syncValidity() }
-        val validInvalidCard = exampleBox("", kitRow(validEmail, invalidEmail))
-        texts.bind(validInvalidCard.firstElementChild as HTMLParagraphElement) { it.validInvalidCaption }
-        val validityCard = exampleBox("", kitCol(emailField, validityReadout.root))
-        texts.bind(validityCard.firstElementChild as HTMLParagraphElement) { it.validityCaption }
+        val validInvalidCard = ExampleBox.NAME { add(Row.NAME { add(validEmail, invalidEmail) }) }
+        texts.bind(validInvalidCard.caption) { it.validInvalidCaption }
+        val validityCard = ExampleBox.NAME { add(Col.NAME { add(emailField, validityReadout.root) }) }
+        texts.bind(validityCard.caption) { it.validityCaption }
         basic.body.append(validInvalidCard, validityCard)
         body.append(basic.root)
 
@@ -109,7 +109,7 @@ internal class EmailFieldPage : DemoPage() {
             featureTooltip,
             createIcon { icon = "vaadin:envelope" }.apply { slot = "prefix" },
         )
-        features.body.append(exampleBox(null, featureField))
+        features.body.append(ExampleBox.NAME { add(featureField) })
         body.append(features.root)
 
         // --- Validation (email-field-validation.ts) -------------------------------------------------
@@ -132,7 +132,7 @@ internal class EmailFieldPage : DemoPage() {
             restrictedPassed = message == null
             showRestricted()
         }
-        validation.body.append(exampleBox(null, kitCol(restricted, restrictedResult.root)))
+        validation.body.append(ExampleBox.NAME { add(Col.NAME { add(restricted, restrictedResult.root) }) })
         body.append(validation.root)
 
         // --- Read-only and disabled (email-field-readonly-and-disabled.ts) --------------------------
@@ -146,7 +146,7 @@ internal class EmailFieldPage : DemoPage() {
         texts.bind(readonlyField, { it.readonly }) { readonlyField.label = it }
         val disabledField = createEmailField()
         texts.bind(disabledField, { it.disabled }) { disabledField.label = it }
-        states.body.append(exampleBox(null, kitRow(readonlyField, disabledField)))
+        states.body.append(ExampleBox.NAME { add(Row.NAME { add(readonlyField, disabledField) }) })
         body.append(states.root)
 
         // --- Style variants (email-field-styles.ts) -------------------------------------------------
@@ -157,7 +157,7 @@ internal class EmailFieldPage : DemoPage() {
             createEmailField { value = "foo@bar.com" }.addTheme(TextFieldVariants.alignRight, TextFieldVariants.small, TextFieldVariants.helperAbove)
         texts.bind(styledField, { it.label }) { styledField.label = it }
         texts.bind(styledField, { it.helperText }) { styledField.helperText = it }
-        styles.body.append(exampleBox(null, styledField))
+        styles.body.append(ExampleBox.NAME { add(styledField) })
         body.append(styles.root)
 
         // --- Value change modes (email-field-value-change-mode.ts, Flow-only example) ---------------

@@ -5,9 +5,9 @@ import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
@@ -63,7 +63,7 @@ internal class ProgressBarPage : DemoPage() {
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
         val half = createProgressBar { value = 0.5 }
-        basic.body.append(exampleBox(null, half))
+        basic.body.append(ExampleBox.NAME { add(half) })
         body.append(basic.root)
 
         // --- Determinate (progressbar/progress-bar-determinate.ts) --------------------------------
@@ -89,7 +89,7 @@ internal class ProgressBarPage : DemoPage() {
             progress.value = 0.0
             readout.set("value = 0.0")
         }
-        determinate.body.append(exampleBox(null, kitCol(progress, kitRow(increase, reset, readout.root))))
+        determinate.body.append(ExampleBox.NAME { add(Col.NAME { add(progress, Row.NAME { add(increase, reset, readout.root) }) }) })
         body.append(determinate.root)
 
         // --- Indeterminate (progressbar/progress-bar-indeterminate.ts) ---------------------------
@@ -100,7 +100,7 @@ internal class ProgressBarPage : DemoPage() {
         val toggle = createSwitch { label = "indeterminate" }
         toggle.checked = true
         toggle.listen(SwitchEvents.checkedChanged) { indeterminateBar.indeterminate = toggle.checked }
-        indeterminateSection.body.append(exampleBox(null, kitCol(indeterminateBar, toggle)))
+        indeterminateSection.body.append(ExampleBox.NAME { add(Col.NAME { add(indeterminateBar, toggle) }) })
         body.append(indeterminateSection.root)
 
         // --- Bounds and initial value (progressbar/progress-bar-custom-range.ts) -----------------
@@ -108,14 +108,11 @@ internal class ProgressBarPage : DemoPage() {
         texts.bind(range.heading) { it.rangeHeading }
         texts.bind(range.hint) { it.rangeHint }
         range.body.append(
-            exampleBox(
-                null,
-                createProgressBar {
+            ExampleBox.NAME { add(createProgressBar {
                     min = 0.0
                     max = 100.0
                     value = 50.0
-                },
-            ),
+                }) },
         )
         body.append(range.root)
 
@@ -128,10 +125,10 @@ internal class ProgressBarPage : DemoPage() {
         barLabel.id = ElementId(labelId)
         val labelled = createProgressBar { value = 0.5 }
         labelled.setAttribute("aria-labelledby", labelId)
-        val labelledHeader = kitRow(barLabel, HtmlTagName.span { textContent = "50%" })
+        val labelledHeader = Row.NAME { add(barLabel, HtmlTagName.span { textContent = "50%" }) }
         labelledHeader.inlineStyle.justifyContent = JustifyContent.spaceBetween
         labelledHeader.inlineStyle.marginBottom = `var`(LumoCustomProperties.SPACE_S)
-        labelSection.body.append(exampleBox(null, kitCol(labelledHeader, labelled)))
+        labelSection.body.append(ExampleBox.NAME { add(Col.NAME { add(labelledHeader, labelled) }) })
         body.append(labelSection.root)
 
         // --- Estimate completion time (progressbar/progress-bar-completion-time.ts) --------------
@@ -149,7 +146,7 @@ internal class ProgressBarPage : DemoPage() {
         slowHint.className = MUTED_SMALL
         texts.bind(slowHint) { it.slowHint }
         slowHint.id = ElementId(hintId)
-        completion.body.append(exampleBox(null, kitCol(titleLabel, waiting, slowHint)))
+        completion.body.append(ExampleBox.NAME { add(Col.NAME { add(titleLabel, waiting, slowHint) }) })
         body.append(completion.root)
 
         applyTranslation(Langs.EN)

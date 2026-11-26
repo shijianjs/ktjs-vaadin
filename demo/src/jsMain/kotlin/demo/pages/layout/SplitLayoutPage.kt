@@ -6,7 +6,7 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
@@ -49,7 +49,7 @@ internal class SplitLayoutPage : DemoPage() {
         val horizontal = createSplitLayout()
         horizontal.inlineStyle.maxHeight = 17.rem
         horizontal.append(SplitMaster.NAME(), SplitDetail.NAME())
-        basic.body.append(exampleBox(null, horizontal))
+        basic.body.append(ExampleBox.NAME { add(horizontal) })
         body.append(basic.root)
 
         val position = SectionBlock.NAME { show() }
@@ -61,7 +61,7 @@ internal class SplitLayoutPage : DemoPage() {
             SplitMaster.NAME().apply { inlineStyle.width = 70.pct },
             SplitDetail.NAME().apply { inlineStyle.width = 30.pct },
         )
-        position.body.append(exampleBox(null, positioned))
+        position.body.append(ExampleBox.NAME { add(positioned) })
         body.append(position.root)
 
         val minMax = SectionBlock.NAME { show() }
@@ -76,7 +76,7 @@ internal class SplitLayoutPage : DemoPage() {
             },
             SplitDetail.NAME(),
         )
-        minMax.body.append(exampleBox(null, bounded))
+        minMax.body.append(ExampleBox.NAME { add(bounded) })
         body.append(minMax.root)
 
         val orientation = SectionBlock.NAME { show() }
@@ -85,7 +85,7 @@ internal class SplitLayoutPage : DemoPage() {
         val vertical = createSplitLayout { this.orientation = SplitLayoutOrientations.vertical }
         vertical.inlineStyle.maxHeight = 22.rem
         vertical.append(SplitMaster.NAME(), SplitDetail.NAME())
-        orientation.body.append(exampleBox(null, vertical))
+        orientation.body.append(ExampleBox.NAME { add(vertical) })
         body.append(orientation.root)
 
         val themes = SectionBlock.NAME { show() }
@@ -101,7 +101,7 @@ internal class SplitLayoutPage : DemoPage() {
             inlineStyle.maxHeight = 17.rem
             append(SplitMaster.NAME(), SplitDetail.NAME())
         }
-        themes.body.append(exampleBox("minimal", minimal), exampleBox("small", small))
+        themes.body.append(ExampleBox.NAME { show("minimal"); add(minimal) }, ExampleBox.NAME { show("small"); add(small) })
         body.append(themes.root)
 
         val toggle = SectionBlock.NAME { show() }
@@ -135,7 +135,7 @@ internal class SplitLayoutPage : DemoPage() {
         applyCollapsed()
         sidebar.append(collapseButton, SplitMaster.NAME().apply { inlineStyle.clear = Clear.right })
         layout.append(sidebar, detail)
-        toggle.body.append(exampleBox(null, layout))
+        toggle.body.append(ExampleBox.NAME { add(layout) })
         body.append(toggle.root)
 
         applyTranslation(Langs.EN)

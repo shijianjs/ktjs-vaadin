@@ -1,8 +1,8 @@
 package demo.pages.layout
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -122,13 +122,13 @@ internal class MasterDetailLayoutPage : DemoPage() {
                     name = person.displayName
                     img = person.pictureUrl
                 }.addTheme(AvatarVariants.small),
-                kitCol(HtmlTagName.span {
+                Col.NAME { add(HtmlTagName.span {
                            className = MASTER_LIST_NAME
                            textContent = person.displayName
                        }, HtmlTagName.span {
                               className = MUTED_SMALL
                               textContent = person.profession
-                          }),
+                          }) },
             )
             row.ariaCurrent = AriaCurrent.`false`
             row.clickEvent.addHandler { select(person, row) }
@@ -137,7 +137,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         }
         select(crew.first(), rows.first())
         layout.append(master, detail)
-        basic.body.append(exampleBox(null, layout))
+        basic.body.append(ExampleBox.NAME { add(layout) })
         body.append(basic.root)
 
         val sizes = SectionBlock.NAME { show() }
@@ -171,7 +171,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
             sized.expandDetail = expandDetailSwitch.checked
             describeSizes()
         }
-        sizes.body.append(exampleBox(null, kitCol(sized, kitRow(expandMasterSwitch, expandDetailSwitch, sizeReadout.root))))
+        sizes.body.append(ExampleBox.NAME { add(Col.NAME { add(sized, Row.NAME { add(expandMasterSwitch, expandDetailSwitch, sizeReadout.root) }) }) })
         body.append(sizes.root)
 
         val orientationSection = SectionBlock.NAME { show() }
@@ -204,7 +204,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
             }
         }
         texts.bind(orientationButton) { it.toggleOrientation }
-        orientationSection.body.append(exampleBox(null, kitCol(oriented, kitRow(orientationButton, orientationReadout.root))))
+        orientationSection.body.append(ExampleBox.NAME { add(Col.NAME { add(oriented, Row.NAME { add(orientationButton, orientationReadout.root) }) }) })
         body.append(orientationSection.root)
 
         val overlaySection = SectionBlock.NAME { show() }
@@ -259,11 +259,8 @@ internal class MasterDetailLayoutPage : DemoPage() {
                 }
         }
         val overlayCard =
-            exampleBox(
-                "",
-                kitCol(overlayLayout, kitRow(forceOverlaySwitch, fullOverlaySwitch, containmentSelect)),
-            )
-        texts.bind(overlayCard.firstElementChild as HTMLParagraphElement) { it.overlayCaption }
+            ExampleBox.NAME { add(Col.NAME { add(overlayLayout, Row.NAME { add(forceOverlaySwitch, fullOverlaySwitch, containmentSelect) }) }) }
+        texts.bind(overlayCard.caption) { it.overlayCaption }
         overlaySection.body.append(overlayCard)
         body.append(overlaySection.root)
 
@@ -301,7 +298,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         }
         texts.bind(placeholder) { it.selectMember }
         placeholderLayout.append(members, placeholder)
-        placeholderSection.body.append(exampleBox(null, kitCol(placeholderLayout, detailToggle)))
+        placeholderSection.body.append(ExampleBox.NAME { add(Col.NAME { add(placeholderLayout, detailToggle) }) })
         body.append(placeholderSection.root)
 
         val nestingSection = SectionBlock.NAME { show() }
@@ -330,7 +327,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
             outerMaster,
             HtmlTagName.div().apply { slot = "detail"; append(inner) },
         )
-        nestingSection.body.append(exampleBox(null, outer))
+        nestingSection.body.append(ExampleBox.NAME { add(outer) })
         body.append(nestingSection.root)
 
         applyTranslation(Langs.EN)

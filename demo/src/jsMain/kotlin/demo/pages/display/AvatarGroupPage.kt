@@ -5,8 +5,8 @@ import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -59,7 +59,7 @@ internal class AvatarGroupPage : DemoPage() {
         val group = createAvatarGroup()
         group.dataset["test"] = "avatar-group"
         group.items = three.toTypedArray()
-        basic.body.append(exampleBox(null, group))
+        basic.body.append(ExampleBox.NAME { add(group) })
         body.append(basic.root)
 
         // --- Maximum number of items (avatar/avatar-group-max-items.ts) -----------------------------
@@ -84,7 +84,7 @@ internal class AvatarGroupPage : DemoPage() {
             limited.maxItemsVisible = visible.toDouble()
             limitReadout.set("maxItemsVisible = $visible")
         }
-        limit.body.append(exampleBox(null, kitCol(limited, slider, limitReadout.root)))
+        limit.body.append(ExampleBox.NAME { add(Col.NAME { add(limited, slider, limitReadout.root) }) })
         body.append(limit.root)
 
         // --- Background colour (avatar/avatar-group-bg-color.ts) -----------------------------------
@@ -95,7 +95,7 @@ internal class AvatarGroupPage : DemoPage() {
         coloured.items =
             SIMULATED_PEOPLE.mapIndexed { index, name -> groupItem(name = name, colorIndex = index.toDouble()) }
                 .toTypedArray()
-        colours.body.append(exampleBox(null, coloured))
+        colours.body.append(ExampleBox.NAME { add(coloured) })
         body.append(colours.root)
 
         // --- Internationalisation (avatar/avatar-group-internationalisation.ts) --------------------
@@ -112,7 +112,7 @@ internal class AvatarGroupPage : DemoPage() {
             memberToggle.textContent =
                 if (hasExtraMember) texts.current.removeMember else texts.current.addMember
         }
-        i18n.body.append(exampleBox(null, kitCol(localised, memberToggle)))
+        i18n.body.append(ExampleBox.NAME { add(Col.NAME { add(localised, memberToggle) }) })
         body.append(i18n.root)
 
         applyTranslation(Langs.EN)

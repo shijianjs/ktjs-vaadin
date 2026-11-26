@@ -1,8 +1,8 @@
 package demo.pages.layout
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -184,7 +184,7 @@ internal class AppLayoutPage : DemoPage() {
         layout.listen(AppLayoutEvents.drawerOpenedChanged) {
             readout.set("drawerOpened = ${layout.drawerOpened}")
         }
-        basic.body.append(exampleBox(null, kitCol(layout, readout.root)))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(layout, readout.root) }) })
         body.append(basic.root)
 
         val navbarSection = SectionBlock.NAME { show() }
@@ -206,7 +206,7 @@ internal class AppLayoutPage : DemoPage() {
             )
         }
         navbarLayout.append(navTitle { it.myApp }, navLinks, content { it.contentArea })
-        navbarSection.body.append(exampleBox(null, navbarLayout))
+        navbarSection.body.append(ExampleBox.NAME { add(navbarLayout) })
         body.append(navbarSection.root)
 
         val placement = SectionBlock.NAME { show() }
@@ -231,7 +231,7 @@ internal class AppLayoutPage : DemoPage() {
             }
         }
         texts.bind(placementButton) { it.togglePrimary }
-        placement.body.append(exampleBox(null, kitCol(sideLayout, kitRow(placementButton, placementReadout.root))))
+        placement.body.append(ExampleBox.NAME { add(Col.NAME { add(sideLayout, Row.NAME { add(placementButton, placementReadout.root) }) }) })
         body.append(placement.root)
 
         val scrolling = SectionBlock.NAME { show() }
@@ -265,10 +265,10 @@ internal class AppLayoutPage : DemoPage() {
             fullGrid,
         )
         fullFrame.append(fullLayout)
-        val autoCard = exampleBox("", autoFrame)
-        texts.bind(autoCard.firstElementChild as HTMLParagraphElement) { it.autoHeight }
-        val fullCard = exampleBox("", fullFrame)
-        texts.bind(fullCard.firstElementChild as HTMLParagraphElement) { it.fixedHeight }
+        val autoCard = ExampleBox.NAME { add(autoFrame) }
+        texts.bind(autoCard.caption) { it.autoHeight }
+        val fullCard = ExampleBox.NAME { add(fullFrame) }
+        texts.bind(fullCard.caption) { it.fixedHeight }
         scrolling.body.append(autoCard, fullCard)
         body.append(scrolling.root)
 
@@ -294,7 +294,7 @@ internal class AppLayoutPage : DemoPage() {
             bottomNav,
             content { it.viewTitleContent },
         )
-        bottomNavbar.body.append(exampleBox(null, bottomLayout))
+        bottomNavbar.body.append(ExampleBox.NAME { add(bottomLayout) })
         body.append(bottomNavbar.root)
 
         val secondary = SectionBlock.NAME { show() }
@@ -339,7 +339,7 @@ internal class AppLayoutPage : DemoPage() {
             secondaryNavbar,
             content { it.orderList },
         )
-        secondary.body.append(exampleBox(null, secondaryLayout))
+        secondary.body.append(ExampleBox.NAME { add(secondaryLayout) })
         body.append(secondary.root)
 
         applyTranslation(Langs.EN)

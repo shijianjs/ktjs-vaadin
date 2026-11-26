@@ -1,8 +1,8 @@
 package demo.pages.fields
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -123,7 +123,7 @@ internal class NumberFieldPage : DemoPage() {
                 autoRows = true
             }
         basicLayout.append(balance, balanceEur)
-        basic.body.append(exampleBox(null, kitCol(basicLayout, balanceReadout.root)))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(basicLayout, balanceReadout.root) }) })
         body.append(basic.root)
 
         // --- Step buttons ---------------------------------------------------------------------------
@@ -154,7 +154,7 @@ internal class NumberFieldPage : DemoPage() {
                 autoResponsive = true
             }
         guestLayout.append(adultsItem, childrenItem, infantsItem)
-        stepButtons.body.append(exampleBox(null, kitCol(guestLayout, guestsReadout.root)))
+        stepButtons.body.append(ExampleBox.NAME { add(Col.NAME { add(guestLayout, guestsReadout.root) }) })
         body.append(stepButtons.root)
 
         // --- Validation -----------------------------------------------------------------------------
@@ -178,7 +178,7 @@ internal class NumberFieldPage : DemoPage() {
             validationValid = validity.valid
             showValidation()
         }
-        validation.body.append(exampleBox(null, kitCol(quantity, validationReadout.root)))
+        validation.body.append(ExampleBox.NAME { add(Col.NAME { add(quantity, validationReadout.root) }) })
         body.append(validation.root)
 
         // --- Step -----------------------------------------------------------------------------------
@@ -198,7 +198,7 @@ internal class NumberFieldPage : DemoPage() {
             stepValid = validity.valid
             showStep()
         }
-        fractional.body.append(exampleBox(null, kitCol(duration, stepReadout.root)))
+        fractional.body.append(ExampleBox.NAME { add(Col.NAME { add(duration, stepReadout.root) }) })
         body.append(fractional.root)
 
         // --- Number type variants -------------------------------------------------------------------
@@ -214,7 +214,7 @@ internal class NumberFieldPage : DemoPage() {
             createIntegerField { label = "X"; value = "-1284" },
             createIntegerField { label = "Y"; value = "3910" },
         )
-        variants.body.append(exampleBox(null, variantLayout))
+        variants.body.append(ExampleBox.NAME { add(variantLayout) })
         body.append(variants.root)
 
         // --- Basic features -------------------------------------------------------------------------
@@ -233,7 +233,7 @@ internal class NumberFieldPage : DemoPage() {
             HtmlTagName.span { textContent = "$" }.apply { slot = "prefix" },
             createIcon { icon = "vaadin:dollar" }.apply { slot = "suffix" },
         )
-        features.body.append(exampleBox(null, featured))
+        features.body.append(ExampleBox.NAME { add(featured) })
         body.append(features.root)
 
         // --- Read-only and disabled -----------------------------------------------------------------
@@ -251,7 +251,7 @@ internal class NumberFieldPage : DemoPage() {
                 autoRows = true
             }
         statesLayout.append(readonlyField, disabledField)
-        states.body.append(exampleBox(null, statesLayout))
+        states.body.append(ExampleBox.NAME { add(statesLayout) })
         body.append(states.root)
 
         // --- Custom range validation ----------------------------------------------------------------
@@ -270,7 +270,7 @@ internal class NumberFieldPage : DemoPage() {
             price.invalid = priceValid != true
             showPrice()
         }
-        range.body.append(exampleBox(null, kitCol(price, kitRow(validateButton, priceResult.root))))
+        range.body.append(ExampleBox.NAME { add(Col.NAME { add(price, Row.NAME { add(validateButton, priceResult.root) }) }) })
         body.append(range.root)
 
         // --- Value change modes ---------------------------------------------------------------------
@@ -288,7 +288,7 @@ internal class NumberFieldPage : DemoPage() {
             showModes()
         }
         modes.body.append(
-            exampleBox(null, kitCol(kitRow(onChange, onInput), kitRow(changeReadout.root, inputReadout.root))),
+            ExampleBox.NAME { add(Col.NAME { add(Row.NAME { add(onChange, onInput) }, Row.NAME { add(changeReadout.root, inputReadout.root) }) }) },
         )
         body.append(modes.root)
 
@@ -300,7 +300,7 @@ internal class NumberFieldPage : DemoPage() {
         texts.bind(styled, { it.helperText }) { styled.helperText = it }
         styled.value = "123.45"
         styled.addTheme(TextFieldVariants.alignRight, TextFieldVariants.small, TextFieldVariants.helperAbove)
-        styles.body.append(exampleBox(null, styled))
+        styles.body.append(ExampleBox.NAME { add(styled) })
         body.append(styles.root)
 
         applyTranslation(Langs.EN)

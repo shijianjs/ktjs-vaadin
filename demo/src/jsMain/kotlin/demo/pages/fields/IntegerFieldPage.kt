@@ -5,9 +5,9 @@ import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -83,10 +83,10 @@ internal class IntegerFieldPage : DemoPage() {
         }
 
         basic.body.append(
-            exampleBox(null, kitCol(count, readout.root)),
+            ExampleBox.NAME { add(Col.NAME { add(count, readout.root) }) },
             // The kit draws the caption as the card's first child; an empty caption is bound afterwards.
-            exampleBox("", log.root).also { card ->
-                texts.bind(card.firstElementChild as web.html.HTMLParagraphElement) { it.eventLog }
+            ExampleBox.NAME { add(log.root) }.also { card ->
+                texts.bind(card.caption) { it.eventLog }
             },
         )
         body.append(basic.root)
@@ -109,7 +109,7 @@ internal class IntegerFieldPage : DemoPage() {
                 value = "3910"
             },
         )
-        variants.body.append(exampleBox(null, variantLayout))
+        variants.body.append(ExampleBox.NAME { add(variantLayout) })
         body.append(variants.root)
 
         val range = SectionBlock.NAME { show() }
@@ -122,7 +122,7 @@ internal class IntegerFieldPage : DemoPage() {
             lastValidation = age.validate()
             renderResult()
         }
-        range.body.append(exampleBox(null, kitCol(age, kitRow(validateButton, result.root))))
+        range.body.append(ExampleBox.NAME { add(Col.NAME { add(age, Row.NAME { add(validateButton, result.root) }) }) })
         body.append(range.root)
 
         val styles = SectionBlock.NAME { show() }
@@ -130,7 +130,7 @@ internal class IntegerFieldPage : DemoPage() {
         texts.bind(styles.hint) { it.stylesHint }
         quantity.value = "42"
         quantity.addTheme(TextFieldVariants.alignRight, TextFieldVariants.small, TextFieldVariants.helperAbove)
-        styles.body.append(exampleBox(null, quantity))
+        styles.body.append(ExampleBox.NAME { add(quantity) })
         body.append(styles.root)
 
         applyTranslation(Langs.EN)

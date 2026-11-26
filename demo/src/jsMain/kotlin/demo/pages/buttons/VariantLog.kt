@@ -3,8 +3,8 @@ package demo.pages.buttons
 import demo.ui.EventLog
 import io.github.shijianjs.ktjs.demo.page.PAGE_SHEET
 import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.demo.page.Blocks.col
-import io.github.shijianjs.ktjs.demo.page.Blocks.row
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.style.RESET
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachStyledShadow
@@ -46,8 +46,8 @@ class VariantLog : CustomElementAdapter() {
                     clickEvent.addHandler { log.add("click · " + variant.name) }
                 }
             }
-        val buttons = row(*listOf(defaultButton).plus(themed).toTypedArray())
-        attachStyledShadow(RESET, PAGE_SHEET).append(col(buttons, log.root))
+        val buttons = Row.NAME { add(*listOf(defaultButton).plus(themed).toTypedArray()) }
+        attachStyledShadow(RESET, PAGE_SHEET).append(Col.NAME { add(buttons, log.root) })
     }
 
     companion object : VariantLogDefaultReference()

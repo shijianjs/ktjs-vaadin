@@ -1,7 +1,7 @@
 package demo.pages.layout
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -119,7 +119,7 @@ internal class SideNavPage : DemoPage() {
             )
         basicNav.dataset["test"] = "side-nav"
         basicNav.inlineStyle.width = 100.pct
-        basic.body.append(exampleBox(null, kitCol(basicNav, log.root)))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(basicNav, log.root) }) })
         body.append(basic.root)
 
         val current = SectionBlock.NAME { show() }
@@ -136,7 +136,7 @@ internal class SideNavPage : DemoPage() {
             item({ it.anotherPage }, "vaadin:envelope", "/inbox"),
             item({ it.nestedParent }, "vaadin:folder", "/parent") { matchNested = true },
         )
-        current.body.append(exampleBox(null, currentNav))
+        current.body.append(ExampleBox.NAME { add(currentNav) })
         body.append(current.root)
 
         val suffix = SectionBlock.NAME { show() }
@@ -154,7 +154,7 @@ internal class SideNavPage : DemoPage() {
                 },
             )
         suffixNav.inlineStyle.width = 100.pct
-        suffix.body.append(exampleBox(null, suffixNav))
+        suffix.body.append(ExampleBox.NAME { add(suffixNav) })
         body.append(suffix.root)
 
         val hierarchy = SectionBlock.NAME { show() }
@@ -177,7 +177,7 @@ internal class SideNavPage : DemoPage() {
             }
         val hierarchyNav = navOf(messages, admin)
         hierarchyNav.inlineStyle.width = 100.pct
-        hierarchy.body.append(exampleBox(null, hierarchyNav))
+        hierarchy.body.append(ExampleBox.NAME { add(hierarchyNav) })
         body.append(hierarchy.root)
 
         val labelled = SectionBlock.NAME { show() }
@@ -210,14 +210,11 @@ internal class SideNavPage : DemoPage() {
         )
         adminNav.listen(SideNavEvents.collapsedChanged) { showCollapsed() }
         labelled.body.append(
-            exampleBox(
-                null,
-                createVerticalLayout().apply {
+            ExampleBox.NAME { add(createVerticalLayout().apply {
                     addTheme(VerticalLayoutVariants.spacing)
                     inlineStyle.width = 100.pct
                     append(messagesNav, adminNav, collapsed.root)
-                },
-            ),
+                }) },
         )
         body.append(labelled.root)
 
@@ -227,7 +224,7 @@ internal class SideNavPage : DemoPage() {
         val newTabNav =
             navOf(item({ it.exampleSite }, path = "https://example.com") { target = "_blank" })
         newTabNav.inlineStyle.width = 100.pct
-        newTab.body.append(exampleBox(null, newTabNav))
+        newTab.body.append(ExampleBox.NAME { add(newTabNav) })
         body.append(newTab.root)
 
         val scrolling = SectionBlock.NAME { show() }
@@ -240,7 +237,7 @@ internal class SideNavPage : DemoPage() {
         scroller.dataset["test"] = "side-nav-scroller"
         scroller.inlineStyle.height = 12.rem
         scroller.append(longNav)
-        scrolling.body.append(exampleBox(null, scroller))
+        scrolling.body.append(ExampleBox.NAME { add(scroller) })
         body.append(scrolling.root)
 
         val styling = SectionBlock.NAME { show() }
@@ -256,13 +253,13 @@ internal class SideNavPage : DemoPage() {
                 },
             )
         stylingNav.inlineStyle.width = 100.pct
-        styling.body.append(exampleBox(null, stylingNav))
+        styling.body.append(ExampleBox.NAME { add(stylingNav) })
         body.append(styling.root)
 
         val keyboard = SectionBlock.NAME { show() }
         texts.bind(keyboard.heading) { it.keyboardHeading }
         texts.bind(keyboard.hint) { it.keyboardHint }
-        keyboard.body.append(exampleBox(null, keyboardList))
+        keyboard.body.append(ExampleBox.NAME { add(keyboardList) })
         body.append(keyboard.root)
 
         applyTranslation(Langs.EN)

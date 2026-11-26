@@ -5,8 +5,8 @@ import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -79,7 +79,7 @@ internal class BreadcrumbsPage : DemoPage() {
         val crumbs = createBreadcrumbs()
         crumbs.dataset["test"] = "breadcrumbs"
         crumbs.append(*basicTrail.toTypedArray())
-        basic.body.append(exampleBox(null, kitCol(crumbs, log.root)))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(crumbs, log.root) }) })
         body.append(basic.root)
 
         val items = SectionBlock.NAME { show() }
@@ -88,7 +88,7 @@ internal class BreadcrumbsPage : DemoPage() {
         val iconCrumbs = createBreadcrumbs()
         iconCrumbs.dataset["test"] = "breadcrumbs-icons"
         iconCrumbs.append(*iconTrail.toTypedArray())
-        items.body.append(exampleBox(null, iconCrumbs))
+        items.body.append(ExampleBox.NAME { add(iconCrumbs) })
         body.append(items.root)
 
         val overflow = SectionBlock.NAME { show() }
@@ -98,7 +98,7 @@ internal class BreadcrumbsPage : DemoPage() {
         many.dataset["test"] = "breadcrumbs-overflow"
         many.inlineStyle.width = 300.px
         many.append(*overflowTrail.toTypedArray())
-        overflow.body.append(exampleBox(null, many))
+        overflow.body.append(ExampleBox.NAME { add(many) })
         body.append(overflow.root)
 
         val i18nSection = SectionBlock.NAME { show() }
@@ -107,7 +107,7 @@ internal class BreadcrumbsPage : DemoPage() {
         localised.dataset["test"] = "breadcrumbs-i18n"
         localised.inlineStyle.width = 16.rem
         localised.append(*localisedTrail.toTypedArray())
-        i18nSection.body.append(exampleBox(null, localised))
+        i18nSection.body.append(ExampleBox.NAME { add(localised) })
         body.append(i18nSection.root)
 
         val accessibility = SectionBlock.NAME { show() }
@@ -122,7 +122,7 @@ internal class BreadcrumbsPage : DemoPage() {
         statements.forEachIndexed { index, field ->
             texts.bind(a11yList.children[index] as HTMLLIElement) { copy -> field(copy) }
         }
-        accessibility.body.append(exampleBox(null, a11yList))
+        accessibility.body.append(ExampleBox.NAME { add(a11yList) })
         body.append(accessibility.root)
 
         applyTranslation(Langs.EN)

@@ -1,7 +1,7 @@
 package demo.pages.selection
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import web.cssom.Display
@@ -23,16 +23,10 @@ internal class ComboPersonRow : CustomElementAdapter() {
     fun show(person: Person) {
         inlineStyle.display = Display.block
         replaceChildren(
-            kitRow(
-                createAvatar {
+            Row.NAME { add(createAvatar {
                     name = person.displayName
                     img = person.pictureUrl
-                },
-                kitCol(
-                    HtmlTagName.span { textContent = person.displayName },
-                    HtmlTagName.span { textContent = person.profession },
-                ),
-            ),
+                }, Col.NAME { add(HtmlTagName.span { textContent = person.displayName }, HtmlTagName.span { textContent = person.profession }) }) },
         )
     }
 

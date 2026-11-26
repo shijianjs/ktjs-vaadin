@@ -1,6 +1,6 @@
 package demo.pages.layout
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -60,13 +60,10 @@ internal class HorizontalLayoutPage : DemoPage() {
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
         basic.body.append(
-            exampleBox(
-                "theme=\"spacing padding\"",
-                createHorizontalLayout().apply {
+            ExampleBox.NAME { show("theme=\"spacing padding\""); add(createHorizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                     append(item(1), item(2), item(3))
-                },
-            ),
+                }) },
         )
         body.append(basic.root)
 
@@ -74,24 +71,18 @@ internal class HorizontalLayoutPage : DemoPage() {
         texts.bind(verticalAlignment.heading) { it.verticalHeading }
         texts.bind(verticalAlignment.hint) { it.verticalHint }
         verticalAlignment.body.append(
-            exampleBox(
-                "align-items: center",
-                createHorizontalLayout().apply {
+            ExampleBox.NAME { show("align-items: center"); add(createHorizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                     inlineStyle.height = 7.rem
                     inlineStyle.alignItems = AlignItems.center
                     append(item(1, 2.5.rem), item(2), item(3, 4.rem))
-                },
-            ),
-            exampleBox(
-                "align-items: end",
-                createHorizontalLayout().apply {
+                }) },
+            ExampleBox.NAME { show("align-items: end"); add(createHorizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                     inlineStyle.height = 7.rem
                     inlineStyle.alignItems = AlignItems.end
                     append(item(1, 2.5.rem), item(2), item(3, 4.rem))
-                },
-            ),
+                }) },
         )
         body.append(verticalAlignment.root)
 
@@ -99,9 +90,7 @@ internal class HorizontalLayoutPage : DemoPage() {
         texts.bind(individual.heading) { it.individualHeading }
         texts.bind(individual.hint) { it.individualHint }
         individual.body.append(
-            exampleBox(
-                null,
-                createHorizontalLayout().apply {
+            ExampleBox.NAME { add(createHorizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                     inlineStyle.height = 8.rem
                     inlineStyle.alignItems = AlignItems.stretch
@@ -110,8 +99,7 @@ internal class HorizontalLayoutPage : DemoPage() {
                         item(2),
                         item(3).apply { inlineStyle.alignSelf = AlignSelf.end },
                     )
-                },
-            ),
+                }) },
         )
         body.append(individual.root)
 
@@ -128,21 +116,15 @@ internal class HorizontalLayoutPage : DemoPage() {
             texts.bind(node, { it.end }) { copy -> node.textContent = copy }
         }
         horizontalAlignment.body.append(
-            exampleBox(
-                "slot=\"middle\" / slot=\"end\"",
-                createHorizontalLayout().apply {
+            ExampleBox.NAME { show("slot=\"middle\" / slot=\"end\""); add(createHorizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                     append(startBox, middleBox, endBox)
-                },
-            ),
-            exampleBox(
-                "justify-content: center",
-                createHorizontalLayout().apply {
+                }) },
+            ExampleBox.NAME { show("justify-content: center"); add(createHorizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                     inlineStyle.justifyContent = JustifyContent.center
                     append(item(1), item(2), item(3))
-                },
-            ),
+                }) },
         )
         body.append(horizontalAlignment.root)
 
@@ -150,22 +132,14 @@ internal class HorizontalLayoutPage : DemoPage() {
         texts.bind(spacing.heading) { it.spacingHeading }
         texts.bind(spacing.hint) { it.spacingHint }
         spacing.body.append(
-            exampleBox(
-                null,
-                label { it.withoutSpacing },
-                createHorizontalLayout().apply {
+            ExampleBox.NAME { add(label { it.withoutSpacing }, createHorizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.padding)
                     append(item(1), item(2), item(3))
-                },
-            ),
-            exampleBox(
-                null,
-                label { it.withSpacing },
-                createHorizontalLayout().apply {
+                }) },
+            ExampleBox.NAME { add(label { it.withSpacing }, createHorizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                     append(item(1), item(2), item(3))
-                },
-            ),
+                }) },
         )
         body.append(spacing.root)
 
@@ -173,22 +147,14 @@ internal class HorizontalLayoutPage : DemoPage() {
         texts.bind(padding.heading) { it.paddingHeading }
         texts.bind(padding.hint) { it.paddingHint }
         padding.body.append(
-            exampleBox(
-                null,
-                label { it.withoutPadding },
-                createHorizontalLayout().apply {
+            ExampleBox.NAME { add(label { it.withoutPadding }, createHorizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing)
                     append(item(1), item(2), item(3))
-                },
-            ),
-            exampleBox(
-                null,
-                label { it.withPadding },
-                createHorizontalLayout().apply {
+                }) },
+            ExampleBox.NAME { add(label { it.withPadding }, createHorizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.padding, HorizontalLayoutVariants.spacing)
                     append(item(1), item(2), item(3))
-                },
-            ),
+                }) },
         )
         body.append(padding.root)
 
@@ -196,10 +162,7 @@ internal class HorizontalLayoutPage : DemoPage() {
         texts.bind(margin.heading) { it.marginHeading }
         texts.bind(margin.hint) { it.marginHint }
         margin.body.append(
-            exampleBox(
-                null,
-                label { it.withoutMargin },
-                HtmlTagName.div().apply {
+            ExampleBox.NAME { add(label { it.withoutMargin }, HtmlTagName.div().apply {
                     inlineStyle.border = Border(1.px, LineStyle.dashed, `var`(LumoCustomProperties.CONTRAST_30PCT))
                     append(
                         createHorizontalLayout().apply {
@@ -207,12 +170,8 @@ internal class HorizontalLayoutPage : DemoPage() {
                             append(item(1), item(2), item(3))
                         },
                     )
-                },
-            ),
-            exampleBox(
-                null,
-                label { it.withMargin },
-                HtmlTagName.div().apply {
+                }) },
+            ExampleBox.NAME { add(label { it.withMargin }, HtmlTagName.div().apply {
                     inlineStyle.border = Border(1.px, LineStyle.dashed, `var`(LumoCustomProperties.CONTRAST_30PCT))
                     append(
                         createHorizontalLayout().apply {
@@ -220,8 +179,7 @@ internal class HorizontalLayoutPage : DemoPage() {
                             append(item(1), item(2), item(3))
                         },
                     )
-                },
-            ),
+                }) },
         )
         body.append(margin.root)
 
@@ -229,24 +187,16 @@ internal class HorizontalLayoutPage : DemoPage() {
         texts.bind(wrapping.heading) { it.wrappingHeading }
         texts.bind(wrapping.hint) { it.wrappingHint }
         wrapping.body.append(
-            exampleBox(
-                null,
-                label { it.withoutWrap },
-                createHorizontalLayout().apply {
+            ExampleBox.NAME { add(label { it.withoutWrap }, createHorizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.margin, HorizontalLayoutVariants.padding)
                     inlineStyle.width = 22.rem
                     append(item(1), item(2), item(3), item(4), item(5))
-                },
-            ),
-            exampleBox(
-                null,
-                label { it.withWrap },
-                createHorizontalLayout().apply {
+                }) },
+            ExampleBox.NAME { add(label { it.withWrap }, createHorizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.wrap, HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.margin, HorizontalLayoutVariants.padding)
                     inlineStyle.width = 22.rem
                     append(item(1), item(2), item(3), item(4), item(5))
-                },
-            ),
+                }) },
         )
         body.append(wrapping.root)
 
@@ -264,17 +214,14 @@ internal class HorizontalLayoutPage : DemoPage() {
                 }
             }
         wrappingSlots.body.append(
-            exampleBox(
-                null,
-                createHorizontalLayout().apply {
+            ExampleBox.NAME { add(createHorizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding, HorizontalLayoutVariants.wrap)
                     append(
                         group(null, { it.start }, 2),
                         group("middle", { it.middle }, 3),
                         group("end", { it.end }, 2),
                     )
-                },
-            ),
+                }) },
         )
         body.append(wrappingSlots.root)
 
@@ -282,17 +229,14 @@ internal class HorizontalLayoutPage : DemoPage() {
         texts.bind(expanding.heading) { it.expandingHeading }
         texts.bind(expanding.hint) { it.expandingHint }
         expanding.body.append(
-            exampleBox(
-                "flex-grow: 1",
-                createHorizontalLayout().apply {
+            ExampleBox.NAME { show("flex-grow: 1"); add(createHorizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.padding, HorizontalLayoutVariants.spacing)
                     append(
                         item(1).apply { inlineStyle.flexGrow = number(1.0) },
                         item(2),
                         item(3),
                     )
-                },
-            ),
+                }) },
         )
         body.append(expanding.root)
 

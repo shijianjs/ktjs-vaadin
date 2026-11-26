@@ -6,7 +6,7 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
@@ -77,7 +77,7 @@ internal class ScrollerPage : DemoPage() {
         eventCard.inlineStyle.maxWidth = 25.rem
         addToCalendar.slot = "footer"
         eventCard.append(scroller, addToCalendar)
-        basic.body.append(exampleBox(null, eventCard))
+        basic.body.append(ExampleBox.NAME { add(eventCard) })
         body.append(basic.root)
 
         val both = SectionBlock.NAME { show() }
@@ -92,7 +92,7 @@ internal class ScrollerPage : DemoPage() {
         illustration.src = Images.reindeer
         illustration.inlineStyle.display = Display.block
         bothScroller.append(illustration)
-        both.body.append(exampleBox(null, bothScroller))
+        both.body.append(ExampleBox.NAME { add(bothScroller) })
         body.append(both.root)
 
         val mobile = SectionBlock.NAME { show() }
@@ -116,7 +116,7 @@ internal class ScrollerPage : DemoPage() {
             },
         )
         phone.append(horizontalScroller)
-        mobile.body.append(exampleBox(null, phone))
+        mobile.body.append(ExampleBox.NAME { add(phone) })
         body.append(mobile.root)
 
         applyTranslation(Langs.EN)

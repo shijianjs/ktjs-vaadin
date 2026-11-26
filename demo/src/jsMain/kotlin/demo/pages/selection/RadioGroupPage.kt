@@ -1,8 +1,8 @@
 package demo.pages.selection
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -94,7 +94,7 @@ internal class RadioGroupPage : DemoPage() {
             selectedValue = group.value
             showValue()
         }
-        basic.body.append(exampleBox(null, kitCol(group, valueReadout.root)))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(group, valueReadout.root) }) })
         body.append(basic.root)
 
         val defaults = SectionBlock.NAME { show() }
@@ -112,7 +112,7 @@ internal class RadioGroupPage : DemoPage() {
         repeatOption("daily", { it.daily })
         repeatOption("weekly", { it.weekly })
         repeatOption("monthly", { it.monthly })
-        defaults.body.append(exampleBox(null, repeat))
+        defaults.body.append(ExampleBox.NAME { add(repeat) })
         body.append(defaults.root)
 
         val orientation = SectionBlock.NAME { show() }
@@ -134,7 +134,7 @@ internal class RadioGroupPage : DemoPage() {
         option(vertical, "economy") { it.economy }
         option(vertical, "business") { it.business }
         option(vertical, "firstClass") { it.firstClass }
-        orientation.body.append(exampleBox(null, horizontal), exampleBox(null, vertical))
+        orientation.body.append(ExampleBox.NAME { add(horizontal) }, ExampleBox.NAME { add(vertical) })
         body.append(orientation.root)
 
         val features = SectionBlock.NAME { show() }
@@ -149,7 +149,7 @@ internal class RadioGroupPage : DemoPage() {
         option(labeled, "1") { it.item1 }
         option(labeled, "2") { it.item2 }
         option(labeled, "3") { it.item3 }
-        features.body.append(exampleBox(null, labeled))
+        features.body.append(ExampleBox.NAME { add(labeled) })
         body.append(features.root)
 
         val required = SectionBlock.NAME { show() }
@@ -180,8 +180,8 @@ internal class RadioGroupPage : DemoPage() {
             showValidation()
         }
         required.body.append(
-            exampleBox(null, kitCol(payment, kitRow(validateButton, validationReadout.root))),
-            exampleBox(null, kitRow(readOnly, disabled)),
+            ExampleBox.NAME { add(Col.NAME { add(payment, Row.NAME { add(validateButton, validationReadout.root) }) }) },
+            ExampleBox.NAME { add(Row.NAME { add(readOnly, disabled) }) },
         )
         body.append(required.root)
 
@@ -191,7 +191,7 @@ internal class RadioGroupPage : DemoPage() {
         val cardGroup = createRadioGroup().addTheme(RadioGroupVariants.vertical)
         texts.bind(cardGroup, { it.paymentMethod }) { cardGroup.label = it }
         val visa = createRadioButton { value = "visa" }
-        val visaBox = kitCol()
+        val visaBox = Col.NAME { }
         visaBox.className = RADIO_OPTION
         val visaLine = HtmlTagName.span()
         texts.bind(visaLine, { it.visaLine }) { visaLine.textContent = it }
@@ -201,7 +201,7 @@ internal class RadioGroupPage : DemoPage() {
         visaBox.slot = "label"
         visa.append(visaBox)
         val other = createRadioButton { value = "-1" }
-        val otherBox = kitCol()
+        val otherBox = Col.NAME { }
         otherBox.className = RADIO_OPTION
         val otherLine = HtmlTagName.span()
         texts.bind(otherLine, { it.other }) { otherLine.textContent = it }
@@ -217,7 +217,7 @@ internal class RadioGroupPage : DemoPage() {
         cardGroup.listen(RadioGroupEvents.valueChanged) {
             cardNumber.toggleAttribute("hidden", cardGroup.value != "-1")
         }
-        customOption.body.append(exampleBox(null, kitCol(cardGroup, cardNumber)))
+        customOption.body.append(ExampleBox.NAME { add(Col.NAME { add(cardGroup, cardNumber) }) })
         body.append(customOption.root)
 
         val alternative = SectionBlock.NAME { show() }
@@ -230,7 +230,7 @@ internal class RadioGroupPage : DemoPage() {
         replyGroup.value = "reply"
         val plainCheckbox = createCheckbox()
         texts.bind(plainCheckbox) { it.checkboxLabel }
-        alternative.body.append(exampleBox(null, kitCol(plainCheckbox, replyGroup)))
+        alternative.body.append(ExampleBox.NAME { add(Col.NAME { add(plainCheckbox, replyGroup) }) })
         body.append(alternative.root)
 
         val presentation = SectionBlock.NAME { show() }
@@ -241,7 +241,7 @@ internal class RadioGroupPage : DemoPage() {
         accounts.value = "1"
         people(3).forEachIndexed { index, person ->
             val node = createRadioButton { value = "${person.id}" }
-            val box = kitCol()
+            val box = Col.NAME { }
             box.className = RADIO_OPTION
             box.slot = "label"
             val accountLine = HtmlTagName.span()
@@ -255,7 +255,7 @@ internal class RadioGroupPage : DemoPage() {
             if (index == 0) node.checked = true
             accounts.append(node)
         }
-        presentation.body.append(exampleBox(null, accounts))
+        presentation.body.append(ExampleBox.NAME { add(accounts) })
         body.append(presentation.root)
 
         val styles = SectionBlock.NAME { show() }
@@ -267,7 +267,7 @@ internal class RadioGroupPage : DemoPage() {
         listOf("Item 1", "Item 2", "Item 3").forEach { label ->
             styled.append(createRadioButton { value = label; textContent = label })
         }
-        styles.body.append(exampleBox(null, styled))
+        styles.body.append(ExampleBox.NAME { add(styled) })
         body.append(styles.root)
 
         applyTranslation(Langs.EN)
@@ -460,10 +460,10 @@ internal class RadioGroupPage : DemoPage() {
             )
         /**
          * The card-style options of the "custom label" example: two lines of text per option, the second
-         * one muted. The boxes themselves are `kitCol(...)`, so only the muted second line needs a rule.
+         * one muted. The boxes themselves are `Col.NAME { add(...) }`, so only the muted second line needs a rule.
          */
         private val RADIO_SHEET: CSSStyleSheet = cssSheet {
-            // The boxes themselves are `kitCol(...)` (a vertical layout), so the sheet only says that the
+            // The boxes themselves are `Col.NAME { add(...) }` (a vertical layout), so the sheet only says that the
             // second line of an option is the muted one.
             ((className(RADIO_OPTION) descendant tag(HtmlTagName.span)) nextSibling tag(HtmlTagName.span)).invoke {
                 color = Palette.muted

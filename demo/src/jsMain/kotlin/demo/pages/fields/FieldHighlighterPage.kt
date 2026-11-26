@@ -22,9 +22,9 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
 import io.github.shijianjs.ktjs.vaadin.fieldhighlighter.AiFieldMarkerElement
@@ -115,11 +115,11 @@ internal class FieldHighlighterPage : DemoPage() {
         aiField.append(marker)
 
         collab.body.append(
-            exampleBox(null, kitCol(field, kitRow(addAlice, addBob, removeAll), readout.root)),
+            ExampleBox.NAME { add(Col.NAME { add(field, Row.NAME { add(addAlice, addBob, removeAll) }, readout.root) }) },
         )
         body.append(collab.root)
 
-        ai.body.append(exampleBox(null, kitCol(aiField, toggleGeneration)))
+        ai.body.append(ExampleBox.NAME { add(Col.NAME { add(aiField, toggleGeneration) }) })
         body.append(ai.root)
 
         applyTranslation(Langs.EN)

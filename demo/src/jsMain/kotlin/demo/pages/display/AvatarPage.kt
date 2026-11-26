@@ -6,8 +6,8 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Blocks.exampleCaption
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -48,17 +48,10 @@ internal class AvatarPage : DemoPage() {
         val anonymous = createAvatar()
         anonymous.dataset["test"] = "avatar-anonymous"
         basic.body.append(
-            exampleBox(
-                null,
-                kitRow(
-                    anonymous,
-                    createAvatar { name = "Ada Lovelace" },
-                    createAvatar {
+            ExampleBox.NAME { add(Row.NAME { add(anonymous, createAvatar { name = "Ada Lovelace" }, createAvatar {
                         name = "Grace Hopper"
                         img = Images.portrait(3)
-                    },
-                ),
-            ),
+                    }) }) },
         )
         body.append(basic.root)
 
@@ -68,21 +61,14 @@ internal class AvatarPage : DemoPage() {
         texts.bind(naming.hint) { it.namingHint }
         val namingCaption = texts.bind(exampleCaption(), { it.namingCaption })
         naming.body.append(
-            exampleBox(
-                null,
-                namingCaption,
-                kitRow(
-                    createAvatar {
+            ExampleBox.NAME { add(namingCaption, Row.NAME { add(createAvatar {
                         name = "Augusta Ada King"
                         withTooltip = true
-                    },
-                    createAvatar {
+                    }, createAvatar {
                         name = "Augusta Ada King"
                         abbr = "AK"
                         withTooltip = true
-                    },
-                ),
-            ),
+                    }) }) },
         )
         body.append(naming.root)
 
@@ -91,19 +77,13 @@ internal class AvatarPage : DemoPage() {
         texts.bind(image.heading) { it.imageHeading }
         texts.bind(image.hint) { it.imageHint }
         image.body.append(
-            exampleBox(
-                null,
-                kitRow(
-                    createAvatar {
+            ExampleBox.NAME { add(Row.NAME { add(createAvatar {
                         name = "Ada Lovelace"
                         img = Images.portrait(1)
-                    },
-                    createAvatar {
+                    }, createAvatar {
                         name = "Company Inc."
                         img = Images.companyLogo
-                    },
-                ),
-            ),
+                    }) }) },
         )
         body.append(image.root)
 
@@ -112,16 +92,7 @@ internal class AvatarPage : DemoPage() {
         texts.bind(sizes.heading) { it.sizesHeading }
         texts.bind(sizes.hint) { it.sizesHint }
         sizes.body.append(
-            exampleBox(
-                null,
-                kitRow(
-                    createAvatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.xlarge),
-                    createAvatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.large),
-                    createAvatar { name = "Ada Lovelace" },
-                    createAvatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.small),
-                    createAvatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.xsmall),
-                ),
-            ),
+            ExampleBox.NAME { add(Row.NAME { add(createAvatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.xlarge), createAvatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.large), createAvatar { name = "Ada Lovelace" }, createAvatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.small), createAvatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.xsmall)) }) },
         )
         body.append(sizes.root)
 
@@ -129,7 +100,7 @@ internal class AvatarPage : DemoPage() {
         val colours = SectionBlock.NAME { show() }
         texts.bind(colours.heading) { it.coloursHeading }
         texts.bind(colours.hint) { it.coloursHint }
-        colours.body.append(exampleBox(null, kitRow(*colourAvatars.toTypedArray())))
+        colours.body.append(ExampleBox.NAME { add(Row.NAME { add(*colourAvatars.toTypedArray()) }) })
         body.append(colours.root)
 
         applyTranslation(Langs.EN)

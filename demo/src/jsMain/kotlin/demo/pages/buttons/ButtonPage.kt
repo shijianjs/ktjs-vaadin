@@ -11,9 +11,9 @@ import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.Blocks.anchor as kitAnchor
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import web.html.HTMLAnchorElement
 import io.github.shijianjs.ktjs.demo.page.Blocks.exampleCaption
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
@@ -145,7 +145,7 @@ internal class ButtonPage : DemoPage() {
         val section = SectionBlock.NAME { show() }
         texts.bind(section.heading, { it.basicTitle })
         texts.bind(section.hint, { it.basicHint })
-        section.body.append(exampleBox(null, clickCounter))
+        section.body.append(ExampleBox.NAME { add(clickCounter) })
         return section.root
     }
 
@@ -161,7 +161,7 @@ internal class ButtonPage : DemoPage() {
             leftButton.append(createIcon { icon = "vaadin:arrow-left" }.apply { slot = "prefix" })
             rightButton.append(createIcon { icon = "vaadin:arrow-right" }.apply { slot = "suffix" })
         }
-        section.body.append(exampleBox(null, kitRow(addItemButton, closeButton, leftButton, rightButton)))
+        section.body.append(ExampleBox.NAME { add(Row.NAME { add(addItemButton, closeButton, leftButton, rightButton) }) })
         return section.root
     }
 
@@ -171,7 +171,7 @@ internal class ButtonPage : DemoPage() {
         texts.bind(section.hint, { it.imagesHint })
         texts.bind(logo, { it.vaadinLogo }) { text -> logo.alt = text }
         logoButton.append(logo)
-        section.body.append(exampleBox(null, logoButton))
+        section.body.append(ExampleBox.NAME { add(logoButton) })
         return section.root
     }
 
@@ -180,12 +180,8 @@ internal class ButtonPage : DemoPage() {
         texts.bind(section.heading, { it.disabledTitle })
         texts.bind(section.hint, { it.disabledHint })
         // The three disabled variants carry the variant names themselves — those are the values, not copy.
-        val disabledVariants = kitRow(
-            createButton { textContent = "primary" }.addTheme(ButtonVariants.primary).apply { disabled = true },
-            createButton { textContent = "secondary" }.apply { disabled = true },
-            createButton { textContent = "tertiary" }.addTheme(ButtonVariants.tertiary).apply { disabled = true },
-        )
-        section.body.append(exampleBox(null, kitCol(disabledVariants, enabledToggle)))
+        val disabledVariants = Row.NAME { add(createButton { textContent = "primary" }.addTheme(ButtonVariants.primary).apply { disabled = true }, createButton { textContent = "secondary" }.apply { disabled = true }, createButton { textContent = "tertiary" }.addTheme(ButtonVariants.tertiary).apply { disabled = true }) }
+        section.body.append(ExampleBox.NAME { add(Col.NAME { add(disabledVariants, enabledToggle) }) })
         return section.root
     }
 
@@ -193,7 +189,7 @@ internal class ButtonPage : DemoPage() {
         val section = SectionBlock.NAME { show() }
         texts.bind(section.heading, { it.focusTitle })
         texts.bind(section.hint, { it.focusHint })
-        section.body.append(exampleBox(null, kitRow(focusButton, plainFocusButton)))
+        section.body.append(ExampleBox.NAME { add(Row.NAME { add(focusButton, plainFocusButton) }) })
         return section.root
     }
 
@@ -213,14 +209,8 @@ internal class ButtonPage : DemoPage() {
         }
         form.append(firstNameField, lastNameField, emailField)
         section.body.append(
-            exampleBox(
-                texts.current.formActions,
-                kitCol(form, kitRow(createAccountButton, cancelButton)),
-            ),
-            exampleBox(
-                texts.current.dialogFooter,
-                kitRow(dialogDeleteButton, dialogCancelButton, dialogCreateButton),
-            ),
+            ExampleBox.NAME { show(texts.current.formActions); add(Col.NAME { add(form, Row.NAME { add(createAccountButton, cancelButton) }) }) },
+            ExampleBox.NAME { show(texts.current.dialogFooter); add(Row.NAME { add(dialogDeleteButton, dialogCancelButton, dialogCreateButton) }) },
         )
         return section.root
     }
@@ -229,7 +219,7 @@ internal class ButtonPage : DemoPage() {
         val section = SectionBlock.NAME { show() }
         texts.bind(section.heading, { it.labelsTitle })
         texts.bind(section.hint, { it.labelsHint })
-        section.body.append(exampleBox(null, kitCol(primaryEmailRow, secondaryEmailRow)))
+        section.body.append(ExampleBox.NAME { add(Col.NAME { add(primaryEmailRow, secondaryEmailRow) }) })
         return section.root
     }
 
@@ -238,14 +228,7 @@ internal class ButtonPage : DemoPage() {
         texts.bind(section.heading, { it.sizesTitle })
         texts.bind(section.hint, { it.sizesHint })
         section.body.append(
-            exampleBox(
-                null,
-                kitRow(
-                    createButton { textContent = "Large" }.addTheme(ButtonVariants.large),
-                    createButton { textContent = "Normal" },
-                    createButton { textContent = "Small" }.addTheme(ButtonVariants.small),
-                ),
-            ),
+            ExampleBox.NAME { add(Row.NAME { add(createButton { textContent = "Large" }.addTheme(ButtonVariants.large), createButton { textContent = "Normal" }, createButton { textContent = "Small" }.addTheme(ButtonVariants.small)) }) },
         )
         return section.root
     }
@@ -254,16 +237,10 @@ internal class ButtonPage : DemoPage() {
         val section = SectionBlock.NAME { show() }
         texts.bind(section.heading, { it.stylesTitle })
         texts.bind(section.hint, { it.stylesHint })
-        val variants = kitRow(
-            createButton { textContent = "Primary" }.addTheme(ButtonVariants.primary),
-            createButton { textContent = "Secondary" },
-            createButton { textContent = "Tertiary" }.addTheme(ButtonVariants.tertiary),
-            createButton { textContent = "Tertiary inline" }.addTheme(ButtonVariants.tertiaryInline),
-            createButton { textContent = "Contrast" }.addTheme(ButtonVariants.contrast),
-        )
+        val variants = Row.NAME { add(createButton { textContent = "Primary" }.addTheme(ButtonVariants.primary), createButton { textContent = "Secondary" }, createButton { textContent = "Tertiary" }.addTheme(ButtonVariants.tertiary), createButton { textContent = "Tertiary inline" }.addTheme(ButtonVariants.tertiaryInline), createButton { textContent = "Contrast" }.addTheme(ButtonVariants.contrast)) }
         section.body.append(
-            exampleBox(null, variants),
-            exampleBox(null, variantCaption, variantLog),
+            ExampleBox.NAME { add(variants) },
+            ExampleBox.NAME { add(variantCaption, variantLog) },
         )
         return section.root
     }
@@ -275,14 +252,7 @@ internal class ButtonPage : DemoPage() {
         // The variant names are the captions here; they are the same word in both languages.
         for (variant in listOf(ButtonVariants.success, ButtonVariants.warning, ButtonVariants.error)) {
             section.body.append(
-                exampleBox(
-                    variant.name,
-                    kitRow(
-                        createButton { textContent = "Primary" }.addTheme(ButtonVariants.primary, variant),
-                        createButton { textContent = "Secondary" }.addTheme(variant),
-                        createButton { textContent = "Tertiary" }.addTheme(ButtonVariants.tertiary, variant),
-                    ),
-                ),
+                ExampleBox.NAME { show(variant.name); add(Row.NAME { add(createButton { textContent = "Primary" }.addTheme(ButtonVariants.primary, variant), createButton { textContent = "Secondary" }.addTheme(variant), createButton { textContent = "Tertiary" }.addTheme(ButtonVariants.tertiary, variant)) }) },
             )
         }
         return section.root
@@ -292,7 +262,7 @@ internal class ButtonPage : DemoPage() {
         val section = SectionBlock.NAME { show() }
         texts.bind(section.heading, { it.toolbarTitle })
         texts.bind(section.hint, { it.toolbarHint })
-        section.body.append(exampleBox(null, gridToolbar))
+        section.body.append(ExampleBox.NAME { add(gridToolbar) })
         return section.root
     }
 
@@ -300,7 +270,7 @@ internal class ButtonPage : DemoPage() {
         val section = SectionBlock.NAME { show() }
         texts.bind(section.heading, { it.longTitle })
         texts.bind(section.hint, { it.longHint })
-        section.body.append(exampleBox(null, longAction))
+        section.body.append(ExampleBox.NAME { add(longAction) })
         return section.root
     }
 

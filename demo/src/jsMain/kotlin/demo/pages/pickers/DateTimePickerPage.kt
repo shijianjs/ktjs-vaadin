@@ -1,8 +1,8 @@
 package demo.pages.pickers
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -115,7 +115,7 @@ internal class DateTimePickerPage : DemoPage() {
             basicValue = picker.value
             showReadouts()
         }
-        basic.body.append(exampleBox(null, kitCol(picker, basicReadout.root)))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(picker, basicReadout.root) }) })
         body.append(basic.root)
 
         // --- 2. Minutes step (date-time-picker-minutes-step.ts) -------------------------------------
@@ -126,7 +126,7 @@ internal class DateTimePickerPage : DemoPage() {
         texts.bind(minutesPicker, { it.meetingDateTime }) { minutesPicker.label = it }
         minutesPicker.value = "2020-06-12T12:30"
         minutesPicker.step = 1800.0
-        minutesStep.body.append(exampleBox(null, minutesPicker))
+        minutesStep.body.append(ExampleBox.NAME { add(minutesPicker) })
         body.append(minutesStep.root)
 
         // --- 3. Seconds step (date-time-picker-seconds-step.ts) -------------------------------------
@@ -137,7 +137,7 @@ internal class DateTimePickerPage : DemoPage() {
         texts.bind(secondsPicker, { it.messageReceived }) { secondsPicker.label = it }
         secondsPicker.value = "2020-06-12T15:45:08"
         secondsPicker.step = 1.0
-        secondsStep.body.append(exampleBox(null, secondsPicker))
+        secondsStep.body.append(ExampleBox.NAME { add(secondsPicker) })
         body.append(secondsStep.root)
 
         // --- 4. Auto open (date-time-picker-auto-open.ts) -------------------------------------------
@@ -147,7 +147,7 @@ internal class DateTimePickerPage : DemoPage() {
         val autoPicker = createDateTimePicker()
         texts.bind(autoPicker, { it.meetingDateTime }) { autoPicker.label = it }
         autoPicker.autoOpenDisabled = true
-        autoOpen.body.append(exampleBox(null, autoPicker))
+        autoOpen.body.append(ExampleBox.NAME { add(autoPicker) })
         body.append(autoOpen.root)
 
         // --- 5. Validation (date-time-picker-validation.ts) -----------------------------------------
@@ -181,7 +181,7 @@ internal class DateTimePickerPage : DemoPage() {
         texts.bind(validateButton) { it.validate }
         validateButton.clickEvent.addHandler { validatedPicker.validate() }
         validation.body.append(
-            exampleBox(null, kitCol(validatedPicker, kitRow(validateButton, validatedError.root))),
+            ExampleBox.NAME { add(Col.NAME { add(validatedPicker, Row.NAME { add(validateButton, validatedError.root) }) }) },
         )
         body.append(validation.root)
 
@@ -209,7 +209,7 @@ internal class DateTimePickerPage : DemoPage() {
         texts.bind(customValidate) { it.validate }
         customValidate.clickEvent.addHandler { customPicker.validate() }
         customValidation.body.append(
-            exampleBox(null, kitCol(customPicker, kitRow(customValidate, customError.root))),
+            ExampleBox.NAME { add(Col.NAME { add(customPicker, Row.NAME { add(customValidate, customError.root) }) }) },
         )
         body.append(customValidation.root)
 
@@ -221,7 +221,7 @@ internal class DateTimePickerPage : DemoPage() {
         texts.bind(weekPicker, { it.meetingDateTime }) { weekPicker.label = it }
         weekPicker.showWeekNumbers = true
         weekPicker.i18nProperty = unsafeJso<DateTimePickerI18n> { firstDayOfWeek = 1.0 }
-        weekNumbers.body.append(exampleBox(null, weekPicker))
+        weekNumbers.body.append(ExampleBox.NAME { add(weekPicker) })
         body.append(weekNumbers.root)
 
         // --- 8. Initial position (date-time-picker-initial-position.ts) -----------------------------
@@ -232,7 +232,7 @@ internal class DateTimePickerPage : DemoPage() {
         val initialPicker = createDateTimePicker()
         texts.bind(initialPicker, { it.meetingDateTime }) { initialPicker.label = it }
         initialPicker.initialPosition = initialIso
-        initial.body.append(exampleBox(null, kitCol(initialPicker, Readout("initialPosition = $initialIso").root)))
+        initial.body.append(ExampleBox.NAME { add(Col.NAME { add(initialPicker, Readout("initialPosition = $initialIso").root) }) })
         body.append(initial.root)
 
         // --- 9. Default time (date-time-picker-default-time.ts) -------------------------------------
@@ -242,7 +242,7 @@ internal class DateTimePickerPage : DemoPage() {
         val defaultTimePicker = createDateTimePicker()
         texts.bind(defaultTimePicker, { it.appointment }) { defaultTimePicker.label = it }
         defaultTimePicker.defaultTime = "09:00"
-        defaultTimeSection.body.append(exampleBox(null, defaultTimePicker))
+        defaultTimeSection.body.append(ExampleBox.NAME { add(defaultTimePicker) })
         body.append(defaultTimeSection.root)
 
         // --- 10. Internationalization (date-time-picker-internationalization.ts) --------------------
@@ -279,7 +279,7 @@ internal class DateTimePickerPage : DemoPage() {
         }
         val germanCaption = HtmlTagName.p()
         texts.bind(germanCaption, { it.germanCaption }) { germanCaption.textContent = it }
-        localization.body.append(exampleBox(null, kitCol(germanCaption, germanPicker)))
+        localization.body.append(ExampleBox.NAME { add(Col.NAME { add(germanCaption, germanPicker) }) })
         body.append(localization.root)
 
         // --- 11. Basic features (date-time-picker-basic-features.ts) --------------------------------
@@ -294,7 +294,7 @@ internal class DateTimePickerPage : DemoPage() {
         val tooltip = createTooltip { slot = "tooltip" }
         texts.bind(tooltip, { it.tooltipText }) { tooltip.text = it }
         featuredPicker.append(tooltip)
-        basics.body.append(exampleBox(null, featuredPicker))
+        basics.body.append(ExampleBox.NAME { add(featuredPicker) })
         body.append(basics.root)
 
         // --- 12. Read-only and disabled (date-time-picker-readonly-and-disabled.ts) -----------------
@@ -313,7 +313,7 @@ internal class DateTimePickerPage : DemoPage() {
         texts.bind(disabledPicker, { it.disabled }) { disabledPicker.label = it }
         disabledPicker.disabled = true
         statesLayout.append(readOnlyPicker, disabledPicker)
-        states.body.append(exampleBox(null, statesLayout))
+        states.body.append(ExampleBox.NAME { add(statesLayout) })
         body.append(states.root)
 
         // --- 13. Date time range (date-time-picker-range.ts) ----------------------------------------
@@ -343,7 +343,7 @@ internal class DateTimePickerPage : DemoPage() {
             endValue = endPicker.value
             showReadouts()
         }
-        range.body.append(exampleBox(null, kitCol(rangeLayout, rangeValue.root)))
+        range.body.append(ExampleBox.NAME { add(Col.NAME { add(rangeLayout, rangeValue.root) }) })
         body.append(range.root)
 
         // --- 14. Input format (date-time-picker-input-format.ts) ------------------------------------
@@ -360,7 +360,7 @@ internal class DateTimePickerPage : DemoPage() {
                 formatDate = { parts -> formatDayMonthYear(parts) }
                 parseDate = { text -> parseDayMonthYear(text) }
             }
-        inputFormat.body.append(exampleBox(null, inputFormatPicker))
+        inputFormat.body.append(ExampleBox.NAME { add(inputFormatPicker) })
         body.append(inputFormat.root)
 
         // --- 15. Styles (date-time-picker-styles.ts) ------------------------------------------------
@@ -372,7 +372,7 @@ internal class DateTimePickerPage : DemoPage() {
         texts.bind(styledPicker, { it.helperText }) { styledPicker.helperText = it }
         styledPicker.value = "2020-06-12T12:30"
         styledPicker.addTheme(DateTimePickerVariants.alignRight, DateTimePickerVariants.small, DateTimePickerVariants.helperAbove)
-        styles.body.append(exampleBox(null, styledPicker))
+        styles.body.append(ExampleBox.NAME { add(styledPicker) })
         body.append(styles.root)
 
         applyTranslation(Langs.EN)

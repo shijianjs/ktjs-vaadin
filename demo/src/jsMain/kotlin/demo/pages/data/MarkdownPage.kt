@@ -14,10 +14,10 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.vaadin.markdown.MarkdownElement
 import io.github.shijianjs.ktjs.vaadin.markdown.createMarkdown
@@ -64,10 +64,10 @@ internal class MarkdownPage : DemoPage() {
         addLink(texts.bind(source, { it.sourceLink }))
         addLink(texts.bind(api, { it.apiLink }))
 
-        basic.body.append(exampleBox(null, rich))
+        basic.body.append(ExampleBox.NAME { add(rich) })
         body.append(basic.root)
 
-        lineBreaks.body.append(exampleBox(null, kitCol(caption, kitRow(withBreaks, withoutBreaks))))
+        lineBreaks.body.append(ExampleBox.NAME { add(Col.NAME { add(caption, Row.NAME { add(withBreaks, withoutBreaks) }) }) })
         body.append(lineBreaks.root)
 
         applyTranslation(Langs.EN)

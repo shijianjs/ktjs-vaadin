@@ -1,8 +1,8 @@
 package demo.pages.overlays
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -135,7 +135,7 @@ internal class PopoverPage : DemoPage() {
 
     private val avatarButton = createButton().addTheme(ButtonVariants.icon, ButtonVariants.tertiary)
 
-    private val menuLinks = kitCol()
+    private val menuLinks = Col.NAME { }
 
     private val columnsPopover = createPopover()
 
@@ -167,11 +167,11 @@ internal class PopoverPage : DemoPage() {
         texts.bind(overlayHeading, { it.overlayContent }) { overlayHeading.textContent = it }
         val overlayText = paragraph()
         texts.bind(overlayText, { it.anyDom }) { overlayText.textContent = it }
-        basicPopover.append(kitCol(overlayHeading, overlayText))
+        basicPopover.append(Col.NAME { add(overlayHeading, overlayText) })
         basicPopover.listen(PopoverEvents.openedChanged) {
             log.add(basicPopover.opened) { opened -> texts.current.openedLine(opened) }
         }
-        basic.body.append(exampleBox(null, kitCol(kitRow(trigger, basicPopover), log.root)))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(Row.NAME { add(trigger, basicPopover) }, log.root) }) })
         body.append(basic.root)
 
         val positioning = SectionBlock.NAME { show() }
@@ -191,13 +191,7 @@ internal class PopoverPage : DemoPage() {
             positionPopover.position = positionSelect.value
         }
         positioning.body.append(
-            exampleBox(
-                null,
-                kitCol(
-                    kitRow(positionTarget, positionSelect).apply { inlineStyle.alignItems = AlignItems.flexStart },
-                    positionPopover,
-                ),
-            ),
+            ExampleBox.NAME { add(Col.NAME { add(Row.NAME { add(positionTarget, positionSelect) }.apply { inlineStyle.alignItems = AlignItems.flexStart }, positionPopover) }) },
         )
         body.append(positioning.root)
 
@@ -210,7 +204,7 @@ internal class PopoverPage : DemoPage() {
         arrowPopover.`for` = "popover-arrow-trigger"
         texts.bind(arrowMessage, { it.noNotifications }) { arrowMessage.textContent = it }
         arrowPopover.append(arrowMessage)
-        arrow.body.append(exampleBox(null, kitRow(bell, arrowPopover)))
+        arrow.body.append(ExampleBox.NAME { add(Row.NAME { add(bell, arrowPopover) }) })
         body.append(arrow.root)
 
         val modal = SectionBlock.NAME { show() }
@@ -224,10 +218,10 @@ internal class PopoverPage : DemoPage() {
         texts.bind(discountField, { it.discountCode }) { discountField.label = it }
         texts.bind(applyButton) { it.apply }
         applyButton.clickEvent.addHandler { modalPopover.opened = false }
-        modalPopover.append(kitCol(discountField, applyButton))
+        modalPopover.append(Col.NAME { add(discountField, applyButton) })
         texts.bind(openModalButton) { it.openModal }
         openModalButton.clickEvent.addHandler { modalPopover.opened = true }
-        modal.body.append(exampleBox(null, kitCol(kitRow(discountButton, modalPopover), openModalButton)))
+        modal.body.append(ExampleBox.NAME { add(Col.NAME { add(Row.NAME { add(discountButton, modalPopover) }, openModalButton) }) })
         body.append(modal.root)
 
         val interactive = SectionBlock.NAME { show() }
@@ -245,7 +239,7 @@ internal class PopoverPage : DemoPage() {
         val cvvAnchor = kitAnchor("", "https://www.cvvnumber.com/cvv.html")
         texts.bind(cvvAnchor, { it.cvvLink }) { cvvAnchor.textContent = it }
         cvvPopover.append(cvvTitle, cvvText, cvvAnchor)
-        interactive.body.append(exampleBox(null, cvvField))
+        interactive.body.append(ExampleBox.NAME { add(cvvField) })
         interactive.body.append(cvvPopover)
         body.append(interactive.root)
 
@@ -269,10 +263,7 @@ internal class PopoverPage : DemoPage() {
         rangePopover.width = "340px"
         texts.bind(rangePopover, { it.rangeAria }) { rangePopover.ariaLabel = it }
         rangePopover.append(
-            kitCol(
-                presets,
-                kitRow(fromPicker, HtmlTagName.div { textContent = "−" }, toPicker),
-            ),
+            Col.NAME { add(presets, Row.NAME { add(fromPicker, HtmlTagName.div { textContent = "−" }, toPicker) }) },
         )
         rangeInput.listen(KEY_DOWN) { event ->
             if (event.key == "ArrowDown") rangePopover.opened = true
@@ -301,7 +292,7 @@ internal class PopoverPage : DemoPage() {
             presets.value = ""
             rangeInput.value = "${fromPicker.value} − ${toPicker.value}"
         }
-        rangeField.body.append(exampleBox(null, kitCol(rangeInput, rangePopover)))
+        rangeField.body.append(ExampleBox.NAME { add(Col.NAME { add(rangeInput, rangePopover) }) })
         body.append(rangeField.root)
 
         val panel = SectionBlock.NAME { show() }
@@ -338,7 +329,7 @@ internal class PopoverPage : DemoPage() {
         tabSheet.append(HtmlTagName.div { append(unreadList) }.apply { setAttribute("tab", "unread-tab") })
         tabSheet.append(HtmlTagName.div { append(allList) }.apply { setAttribute("tab", "all-tab") })
         notificationsPopover.append(panelHeader, tabSheet)
-        panel.body.append(exampleBox(null, kitRow(notificationBell, notificationsPopover)))
+        panel.body.append(ExampleBox.NAME { add(Row.NAME { add(notificationBell, notificationsPopover) }) })
         body.append(panel.root)
 
         val userMenuSection = SectionBlock.NAME { show() }
@@ -387,8 +378,8 @@ internal class PopoverPage : DemoPage() {
         menuLink { it.userProfile }
         menuLink { it.preferences }
         menuLink { it.signOut }
-        userPopover.append(kitCol(userCard, menuLinks))
-        userMenuSection.body.append(exampleBox(null, kitRow(avatarButton, userPopover)))
+        userPopover.append(Col.NAME { add(userCard, menuLinks) })
+        userMenuSection.body.append(ExampleBox.NAME { add(Row.NAME { add(avatarButton, userPopover) }) })
         body.append(userMenuSection.root)
 
         val columns = SectionBlock.NAME { show() }
@@ -443,8 +434,8 @@ internal class PopoverPage : DemoPage() {
                 inlineStyle.gap = `var`(VaadinSharedCustomProperties.GAP_S)
                 append(showAllButton, resetButton)
             }
-        columnsPopover.append(kitCol(configureColumns, columnGroup, columnsActions))
-        columns.body.append(exampleBox(null, kitCol(kitCol(columnsButton, columnsPopover), grid)))
+        columnsPopover.append(Col.NAME { add(configureColumns, columnGroup, columnsActions) })
+        columns.body.append(ExampleBox.NAME { add(Col.NAME { add(Col.NAME { add(columnsButton, columnsPopover) }, grid) }) })
         body.append(columns.root)
 
         applyTranslation(Langs.EN)

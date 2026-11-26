@@ -5,9 +5,9 @@ import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
@@ -51,13 +51,13 @@ internal class OverlayPage : DemoPage() {
         overlay.withBackdrop = true
         val bareOverlay = paragraph()
         texts.bind(bareOverlay) { it.bareOverlay }
-        val overlayContent = kitCol(bareOverlay)
+        val overlayContent = Col.NAME { add(bareOverlay) }
         overlayClose.clickEvent.addHandler { overlay.opened = false }
         overlayContent.append(overlayClose)
         overlay.renderer = { root, _, _ -> root.append(overlayContent) }
 
         openButton.clickEvent.addHandler { overlay.opened = true }
-        basic.body.append(exampleBox(null, kitRow(openButton, overlay)))
+        basic.body.append(ExampleBox.NAME { add(Row.NAME { add(openButton, overlay) }) })
         body.append(basic.root)
 
         val modeless = SectionBlock.NAME { show() }
@@ -68,20 +68,20 @@ internal class OverlayPage : DemoPage() {
         modelessOverlay.modeless = true
         val modelessBody = paragraph()
         texts.bind(modelessBody) { it.modelessBody }
-        val modelessContent = kitCol(modelessBody)
+        val modelessContent = Col.NAME { add(modelessBody) }
         modelessClose.clickEvent.addHandler { modelessOverlay.opened = false }
         modelessContent.append(modelessClose)
         modelessOverlay.renderer = { root, _, _ -> root.append(modelessContent) }
         openModeless.addTheme(ButtonVariants.tertiary)
         openModeless.clickEvent.addHandler { modelessOverlay.opened = true }
-        modeless.body.append(exampleBox(null, kitRow(openModeless, modelessOverlay)))
+        modeless.body.append(ExampleBox.NAME { add(Row.NAME { add(openModeless, modelessOverlay) }) })
         body.append(modeless.root)
 
         val sized = SectionBlock.NAME { show() }
         texts.bind(sized.heading) { it.sizedHeading }
         texts.bind(sized.hint) { it.sizedHint }
         val sizedOverlay = createOverlay()
-        val longContent = kitCol()
+        val longContent = Col.NAME { }
         val scrollableContent = paragraph()
         texts.bind(scrollableContent) { it.scrollableContent }
         longContent.append(scrollableContent)
@@ -105,7 +105,7 @@ internal class OverlayPage : DemoPage() {
             )
             sizedOverlay.opened = true
         }
-        sized.body.append(exampleBox(null, kitRow(openSized, sizedOverlay)))
+        sized.body.append(ExampleBox.NAME { add(Row.NAME { add(openSized, sizedOverlay) }) })
         body.append(sized.root)
 
         applyTranslation(Langs.EN)

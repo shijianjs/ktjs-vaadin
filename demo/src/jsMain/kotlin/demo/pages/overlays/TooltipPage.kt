@@ -1,8 +1,8 @@
 package demo.pages.overlays
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -77,7 +77,7 @@ internal class TooltipPage : DemoPage() {
             createIcon { icon = "lumo:search" }.also { it.slot = "prefix" },
             searchTooltip,
         )
-        slotted.body.append(exampleBox(null, kitRow(buttonWithTooltip, fieldWithTooltip, searchField)))
+        slotted.body.append(ExampleBox.NAME { add(Row.NAME { add(buttonWithTooltip, fieldWithTooltip, searchField) }) })
         body.append(slotted.root)
 
         val linked = SectionBlock.NAME { show() }
@@ -97,7 +97,7 @@ internal class TooltipPage : DemoPage() {
         texts.bind(headingTooltip, { it.headingHintText }) { headingTooltip.text = it }
         headingTooltip.`for` = "tooltip-heading"
         headingTooltip.position = "top-start"
-        linked.body.append(exampleBox(null, kitCol(target, headingTarget), tooltip, headingTooltip))
+        linked.body.append(ExampleBox.NAME { add(Col.NAME { add(target, headingTarget) }, tooltip, headingTooltip) })
         body.append(linked.root)
 
         val manualSection = SectionBlock.NAME { show() }
@@ -117,7 +117,7 @@ internal class TooltipPage : DemoPage() {
         }
         infoButton.slot = "suffix"
         manualField.append(createIcon { icon = "lumo:search" }.also { it.slot = "prefix" }, manualTooltip, infoButton)
-        manualSection.body.append(exampleBox(null, manualField))
+        manualSection.body.append(ExampleBox.NAME { add(manualField) })
         body.append(manualSection.root)
 
         val delays = SectionBlock.NAME { show() }
@@ -143,7 +143,7 @@ internal class TooltipPage : DemoPage() {
             }
         texts.bind(slowTooltip, { it.slowText }) { slowTooltip.text = it }
         slowTooltip.`for` = "tooltip-slow"
-        delays.body.append(exampleBox(null, kitRow(mdTarget, mdTooltip, slowTarget, slowTooltip)))
+        delays.body.append(ExampleBox.NAME { add(Row.NAME { add(mdTarget, mdTooltip, slowTarget, slowTooltip) }) })
         body.append(delays.root)
 
         val generated = SectionBlock.NAME { show() }
@@ -169,7 +169,7 @@ internal class TooltipPage : DemoPage() {
             val index: Int = js("(context) => context.index | 0")(context)
             texts.current.generatedHintFor(index)
         }
-        generated.body.append(exampleBox(null, kitRow(*generatedTargets.toTypedArray(), generatedTooltip)))
+        generated.body.append(ExampleBox.NAME { add(Row.NAME { add(*generatedTargets.toTypedArray(), generatedTooltip) }) })
         body.append(generated.root)
 
         val positions = SectionBlock.NAME { show() }
@@ -185,7 +185,7 @@ internal class TooltipPage : DemoPage() {
             positionedButtons += element
             positionedButtons += positioned
         }
-        positions.body.append(exampleBox(null, kitRow(*positionedButtons.toTypedArray())))
+        positions.body.append(ExampleBox.NAME { add(Row.NAME { add(*positionedButtons.toTypedArray()) }) })
         body.append(positions.root)
 
         applyTranslation(Langs.EN)

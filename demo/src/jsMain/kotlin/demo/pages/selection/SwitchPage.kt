@@ -5,9 +5,9 @@ import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -64,7 +64,7 @@ internal class SwitchPage : DemoPage() {
         notifications.checked = true
         notifications.dataset["test"] = "switch-basic"
         notifications.listen(SwitchEvents.checkedChanged) { renderState() }
-        basic.body.append(exampleBox(null, kitCol(notifications, readout.root)))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(notifications, readout.root) }) })
         body.append(basic.root)
 
         val features = SectionBlock.NAME { show() }
@@ -72,7 +72,7 @@ internal class SwitchPage : DemoPage() {
         texts.bind(features.hint) { it.featuresHint }
         autosaveTooltip.slot = "tooltip"
         autosave.append(autosaveTooltip)
-        features.body.append(exampleBox(null, autosave))
+        features.body.append(ExampleBox.NAME { add(autosave) })
         body.append(features.root)
 
         val validation = SectionBlock.NAME { show() }
@@ -84,7 +84,7 @@ internal class SwitchPage : DemoPage() {
             lastValidation = twoFactor.validate()
             renderResult()
         }
-        validation.body.append(exampleBox(null, kitCol(twoFactor, kitRow(validateButton, result.root))))
+        validation.body.append(ExampleBox.NAME { add(Col.NAME { add(twoFactor, Row.NAME { add(validateButton, result.root) }) }) })
         body.append(validation.root)
 
         val states = SectionBlock.NAME { show() }
@@ -93,7 +93,7 @@ internal class SwitchPage : DemoPage() {
         auditLog.readonly = true
         auditLog.checked = true
         dailyDigest.disabled = true
-        states.body.append(exampleBox(null, kitCol(auditLog, dailyDigest)))
+        states.body.append(ExampleBox.NAME { add(Col.NAME { add(auditLog, dailyDigest) }) })
         body.append(states.root)
 
         applyTranslation(Langs.EN)

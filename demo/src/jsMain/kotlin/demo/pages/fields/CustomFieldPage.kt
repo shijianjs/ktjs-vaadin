@@ -1,8 +1,8 @@
 package demo.pages.fields
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -94,7 +94,7 @@ internal class CustomFieldPage : DemoPage() {
         val periodValidate = createButton()
         texts.bind(periodValidate) { it.validate }
         periodValidate.clickEvent.addHandler { checkPeriod() }
-        basic.body.append(exampleBox(null, kitCol(period, kitRow(periodValidate, periodReadout.root))))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(period, Row.NAME { add(periodValidate, periodReadout.root) }) }) })
         body.append(basic.root)
 
         // --- Formatting the combined value ----------------------------------------------------------
@@ -112,7 +112,7 @@ internal class CustomFieldPage : DemoPage() {
         fullName.dataset["test"] = "custom-field-format"
         fullName.append(firstName, lastName)
         fullName.listen(CustomFieldEvents.valueChanged) { showName() }
-        formatting.body.append(exampleBox(null, kitCol(fullName, kitRow(nameReadout.root, inputCount.root))))
+        formatting.body.append(ExampleBox.NAME { add(Col.NAME { add(fullName, Row.NAME { add(nameReadout.root, inputCount.root) }) }) })
         body.append(formatting.root)
 
         // --- Native input fields --------------------------------------------------------------------
@@ -127,9 +127,9 @@ internal class CustomFieldPage : DemoPage() {
         texts.bind(cardNumber, { it.cardNumber }) { text -> cardNumber.nativeText(text) }
         val securityCode = nativeInput("""[0-9]{3,4}""")
         texts.bind(securityCode, { it.securityCode }) { text -> securityCode.nativeText(text) }
-        payment.append(kitRow(cardholder, cardNumber, securityCode))
+        payment.append(Row.NAME { add(cardholder, cardNumber, securityCode) })
         payment.listen(CustomFieldEvents.change) { showPayment() }
-        native.body.append(exampleBox(null, kitCol(payment, paymentReadout.root)))
+        native.body.append(ExampleBox.NAME { add(Col.NAME { add(payment, paymentReadout.root) }) })
         body.append(native.root)
 
         // --- Styles ---------------------------------------------------------------------------------
@@ -158,8 +158,8 @@ internal class CustomFieldPage : DemoPage() {
             }.addTheme(SelectVariants.small)
         texts.bind(currency, { it.currency }) { currency.accessibleName = it }
         currency.inlineStyle.width = 6.em
-        price.append(kitRow(amount, currency))
-        styles.body.append(exampleBox(null, price))
+        price.append(Row.NAME { add(amount, currency) })
+        styles.body.append(ExampleBox.NAME { add(price) })
         body.append(styles.root)
 
         applyTranslation(Langs.EN)

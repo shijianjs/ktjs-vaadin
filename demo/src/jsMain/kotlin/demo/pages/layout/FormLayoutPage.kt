@@ -1,6 +1,6 @@
 package demo.pages.layout
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -70,7 +70,7 @@ internal class FormLayoutPage : DemoPage() {
             formRow(mail { it.emailAddress }),
             formRow(secret { it.password }, secret { it.confirmPassword }),
         )
-        autoSection.body.append(exampleBox(null, FormFrame.NAME { show(basicForm) }))
+        autoSection.body.append(ExampleBox.NAME { add(FormFrame.NAME { show(basicForm) }) })
         body.append(autoSection.root)
 
         val labelsSection = SectionBlock.NAME { show() }
@@ -86,7 +86,7 @@ internal class FormLayoutPage : DemoPage() {
             item({ it.lastName }, createTextField()),
             item({ it.emailAddress }, createEmailField()),
         )
-        labelsSection.body.append(exampleBox(null, FormFrame.NAME { show(asideForm) }))
+        labelsSection.body.append(ExampleBox.NAME { add(FormFrame.NAME { show(asideForm) }) })
         body.append(labelsSection.root)
 
         val columnsSection = SectionBlock.NAME { show() }
@@ -114,8 +114,8 @@ internal class FormLayoutPage : DemoPage() {
             formRow(secret { it.password }, secret { it.confirmPassword }),
         )
         columnsSection.body.append(
-            exampleBox("expand-columns", FormFrame.NAME { show(expandColumnsForm) }),
-            exampleBox("expand-columns expand-fields", FormFrame.NAME { show(expandFieldsForm) }),
+            ExampleBox.NAME { show("expand-columns"); add(FormFrame.NAME { show(expandColumnsForm) }) },
+            ExampleBox.NAME { show("expand-columns expand-fields"); add(FormFrame.NAME { show(expandFieldsForm) }) },
         )
         body.append(columnsSection.root)
 
@@ -136,7 +136,7 @@ internal class FormLayoutPage : DemoPage() {
             ),
             formRow(field { it.country }.apply { setAttribute("data-colspan", "2") }),
         )
-        colspan.body.append(exampleBox(null, FormFrame.NAME { show(spanForm) }))
+        colspan.body.append(ExampleBox.NAME { add(FormFrame.NAME { show(spanForm) }) })
         body.append(colspan.root)
 
         val stepsSection = SectionBlock.NAME { show() }
@@ -172,10 +172,10 @@ internal class FormLayoutPage : DemoPage() {
             item({ it.lastName }, createTextField()),
             item({ it.emailAddress }, createEmailField()),
         )
-        val asideCard = exampleBox("", FormFrame.NAME { show(stepsAsideForm) })
-        texts.bind(asideCard.firstElementChild as HTMLParagraphElement) { it.asideCaption }
+        val asideCard = ExampleBox.NAME { add(FormFrame.NAME { show(stepsAsideForm) }) }
+        texts.bind(asideCard.caption) { it.asideCaption }
         stepsSection.body.append(
-            exampleBox("responsiveSteps", FormFrame.NAME { show(stepsForm) }),
+            ExampleBox.NAME { show("responsiveSteps"); add(FormFrame.NAME { show(stepsForm) }) },
             asideCard,
         )
         body.append(stepsSection.root)

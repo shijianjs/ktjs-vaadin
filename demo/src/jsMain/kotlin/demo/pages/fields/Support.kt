@@ -1,7 +1,7 @@
 package demo.pages.fields
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -192,7 +192,7 @@ internal fun valueChangeModesSection(
     val section = SectionBlock.NAME { show() }
     binder.bind(section.heading) { it.heading }
     binder.bind(section.hint) { it.hint }
-    section.body.append(exampleBox(null, kitCol(modes, field, typed.root, synced.root)))
+    section.body.append(ExampleBox.NAME { add(Col.NAME { add(modes, field, typed.root, synced.root) }) })
 
     return ValueChangeSection(section) { lang ->
         binder.apply(lang)

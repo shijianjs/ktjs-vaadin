@@ -14,9 +14,9 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.Readout
 import io.github.shijianjs.ktjs.vaadin.button.createButton
@@ -67,7 +67,7 @@ internal class ItemPage : DemoPage() {
         texts.bind(basic.hint, { it.basicHint })
         texts.bind(itemTwo, { it.itemSlot })
         texts.bind(itemThree, { it.itemDisabled })
-        basic.body.append(exampleBox(null, kitRow(itemOne, itemTwo, itemThree)))
+        basic.body.append(ExampleBox.NAME { add(Row.NAME { add(itemOne, itemTwo, itemThree) }) })
         body.append(basic.root)
 
         val selection = SectionBlock.NAME { show() }
@@ -81,7 +81,7 @@ internal class ItemPage : DemoPage() {
             readout.set("selected = ${selectedItem.selected}")
         }
         selection.body.append(
-            exampleBox(null, kitCol(selectedItem, toggle)),
+            ExampleBox.NAME { add(Col.NAME { add(selectedItem, toggle) }) },
             readout.root,
         )
         body.append(selection.root)

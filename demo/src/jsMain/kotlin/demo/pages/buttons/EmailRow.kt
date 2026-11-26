@@ -2,7 +2,7 @@ package demo.pages.buttons
 
 import io.github.shijianjs.ktjs.demo.page.PAGE_SHEET
 import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.demo.page.Blocks.row
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.style.RESET
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachStyledShadow
@@ -38,7 +38,7 @@ class EmailRow : CustomElementAdapter() {
 
     init {
         remove.clickEvent.addHandler { emailField.value = "" }
-        attachStyledShadow(RESET, PAGE_SHEET).append(row(emailField, remove))
+        attachStyledShadow(RESET, PAGE_SHEET).append(Row.NAME { add(emailField, remove) })
     }
 
     /** The field's label, and the value it starts with. */

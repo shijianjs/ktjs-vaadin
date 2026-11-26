@@ -1,7 +1,7 @@
 package demo.pages.layout
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -55,7 +55,7 @@ internal class AccordionPage : DemoPage() {
         val accordion = infoAccordion()
         accordion.headingLevel = 3.0
         accordion.dataset["test"] = "accordion"
-        basic.body.append(exampleBox(null, accordion))
+        basic.body.append(ExampleBox.NAME { add(accordion) })
         body.append(basic.root)
 
         val summarySection = SectionBlock.NAME { show() }
@@ -121,29 +121,29 @@ internal class AccordionPage : DemoPage() {
                 wizard.opened = -1.0
             },
         )
-        summarySection.body.append(exampleBox(null, wizard))
+        summarySection.body.append(ExampleBox.NAME { add(wizard) })
         body.append(summarySection.root)
 
         val contentSection = SectionBlock.NAME { show() }
         texts.bind(contentSection.heading) { it.contentHeading }
         texts.bind(contentSection.hint) { it.contentHint }
-        contentSection.body.append(exampleBox(null, linksAccordion()))
+        contentSection.body.append(ExampleBox.NAME { add(linksAccordion()) })
         body.append(contentSection.root)
 
         val disabledSection = SectionBlock.NAME { show() }
         texts.bind(disabledSection.heading) { it.disabledHeading }
         texts.bind(disabledSection.hint) { it.disabledHint }
-        disabledSection.body.append(exampleBox(null, infoAccordion(disabledIndexes = intArrayOf(1, 2))))
+        disabledSection.body.append(ExampleBox.NAME { add(infoAccordion(disabledIndexes = intArrayOf(1, 2))) })
         body.append(disabledSection.root)
 
         val themes = SectionBlock.NAME { show() }
         texts.bind(themes.heading) { it.themesHeading }
         texts.bind(themes.hint) { it.themesHint }
         themes.body.append(
-            exampleBox("filled", infoAccordion(theme = DetailsVariants.filled)),
-            exampleBox("no-padding", infoAccordion(theme = DetailsVariants.noPadding)),
-            exampleBox("reverse", infoAccordion(theme = DetailsVariants.reverse)),
-            exampleBox("small", infoAccordion(theme = DetailsVariants.small)),
+            ExampleBox.NAME { show("filled"); add(infoAccordion(theme = DetailsVariants.filled)) },
+            ExampleBox.NAME { show("no-padding"); add(infoAccordion(theme = DetailsVariants.noPadding)) },
+            ExampleBox.NAME { show("reverse"); add(infoAccordion(theme = DetailsVariants.reverse)) },
+            ExampleBox.NAME { show("small"); add(infoAccordion(theme = DetailsVariants.small)) },
         )
         body.append(themes.root)
 
@@ -171,7 +171,7 @@ internal class AccordionPage : DemoPage() {
                 texts.bind(panel, summary) { panel.summary = it }
                 if (theme != null) panel.addTheme(theme)
                 panel.disabled = index in disabledIndexes
-                val lines = kitCol()
+                val lines = Col.NAME { }
                 when (index) {
                     0 -> listOf("Sophia Williams", "sophia.williams@company.com", "(501) 555-9128")
                     1 -> listOf("4027 Amber Lake Canyon", "72333-5884 Cozy Nook", "Arkansas")
@@ -213,7 +213,7 @@ internal class AccordionPage : DemoPage() {
             for ((summary, links) in entries) {
                 val panel = createAccordionPanel()
                 texts.bind(panel, summary) { panel.summary = it }
-                val column = kitCol()
+                val column = Col.NAME { }
                 links.forEach { link ->
                     val anchor = kitAnchor("", "#/accordion")
                     texts.bind(anchor, link) { anchor.textContent = it }

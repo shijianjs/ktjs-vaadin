@@ -1,8 +1,8 @@
 package demo.pages.overlays
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -85,7 +85,7 @@ internal class ConfirmDialogPage : DemoPage() {
             }
         }
         texts.bind(openButton) { it.deleteRecord }
-        basic.body.append(exampleBox(null, kitCol(kitRow(openButton, status.root), confirm, log.root)))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(Row.NAME { add(openButton, status.root) }, confirm, log.root) }) })
         body.append(basic.root)
 
         val threeWay = SectionBlock.NAME { show() }
@@ -115,7 +115,7 @@ internal class ConfirmDialogPage : DemoPage() {
         }
         texts.bind(openThree) { it.openThree }
         threeWay.body.append(
-            exampleBox(null, kitCol(openThree, threeWayDialog, threeLog.root)),
+            ExampleBox.NAME { add(Col.NAME { add(openThree, threeWayDialog, threeLog.root) }) },
         )
         body.append(threeWay.root)
 
@@ -143,7 +143,7 @@ internal class ConfirmDialogPage : DemoPage() {
         }
         texts.bind(deleteReport) { it.deleteReport }
         cancelSection.body.append(
-            exampleBox(null, kitCol(kitRow(deleteReport, deleteStatus.root), deleteDialog)),
+            ExampleBox.NAME { add(Col.NAME { add(Row.NAME { add(deleteReport, deleteStatus.root) }, deleteDialog) }) },
         )
         body.append(cancelSection.root)
 
@@ -168,7 +168,7 @@ internal class ConfirmDialogPage : DemoPage() {
         }
         texts.bind(exportReport) { it.exportReport }
         confirmOnlySection.body.append(
-            exampleBox(null, kitCol(kitRow(exportReport, exportStatus.root), exportDialog)),
+            ExampleBox.NAME { add(Col.NAME { add(Row.NAME { add(exportReport, exportStatus.root) }, exportDialog) }) },
         )
         body.append(confirmOnlySection.root)
 

@@ -1,8 +1,8 @@
 package demo.pages.fields
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -87,12 +87,8 @@ internal class PasswordFieldPage : DemoPage() {
         // so a click listener on the host is enough to refresh the read-out.
         passwordField.clickEvent.addHandler { showVisibility() }
         basic.body.append(
-            exampleBox(null, docsField),
-            exampleBox(
-                null,
-                newCaption { it.revealCaption },
-                kitCol(passwordField, readout.root),
-            ),
+            ExampleBox.NAME { add(docsField) },
+            ExampleBox.NAME { add(newCaption { it.revealCaption }, Col.NAME { add(passwordField, readout.root) }) },
         )
         body.append(basic.root)
 
@@ -105,7 +101,7 @@ internal class PasswordFieldPage : DemoPage() {
         val hidden = field { it.revealHidden }
         hidden.value = "Ex@mplePassw0rd"
         hidden.revealButtonHidden = true
-        reveal.body.append(exampleBox(null, kitRow(shown, hidden)))
+        reveal.body.append(ExampleBox.NAME { add(Row.NAME { add(shown, hidden) }) })
         body.append(reveal.root)
 
         // --- Basic features (password-field-basic-features.ts) --------------------------------------
@@ -120,7 +116,7 @@ internal class PasswordFieldPage : DemoPage() {
         val tooltip = createTooltip().apply { slot = "tooltip" }
         texts.bind(tooltip, { it.tooltipText }) { tooltip.text = it }
         featureField.append(tooltip, createIcon { icon = "vaadin:lock" }.apply { slot = "prefix" })
-        features.body.append(exampleBox(null, featureField))
+        features.body.append(ExampleBox.NAME { add(featureField) })
         body.append(features.root)
 
         // --- Validation (password-field-validation.ts) ----------------------------------------------
@@ -145,7 +141,7 @@ internal class PasswordFieldPage : DemoPage() {
                 }
             showValidation()
         }
-        validation.body.append(exampleBox(null, kitCol(password, passwordResult.root)))
+        validation.body.append(ExampleBox.NAME { add(Col.NAME { add(password, passwordResult.root) }) })
         body.append(validation.root)
 
         // --- Read-only and disabled (password-field-readonly-and-disabled.ts) -----------------------
@@ -156,7 +152,7 @@ internal class PasswordFieldPage : DemoPage() {
         readonlyField.value = "Ex@mplePassw0rd"
         readonlyField.readonly = true
         val disabledField = field { it.disabled }
-        states.body.append(exampleBox(null, kitRow(readonlyField, disabledField)))
+        states.body.append(ExampleBox.NAME { add(Row.NAME { add(readonlyField, disabledField) }) })
         body.append(states.root)
 
         // --- Style variants (password-field-styles.ts) ----------------------------------------------
@@ -167,7 +163,7 @@ internal class PasswordFieldPage : DemoPage() {
         texts.bind(styledField, { it.helperText }) { styledField.helperText = it }
         styledField.value = "Ex@mplePassw0rd"
         styledField.addTheme(TextFieldVariants.alignRight, TextFieldVariants.small, TextFieldVariants.helperAbove)
-        styles.body.append(exampleBox(null, styledField))
+        styles.body.append(ExampleBox.NAME { add(styledField) })
         body.append(styles.root)
 
         // --- Best practices (password-field-helper.ts, password-field-advanced-helper.ts) -----------
@@ -192,8 +188,8 @@ internal class PasswordFieldPage : DemoPage() {
         advanced.append(strengthCheck, helperSlot)
         advanced.listen(PasswordFieldEvents.valueChanged) { showStrength() }
         practices.body.append(
-            exampleBox(null, newCaption { it.requirementsCaption }, requirements),
-            exampleBox(null, newCaption { it.strengthCaption }, advanced),
+            ExampleBox.NAME { add(newCaption { it.requirementsCaption }, requirements) },
+            ExampleBox.NAME { add(newCaption { it.strengthCaption }, advanced) },
         )
         body.append(practices.root)
 

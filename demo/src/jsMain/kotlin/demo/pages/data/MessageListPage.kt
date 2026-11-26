@@ -1,7 +1,7 @@
 package demo.pages.data
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -107,7 +107,7 @@ internal class MessageListPage : DemoPage() {
             )
         }
         messages.dataset["test"] = "message-list"
-        basic.body.append(exampleBox(null, messages))
+        basic.body.append(ExampleBox.NAME { add(messages) })
         body.append(basic.root)
 
         val markdownSection = SectionBlock.NAME { show() }
@@ -120,7 +120,7 @@ internal class MessageListPage : DemoPage() {
                     message(text = copy.markdownReport, userName = "Sam Rivera"),
                 )
             }
-        markdownSection.body.append(exampleBox(null, markdownList))
+        markdownSection.body.append(ExampleBox.NAME { add(markdownList) })
         body.append(markdownSection.root)
 
         val attachmentsSection = SectionBlock.NAME { show() }
@@ -161,7 +161,7 @@ internal class MessageListPage : DemoPage() {
             lastAttachment = attachmentName(it)
             showAttachment()
         }
-        attachmentsSection.body.append(exampleBox(null, kitCol(attachmentList, attachmentReadout.root)))
+        attachmentsSection.body.append(ExampleBox.NAME { add(Col.NAME { add(attachmentList, attachmentReadout.root) }) })
         body.append(attachmentsSection.root)
 
         val bubbleSection = SectionBlock.NAME { show() }
@@ -191,7 +191,7 @@ internal class MessageListPage : DemoPage() {
                     ),
                 )
             }
-        bubbleSection.body.append(exampleBox(null, bubbles))
+        bubbleSection.body.append(ExampleBox.NAME { add(bubbles) })
         body.append(bubbleSection.root)
 
         val oneToOneSection = SectionBlock.NAME { show() }
@@ -217,7 +217,7 @@ internal class MessageListPage : DemoPage() {
                     ),
                 )
             }
-        oneToOneSection.body.append(exampleBox(null, oneToOne))
+        oneToOneSection.body.append(ExampleBox.NAME { add(oneToOne) })
         body.append(oneToOneSection.root)
 
         val classNameSection = SectionBlock.NAME { show() }
@@ -241,7 +241,7 @@ internal class MessageListPage : DemoPage() {
                     ),
                 )
             }
-        classNameSection.body.append(exampleBox(null, classNameList))
+        classNameSection.body.append(ExampleBox.NAME { add(classNameList) })
         body.append(classNameSection.root)
 
         val aiSection = SectionBlock.NAME { show() }
@@ -272,7 +272,7 @@ internal class MessageListPage : DemoPage() {
                 }
             }
         }
-        aiSection.body.append(exampleBox(null, kitCol(announcement, chat, chatInput)))
+        aiSection.body.append(ExampleBox.NAME { add(Col.NAME { add(announcement, chat, chatInput) }) })
         body.append(aiSection.root)
 
         val typingSection = SectionBlock.NAME { show() }

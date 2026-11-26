@@ -1,8 +1,8 @@
 package demo.pages.overlays
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -161,7 +161,7 @@ internal class ContextMenuPage : DemoPage() {
         menu.listen(ContextMenuEvents.openedChanged) {
             log.add("open=${menu.opened}") { token -> texts.current.openedLine(token.endsWith("true")) }
         }
-        basic.body.append(exampleBox(null, kitCol(surface, log.root, menu)))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(surface, log.root, menu) }) })
         body.append(basic.root)
 
         val gridSection = SectionBlock.NAME { show() }
@@ -172,7 +172,7 @@ internal class ContextMenuPage : DemoPage() {
         val rowTable = personGrid(people(5))
         rowTable.bindHeaders(texts, { it.firstNameHeader }, { it.lastNameHeader }, { it.emailHeader }, { it.professionHeader })
         rowMenu.append(rowTable.grid)
-        gridSection.body.append(exampleBox(null, rowMenu))
+        gridSection.body.append(ExampleBox.NAME { add(rowMenu) })
         body.append(gridSection.root)
 
         val checkable = SectionBlock.NAME { show() }
@@ -197,7 +197,7 @@ internal class ContextMenuPage : DemoPage() {
             assigneeValue.textContent = chosen
             showAssignee()
         }
-        checkable.body.append(exampleBox(null, kitCol(assigneeMenu, assigneeReadout.root)))
+        checkable.body.append(ExampleBox.NAME { add(Col.NAME { add(assigneeMenu, assigneeReadout.root) }) })
         body.append(checkable.root)
 
         val classNames = SectionBlock.NAME { show() }
@@ -214,7 +214,7 @@ internal class ContextMenuPage : DemoPage() {
         val actionsButton = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(actionsButton) { it.actions }
         classMenu.append(actionsButton)
-        classNames.body.append(exampleBox(null, classMenu))
+        classNames.body.append(ExampleBox.NAME { add(classMenu) })
         body.append(classNames.root)
 
         val customData = SectionBlock.NAME { show() }
@@ -229,12 +229,12 @@ internal class ContextMenuPage : DemoPage() {
         }
         val copyHint = paragraph()
         texts.bind(copyHint, { it.copyTextHint }) { copyHint.textContent = it }
-        copyMenu.append(kitCol(heading(2).apply { textContent = "Context Menu" }, copyHint))
+        copyMenu.append(Col.NAME { add(heading(2).apply { textContent = "Context Menu" }, copyHint) })
         copyMenu.listen(ContextMenuEvents.itemSelected) {
             copied = js("(event) => event.detail.value.value")(it.unsafeCast<JsAny>()) as String?
             showCopied()
         }
-        customData.body.append(exampleBox(null, kitCol(copyMenu, copyReadout.root)))
+        customData.body.append(ExampleBox.NAME { add(Col.NAME { add(copyMenu, copyReadout.root) }) })
         body.append(customData.root)
 
         val dividers = SectionBlock.NAME { show() }
@@ -263,7 +263,7 @@ internal class ContextMenuPage : DemoPage() {
         val dividerTable = personGrid(people(4))
         dividerTable.bindHeaders(texts, { it.firstNameHeader }, { it.lastNameHeader }, { it.emailHeader }, { it.professionHeader })
         dividerMenu.append(dividerTable.grid)
-        dividers.body.append(exampleBox(null, dividerMenu))
+        dividers.body.append(ExampleBox.NAME { add(dividerMenu) })
         body.append(dividers.root)
 
         val leftClick = SectionBlock.NAME { show() }
@@ -274,7 +274,7 @@ internal class ContextMenuPage : DemoPage() {
         clickMenu.openOn = "click"
         clickMenu.listenOn = clickActions
         menus += clickMenu to primaryItems
-        leftClick.body.append(exampleBox(null, kitRow(clickActions, clickMenu)))
+        leftClick.body.append(ExampleBox.NAME { add(Row.NAME { add(clickActions, clickMenu) }) })
         body.append(leftClick.root)
 
         val customItems = SectionBlock.NAME { show() }
@@ -321,7 +321,7 @@ internal class ContextMenuPage : DemoPage() {
         val presentTable = personGrid(people(4))
         presentTable.bindHeaders(texts, { it.firstNameHeader }, { it.lastNameHeader }, { it.emailHeader }, { it.professionHeader })
         presentMenu.append(presentTable.grid)
-        customItems.body.append(exampleBox(null, presentMenu))
+        customItems.body.append(ExampleBox.NAME { add(presentMenu) })
         body.append(customItems.root)
 
         val tooltips = SectionBlock.NAME { show() }
@@ -344,7 +344,7 @@ internal class ContextMenuPage : DemoPage() {
         val tooltipTable = personGrid(people(4))
         tooltipTable.bindHeaders(texts, { it.firstNameHeader }, { it.lastNameHeader }, { it.emailHeader }, { it.professionHeader })
         tooltipMenu.append(tooltipTable.grid)
-        tooltips.body.append(exampleBox(null, tooltipMenu))
+        tooltips.body.append(ExampleBox.NAME { add(tooltipMenu) })
         body.append(tooltips.root)
 
         val bestPractice = SectionBlock.NAME { show() }
@@ -379,7 +379,7 @@ internal class ContextMenuPage : DemoPage() {
             },
         )
         filesMenu.append(filesGrid)
-        bestPractice.body.append(exampleBox(null, filesMenu))
+        bestPractice.body.append(ExampleBox.NAME { add(filesMenu) })
         body.append(bestPractice.root)
 
         applyTranslation(Langs.EN)

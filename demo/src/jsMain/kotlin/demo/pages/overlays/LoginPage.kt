@@ -1,8 +1,8 @@
 package demo.pages.overlays
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -87,7 +87,7 @@ internal class LoginPage : DemoPage() {
         texts.bind(disabledSwitch, { it.disableForm }) { disabledSwitch.label = it }
         disabledSwitch.listen(SwitchEvents.checkedChanged) { loginForm.disabled = disabledSwitch.checked }
 
-        formSection.body.append(exampleBox(null, kitRow(loginForm, kitCol(errorSwitch, disabledSwitch, log.root))))
+        formSection.body.append(ExampleBox.NAME { add(Row.NAME { add(loginForm, Col.NAME { add(errorSwitch, disabledSwitch, log.root) }) }) })
         body.append(formSection.root)
 
         val eventSection = SectionBlock.NAME { show() }
@@ -108,7 +108,7 @@ internal class LoginPage : DemoPage() {
                 1000.0,
             )
         }
-        eventSection.body.append(exampleBox(null, kitRow(slowForm, kitCol(slowStatus.root))))
+        eventSection.body.append(ExampleBox.NAME { add(Row.NAME { add(slowForm, Col.NAME { add(slowStatus.root) }) }) })
         body.append(eventSection.root)
 
         val i18nSection = SectionBlock.NAME { show() }
@@ -134,7 +134,7 @@ internal class LoginPage : DemoPage() {
                         password = "Salasana vaaditaan"
                     }
             }
-        i18nSection.body.append(exampleBox(null, finnishForm))
+        i18nSection.body.append(ExampleBox.NAME { add(finnishForm) })
         body.append(i18nSection.root)
 
         val overlay = SectionBlock.NAME { show() }
@@ -149,7 +149,7 @@ internal class LoginPage : DemoPage() {
             clickEvent.addHandler { loginOverlay.opened = true }
         }
         texts.bind(openLogin) { it.openOverlay }
-        overlay.body.append(exampleBox(null, kitRow(openLogin, loginOverlay)))
+        overlay.body.append(ExampleBox.NAME { add(Row.NAME { add(openLogin, loginOverlay) }) })
         body.append(overlay.root)
 
         val overlayParts = SectionBlock.NAME { show() }
@@ -172,7 +172,7 @@ internal class LoginPage : DemoPage() {
         val openFooter = openOverlay(footerOverlay)
         texts.bind(openFooter) { it.openFooter }
         overlayParts.body.append(
-            exampleBox(null, kitRow(openCode, openFooter, codeOverlay, footerOverlay)),
+            ExampleBox.NAME { add(Row.NAME { add(openCode, openFooter, codeOverlay, footerOverlay) }) },
         )
         body.append(overlayParts.root)
 
@@ -205,7 +205,7 @@ internal class LoginPage : DemoPage() {
         val openLocalized = openOverlay(localizedOverlay)
         texts.bind(openLocalized) { it.openLocalized }
         overlayHeader.body.append(
-            exampleBox(null, kitRow(openBranded, openLocalized, brandedOverlay, localizedOverlay)),
+            ExampleBox.NAME { add(Row.NAME { add(openBranded, openLocalized, brandedOverlay, localizedOverlay) }) },
         )
         body.append(overlayHeader.root)
 
@@ -221,7 +221,7 @@ internal class LoginPage : DemoPage() {
         val openExtra = openOverlay(infoOverlay)
         texts.bind(openExtra) { it.openExtra }
         states.body.append(
-            exampleBox(null, kitRow(openError, openExtra, errorOverlay, infoOverlay)),
+            ExampleBox.NAME { add(Row.NAME { add(openError, openExtra, errorOverlay, infoOverlay) }) },
         )
         body.append(states.root)
 
@@ -243,7 +243,7 @@ internal class LoginPage : DemoPage() {
                 )
                 append(richForm)
             }
-        rich.body.append(exampleBox(null, richHost))
+        rich.body.append(ExampleBox.NAME { add(richHost) })
         body.append(rich.root)
 
         applyTranslation(Langs.EN)

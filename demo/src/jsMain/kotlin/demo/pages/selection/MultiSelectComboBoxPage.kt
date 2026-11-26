@@ -1,8 +1,8 @@
 package demo.pages.selection
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -57,7 +57,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
         multi.dataset["test"] = "multi-select-combo-box"
         multi.style.width = "300px"
         multi.listen(MultiSelectComboBoxEvents.selectedItemsChanged) { showSelection() }
-        basic.body.append(exampleBox(null, kitCol(multi, readout.root)))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(multi, readout.root) }) })
         body.append(basic.root)
 
         val selection = SectionBlock.NAME { show() }
@@ -72,7 +72,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
             }
         texts.bind(preset, { it.countries }) { preset.label = it }
         preset.style.width = "300px"
-        selection.body.append(exampleBox(null, preset))
+        selection.body.append(ExampleBox.NAME { add(preset) })
         body.append(selection.root)
 
         val selectionChange = SectionBlock.NAME { show() }
@@ -90,7 +90,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
         changing.listen(MultiSelectComboBoxEvents.selectedItemsChanged) {
             summary.value = itemNames(changing.selectedItems)
         }
-        selectionChange.body.append(exampleBox(null, kitRow(changing, summary)))
+        selectionChange.body.append(ExampleBox.NAME { add(Row.NAME { add(changing, summary) }) })
         body.append(selectionChange.root)
 
         val readonly = SectionBlock.NAME { show() }
@@ -106,7 +106,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
             }
         texts.bind(readonlyBox, { it.countries }) { readonlyBox.label = it }
         readonlyBox.style.width = "300px"
-        readonly.body.append(exampleBox(null, readonlyBox))
+        readonly.body.append(ExampleBox.NAME { add(readonlyBox) })
         body.append(readonly.root)
 
         val autoExpand = SectionBlock.NAME { show() }
@@ -122,7 +122,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
                 autoExpandVertically = true
             }
         texts.bind(expanding, { it.countries }) { expanding.label = it }
-        autoExpand.body.append(exampleBox(null, expanding))
+        autoExpand.body.append(ExampleBox.NAME { add(expanding) })
         body.append(autoExpand.root)
 
         val selectedOnTop = SectionBlock.NAME { show() }
@@ -137,7 +137,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
                 selectedItemsOnTop = true
             }
         texts.bind(onTop, { it.countries }) { onTop.label = it }
-        selectedOnTop.body.append(exampleBox(null, onTop))
+        selectedOnTop.body.append(ExampleBox.NAME { add(onTop) })
         body.append(selectedOnTop.root)
 
         val collapseChipsSection = SectionBlock.NAME { show() }
@@ -157,7 +157,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
         texts.bind(collapseToggle, { it.collapseChips }) { collapseToggle.label = it }
         collapseToggle.checked = true
         collapseToggle.listen(CheckboxEvents.checkedChanged) { collapsing.collapseChips = collapseToggle.checked }
-        collapseChipsSection.body.append(exampleBox(null, kitCol(collapsing, collapseToggle)))
+        collapseChipsSection.body.append(ExampleBox.NAME { add(Col.NAME { add(collapsing, collapseToggle) }) })
         body.append(collapseChipsSection.root)
 
         val classNames = SectionBlock.NAME { show() }
@@ -172,7 +172,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
             }
         texts.bind(fruit, { it.fruit }) { fruit.label = it }
         fruit.style.width = "300px"
-        classNames.body.append(exampleBox(null, fruit))
+        classNames.body.append(ExampleBox.NAME { add(fruit) })
         body.append(classNames.root)
 
         val i18nSection = SectionBlock.NAME { show() }
@@ -198,7 +198,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
                     )
             }
         localized.style.width = "300px"
-        i18nSection.body.append(exampleBox(null, localized))
+        i18nSection.body.append(ExampleBox.NAME { add(localized) })
         body.append(i18nSection.root)
 
         applyTranslation(Langs.EN)

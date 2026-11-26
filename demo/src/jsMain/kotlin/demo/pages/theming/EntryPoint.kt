@@ -4,7 +4,7 @@ import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.demo.page.Blocks.codeText
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.Row
 import demo.ui.SMALL
 import io.github.shijianjs.ktjs.dom.css.dsl.className
 import io.github.shijianjs.ktjs.dom.css.dsl.invoke
@@ -38,7 +38,7 @@ internal class EntryPoint : CustomElementAdapter() {
         if (built) return
         built = true
         append(
-            kitRow(HtmlTagName.p { className = SMALL; textContent = name }, codeText(value)),
+            Row.NAME { add(HtmlTagName.p { className = SMALL; textContent = name }, codeText(value)) },
         )
     }
 

@@ -6,9 +6,9 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import web.cssom.rem
@@ -112,7 +112,7 @@ internal class VirtualListPage : DemoPage() {
             container.replaceChildren(card)
         }
         list.inlineStyle.height = 20.rem
-        basic.body.append(exampleBox(null, list))
+        basic.body.append(ExampleBox.NAME { add(list) })
         body.append(basic.root)
 
         val jump = SectionBlock.NAME { show() }
@@ -128,24 +128,15 @@ internal class VirtualListPage : DemoPage() {
         }
         jumpList.inlineStyle.height = 12.rem
         jump.body.append(
-            exampleBox(
-                null,
-                kitCol(
-                    jumpList,
-                    kitRow(
-                        createButton {
+            ExampleBox.NAME { add(Col.NAME { add(jumpList, Row.NAME { add(createButton {
                             textContent = english.goToFirst
                             addTheme(ButtonVariants.tertiary)
                             clickEvent.addHandler { jumpList.scrollToIndex(0.0) }
-                        },
-                        createButton {
+                        }, createButton {
                             textContent = english.goTo300
                             addTheme(ButtonVariants.tertiary)
                             clickEvent.addHandler { jumpList.scrollToIndex(299.0) }
-                        },
-                    ),
-                ),
-            ),
+                        }) }) }) },
         )
         body.append(jump.root)
 

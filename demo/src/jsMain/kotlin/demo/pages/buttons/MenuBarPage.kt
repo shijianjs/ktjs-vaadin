@@ -1,8 +1,8 @@
 package demo.pages.buttons
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -121,8 +121,8 @@ internal class MenuBarPage : DemoPage() {
         val eventCaption = HtmlTagName.p()
         texts.bind(eventCaption, { it.eventLog }) { eventCaption.textContent = it }
         basic.body.append(
-            exampleBox(null, kitCol(menuBar, readout.root)),
-            exampleBox(null, kitCol(eventCaption, log.root)),
+            ExampleBox.NAME { add(Col.NAME { add(menuBar, readout.root) }) },
+            ExampleBox.NAME { add(Col.NAME { add(eventCaption, log.root) }) },
         )
         body.append(basic.root)
 
@@ -150,7 +150,7 @@ internal class MenuBarPage : DemoPage() {
             checkedState = !checkedState
             checkBar.items = itemsFor(checkBar)
         }
-        checkable.body.append(exampleBox(null, checkBar))
+        checkable.body.append(ExampleBox.NAME { add(checkBar) })
         body.append(checkable.root)
 
         // --- Dividers -------------------------------------------------------------------------------
@@ -174,7 +174,7 @@ internal class MenuBarPage : DemoPage() {
                 """.trimIndent(),
             )
         }
-        dividers.body.append(exampleBox(null, dividerBar))
+        dividers.body.append(ExampleBox.NAME { add(dividerBar) })
         body.append(dividers.root)
 
         // --- Drop-down ------------------------------------------------------------------------------
@@ -197,7 +197,7 @@ internal class MenuBarPage : DemoPage() {
                 """.trimIndent(),
             )
         }
-        dropDown.body.append(exampleBox(null, accountBar))
+        dropDown.body.append(ExampleBox.NAME { add(accountBar) })
         body.append(dropDown.root)
 
         // --- Icons ----------------------------------------------------------------------------------
@@ -273,9 +273,9 @@ internal class MenuBarPage : DemoPage() {
         val comboCaption = HtmlTagName.p()
         texts.bind(comboCaption, { it.comboButtons }) { comboCaption.textContent = it }
         icons.body.append(
-            exampleBox(null, kitCol(iconsWithTextCaption, iconBar)),
-            exampleBox(null, kitCol(iconOnlyCaption, iconOnlyBar)),
-            exampleBox(null, kitCol(comboCaption, comboBar)),
+            ExampleBox.NAME { add(Col.NAME { add(iconsWithTextCaption, iconBar) }) },
+            ExampleBox.NAME { add(Col.NAME { add(iconOnlyCaption, iconOnlyBar) }) },
+            ExampleBox.NAME { add(Col.NAME { add(comboCaption, comboBar) }) },
         )
         body.append(icons.root)
 
@@ -306,7 +306,7 @@ internal class MenuBarPage : DemoPage() {
                 showReadouts()
             }
         }
-        customData.body.append(exampleBox(null, kitCol(copyBar, copied.root)))
+        customData.body.append(ExampleBox.NAME { add(Col.NAME { add(copyBar, copied.root) }) })
         body.append(customData.root)
 
         // --- Disabled items -------------------------------------------------------------------------
@@ -328,7 +328,7 @@ internal class MenuBarPage : DemoPage() {
                 """.trimIndent(),
             )
         }
-        disabled.body.append(exampleBox(null, disabledBar))
+        disabled.body.append(ExampleBox.NAME { add(disabledBar) })
         body.append(disabled.root)
 
         // --- Class names ----------------------------------------------------------------------------
@@ -350,7 +350,7 @@ internal class MenuBarPage : DemoPage() {
                 """.trimIndent(),
             )
         }
-        classNames.body.append(exampleBox(null, classBar))
+        classNames.body.append(ExampleBox.NAME { add(classBar) })
         body.append(classNames.root)
 
         // --- Drop-down indicators -------------------------------------------------------------------
@@ -359,7 +359,7 @@ internal class MenuBarPage : DemoPage() {
         texts.bind(indicators.hint) { it.indicatorsHint }
         val indicatorBar = createMenuBar().addTheme(MenuBarVariants.dropdownIndicators)
         items(indicatorBar) { sharedMenuItems(it) }
-        indicators.body.append(exampleBox(null, indicatorBar))
+        indicators.body.append(ExampleBox.NAME { add(indicatorBar) })
         body.append(indicators.root)
 
         // --- Overflow -------------------------------------------------------------------------------
@@ -373,7 +373,7 @@ internal class MenuBarPage : DemoPage() {
         val splitHint = paragraph()
         texts.bind(splitHint, { it.moveSplitter }) { splitHint.textContent = it }
         split.append(splitBar, splitHint)
-        overflow.body.append(exampleBox(null, split))
+        overflow.body.append(ExampleBox.NAME { add(split) })
         body.append(overflow.root)
 
         // --- Right-aligned --------------------------------------------------------------------------
@@ -383,7 +383,7 @@ internal class MenuBarPage : DemoPage() {
         val rightBar = createMenuBar().addTheme(MenuBarVariants.alignEnd)
         items(rightBar) { sharedMenuItems(it) }
         rightBar.inlineStyle.width = 100.pct
-        rightAligned.body.append(exampleBox(null, rightBar))
+        rightAligned.body.append(ExampleBox.NAME { add(rightBar) })
         body.append(rightAligned.root)
 
         // --- Style variants -------------------------------------------------------------------------
@@ -398,15 +398,7 @@ internal class MenuBarPage : DemoPage() {
             return bar.addTheme(*variants)
         }
         styles.body.append(
-            exampleBox(
-                null,
-                kitRow(
-                    menuBarVariant({ it.defaultVariant }),
-                    menuBarVariant({ it.tertiaryVariant }, MenuBarVariants.tertiary),
-                    menuBarVariant({ it.primaryVariant }, MenuBarVariants.primary),
-                    menuBarVariant({ it.smallVariant }, MenuBarVariants.small),
-                ),
-            ),
+            ExampleBox.NAME { add(Row.NAME { add(menuBarVariant({ it.defaultVariant }), menuBarVariant({ it.tertiaryVariant }, MenuBarVariants.tertiary), menuBarVariant({ it.primaryVariant }, MenuBarVariants.primary), menuBarVariant({ it.smallVariant }, MenuBarVariants.small)) }) },
         )
         body.append(styles.root)
 
@@ -418,7 +410,7 @@ internal class MenuBarPage : DemoPage() {
         items(localizedBar) { sharedMenuItems(it) }
         localizedBar.i18n = unsafeJso<MenuBarI18n> { moreOptions = texts.current.moreActions }
         localizedBarI18n = localizedBar
-        i18nSection.body.append(exampleBox(null, localizedBar))
+        i18nSection.body.append(ExampleBox.NAME { add(localizedBar) })
         body.append(i18nSection.root)
 
         // --- Tooltips -------------------------------------------------------------------------------
@@ -456,7 +448,7 @@ internal class MenuBarPage : DemoPage() {
         }
         tooltipBar.addTheme(MenuBarVariants.icon)
         tooltipBar.append(createTooltip().apply { slot = "tooltip" })
-        tooltips.body.append(exampleBox(null, tooltipBar))
+        tooltips.body.append(ExampleBox.NAME { add(tooltipBar) })
         body.append(tooltips.root)
 
         // --- Behaviour switches ---------------------------------------------------------------------
@@ -475,7 +467,7 @@ internal class MenuBarPage : DemoPage() {
         sync()
 
         behaviour.body.append(
-            exampleBox(null, kitCol(hoverSwitch, tabSwitch, disabledSwitch, reactiveBar, switchReadout.root)),
+            ExampleBox.NAME { add(Col.NAME { add(hoverSwitch, tabSwitch, disabledSwitch, reactiveBar, switchReadout.root) }) },
         )
         body.append(behaviour.root)
 

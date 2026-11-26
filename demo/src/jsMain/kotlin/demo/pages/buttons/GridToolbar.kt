@@ -5,8 +5,8 @@ import demo.ui.listen
 import demo.ui.Readout
 import demo.ui.SMALL
 import io.github.shijianjs.ktjs.demo.page.PAGE_SHEET
-import io.github.shijianjs.ktjs.demo.page.Blocks.col
-import io.github.shijianjs.ktjs.demo.page.Blocks.row
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.style.RESET
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -120,12 +120,7 @@ class GridToolbar : CustomElementAdapter() {
         }
         grid.listen(GridEvents.selectedItemsChanged) { render() }
         attachStyledShadow(RESET, PAGE_SHEET).append(
-            col(
-                row(heading, addUser),
-                grid,
-                row(editProfile, managePermissions, resetPassword, deleteUser),
-                readout.root,
-            ),
+            Col.NAME { add(Row.NAME { add(heading, addUser) }, grid, Row.NAME { add(editProfile, managePermissions, resetPassword, deleteUser) }, readout.root) },
         )
     }
 

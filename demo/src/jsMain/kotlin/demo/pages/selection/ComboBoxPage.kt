@@ -1,8 +1,8 @@
 package demo.pages.selection
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -93,7 +93,7 @@ internal class ComboBoxPage : DemoPage() {
         texts.bind(owners, { it.owner }) { owners.label = it }
         owners.dataset["test"] = "combo-box-basic"
         owners.listen(ComboBoxEvents.valueChanged) { showOwner() }
-        basic.body.append(exampleBox(null, kitCol(owners, readout.root)))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(owners, readout.root) }) })
         body.append(basic.root)
 
         val features = SectionBlock.NAME { show() }
@@ -111,7 +111,7 @@ internal class ComboBoxPage : DemoPage() {
             featuredTooltip,
             createIcon { icon = "vaadin:search" }.apply { slot = "prefix" },
         )
-        features.body.append(exampleBox(null, featured))
+        features.body.append(ExampleBox.NAME { add(featured) })
         body.append(features.root)
 
         val customValueSection = SectionBlock.NAME { show() }
@@ -128,7 +128,7 @@ internal class ComboBoxPage : DemoPage() {
             showCustom()
             browser.items = appendItem(browser.items ?: browsers, value)
         }
-        customValueSection.body.append(exampleBox(null, kitCol(browser, customReadout.root)))
+        customValueSection.body.append(ExampleBox.NAME { add(Col.NAME { add(browser, customReadout.root) }) })
         body.append(customValueSection.root)
 
         val classNames = SectionBlock.NAME { show() }
@@ -138,7 +138,7 @@ internal class ComboBoxPage : DemoPage() {
         texts.bind(fruit, { it.fruit }) { fruit.label = it }
         fruit.items = jsArray(FRUITS_JSON)
         fruit.itemClassNameGenerator = { item -> fruitClass(item.unsafeCast<String>()) }
-        classNames.body.append(exampleBox(null, fruit))
+        classNames.body.append(ExampleBox.NAME { add(fruit) })
         body.append(classNames.root)
 
         val autoOpen = SectionBlock.NAME { show() }
@@ -150,7 +150,7 @@ internal class ComboBoxPage : DemoPage() {
         country.itemValuePath = "id"
         country.items = jsArray<JsAny>(COUNTRIES_JSON)
         country.autoOpenDisabled = true
-        autoOpen.body.append(exampleBox(null, country))
+        autoOpen.body.append(ExampleBox.NAME { add(country) })
         body.append(autoOpen.root)
 
         val popupWidth = SectionBlock.NAME { show() }
@@ -163,7 +163,7 @@ internal class ComboBoxPage : DemoPage() {
         employee.itemValuePath = "id"
         employee.items = employeeItems
         employee.setCustomProperty(ComboBoxCustomProperties.OVERLAY_WIDTH, 350.px)
-        popupWidth.body.append(exampleBox(null, employee))
+        popupWidth.body.append(ExampleBox.NAME { add(employee) })
         body.append(popupWidth.root)
 
         val customFiltering = SectionBlock.NAME { show() }
@@ -186,7 +186,7 @@ internal class ComboBoxPage : DemoPage() {
             filterMatches = matches.size
             showFilter()
         }
-        customFiltering.body.append(exampleBox(null, kitCol(filtered, filterReadout.root)))
+        customFiltering.body.append(ExampleBox.NAME { add(Col.NAME { add(filtered, filterReadout.root) }) })
         body.append(customFiltering.root)
 
         val partialMatch = SectionBlock.NAME { show() }
@@ -198,7 +198,7 @@ internal class ComboBoxPage : DemoPage() {
         partial.itemValuePath = "id"
         partial.items = jsArray<JsAny>(COUNTRIES_JSON)
         partial.partialMatchMode = ComboBoxPartialMatchModes.firstMatch
-        partialMatch.body.append(exampleBox(null, partial))
+        partialMatch.body.append(ExampleBox.NAME { add(partial) })
         body.append(partialMatch.root)
 
         val lazyLoading = SectionBlock.NAME { show() }
@@ -215,7 +215,7 @@ internal class ComboBoxPage : DemoPage() {
             showLazy()
             callback(slice.map { it.unsafeCast<JsAny?>() }.toTypedArray(), matching.size.toDouble())
         }
-        lazyLoading.body.append(exampleBox(null, kitCol(lazy, lazyReadout.root)))
+        lazyLoading.body.append(ExampleBox.NAME { add(Col.NAME { add(lazy, lazyReadout.root) }) })
         body.append(lazyLoading.root)
 
         val validation = SectionBlock.NAME { show() }
@@ -235,7 +235,7 @@ internal class ComboBoxPage : DemoPage() {
             showValidation()
         }
         validation.body.append(
-            exampleBox(null, kitCol(countryCode, kitRow(validateButton, validationResult.root))),
+            ExampleBox.NAME { add(Col.NAME { add(countryCode, Row.NAME { add(validateButton, validationResult.root) }) }) },
         )
         body.append(validation.root)
 
@@ -267,7 +267,7 @@ internal class ComboBoxPage : DemoPage() {
             doctorCombo.filteredItems = personItems(visibleDoctors, withDisplayName = true)
             doctorCombo.requestContentUpdate()
         }
-        presentation.body.append(exampleBox(null, doctorCombo))
+        presentation.body.append(ExampleBox.NAME { add(doctorCombo) })
         body.append(presentation.root)
 
         val states = SectionBlock.NAME { show() }
@@ -276,7 +276,7 @@ internal class ComboBoxPage : DemoPage() {
         texts.bind(readonlyField, { it.readonly }) { readonlyField.label = it }
         val disabledField = field { disabled = true }
         texts.bind(disabledField, { it.disabled }) { disabledField.label = it }
-        states.body.append(exampleBox(null, kitRow(readonlyField, disabledField)))
+        states.body.append(ExampleBox.NAME { add(Row.NAME { add(readonlyField, disabledField) }) })
         body.append(states.root)
 
         val styles = SectionBlock.NAME { show() }
@@ -286,7 +286,7 @@ internal class ComboBoxPage : DemoPage() {
         styled.addTheme(ComboBoxVariants.alignRight, ComboBoxVariants.small, ComboBoxVariants.helperAbove)
         texts.bind(styled, { it.label }) { styled.label = it }
         texts.bind(styled, { it.helper }) { styled.helperText = it }
-        styles.body.append(exampleBox(null, styled))
+        styles.body.append(ExampleBox.NAME { add(styled) })
         body.append(styles.root)
 
         applyTranslation(Langs.EN)

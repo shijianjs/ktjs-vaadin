@@ -1,7 +1,7 @@
 package demo.pages.upload
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -123,7 +123,7 @@ internal class UploadPage : DemoPage() {
                 """.trimIndent(),
             )
         }
-        basic.body.append(exampleBox(null, upload))
+        basic.body.append(ExampleBox.NAME { add(upload) })
         body.append(basic.root)
     }
 
@@ -140,10 +140,7 @@ internal class UploadPage : DemoPage() {
         val disabledLabel = HtmlTagName.strong()
         texts.bind(disabledLabel) { it.dragDisabled }
         dragAndDrop.body.append(
-            exampleBox(
-                null,
-                Grid.NAME { show(260); add(kitCol(enabledLabel, dropEnabled), kitCol(disabledLabel, dropDisabled)) },
-            ),
+            ExampleBox.NAME { add(Grid.NAME { show(260); add(Col.NAME { add(enabledLabel, dropEnabled) }, Col.NAME { add(disabledLabel, dropDisabled) }) }) },
         )
         body.append(dragAndDrop.root)
     }
@@ -164,7 +161,7 @@ internal class UploadPage : DemoPage() {
             }
         }
         files(manual) { copy -> heldFiles(copy.queued, "Workflow.pdf") }
-        autoUpload.body.append(exampleBox(null, manual))
+        autoUpload.body.append(ExampleBox.NAME { add(manual) })
 
         val uploadAll = mockedUpload {
             noAuto = true
@@ -194,8 +191,8 @@ internal class UploadPage : DemoPage() {
         val autoCaption = HtmlTagName.p()
         texts.bind(autoCaption, { it.autoDisabledCaption }) { autoCaption.textContent = it }
         autoUpload.body.append(
-            exampleBox(null, kitCol(autoCaption, manual)),
-            exampleBox(null, kitCol(caption, uploadAll, startAll, readout.root)),
+            ExampleBox.NAME { add(Col.NAME { add(autoCaption, manual) }) },
+            ExampleBox.NAME { add(Col.NAME { add(caption, uploadAll, startAll, readout.root) }) },
         )
         readout.set(texts.current.notUploading)
         body.append(autoUpload.root)
@@ -227,7 +224,7 @@ internal class UploadPage : DemoPage() {
         val accepted = HtmlTagName.p { className = MUTED }
         texts.bind(accepted, { it.acceptedPdf }) { accepted.textContent = it }
         restrictions.body.append(
-            exampleBox(null, kitCol(reportHeading, accepted, report)),
+            ExampleBox.NAME { add(Col.NAME { add(reportHeading, accepted, report) }) },
         )
 
         val count = mockedUpload { maxFiles = 3.0 }
@@ -243,7 +240,7 @@ internal class UploadPage : DemoPage() {
         val countHint = HtmlTagName.p { className = MUTED }
         texts.bind(countHint, { it.maxThreeFiles }) { countHint.textContent = it }
         restrictions.body.append(
-            exampleBox(null, kitCol(countHeading, countHint, count)),
+            ExampleBox.NAME { add(Col.NAME { add(countHeading, countHint, count) }) },
         )
 
         val size = mockedUpload {
@@ -262,7 +259,7 @@ internal class UploadPage : DemoPage() {
         val sizeHint = HtmlTagName.p { className = MUTED }
         texts.bind(sizeHint, { it.maxSize10 }) { sizeHint.textContent = it }
         restrictions.body.append(
-            exampleBox(null, kitCol(sizeHeading, sizeHint, size)),
+            ExampleBox.NAME { add(Col.NAME { add(sizeHeading, sizeHint, size) }) },
         )
         body.append(restrictions.root)
     }
@@ -285,7 +282,7 @@ internal class UploadPage : DemoPage() {
             )
         val clearCaption = HtmlTagName.p()
         texts.bind(clearCaption, { it.clearCaption }) { clearCaption.textContent = it }
-        actions.body.append(exampleBox(null, kitCol(clearCaption, inProgress)))
+        actions.body.append(ExampleBox.NAME { add(Col.NAME { add(clearCaption, inProgress) }) })
 
         val failed = mockedUpload()
         failed.dataset["test"] = "upload-retry"
@@ -294,14 +291,14 @@ internal class UploadPage : DemoPage() {
         }
         val retryCaption = HtmlTagName.p()
         texts.bind(retryCaption, { it.retryCaption }) { retryCaption.textContent = it }
-        actions.body.append(exampleBox(null, kitCol(retryCaption, failed)))
+        actions.body.append(ExampleBox.NAME { add(Col.NAME { add(retryCaption, failed) }) })
 
         val queued = mockedUpload()
         queued.dataset["test"] = "upload-start"
         files(queued) { copy -> heldFiles(copy.queued, "Workflow.pdf") }
         val startCaption = HtmlTagName.p()
         texts.bind(startCaption, { it.startCaption }) { startCaption.textContent = it }
-        actions.body.append(exampleBox(null, kitCol(startCaption, queued)))
+        actions.body.append(ExampleBox.NAME { add(Col.NAME { add(startCaption, queued) }) })
         body.append(actions.root)
     }
 
@@ -313,7 +310,7 @@ internal class UploadPage : DemoPage() {
         upload.dataset["test"] = "upload-i18n"
         // The Finnish copy is the point of the example, so it does not follow the page language.
         upload.i18nProperty = jsObject(FINNISH_I18N.trimIndent()).unsafeCast<UploadI18n>()
-        i18nSection.body.append(exampleBox(null, upload))
+        i18nSection.body.append(ExampleBox.NAME { add(upload) })
         body.append(i18nSection.root)
     }
 
@@ -349,7 +346,7 @@ internal class UploadPage : DemoPage() {
         val customHint = HtmlTagName.p { className = MUTED }
         texts.bind(customHint, { it.buttonLimitHint }) { customHint.textContent = it }
         customization.body.append(
-            exampleBox(null, kitCol(customHint, buttonUpload)),
+            ExampleBox.NAME { add(Col.NAME { add(customHint, buttonUpload) }) },
         )
 
         val dropLabel = mockedUpload()
@@ -368,7 +365,7 @@ internal class UploadPage : DemoPage() {
         )
         val dropCaption = HtmlTagName.p()
         texts.bind(dropCaption, { it.dropLabelCaption }) { dropCaption.textContent = it }
-        customization.body.append(exampleBox(null, kitCol(dropCaption, dropLabel)))
+        customization.body.append(ExampleBox.NAME { add(Col.NAME { add(dropCaption, dropLabel) }) })
         body.append(customization.root)
     }
 
@@ -390,7 +387,7 @@ internal class UploadPage : DemoPage() {
         texts.bind(start) { it.startUpload }
         start.addTheme(ButtonVariants.primary)
         start.clickEvent.addHandler { upload.uploadFiles() }
-        listeners.body.append(exampleBox(null, kitCol(upload, start, log.root)))
+        listeners.body.append(ExampleBox.NAME { add(Col.NAME { add(upload, start, log.root) }) })
         body.append(listeners.root)
     }
 
@@ -414,7 +411,7 @@ internal class UploadPage : DemoPage() {
         labelled.listen(UploadEvents.fileReject) { event -> reportRejection(event) }
         val labellingCaption = HtmlTagName.p()
         texts.bind(labellingCaption, { it.buttonLabellingCaption }) { labellingCaption.textContent = it }
-        bestPractices.body.append(exampleBox(null, kitCol(labellingCaption, labelled)))
+        bestPractices.body.append(ExampleBox.NAME { add(Col.NAME { add(labellingCaption, labelled) }) })
 
         val spreadsheet = mockedUpload {
             maxFiles = 1.0
@@ -441,7 +438,7 @@ internal class UploadPage : DemoPage() {
         val formatHint = HtmlTagName.p { className = MUTED }
         texts.bind(formatHint, { it.spreadsheetOnly }) { formatHint.textContent = it }
         bestPractices.body.append(
-            exampleBox(null, kitCol(helperCaption, spreadsheetHeading, sizeHint, formatHint, spreadsheet)),
+            ExampleBox.NAME { add(Col.NAME { add(helperCaption, spreadsheetHeading, sizeHint, formatHint, spreadsheet) }) },
         )
         body.append(bestPractices.root)
     }
@@ -478,10 +475,7 @@ internal class UploadPage : DemoPage() {
         val recommendedLabel = HtmlTagName.strong()
         texts.bind(recommendedLabel, { it.recommendedCaption }) { recommendedLabel.textContent = it }
         errorMessages.body.append(
-            exampleBox(
-                null,
-                Grid.NAME { show(260); add(kitCol(cautionLabel, caution), kitCol(recommendedLabel, recommended)) },
-            ),
+            ExampleBox.NAME { add(Grid.NAME { show(260); add(Col.NAME { add(cautionLabel, caution) }, Col.NAME { add(recommendedLabel, recommended) }) }) },
         )
         body.append(errorMessages.root)
     }
@@ -518,7 +512,7 @@ internal class UploadPage : DemoPage() {
         fullWidth(basicList)
         val basicCaption = HtmlTagName.p()
         texts.bind(basicCaption, { it.modularBasicCaption }) { basicCaption.textContent = it }
-        modular.body.append(exampleBox(null, kitCol(basicCaption, basicButton, basicList)))
+        modular.body.append(ExampleBox.NAME { add(Col.NAME { add(basicCaption, basicButton, basicList) }) })
 
         val zoneManager = createUploadManager(unsafeJso<UploadManagerOptions> { target = "/api/fileupload"; maxFiles = 10.0 })
         mockSuccessfulRequests(zoneManager)
@@ -555,7 +549,7 @@ internal class UploadPage : DemoPage() {
         fullWidth(zoneList)
         val zoneCaption = HtmlTagName.p()
         texts.bind(zoneCaption, { it.dropZoneCaption }) { zoneCaption.textContent = it }
-        modular.body.append(exampleBox(null, kitCol(zoneCaption, dropZone, zoneList)))
+        modular.body.append(ExampleBox.NAME { add(Col.NAME { add(zoneCaption, dropZone, zoneList) }) })
 
         val thumbnailsManager = createUploadManager(unsafeJso<UploadManagerOptions> { target = "/api/fileupload" })
         mockSuccessfulRequests(thumbnailsManager)
@@ -578,7 +572,7 @@ internal class UploadPage : DemoPage() {
         fullWidth(thumbnailsList)
         val thumbnailsCaption = HtmlTagName.p()
         texts.bind(thumbnailsCaption, { it.thumbnailsCaption }) { thumbnailsCaption.textContent = it }
-        modular.body.append(exampleBox(null, kitCol(thumbnailsCaption, thumbnailsButton, thumbnailsList)))
+        modular.body.append(ExampleBox.NAME { add(Col.NAME { add(thumbnailsCaption, thumbnailsButton, thumbnailsList) }) })
         body.append(modular.root)
     }
 
@@ -591,7 +585,7 @@ internal class UploadPage : DemoPage() {
             this.disabled = true
         }
         upload.dataset["test"] = "upload-disabled"
-        disabled.body.append(exampleBox(null, upload))
+        disabled.body.append(ExampleBox.NAME { add(upload) })
 
         val lockedManager = createUploadManager(unsafeJso<UploadManagerOptions> { target = "/api/fileupload" })
         lockedManager.disabled = true
@@ -604,7 +598,7 @@ internal class UploadPage : DemoPage() {
         fullWidth(lockedList)
         val lockedCaption = HtmlTagName.p()
         texts.bind(lockedCaption, { it.disabledManagerCaption }) { lockedCaption.textContent = it }
-        disabled.body.append(exampleBox(null, kitCol(lockedCaption, lockedButton, lockedList)))
+        disabled.body.append(ExampleBox.NAME { add(Col.NAME { add(lockedCaption, lockedButton, lockedList) }) })
         body.append(disabled.root)
     }
 

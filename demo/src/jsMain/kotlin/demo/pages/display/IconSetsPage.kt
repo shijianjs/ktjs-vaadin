@@ -5,9 +5,9 @@ import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import web.aria.AriaRole
 import web.aria.img
@@ -78,15 +78,7 @@ internal class IconSetsPage : DemoPage() {
         vaadinButton.addTheme(ButtonVariants.icon)
         vaadinButton.append(createIcon { icon = "vaadin:bell" })
         vaadinSet.body.append(
-            exampleBox(
-                null,
-                kitRow(
-                    createIcon { icon = "vaadin:phone" },
-                    createIcon { icon = "vaadin:calendar" },
-                    createIcon { icon = "vaadin:alarm" },
-                    vaadinButton,
-                ),
-            ),
+            ExampleBox.NAME { add(Row.NAME { add(createIcon { icon = "vaadin:phone" }, createIcon { icon = "vaadin:calendar" }, createIcon { icon = "vaadin:alarm" }, vaadinButton) }) },
         )
         body.append(vaadinSet.root)
 
@@ -97,15 +89,7 @@ internal class IconSetsPage : DemoPage() {
         lumoButton.addTheme(ButtonVariants.icon)
         lumoButton.append(createIcon { icon = "lumo:bell" })
         lumoSet.body.append(
-            exampleBox(
-                null,
-                kitRow(
-                    createIcon { icon = "lumo:photo" },
-                    createIcon { icon = "lumo:calendar" },
-                    createIcon { icon = "lumo:clock" },
-                    lumoButton,
-                ),
-            ),
+            ExampleBox.NAME { add(Row.NAME { add(createIcon { icon = "lumo:photo" }, createIcon { icon = "lumo:calendar" }, createIcon { icon = "lumo:clock" }, lumoButton) }) },
         )
         body.append(lumoSet.root)
 
@@ -114,15 +98,7 @@ internal class IconSetsPage : DemoPage() {
         texts.bind(mixing.heading) { it.mixingHeading }
         texts.bind(mixing.hint) { it.mixingHint }
         mixing.body.append(
-            exampleBox(
-                null,
-                kitRow(
-                    createIcon { icon = "lumo:checkmark" },
-                    createIcon { icon = "vaadin:check" },
-                    createIcon { icon = "lumo:bell" },
-                    createIcon { icon = "vaadin:bell" },
-                ),
-            ),
+            ExampleBox.NAME { add(Row.NAME { add(createIcon { icon = "lumo:checkmark" }, createIcon { icon = "vaadin:check" }, createIcon { icon = "lumo:bell" }, createIcon { icon = "vaadin:bell" }) }) },
         )
         body.append(mixing.root)
 
@@ -137,17 +113,17 @@ internal class IconSetsPage : DemoPage() {
         favouriteNote.className = MUTED_SMALL
         texts.bind(favouriteNote) { it.favoriteNote }
         // The kit draws the caption as the card's first child; an empty caption is bound afterwards.
-        val noteCard = exampleBox("", favouriteNote)
-        val noteCaption = noteCard.firstElementChild as HTMLParagraphElement
+        val noteCard = ExampleBox.NAME { add(favouriteNote) }
+        val noteCaption = noteCard.caption
         texts.bind(noteCaption) { it.favoriteCaption }
-        accessibility.body.append(exampleBox(null, kitRow(closeButton, favourite)), noteCard)
+        accessibility.body.append(ExampleBox.NAME { add(Row.NAME { add(closeButton, favourite) }) }, noteCard)
         body.append(accessibility.root)
 
         // --- Standalone SVG (icons/svg-standalone.ts) --------------------------------------------
         val standalone = SectionBlock.NAME { show() }
         texts.bind(standalone.heading) { it.standaloneHeading }
         texts.bind(standalone.hint) { it.standaloneHint }
-        standalone.body.append(exampleBox(null, createIcon { src = Images.codeBranchIcon }))
+        standalone.body.append(ExampleBox.NAME { add(createIcon { src = Images.codeBranchIcon }) })
         body.append(standalone.root)
 
         // --- SVG sprites (icons/svg-sprites.ts) -------------------------------------------------
@@ -155,19 +131,13 @@ internal class IconSetsPage : DemoPage() {
         texts.bind(sprites.heading) { it.spritesHeading }
         texts.bind(sprites.hint) { it.spritesHint }
         sprites.body.append(
-            exampleBox(
-                null,
-                kitRow(
-                    createIcon {
+            ExampleBox.NAME { add(Row.NAME { add(createIcon {
                         src = Images.solidSprite
                         symbol = "code-branch"
-                    },
-                    createIcon {
+                    }, createIcon {
                         src = Images.solidSprite
                         symbol = "user"
-                    },
-                ),
-            ),
+                    }) }) },
         )
         body.append(sprites.root)
 
@@ -180,9 +150,9 @@ internal class IconSetsPage : DemoPage() {
                 setCustomProperty(IconCustomProperties.SIZE, 3.rem)
                 if (visualSize != null) setCustomProperty(IconCustomProperties.VISUAL_SIZE, visualSize)
             }
-        val paddedRow = kitRow(paddedIcon(null), paddedIcon(2.rem), paddedIcon(1.rem))
+        val paddedRow = Row.NAME { add(paddedIcon(null), paddedIcon(2.rem), paddedIcon(1.rem)) }
         paddedRow.inlineStyle.alignItems = AlignItems.flexEnd
-        padding.body.append(exampleBox(null, paddedRow))
+        padding.body.append(ExampleBox.NAME { add(paddedRow) })
         body.append(padding.root)
 
         // --- Icon set generator (icons/iconset-generator.ts, icons/iconset-helpers.ts) -----------
@@ -207,18 +177,8 @@ internal class IconSetsPage : DemoPage() {
         iconset.size = 24.0
         // Setting the name last registers the set: the element collects every `[id]` child at that point.
         iconset.name = "demo"
-        val generatorCard = exampleBox(
-            "",
-            kitCol(
-                codeText("<vaadin-iconset name=\"demo\" size=\"24\">…</vaadin-iconset>"),
-                kitRow(
-                    createIcon { icon = "demo:heart" }.apply { style.color = "crimson" },
-                    createIcon { icon = "demo:star" }.apply { style.color = "goldenrod" },
-                    iconset,
-                ),
-            ),
-        )
-        texts.bind(generatorCard.firstElementChild as HTMLParagraphElement) { it.generatorCaption }
+        val generatorCard = ExampleBox.NAME { add(Col.NAME { add(codeText("<vaadin-iconset name=\"demo\" size=\"24\">…</vaadin-iconset>"), Row.NAME { add(createIcon { icon = "demo:heart" }.apply { style.color = "crimson" }, createIcon { icon = "demo:star" }.apply { style.color = "goldenrod" }, iconset) }) }) }
+        texts.bind(generatorCard.caption) { it.generatorCaption }
         generator.body.append(generatorCard)
         body.append(generator.root)
 

@@ -3,7 +3,7 @@ package demo.pages.buttons
 import demo.ui.Readout
 import io.github.shijianjs.ktjs.demo.page.PAGE_SHEET
 import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.demo.page.Blocks.row
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.style.RESET
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachStyledShadow
@@ -87,7 +87,7 @@ class EnabledToggle : CustomElementAdapter() {
             clicked = false
             render()
         }
-        attachStyledShadow(RESET, PAGE_SHEET).append(row(target, toggle, readout.root))
+        attachStyledShadow(RESET, PAGE_SHEET).append(Row.NAME { add(target, toggle, readout.root) })
     }
 
     private fun render() {

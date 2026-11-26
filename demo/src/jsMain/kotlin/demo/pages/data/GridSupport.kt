@@ -1,6 +1,6 @@
 package demo.pages.data
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
@@ -123,7 +123,7 @@ internal class GridHeader : CustomElementAdapter() {
     private val mark = createIcon { }
 
     init {
-        attachShadowRoot().append(kitRow(labelNode, mark))
+        attachShadowRoot().append(Row.NAME { add(labelNode, mark) })
     }
 
     /** Sets the label, the icon and the tooltip title. */

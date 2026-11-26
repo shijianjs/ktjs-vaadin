@@ -1,8 +1,8 @@
 package demo.pages.display
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -269,7 +269,7 @@ internal class BadgePage : DemoPage() {
 
     private val professionCombo = createComboBox()
 
-    private val chips = kitRow()
+    private val chips = Row.NAME { }
 
     private val filterReadout = Readout("")
 
@@ -392,7 +392,7 @@ internal class BadgePage : DemoPage() {
         val deniedBadge = textBadge("", BadgeVariants.error)
         texts.bind(deniedBadge) { it.denied }
         labelSection.body.append(
-            exampleBox(null, kitRow(pendingBadge, confirmedBadge, warningBadge, deniedBadge, numeric)),
+            ExampleBox.NAME { add(Row.NAME { add(pendingBadge, confirmedBadge, warningBadge, deniedBadge, numeric) }) },
         )
         body.append(labelSection.root)
 
@@ -401,7 +401,7 @@ internal class BadgePage : DemoPage() {
         texts.bind(colour.heading) { it.colourHeading }
         texts.bind(colour.hint) { it.colourHint }
         fun badgeSet(vararg themes: BadgeVariant): HTMLElement {
-            val row = kitRow()
+            val row = Row.NAME { }
             val list =
                 listOf<(BadgeTexts) -> String>(
                     { it.pending },
@@ -424,8 +424,8 @@ internal class BadgePage : DemoPage() {
         val filledCaption = HtmlTagName.p()
         texts.bind(filledCaption, { it.filledCaption }) { filledCaption.textContent = it }
         colour.body.append(
-            exampleBox(null, kitCol(defaultCaption, badgeSet())),
-            exampleBox(null, kitCol(filledCaption, badgeSet(BadgeVariants.filled))),
+            ExampleBox.NAME { add(Col.NAME { add(defaultCaption, badgeSet()) }) },
+            ExampleBox.NAME { add(Col.NAME { add(filledCaption, badgeSet(BadgeVariants.filled)) }) },
         )
         body.append(colour.root)
 
@@ -434,7 +434,7 @@ internal class BadgePage : DemoPage() {
         texts.bind(withIcons.heading) { it.iconsHeading }
         texts.bind(withIcons.hint) { it.iconsHint }
         fun iconRow(vararg icons: String): HTMLElement {
-            val row = kitRow()
+            val row = Row.NAME { }
             val copies =
                 listOf<(BadgeTexts) -> String>({ it.pending }, { it.confirmed }, { it.warning }, { it.denied })
             val themes = listOf(null, BadgeVariants.success, BadgeVariants.warning, BadgeVariants.error)
@@ -447,10 +447,7 @@ internal class BadgePage : DemoPage() {
             return row
         }
         withIcons.body.append(
-            exampleBox(
-                null,
-                iconRow("vaadin:clock", "vaadin:check", "vaadin:warning", "vaadin:exclamation-circle"),
-            ),
+            ExampleBox.NAME { add(iconRow("vaadin:clock", "vaadin:check", "vaadin:warning", "vaadin:exclamation-circle")) },
         )
         body.append(withIcons.root)
 
@@ -474,8 +471,8 @@ internal class BadgePage : DemoPage() {
         val permissionsCaption = HtmlTagName.p()
         texts.bind(permissionsCaption, { it.permissionsCaption }) { permissionsCaption.textContent = it }
         iconOnly.body.append(
-            exampleBox(null, kitRow(confirmedOnly, cancelledOnly)),
-            exampleBox(null, kitCol(permissionsCaption, permissions)),
+            ExampleBox.NAME { add(Row.NAME { add(confirmedOnly, cancelledOnly) }) },
+            ExampleBox.NAME { add(Col.NAME { add(permissionsCaption, permissions) }) },
         )
         body.append(iconOnly.root)
 
@@ -490,14 +487,7 @@ internal class BadgePage : DemoPage() {
             return badge
         }
         numberSection.body.append(
-            exampleBox(
-                null,
-                kitRow(
-                    numberBadge(12.0, { it.newMessages }),
-                    numberBadge(3.0, { it.completed }, BadgeVariants.success),
-                    numberBadge(1.0, { it.failed }, BadgeVariants.error),
-                ),
-            ),
+            ExampleBox.NAME { add(Row.NAME { add(numberBadge(12.0, { it.newMessages }), numberBadge(3.0, { it.completed }, BadgeVariants.success), numberBadge(1.0, { it.failed }, BadgeVariants.error)) }) },
         )
         body.append(numberSection.root)
 
@@ -506,13 +496,7 @@ internal class BadgePage : DemoPage() {
         texts.bind(numberOnly.heading) { it.numberOnlyHeading }
         texts.bind(numberOnly.hint) { it.numberOnlyHint }
         numberOnly.body.append(
-            exampleBox(
-                null,
-                kitRow(
-                    numberBadge(12.0, { it.newMessages }, BadgeVariants.numberOnly),
-                    numberBadge(3.0, { it.alerts }, BadgeVariants.error, BadgeVariants.numberOnly),
-                ),
-            ),
+            ExampleBox.NAME { add(Row.NAME { add(numberBadge(12.0, { it.newMessages }, BadgeVariants.numberOnly), numberBadge(3.0, { it.alerts }, BadgeVariants.error, BadgeVariants.numberOnly)) }) },
         )
         body.append(numberOnly.root)
 
@@ -533,7 +517,7 @@ internal class BadgePage : DemoPage() {
             }
         texts.bind(statusColumn, { it.status }) { statusColumn.header = it }
         reports.append(reportColumn, dueColumn, assigneeColumn, statusColumn)
-        highlight.body.append(exampleBox(null, reports))
+        highlight.body.append(ExampleBox.NAME { add(reports) })
         body.append(highlight.root)
 
         // --- Interactive content (badge/badge-interactive.ts) -------------------------------------
@@ -547,7 +531,7 @@ internal class BadgePage : DemoPage() {
             val key = PROFESSIONS.firstOrNull { texts.current.professionName(it) == label } ?: return@listen
             addProfession(key)
         }
-        interactive.body.append(exampleBox(null, kitCol(professionCombo, chips, filterReadout.root)))
+        interactive.body.append(ExampleBox.NAME { add(Col.NAME { add(professionCombo, chips, filterReadout.root) }) })
         body.append(interactive.root)
 
         // --- Counter (badge/badge-counter.ts) -----------------------------------------------------
@@ -573,7 +557,7 @@ internal class BadgePage : DemoPage() {
             counterTab({ it.spam }, 45.0),
             counterTab({ it.archive }, 23.0),
         )
-        counter.body.append(exampleBox(null, tabs))
+        counter.body.append(ExampleBox.NAME { add(tabs) })
         body.append(counter.root)
 
         // --- Dot (badge/badge-dot.ts) ------------------------------------------------------------
@@ -596,16 +580,7 @@ internal class BadgePage : DemoPage() {
             return badge
         }
         dot.body.append(
-            exampleBox(
-                null,
-                kitRow(
-                    dotBadge({ it.pending }),
-                    dotBadge({ it.confirmed }, BadgeVariants.success),
-                    dotBadge({ it.warning }, BadgeVariants.warning),
-                    dotBadge({ it.denied }, BadgeVariants.error),
-                    download,
-                ),
-            ),
+            ExampleBox.NAME { add(Row.NAME { add(dotBadge({ it.pending }), dotBadge({ it.confirmed }, BadgeVariants.success), dotBadge({ it.warning }, BadgeVariants.warning), dotBadge({ it.denied }, BadgeVariants.error), download) }) },
         )
         body.append(dot.root)
 
@@ -618,7 +593,7 @@ internal class BadgePage : DemoPage() {
         val addOne = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(addOne) { it.addOne }
         addOne.clickEvent.addHandler { liveBadge.number += 1.0 }
-        live.body.append(exampleBox(null, kitRow(liveBadge, addOne)))
+        live.body.append(ExampleBox.NAME { add(Row.NAME { add(liveBadge, addOne) }) })
         body.append(live.root)
 
         applyTranslation(Langs.EN)

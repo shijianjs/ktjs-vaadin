@@ -1,8 +1,8 @@
 package demo.pages.selection
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -87,7 +87,7 @@ internal class SliderPage : DemoPage() {
             basicLine = { copy, value -> copy.committedPrefix to value }
             showBasic()
         }
-        basic.body.append(exampleBox(null, kitCol(slider, readout.root)))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(slider, readout.root) }) })
         body.append(basic.root)
 
         val features = SectionBlock.NAME { show() }
@@ -96,7 +96,7 @@ internal class SliderPage : DemoPage() {
         val helperSlider = createSlider()
         texts.bind(helperSlider, { it.label }) { helperSlider.label = it }
         texts.bind(helperSlider, { it.helperText }) { helperSlider.helperText = it }
-        features.body.append(exampleBox(null, helperSlider))
+        features.body.append(ExampleBox.NAME { add(helperSlider) })
         body.append(features.root)
 
         val minMax = SectionBlock.NAME { show() }
@@ -110,7 +110,7 @@ internal class SliderPage : DemoPage() {
                 minMaxVisible = true
             }
         texts.bind(temperature, { it.temperature }) { temperature.label = it }
-        minMax.body.append(exampleBox(null, temperature))
+        minMax.body.append(ExampleBox.NAME { add(temperature) })
         body.append(minMax.root)
 
         val alwaysVisible = SectionBlock.NAME { show() }
@@ -124,7 +124,7 @@ internal class SliderPage : DemoPage() {
                 valueAlwaysVisible = true
             }
         texts.bind(brightness, { it.brightness }) { brightness.label = it }
-        alwaysVisible.body.append(exampleBox(null, brightness))
+        alwaysVisible.body.append(ExampleBox.NAME { add(brightness) })
         body.append(alwaysVisible.root)
 
         val stepSection = SectionBlock.NAME { show() }
@@ -132,7 +132,7 @@ internal class SliderPage : DemoPage() {
         texts.bind(stepSection.hint) { it.stepHint }
         texts.bind(stepped, { it.volume }) { stepped.label = it }
         stepped.listen(SliderEvents.valueChanged) { showStep() }
-        stepSection.body.append(exampleBox(null, kitCol(stepped, stepReadout.root)))
+        stepSection.body.append(ExampleBox.NAME { add(Col.NAME { add(stepped, stepReadout.root) }) })
         body.append(stepSection.root)
 
         val range = SectionBlock.NAME { show() }
@@ -142,7 +142,7 @@ internal class SliderPage : DemoPage() {
         texts.bind(rangeSlider, { it.minPrice }) { rangeSlider.accessibleNameStart = it }
         texts.bind(rangeSlider, { it.maxPrice }) { rangeSlider.accessibleNameEnd = it }
         rangeSlider.listen(RangeSliderEvents.valueChanged) { showRange() }
-        range.body.append(exampleBox(null, kitCol(rangeSlider, rangeReadout.root)))
+        range.body.append(ExampleBox.NAME { add(Col.NAME { add(rangeSlider, rangeReadout.root) }) })
         body.append(range.root)
 
         val rangeValidation = SectionBlock.NAME { show() }
@@ -156,7 +156,7 @@ internal class SliderPage : DemoPage() {
             priceRange.invalid = priceInvalid
             priceRange.errorMessage = if (priceInvalid) texts.current.priceError else ""
         }
-        rangeValidation.body.append(exampleBox(null, priceRange))
+        rangeValidation.body.append(ExampleBox.NAME { add(priceRange) })
         body.append(rangeValidation.root)
 
         val valueModes = SectionBlock.NAME { show() }
@@ -171,7 +171,7 @@ internal class SliderPage : DemoPage() {
             showModes()
         }
 
-        valueModes.body.append(exampleBox(null, kitCol(modeSlider, kitRow(liveValue.root, committedValue.root))))
+        valueModes.body.append(ExampleBox.NAME { add(Col.NAME { add(modeSlider, Row.NAME { add(liveValue.root, committedValue.root) }) }) })
         body.append(valueModes.root)
 
         val states = SectionBlock.NAME { show() }
@@ -188,7 +188,7 @@ internal class SliderPage : DemoPage() {
                 disabled = true
             }
         texts.bind(disabledSlider, { it.disabled }) { disabledSlider.label = it }
-        states.body.append(exampleBox(null, kitRow(readonlySlider, disabledSlider)))
+        states.body.append(ExampleBox.NAME { add(Row.NAME { add(readonlySlider, disabledSlider) }) })
         body.append(states.root)
 
         applyTranslation(Langs.EN)

@@ -1,8 +1,8 @@
 package demo.pages.selection
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -78,7 +78,7 @@ internal class CheckboxPage : DemoPage() {
                 if (fromCode) texts.current.codeLine(value) else texts.current.changeLine(value)
             }
         }
-        basic.body.append(exampleBox(null, kitCol(terms, kitRow(toggleFromCode, stateReadout.root), log.root)))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(terms, Row.NAME { add(toggleFromCode, stateReadout.root) }, log.root) }) })
         body.append(basic.root)
 
         val labeling = SectionBlock.NAME { show() }
@@ -87,7 +87,7 @@ internal class CheckboxPage : DemoPage() {
         val agree = check { it.agree }
         val releases = check { it.releases }
         texts.bind(releases, { it.oneEmail }) { releases.helperText = it }
-        labeling.body.append(exampleBox(null, kitCol(agree, releases)))
+        labeling.body.append(ExampleBox.NAME { add(Col.NAME { add(agree, releases) }) })
         body.append(labeling.root)
 
         val required = SectionBlock.NAME { show() }
@@ -102,7 +102,7 @@ internal class CheckboxPage : DemoPage() {
             lastValidation = grant.validate()
             showValidation()
         }
-        required.body.append(exampleBox(null, kitCol(grant, kitRow(submit, requiredResult.root))))
+        required.body.append(ExampleBox.NAME { add(Col.NAME { add(grant, Row.NAME { add(submit, requiredResult.root) }) }) })
         body.append(required.root)
 
         val indeterminate = SectionBlock.NAME { show() }
@@ -132,7 +132,7 @@ internal class CheckboxPage : DemoPage() {
             syncSelectAll()
         }
         userGroup.listen(CheckboxGroupEvents.valueChanged) { syncSelectAll() }
-        indeterminate.body.append(exampleBox(null, kitCol(selectAll, userGroup)))
+        indeterminate.body.append(ExampleBox.NAME { add(Col.NAME { add(selectAll, userGroup) }) })
         body.append(indeterminate.root)
 
         val orientation = SectionBlock.NAME { show() }
@@ -177,11 +177,11 @@ internal class CheckboxPage : DemoPage() {
             option("1") { it.done },
             option("2") { it.cancelled },
         )
-        val adjacent = kitCol(manufacturers, statuses)
+        val adjacent = Col.NAME { add(manufacturers, statuses) }
         orientation.body.append(
-            exampleBox(null, permissions),
-            exampleBox(null, days),
-            exampleBox(null, adjacent),
+            ExampleBox.NAME { add(permissions) },
+            ExampleBox.NAME { add(days) },
+            ExampleBox.NAME { add(adjacent) },
         )
         body.append(orientation.root)
 
@@ -197,7 +197,7 @@ internal class CheckboxPage : DemoPage() {
             option("3") { it.statusColumn },
         )
         exportGroup.listen(CheckboxGroupEvents.valueChanged) { showExport() }
-        preset.body.append(exampleBox(null, kitCol(exportGroup, exportReadout.root)))
+        preset.body.append(ExampleBox.NAME { add(Col.NAME { add(exportGroup, exportReadout.root) }) })
         body.append(preset.root)
 
         val styles = SectionBlock.NAME { show() }
@@ -214,7 +214,7 @@ internal class CheckboxPage : DemoPage() {
                 }
             }.toTypedArray(),
         )
-        styles.body.append(exampleBox(null, styled))
+        styles.body.append(ExampleBox.NAME { add(styled) })
         body.append(styles.root)
 
         applyTranslation(Langs.EN)

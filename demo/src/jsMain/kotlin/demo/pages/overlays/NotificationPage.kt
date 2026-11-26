@@ -1,8 +1,8 @@
 package demo.pages.overlays
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -166,7 +166,7 @@ internal class NotificationPage : DemoPage() {
         bottomCenterButton.clickEvent.addHandler {
             Notification.show(texts.current.bottomCenterMessage)
         }
-        positions.body.append(exampleBox(null, kitRow(topEndButton, topCenterButton, bottomCenterButton)))
+        positions.body.append(ExampleBox.NAME { add(Row.NAME { add(topEndButton, topCenterButton, bottomCenterButton) }) })
         body.append(positions.root)
 
         val allPositions = SectionBlock.NAME { show() }
@@ -185,10 +185,7 @@ internal class NotificationPage : DemoPage() {
                 "bottom-stretch",
             )
         allPositions.body.append(
-            exampleBox(
-                null,
-                kitRow(
-                    *positionNames
+            ExampleBox.NAME { add(Row.NAME { add(*positionNames
                         .map { name ->
                             createButton { textContent = name }.addTheme(ButtonVariants.tertiary, ButtonVariants.small).apply {
                                 clickEvent.addHandler {
@@ -199,9 +196,7 @@ internal class NotificationPage : DemoPage() {
                                 }
                             }
                         }
-                        .toTypedArray(),
-                ),
-            ),
+                        .toTypedArray()) }) },
         )
         body.append(allPositions.root)
 
@@ -210,7 +205,7 @@ internal class NotificationPage : DemoPage() {
         texts.bind(themes.hint) { it.themesHint }
 
         // The buttons are collected into one row below.
-        val themeRow = kitRow()
+        val themeRow = Row.NAME { }
         themes.body.append(themeRow)
         fun addThemeButton(theme: NotificationVariant, message: (NotificationTexts) -> String) {
             val button = createButton { textContent = theme.name }.addTheme(theme)
@@ -248,7 +243,7 @@ internal class NotificationPage : DemoPage() {
         val hidePersistent = createButton().addTheme(ButtonVariants.tertiary)
         texts.bind(hidePersistent) { it.close }
         hidePersistent.clickEvent.addHandler { persistentNote.opened = false }
-        persistent.body.append(exampleBox(null, kitRow(showPersistent, hidePersistent, persistentNote)))
+        persistent.body.append(ExampleBox.NAME { add(Row.NAME { add(showPersistent, hidePersistent, persistentNote) }) })
         body.append(persistent.root)
 
         val rich = SectionBlock.NAME { show() }
@@ -295,10 +290,7 @@ internal class NotificationPage : DemoPage() {
         texts.bind(showMention) { it.mentionShort }
         showMention.clickEvent.addHandler { mentionNote.opened = true }
         rich.body.append(
-            exampleBox(
-                null,
-                kitCol(kitRow(showRich, showFailed, showMention), successNote, failedNote, mentionNote),
-            ),
+            ExampleBox.NAME { add(Col.NAME { add(Row.NAME { add(showRich, showFailed, showMention) }, successNote, failedNote, mentionNote) }) },
         )
         body.append(rich.root)
 
@@ -350,16 +342,7 @@ internal class NotificationPage : DemoPage() {
         texts.bind(showRetry) { it.retryNotification }
         showRetry.clickEvent.addHandler { retryNote.opened = true }
         actions.body.append(
-            exampleBox(
-                null,
-                kitCol(
-                    kitRow(showUndo, showLink, showRetry),
-                    undoNote,
-                    linkNote,
-                    retryNote,
-                    actionLog.root,
-                ),
-            ),
+            ExampleBox.NAME { add(Col.NAME { add(Row.NAME { add(showUndo, showLink, showRetry) }, undoNote, linkNote, retryNote, actionLog.root) }) },
         )
         body.append(actions.root)
 
@@ -384,7 +367,7 @@ internal class NotificationPage : DemoPage() {
         val showKeyboard = createButton()
         texts.bind(showKeyboard) { it.showNotification }
         showKeyboard.clickEvent.addHandler { keyboardNote.opened = true }
-        keyboard.body.append(exampleBox(null, kitCol(showKeyboard, keyboardNote)))
+        keyboard.body.append(ExampleBox.NAME { add(Col.NAME { add(showKeyboard, keyboardNote) }) })
         body.append(keyboard.root)
 
         val lengths = SectionBlock.NAME { show() }
@@ -396,10 +379,7 @@ internal class NotificationPage : DemoPage() {
         goodNote.position = "middle"
         row(goodBar) { copy, bar ->
             bar.append(
-                kitCol(
-                    HtmlTagName.span { textContent = copy.ariaName },
-                    mutedSpan(copy.ariaText),
-                ),
+                Col.NAME { add(HtmlTagName.span { textContent = copy.ariaName }, mutedSpan(copy.ariaText)) },
             )
             actionButton(bar, copy.view, onClick = {})
             closeButton(bar, copy) { goodNote.opened = false }
@@ -409,7 +389,7 @@ internal class NotificationPage : DemoPage() {
         badNote.duration = 0.0
         badNote.position = "middle"
         row(badBar) { copy, bar ->
-            bar.append(kitCol(HtmlTagName.span { textContent = copy.newMessageFrom }, mutedSpan(copy.longMessage)))
+            bar.append(Col.NAME { add(HtmlTagName.span { textContent = copy.newMessageFrom }, mutedSpan(copy.longMessage)) })
             closeButton(bar, copy) { badNote.opened = false }
         }
         badNote.renderer = { root, _ -> root.append(badBar) }
@@ -421,8 +401,8 @@ internal class NotificationPage : DemoPage() {
         texts.bind(showBad) { it.showDiscouraged }
         showBad.clickEvent.addHandler { badNote.opened = true }
         lengths.body.append(
-            exampleBox(null, kitCol(recommendedCaption, showGood, goodNote)),
-            exampleBox(null, kitCol(discouragedCaption, showBad, badNote)),
+            ExampleBox.NAME { add(Col.NAME { add(recommendedCaption, showGood, goodNote) }) },
+            ExampleBox.NAME { add(Col.NAME { add(discouragedCaption, showBad, badNote) }) },
         )
         body.append(lengths.root)
 

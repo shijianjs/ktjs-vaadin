@@ -1,8 +1,8 @@
 package demo.pages.data
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.Blocks.exampleCaption
 import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
 import io.github.shijianjs.ktjs.demo.page.DemoPage
@@ -270,7 +270,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         // `cell-activate` only fires for user interaction (double click / Enter), so the log starts
         // empty instead of recording the events the grid fires while it initialises.
         basicGrid.listen(GridEvents.cellActivate) { log.add("cell-activate") }
-        basic.body.append(exampleBox(null, kitCol(basicGrid, kitRow(selectionReadout.root), log.root)))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(basicGrid, Row.NAME { add(selectionReadout.root) }, log.root) }) })
         body.append(basic.root)
     }
 
@@ -307,7 +307,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         }
         header(subscriberColumn) { it.columnSubscriber }
         widths.append(createGridSelectionColumn(), firstColumn, professionColumn, subscriberColumn)
-        columns.body.append(exampleBox(null, caption { it.widthCaption }, widths))
+        columns.body.append(ExampleBox.NAME { add(caption { it.widthCaption }, widths) })
 
         // Column alignment: `text-align="end"` on the column plus tabular numbers.
         val aligned = grid(14.rem)
@@ -330,7 +330,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         }
         header(amountColumn) { it.columnAmount }
         aligned.append(alignedName, dueColumn, amountColumn)
-        columns.body.append(exampleBox(null, caption { it.alignCaption }, aligned))
+        columns.body.append(ExampleBox.NAME { add(caption { it.alignCaption }, aligned) })
 
         // Column freezing: a frozen first column and a frozen-to-end action column.
         val frozenGrid = grid(14.rem)
@@ -364,7 +364,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
             createGridColumn { path = "address.street"; autoWidth = true },
             actionColumn,
         )
-        columns.body.append(exampleBox(null, caption { it.frozenCaption }, frozenGrid))
+        columns.body.append(ExampleBox.NAME { add(caption { it.frozenCaption }, frozenGrid) })
 
         // Column grouping.
         val grouped = grid(16.rem)
@@ -381,7 +381,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         )
         texts.bind(addressGroup, { it.columnAddress }) { addressGroup.header = it }
         grouped.append(nameGroup, addressGroup)
-        columns.body.append(exampleBox(null, caption { it.groupingCaption }, grouped))
+        columns.body.append(ExampleBox.NAME { add(caption { it.groupingCaption }, grouped) })
 
         // Custom header and footer rendering, with the info icon of the docs example.
         val headed = grid(16.rem)
@@ -414,7 +414,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
             footerRenderer = { root, _ -> root.replaceChildren(membershipBreakdown) }
         }
         headed.append(headedName, subscriberColumnHeaded, membershipColumn)
-        columns.body.append(exampleBox(null, caption { it.headersCaption }, headed))
+        columns.body.append(ExampleBox.NAME { add(caption { it.headersCaption }, headed) })
 
         // Column reordering and resizing.
         val rearrange = grid(16.rem)
@@ -435,7 +435,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         )
         texts.bind(rearrangeAddress, { it.columnAddress }) { rearrangeAddress.header = it }
         rearrange.append(rearrangeName, rearrangeAddress)
-        columns.body.append(exampleBox(null, caption { it.rearrangeCaption }, rearrange))
+        columns.body.append(ExampleBox.NAME { add(caption { it.rearrangeCaption }, rearrange) })
 
         // Column visibility: the docs put the toggles in a popover; checkboxes keep it inline.
         val visibility = grid(14.rem)
@@ -457,12 +457,8 @@ internal class GridPage : DemoPage(), GridTranslatable {
             }
 
         val toggles =
-            kitRow(
-                toggle(visibleEmail) { it.columnEmail },
-                toggle(visibleProfession) { it.columnProfession },
-                toggle(visibleStreet) { it.columnStreet },
-            )
-        columns.body.append(exampleBox(null, caption { it.visibilityCaption }, kitCol(visibility, toggles)))
+            Row.NAME { add(toggle(visibleEmail) { it.columnEmail }, toggle(visibleProfession) { it.columnProfession }, toggle(visibleStreet) { it.columnStreet }) }
+        columns.body.append(ExampleBox.NAME { add(caption { it.visibilityCaption }, Col.NAME { add(visibility, toggles) }) })
 
         body.append(columns.root)
     }
@@ -499,7 +495,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
             providerGrid.clearCache()
         }
         binding.body.append(
-            exampleBox(null, kitCol(caption { it.providerCaption }, kitRow(searchField), providerGrid)),
+            ExampleBox.NAME { add(Col.NAME { add(caption { it.providerCaption }, Row.NAME { add(searchField) }, providerGrid) }) },
         )
 
         // External filtering: the items array is replaced on every keystroke.
@@ -523,7 +519,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
             externalGrid.fill(filterPeople(sourcePeople, externalSearch.value.trim()))
         }
         binding.body.append(
-            exampleBox(null, kitCol(caption { it.externalCaption }, kitRow(externalSearch), externalGrid)),
+            ExampleBox.NAME { add(Col.NAME { add(caption { it.externalCaption }, Row.NAME { add(externalSearch) }, externalGrid) }) },
         )
 
         // Filtering by column: the grid filters its own array items.
@@ -536,7 +532,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         }
         header(filterName) { it.columnName }
         filterGrid.append(filterName, createGridFilterColumn { path = "email" }, createGridFilterColumn { path = "profession" })
-        binding.body.append(exampleBox(null, caption { it.filterCaption }, filterGrid))
+        binding.body.append(ExampleBox.NAME { add(caption { it.filterCaption }, filterGrid) })
 
         // Manual pagination: a page-size select and navigation buttons.
         val allPeople = people(18)
@@ -586,14 +582,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         }
         slicePage()
         binding.body.append(
-            exampleBox(
-                null,
-                kitCol(
-                    pagedGrid,
-                    kitRow(pageSizeLabel, pageSizeSelect, firstButton, previousButton, pageReadout.root, nextButton, lastButton),
-                    caption { it.invitedCaption },
-                ),
-            ),
+            ExampleBox.NAME { add(Col.NAME { add(pagedGrid, Row.NAME { add(pageSizeLabel, pageSizeSelect, firstButton, previousButton, pageReadout.root, nextButton, lastButton) }, caption { it.invitedCaption }) }) },
         )
 
         // Dynamic height with a grid that grows with its invited people.
@@ -649,10 +638,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
             }
         }
         binding.body.append(
-            exampleBox(
-                null,
-                kitCol(kitRow(invitedCombo, inviteButton), emptyInvite, inviteGrid, caption { it.invitedCaption }),
-            ),
+            ExampleBox.NAME { add(Col.NAME { add(Row.NAME { add(invitedCombo, inviteButton) }, emptyInvite, inviteGrid, caption { it.invitedCaption }) }) },
         )
 
         body.append(binding.root)
@@ -676,7 +662,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         val sortedBirthday = createGridSortColumn { path = "birthday" }
         header(sortedBirthday) { it.columnBirthday }
         sorted.append(sortedName, createGridSortColumn { path = "email" }, createGridSortColumn { path = "profession" }, sortedBirthday)
-        sorting.body.append(exampleBox(null, caption { it.basicSortCaption }, sorted))
+        sorting.body.append(ExampleBox.NAME { add(caption { it.basicSortCaption }, sorted) })
 
         val multi = grid(16.rem)
         multi.fill(people(8))
@@ -689,7 +675,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         val multiBirthday = createGridSortColumn { path = "birthday" }
         header(multiBirthday) { it.columnBirthday }
         multi.append(multiId, multiName, createGridSortColumn { path = "profession" }, multiBirthday)
-        sorting.body.append(exampleBox(null, caption { it.multiSortCaption }, multi))
+        sorting.body.append(ExampleBox.NAME { add(caption { it.multiSortCaption }, multi) })
 
         val programmatic = grid(16.rem)
         programmatic.fill(people(8))
@@ -721,10 +707,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         clearButton.clickEvent.addHandler { applyDirection(SortState.NONE) }
 
         sorting.body.append(
-            exampleBox(
-                null,
-                kitCol(programmatic, kitRow(ascendingButton, descendingButton, clearButton), directionReadout.root),
-            ),
+            ExampleBox.NAME { add(Col.NAME { add(programmatic, Row.NAME { add(ascendingButton, descendingButton, clearButton) }, directionReadout.root) }) },
         )
 
         body.append(sorting.root)
@@ -764,7 +747,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
                 clickGrid.detailsOpenedItems = arrayOf(item)
             }
         }
-        details.body.append(exampleBox(null, caption { it.clickDetailsCaption }, clickGrid))
+        details.body.append(ExampleBox.NAME { add(caption { it.clickDetailsCaption }, clickGrid) })
 
         // A frozen column with a toggle button.
         val toggleGrid = grid()
@@ -795,7 +778,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         val toggleName = createGridColumn { path = "displayName" }
         header(toggleName) { it.columnName }
         toggleGrid.append(toggleColumn, toggleName, createGridColumn { path = "profession" })
-        details.body.append(exampleBox(null, caption { it.toggleCaption }, toggleGrid))
+        details.body.append(ExampleBox.NAME { add(caption { it.toggleCaption }, toggleGrid) })
 
         body.append(details.root)
     }
@@ -815,7 +798,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
             createGridColumn { path = "profession" },
             noEmployees,
         )
-        empty.body.append(exampleBox(null, grid))
+        empty.body.append(ExampleBox.NAME { add(grid) })
         body.append(empty.root)
     }
 
@@ -850,7 +833,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
             menu.items = menuItems(copy.edit, copy.delete, copy.sendEmail, copy.call)
         }
         menu.append(menuGrid)
-        menus.body.append(exampleBox(null, kitCol(menu, menuReadout.root, caption { it.menuCaption })))
+        menus.body.append(ExampleBox.NAME { add(Col.NAME { add(menu, menuReadout.root, caption { it.menuCaption }) }) })
 
         val tooltipGrid = grid(16.rem)
         tooltipGrid.fill(people(6))
@@ -889,7 +872,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
             }
         }
         tooltipGrid.append(tooltip)
-        menus.body.append(exampleBox(null, caption { it.tooltipCaption }, tooltipGrid))
+        menus.body.append(ExampleBox.NAME { add(caption { it.tooltipCaption }, tooltipGrid) })
 
         body.append(menus.root)
     }
@@ -917,7 +900,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
             focusPerson = itemText(context.item, "displayName").ifEmpty { copy.notAvailable }
             showFocus()
         }
-        focusSection.body.append(exampleBox(null, kitCol(focusGrid, focusInfo, caption { it.focusCaption })))
+        focusSection.body.append(ExampleBox.NAME { add(Col.NAME { add(focusGrid, focusInfo, caption { it.focusCaption }) }) })
 
         val scrollGrid = grid(14.rem)
         val rows = (1..200).map { """{"name": "Row $it"}""" }
@@ -947,10 +930,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         }
 
         focusSection.body.append(
-            exampleBox(
-                null,
-                kitCol(scrollGrid, kitRow(goFirst, goFiftieth, goLast), scrollLog.root, caption { it.scrollCaption }),
-            ),
+            ExampleBox.NAME { add(Col.NAME { add(scrollGrid, Row.NAME { add(goFirst, goFiftieth, goLast) }, scrollLog.root, caption { it.scrollCaption }) }) },
         )
 
         body.append(focusSection.root)
@@ -990,7 +970,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
             draggedId = -1
             reorderGrid.dropMode = null
         }
-        drag.body.append(exampleBox(null, caption { it.reorderCaption }, reorderGrid))
+        drag.body.append(ExampleBox.NAME { add(caption { it.reorderCaption }, reorderGrid) })
 
         // Moving rows between two grids.
         val panelOne = people(8).take(4).toMutableList()
@@ -1012,7 +992,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
 
         firstPanel.listen(GridEvents.gridDrop) { moveBetween(panelTwo, panelOne) }
         secondPanel.listen(GridEvents.gridDrop) { moveBetween(panelOne, panelTwo) }
-        drag.body.append(exampleBox(null, kitRow(firstPanel, secondPanel, caption { it.betweenCaption })))
+        drag.body.append(ExampleBox.NAME { add(Row.NAME { add(firstPanel, secondPanel, caption { it.betweenCaption }) }) })
 
         // Drag and drop filters.
         val filterItems = people(6).toMutableList()
@@ -1026,7 +1006,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         val filterDragSubscriber = createGridColumn { path = "subscriber" }
         header(filterDragSubscriber) { it.columnSubscriber }
         filterGrid.append(filterDragName, filterDragSubscriber)
-        drag.body.append(exampleBox(null, caption { it.dragFilterCaption }, filterGrid))
+        drag.body.append(ExampleBox.NAME { add(caption { it.dragFilterCaption }, filterGrid) })
 
         body.append(drag.root)
     }
@@ -1056,7 +1036,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
             }
             showSingleSelection()
         }
-        selection.body.append(exampleBox(null, kitCol(singleGrid, singleReadout.root, caption { it.singleCaption })))
+        selection.body.append(ExampleBox.NAME { add(Col.NAME { add(singleGrid, singleReadout.root, caption { it.singleCaption }) }) })
 
         val multiGrid = grid(14.rem)
         multiGrid.fill(people(6))
@@ -1070,7 +1050,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
             multiNames = multiGrid.selectedItems.map { itemText(it, "displayName") }
             showMultiSelection()
         }
-        selection.body.append(exampleBox(null, kitCol(multiGrid, multiReadout.root, caption { it.multiCaption })))
+        selection.body.append(ExampleBox.NAME { add(Col.NAME { add(multiGrid, multiReadout.root, caption { it.multiCaption }) }) })
 
         val rangeGrid = grid(14.rem)
         rangeGrid.itemIdPath = "id"
@@ -1105,7 +1085,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
             anchorId = toggledId
             showRangeSelection()
         }
-        selection.body.append(exampleBox(null, kitCol(rangeGrid, rangeReadout.root, caption { it.rangeCaption })))
+        selection.body.append(ExampleBox.NAME { add(Col.NAME { add(rangeGrid, rangeReadout.root, caption { it.rangeCaption }) }) })
 
         body.append(selection.root)
     }
@@ -1122,11 +1102,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
                 GridVariants.compact,
             )
         styling.body.append(
-            exampleBox(
-                null,
-                caption { it.variantsCaption },
-                Grid.NAME { show(260); add(*variantColumns.map { variant -> kitCol(paragraph().apply { textContent = variant.name }, themedGrid(variant)) }.toTypedArray()) },
-            ),
+            ExampleBox.NAME { add(caption { it.variantsCaption }, Grid.NAME { show(260); add(*variantColumns.map { variant -> Col.NAME { add(paragraph().apply { textContent = variant.name }, themedGrid(variant)) } }.toTypedArray()) }) },
         )
 
         val wrapped = grid(12.rem)
@@ -1140,7 +1116,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         }
         header(wrappedAddress) { it.columnAddress }
         wrapped.append(createGridColumn { path = "firstName" }, createGridColumn { path = "lastName" }, wrappedAddress)
-        styling.body.append(exampleBox(null, caption { it.wrapCaption }, wrapped))
+        styling.body.append(ExampleBox.NAME { add(caption { it.wrapCaption }, wrapped) })
 
         val partGrid = grid(14.rem)
         partGrid.items = gridItems(people(6), withRating = true)
@@ -1161,7 +1137,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
                 }
             parts
         }
-        styling.body.append(exampleBox(null, caption { it.dynamicCaption }, partGrid))
+        styling.body.append(ExampleBox.NAME { add(caption { it.dynamicCaption }, partGrid) })
 
         val headerGrid = grid(12.rem)
         headerGrid.fill(people(6))
@@ -1179,7 +1155,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
             createGridColumn { path = "profession" },
             headerRating,
         )
-        styling.body.append(exampleBox(null, caption { it.headerFooterCaption }, headerGrid))
+        styling.body.append(ExampleBox.NAME { add(caption { it.headerFooterCaption }, headerGrid) })
 
         body.append(styling.root)
     }
@@ -1204,7 +1180,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
                 }
         }
         grid.append(*columns.toTypedArray())
-        lazy.body.append(exampleBox(null, grid))
+        lazy.body.append(ExampleBox.NAME { add(grid) })
         body.append(lazy.root)
     }
 

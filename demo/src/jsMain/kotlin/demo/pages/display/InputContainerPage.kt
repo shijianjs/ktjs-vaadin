@@ -14,8 +14,8 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.vaadin.icon.createIcon
@@ -100,7 +100,7 @@ internal class InputContainerPage : DemoPage() {
         val basic = SectionBlock.NAME { show() }
         texts.bind(basic.heading, { it.basicTitle })
         texts.bind(basic.hint, { it.basicHint })
-        basic.body.append(exampleBox(null, basicContainer))
+        basic.body.append(ExampleBox.NAME { add(basicContainer) })
         body.append(basic.root)
 
         val states = SectionBlock.NAME { show() }
@@ -109,7 +109,7 @@ internal class InputContainerPage : DemoPage() {
         texts.bind(readOnly.caption, { it.readOnly })
         texts.bind(invalid.caption, { it.invalid })
         texts.bind(disabled.caption, { it.disabled })
-        states.body.append(exampleBox(null, kitRow(readOnly.root, invalid.root, disabled.root)))
+        states.body.append(ExampleBox.NAME { add(Row.NAME { add(readOnly.root, invalid.root, disabled.root) }) })
         body.append(states.root)
 
         applyTranslation(Langs.EN)

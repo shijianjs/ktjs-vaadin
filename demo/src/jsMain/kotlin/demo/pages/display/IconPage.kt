@@ -6,9 +6,9 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.element.setCustomProperty
@@ -70,12 +70,7 @@ internal class IconPage : DemoPage() {
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
         val gallery =
-            kitRow(
-                createIcon { icon = "lumo:checkmark" },
-                createIcon { icon = "lumo:photo" },
-                createIcon { icon = "lumo:calendar" },
-                createIcon { icon = "vaadin:phone" },
-            )
+            Row.NAME { add(createIcon { icon = "lumo:checkmark" }, createIcon { icon = "lumo:photo" }, createIcon { icon = "lumo:calendar" }, createIcon { icon = "vaadin:phone" }) }
         picker.setCustomProperty(IconCustomProperties.SIZE, 2.rem)
         texts.bind(nextIcon) { it.nextIcon }
         nextIcon.clickEvent.addHandler {
@@ -83,7 +78,7 @@ internal class IconPage : DemoPage() {
             picker.icon = iconNames[iconIndex]
             iconReadout.set("icon = ${iconNames[iconIndex]}")
         }
-        basic.body.append(exampleBox(null, kitCol(gallery, kitRow(picker, nextIcon, iconReadout.root))))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(gallery, Row.NAME { add(picker, nextIcon, iconReadout.root) }) }) })
         body.append(basic.root)
 
         // --- Size (icons/icons-sizing.ts) ---------------------------------------------------------
@@ -95,7 +90,7 @@ internal class IconPage : DemoPage() {
                 setCustomProperty(IconCustomProperties.SIZE, size)
             }
         sizing.body.append(
-            exampleBox(null, kitRow(sizedIcon(1.rem), sizedIcon(2.rem), sizedIcon(3.rem), sizedIcon(4.rem))),
+            ExampleBox.NAME { add(Row.NAME { add(sizedIcon(1.rem), sizedIcon(2.rem), sizedIcon(3.rem), sizedIcon(4.rem)) }) },
         )
         body.append(sizing.root)
 
@@ -112,10 +107,7 @@ internal class IconPage : DemoPage() {
         fun tintedIcon(fill: Color): HTMLElement =
             createIcon { icon = "lumo:bell" }.apply { setCustomProperty(IconCustomProperties.COLOR, fill) }
         colours.body.append(
-            exampleBox(
-                null,
-                kitRow(redSvg, redFont, tintedIcon(Color("green")), tintedIcon(Color("rgb(0 102 240)"))),
-            ),
+            ExampleBox.NAME { add(Row.NAME { add(redSvg, redFont, tintedIcon(Color("green")), tintedIcon(Color("rgb(0 102 240)"))) }) },
         )
         body.append(colours.root)
 
@@ -129,7 +121,7 @@ internal class IconPage : DemoPage() {
                 this.char = char
             }.apply { setCustomProperty(IconCustomProperties.SIZE, size) }
         fonts.body.append(
-            exampleBox(null, kitRow(fontIcon("ea0f"), fontIcon("ea04"), fontIcon("ea26"), fontIcon("ea0f", 3.rem))),
+            ExampleBox.NAME { add(Row.NAME { add(fontIcon("ea0f"), fontIcon("ea04"), fontIcon("ea26"), fontIcon("ea0f", 3.rem)) }) },
         )
         body.append(fonts.root)
 
@@ -149,7 +141,7 @@ internal class IconPage : DemoPage() {
             size = fromSet.size ?: 24.0
         }
         reused.setCustomProperty(IconCustomProperties.SIZE, 2.rem)
-        literals.body.append(exampleBox(null, kitRow(star, reused)))
+        literals.body.append(ExampleBox.NAME { add(Row.NAME { add(star, reused) }) })
         body.append(literals.root)
 
         applyTranslation(Langs.EN)

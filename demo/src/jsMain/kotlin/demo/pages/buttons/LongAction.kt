@@ -3,7 +3,7 @@ package demo.pages.buttons
 import io.github.shijianjs.ktjs.demo.page.PAGE_SHEET
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.demo.page.Blocks.row
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.style.RESET
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachStyledShadow
@@ -45,7 +45,7 @@ class LongAction : CustomElementAdapter() {
                 }
             }
         }
-        attachStyledShadow(RESET, PAGE_SHEET).append(row(perform, progress))
+        attachStyledShadow(RESET, PAGE_SHEET).append(Row.NAME { add(perform, progress) })
     }
 
     companion object : LongActionDefaultReference() {

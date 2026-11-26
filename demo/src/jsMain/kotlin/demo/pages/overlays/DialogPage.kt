@@ -1,8 +1,8 @@
 package demo.pages.overlays
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -82,10 +82,7 @@ internal class DialogPage : DemoPage() {
         texts.bind(basic.hint) { it.basicHint }
         dialog.dataset["test"] = "dialog-basic"
         val content =
-            kitCol(
-                paragraphOf { it.basicContent },
-                paragraphOf { it.basicEscape },
-            )
+            Col.NAME { add(paragraphOf { it.basicContent }, paragraphOf { it.basicEscape }) }
         val closeButton = button { it.close }.addTheme(ButtonVariants.primary)
         closeButton.clickEvent.addHandler { dialog.opened = false }
         dialog.renderer = { root, _ -> root.append(content) }
@@ -107,7 +104,7 @@ internal class DialogPage : DemoPage() {
             dialog.opened = true
         }
         // The dialog element itself has to be in the document; it renders its content into an overlay.
-        basic.body.append(exampleBox(null, kitCol(openButton, dialog, log.root)))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(openButton, dialog, log.root) }) })
         body.append(basic.root)
 
         val formSection = SectionBlock.NAME { show() }
@@ -133,7 +130,7 @@ internal class DialogPage : DemoPage() {
         title(formDialog) { it.newEmployee }
         val openForm = button { it.openForm }
         openForm.clickEvent.addHandler { formDialog.opened = true }
-        formSection.body.append(exampleBox(null, kitRow(openForm, formDialog)))
+        formSection.body.append(ExampleBox.NAME { add(Row.NAME { add(openForm, formDialog) }) })
         body.append(formSection.root)
 
         val options = SectionBlock.NAME { show() }
@@ -162,15 +159,8 @@ internal class DialogPage : DemoPage() {
         openModeless.clickEvent.addHandler { modelessDialog.opened = true }
 
         options.body.append(
-            exampleBox(
-                null,
-                kitCol(
-                    kitRow(openCustom, openModeless),
-                    // Dialogs only render their overlay while they are part of the document.
-                    configured,
-                    modelessDialog,
-                ),
-            ),
+            ExampleBox.NAME { add(Col.NAME { add(Row.NAME { add(openCustom, openModeless) }, // Dialogs only render their overlay while they are part of the document.
+                    configured, modelessDialog) }) },
         )
         body.append(options.root)
 
@@ -199,7 +189,7 @@ internal class DialogPage : DemoPage() {
         noteDialog.footerRenderer = { root, _ -> root.append(noteCancel, noteAdd) }
         val openNote = button { it.openDraggable }
         openNote.clickEvent.addHandler { noteDialog.opened = true }
-        draggableSection.body.append(exampleBox(null, kitRow(openNote, noteDialog)))
+        draggableSection.body.append(ExampleBox.NAME { add(Row.NAME { add(openNote, noteDialog) }) })
         body.append(draggableSection.root)
 
         val headerSection = SectionBlock.NAME { show() }
@@ -229,7 +219,7 @@ internal class DialogPage : DemoPage() {
         userDialog.renderer = { root, _ -> root.append(detailForm) }
         val openUser = button { it.openUserDetails }
         openUser.clickEvent.addHandler { userDialog.opened = true }
-        headerSection.body.append(exampleBox(null, kitRow(openUser, userDialog)))
+        headerSection.body.append(ExampleBox.NAME { add(Row.NAME { add(openUser, userDialog) }) })
         body.append(headerSection.root)
 
         val footerSection = SectionBlock.NAME { show() }
@@ -248,7 +238,7 @@ internal class DialogPage : DemoPage() {
         deleteDialog.footerRenderer = { root, _ -> root.append(deleteButton, keepButton) }
         val openDelete = button { it.deleteUser }.addTheme(ButtonVariants.error)
         openDelete.clickEvent.addHandler { deleteDialog.opened = true }
-        footerSection.body.append(exampleBox(null, kitRow(openDelete, deleteDialog)))
+        footerSection.body.append(ExampleBox.NAME { add(Row.NAME { add(openDelete, deleteDialog) }) })
         body.append(footerSection.root)
 
         val noPaddingSection = SectionBlock.NAME { show() }
@@ -264,7 +254,7 @@ internal class DialogPage : DemoPage() {
         filterDialog.footerRenderer = { root, _ -> root.append(filterButton) }
         val openFilter = button { it.openFilter }
         openFilter.clickEvent.addHandler { filterDialog.opened = true }
-        noPaddingSection.body.append(exampleBox(null, kitRow(openFilter, filterDialog)))
+        noPaddingSection.body.append(ExampleBox.NAME { add(Row.NAME { add(openFilter, filterDialog) }) })
         body.append(noPaddingSection.root)
 
         val resizableSection = SectionBlock.NAME { show() }
@@ -279,7 +269,7 @@ internal class DialogPage : DemoPage() {
         employeeDialog.renderer = { root, _ -> root.append(employeeGrid.grid) }
         val openEmployee = button { it.openResizable }
         openEmployee.clickEvent.addHandler { employeeDialog.opened = true }
-        resizableSection.body.append(exampleBox(null, kitRow(openEmployee, employeeDialog)))
+        resizableSection.body.append(ExampleBox.NAME { add(Row.NAME { add(openEmployee, employeeDialog) }) })
         body.append(resizableSection.root)
 
         applyTranslation(Langs.EN)

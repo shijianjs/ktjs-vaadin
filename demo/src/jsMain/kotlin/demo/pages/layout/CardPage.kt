@@ -3,8 +3,7 @@ package demo.pages.layout
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -63,7 +62,7 @@ internal class CardPage : DemoPage() {
         texts.bind(contentParagraphs.item(1) as HTMLElement, { it.samiText }) {
             (contentParagraphs.item(1) as HTMLElement).textContent = it
         }
-        content.body.append(exampleBox(null, contentCard))
+        content.body.append(ExampleBox.NAME { add(contentCard) })
         body.append(content.root)
 
         val titles = SectionBlock.NAME { show() }
@@ -82,7 +81,7 @@ internal class CardPage : DemoPage() {
         propertyTitle.append(HtmlTagName.div().also { node -> texts.bind(node, { it.shortText }) { node.textContent = it } })
         slotTitles.className = CARD_DEMO
         propertyTitle.className = CARD_DEMO
-        titles.body.append(exampleBox(null, Grid.NAME { show(260); add(slotTitles, propertyTitle) }))
+        titles.body.append(ExampleBox.NAME { add(Grid.NAME { show(260); add(slotTitles, propertyTitle) }) })
         body.append(titles.root)
 
         val header = SectionBlock.NAME { show() }
@@ -110,7 +109,7 @@ internal class CardPage : DemoPage() {
             },
             HtmlTagName.div().also { node -> texts.bind(node, { it.shortText }) { node.textContent = it } },
         )
-        header.body.append(exampleBox(null, Grid.NAME { show(260); add(headerCard, prefixCard, suffixCard) }))
+        header.body.append(ExampleBox.NAME { add(Grid.NAME { show(260); add(headerCard, prefixCard, suffixCard) }) })
         body.append(header.root)
 
         val media = SectionBlock.NAME { show() }
@@ -134,7 +133,7 @@ internal class CardPage : DemoPage() {
             },
             HtmlTagName.div().also { node -> texts.bind(node, { it.shortText }) { node.textContent = it } },
         )
-        media.body.append(exampleBox(null, Grid.NAME { show(260); add(imageCard, iconCard, avatarCard) }))
+        media.body.append(ExampleBox.NAME { add(Grid.NAME { show(260); add(imageCard, iconCard, avatarCard) }) })
         body.append(media.root)
 
         val footer = SectionBlock.NAME { show() }
@@ -155,23 +154,20 @@ internal class CardPage : DemoPage() {
             },
         )
         footerCard.className = CARD_DEMO
-        footer.body.append(exampleBox(null, footerCard))
+        footer.body.append(ExampleBox.NAME { add(footerCard) })
         body.append(footer.root)
 
         val variants = SectionBlock.NAME { show() }
         texts.bind(variants.heading, { it.variantsHeading }) { variants.heading.textContent = it }
         texts.bind(variants.hint, { it.variantsHint }) { variants.hint.textContent = it }
         variants.body.append(
-            exampleBox(
-                null,
-                Grid.NAME { show(260); add(createCard { cardTitle = "Default" }.apply {
+            ExampleBox.NAME { add(Grid.NAME { show(260); add(createCard { cardTitle = "Default" }.apply {
                         append(HtmlTagName.div().also { node -> texts.bind(node, { it.defaultCardText }) { node.textContent = it } })
                     }, createCard { cardTitle = "Outlined" }.addTheme(CardVariants.outlined).apply {
                         append(HtmlTagName.div().also { node -> texts.bind(node, { it.outlinedCardText }) { node.textContent = it } })
                     }, createCard { cardTitle = "Elevated" }.addTheme(CardVariants.elevated).apply {
                         append(HtmlTagName.div().also { node -> texts.bind(node, { it.elevatedCardText }) { node.textContent = it } })
-                    }) },
-            ),
+                    }) }) },
         )
         body.append(variants.root)
 
@@ -206,7 +202,7 @@ internal class CardPage : DemoPage() {
             CardSlotText.NAME { show("subtitle", "") }.also { node -> texts.bind(node, { it.exoticNorth }) { node.textContent = it } },
             HtmlTagName.div().also { node -> texts.bind(node, { it.shortText }) { node.textContent = it } },
         )
-        combined.body.append(exampleBox(null, Grid.NAME { show(260); add(combinedCard, stretchCard, horizontalCard) }))
+        combined.body.append(ExampleBox.NAME { add(Grid.NAME { show(260); add(combinedCard, stretchCard, horizontalCard) }) })
         body.append(combined.root)
 
         val playgroundSection = SectionBlock.NAME { show() }
@@ -215,7 +211,7 @@ internal class CardPage : DemoPage() {
         }
         texts.bind(playgroundSection.hint, { it.playgroundHint }) { playgroundSection.hint.textContent = it }
         val playground = CardPlayground.NAME().also { translatables += it }
-        playgroundSection.body.append(exampleBox(null, playground))
+        playgroundSection.body.append(ExampleBox.NAME { add(playground) })
         body.append(playgroundSection.root)
 
         applyTranslation(Langs.EN)

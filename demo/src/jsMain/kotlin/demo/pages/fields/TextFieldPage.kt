@@ -1,8 +1,8 @@
 package demo.pages.fields
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -109,9 +109,9 @@ internal class TextFieldPage : DemoPage() {
             }
         }
         basic.body.append(
-            exampleBox(null, caption { it.addressCaption }, address),
-            exampleBox(null, caption { it.readoutCaption }, kitCol(nameField, readout.root)),
-            exampleBox(null, caption { it.logCaption }, log.root),
+            ExampleBox.NAME { add(caption { it.addressCaption }, address) },
+            ExampleBox.NAME { add(caption { it.readoutCaption }, Col.NAME { add(nameField, readout.root) }) },
+            ExampleBox.NAME { add(caption { it.logCaption }, log.root) },
         )
         body.append(basic.root)
 
@@ -131,7 +131,7 @@ internal class TextFieldPage : DemoPage() {
             createIcon { icon = "vaadin:vaadin-h" }.apply { slot = "prefix" },
             HtmlTagName.span { textContent = ":)" }.apply { slot = "suffix" },
         )
-        features.body.append(exampleBox(null, featureField))
+        features.body.append(ExampleBox.NAME { add(featureField) })
         body.append(features.root)
 
         // --- Validation (text-field-validation.ts) --------------------------------------------------
@@ -178,12 +178,8 @@ internal class TextFieldPage : DemoPage() {
             showManual()
         }
         validation.body.append(
-            exampleBox(null, caption { it.constraintsCaption }, kitCol(phone, phoneResult.root)),
-            exampleBox(
-                null,
-                caption { it.manualCaption },
-                kitCol(codeField, kitRow(validateButton, resetButton), result.root),
-            ),
+            ExampleBox.NAME { add(caption { it.constraintsCaption }, Col.NAME { add(phone, phoneResult.root) }) },
+            ExampleBox.NAME { add(caption { it.manualCaption }, Col.NAME { add(codeField, Row.NAME { add(validateButton, resetButton) }, result.root) }) },
         )
         body.append(validation.root)
 
@@ -194,7 +190,7 @@ internal class TextFieldPage : DemoPage() {
         val readonlyField = field { it.readonly }
         texts.bind(readonlyField, { it.value }) { readonlyField.value = it }
         readonlyField.readonly = true
-        states.body.append(exampleBox(null, kitRow(readonlyField, field { it.disabled })))
+        states.body.append(ExampleBox.NAME { add(Row.NAME { add(readonlyField, field { it.disabled }) }) })
         body.append(states.root)
 
         // --- Autoselect -----------------------------------------------------------------------------
@@ -209,7 +205,7 @@ internal class TextFieldPage : DemoPage() {
         autoselectSwitch.listen(SwitchEvents.checkedChanged) {
             autoselectField.autoselect = autoselectSwitch.checked
         }
-        autoselectSection.body.append(exampleBox(null, kitCol(autoselectSwitch, autoselectField)))
+        autoselectSection.body.append(ExampleBox.NAME { add(Col.NAME { add(autoselectSwitch, autoselectField) }) })
         body.append(autoselectSection.root)
 
         // --- Input mode -----------------------------------------------------------------------------
@@ -217,23 +213,16 @@ internal class TextFieldPage : DemoPage() {
         texts.bind(inputMode.heading) { it.inputModeHeading }
         texts.bind(inputMode.hint) { it.inputModeHint }
         inputMode.body.append(
-            exampleBox(
-                null,
-                kitRow(
-                    createTextField {
+            ExampleBox.NAME { add(Row.NAME { add(createTextField {
                         inputModeProperty = "url"
                         helperText = "inputmode=\"url\""
-                    }.also { node -> texts.bind(node, { it.url }) { node.label = it } },
-                    createTextField {
+                    }.also { node -> texts.bind(node, { it.url }) { node.label = it } }, createTextField {
                         inputModeProperty = "email"
                         helperText = "inputmode=\"email\""
-                    }.also { node -> texts.bind(node, { it.email }) { node.label = it } },
-                    createTextField {
+                    }.also { node -> texts.bind(node, { it.email }) { node.label = it } }, createTextField {
                         inputModeProperty = "search"
                         helperText = "inputmode=\"search\""
-                    }.also { node -> texts.bind(node, { it.search }) { node.label = it } },
-                ),
-            ),
+                    }.also { node -> texts.bind(node, { it.search }) { node.label = it } }) }) },
         )
         body.append(inputMode.root)
 
@@ -246,16 +235,8 @@ internal class TextFieldPage : DemoPage() {
         texts.bind(styledField, { it.value }) { styledField.value = it }
         styledField.addTheme(TextFieldVariants.alignRight, TextFieldVariants.small, TextFieldVariants.helperAbove)
         styles.body.append(
-            exampleBox(null, caption { it.stylesCaption }, styledField),
-            exampleBox(
-                null,
-                caption { it.alignmentCaption },
-                kitRow(
-                    createTextField { label = "align-left"; value = "1234" }.addTheme(TextFieldVariants.alignLeft),
-                    createTextField { label = "align-center"; value = "1234" }.addTheme(TextFieldVariants.alignCenter),
-                    createTextField { label = "align-right"; value = "1234" }.addTheme(TextFieldVariants.alignRight),
-                ),
-            ),
+            ExampleBox.NAME { add(caption { it.stylesCaption }, styledField) },
+            ExampleBox.NAME { add(caption { it.alignmentCaption }, Row.NAME { add(createTextField { label = "align-left"; value = "1234" }.addTheme(TextFieldVariants.alignLeft), createTextField { label = "align-center"; value = "1234" }.addTheme(TextFieldVariants.alignCenter), createTextField { label = "align-right"; value = "1234" }.addTheme(TextFieldVariants.alignRight)) }) },
         )
         body.append(styles.root)
 

@@ -4,9 +4,9 @@ import demo.ui.EventLog
 import demo.ui.Readout
 import io.github.shijianjs.ktjs.demo.page.PAGE_SHEET
 import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.demo.page.Blocks.col
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.Blocks.exampleCaption
-import io.github.shijianjs.ktjs.demo.page.Blocks.row
 import io.github.shijianjs.ktjs.demo.style.RESET
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachStyledShadow
@@ -66,7 +66,7 @@ class ClickCounter : CustomElementAdapter() {
             readout.set(clicksLabel + count)
             log.add(logPrefix + count + logSuffix)
         }
-        attachStyledShadow(RESET, PAGE_SHEET).append(col(row(button, readout.root), caption, log.root))
+        attachStyledShadow(RESET, PAGE_SHEET).append(Col.NAME { add(Row.NAME { add(button, readout.root) }, caption, log.root) })
     }
 
     companion object : ClickCounterDefaultReference()

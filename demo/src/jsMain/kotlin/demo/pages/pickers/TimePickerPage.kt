@@ -17,9 +17,9 @@ import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.Blocks.anchor as kitAnchor
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.Readout
 import io.github.shijianjs.ktjs.vaadin.button.createButton
@@ -173,7 +173,7 @@ internal class TimePickerPage : DemoPage() {
         texts.bind(basic.heading, { it.basicTitle })
         texts.bind(basic.hint, { it.basicHint })
         texts.bind(basicPicker, { it.alarm })
-        basic.body.append(exampleBox(null, kitCol(basicPicker, basicReadout.root)))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(basicPicker, basicReadout.root) }) })
         body.append(basic.root)
         basicPicker.listen(TimePickerEvents.valueChanged) {
             renderBasic()
@@ -186,7 +186,7 @@ internal class TimePickerPage : DemoPage() {
         texts.bind(section.hint, { it.minutesHint })
         texts.bind(minutesPicker, { it.meetingTime })
         texts.bind(minutesPicker, { it.halfHour }) { text -> minutesPicker.helperText = text }
-        section.body.append(exampleBox(null, minutesPicker))
+        section.body.append(ExampleBox.NAME { add(minutesPicker) })
         body.append(section.root)
     }
 
@@ -195,7 +195,7 @@ internal class TimePickerPage : DemoPage() {
         texts.bind(section.heading, { it.secondsTitle })
         texts.bind(section.hint, { it.secondsHint })
         texts.bind(secondsPicker, { it.received })
-        section.body.append(exampleBox(null, secondsPicker))
+        section.body.append(ExampleBox.NAME { add(secondsPicker) })
         body.append(section.root)
     }
 
@@ -211,7 +211,7 @@ internal class TimePickerPage : DemoPage() {
         autoPicker.listen(TimePickerEvents.openedChanged) {
             openedReadout.set("opened = ${autoPicker.opened}")
         }
-        section.body.append(exampleBox(null, kitCol(autoPicker, kitRow(openButton, closeButton, openedReadout.root)))
+        section.body.append(ExampleBox.NAME { add(Col.NAME { add(autoPicker, Row.NAME { add(openButton, closeButton, openedReadout.root) }) }) }
         )
         body.append(section.root)
     }
@@ -238,7 +238,7 @@ internal class TimePickerPage : DemoPage() {
             validatedPicker.invalid = validatedPicker.errorMessage.isNotEmpty()
             renderValidatedReadout()
         }
-        section.body.append(exampleBox(null, kitCol(validatedPicker, kitRow(validateButton, validatedError.root)))
+        section.body.append(ExampleBox.NAME { add(Col.NAME { add(validatedPicker, Row.NAME { add(validateButton, validatedError.root) }) }) }
         )
         body.append(section.root)
     }
@@ -259,7 +259,7 @@ internal class TimePickerPage : DemoPage() {
             customPicker.invalid = customErrorText.isNotEmpty()
             renderCustomReadout()
         }
-        section.body.append(exampleBox(null, kitCol(customPicker, kitRow(customValidateButton, customError.root)))
+        section.body.append(ExampleBox.NAME { add(Col.NAME { add(customPicker, Row.NAME { add(customValidateButton, customError.root) }) }) }
         )
         body.append(section.root)
     }
@@ -275,7 +275,7 @@ internal class TimePickerPage : DemoPage() {
         featuredTooltip.slot = "tooltip"
         featuredPicker.append(featuredTooltip)
         featuredPicker.append(createIcon { icon = "vaadin:vaadin-h" }.apply { slot = "prefix" })
-        section.body.append(exampleBox(null, featuredPicker))
+        section.body.append(ExampleBox.NAME { add(featuredPicker) })
         body.append(section.root)
     }
 
@@ -285,7 +285,7 @@ internal class TimePickerPage : DemoPage() {
         texts.bind(section.hint, { it.statesHint })
         texts.bind(readonlyPicker, { it.readonly })
         texts.bind(disabledPicker, { it.disabled })
-        section.body.append(exampleBox(null, kitRow(readonlyPicker, disabledPicker)))
+        section.body.append(ExampleBox.NAME { add(Row.NAME { add(readonlyPicker, disabledPicker) }) })
         body.append(section.root)
     }
 
@@ -295,7 +295,7 @@ internal class TimePickerPage : DemoPage() {
         texts.bind(section.hint, { it.stylesHint })
         texts.bind(styledPicker, { it.label })
         texts.bind(styledPicker, { it.helper }) { text -> styledPicker.helperText = text }
-        section.body.append(exampleBox(null, styledPicker))
+        section.body.append(ExampleBox.NAME { add(styledPicker) })
         body.append(section.root)
     }
 
@@ -307,8 +307,8 @@ internal class TimePickerPage : DemoPage() {
         texts.bind(loosePicker, { it.looseAlarm })
         texts.bind(loosePicker, { it.looseHelper }) { text -> loosePicker.helperText = text }
         section.body.append(
-            exampleBox(texts.current.defaultParser, plainPicker),
-            exampleBox(texts.current.parseTimeCaption, kitCol(loosePicker, looseReadout.root)),
+            ExampleBox.NAME { show(texts.current.defaultParser); add(plainPicker) },
+            ExampleBox.NAME { show(texts.current.parseTimeCaption); add(Col.NAME { add(loosePicker, looseReadout.root) }) },
         )
         body.append(section.root)
         loosePicker.listen(TimePickerEvents.valueChanged) { renderLooseReadout() }

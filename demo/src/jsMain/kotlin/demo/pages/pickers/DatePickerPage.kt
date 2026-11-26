@@ -1,8 +1,8 @@
 package demo.pages.pickers
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -179,8 +179,8 @@ internal class DatePickerPage : DemoPage() {
         val eventCaption = HtmlTagName.p()
         texts.bind(eventCaption, { it.eventStream }) { eventCaption.textContent = it }
         basic.body.append(
-            exampleBox(null, kitCol(basicPicker, basicReadout.root)),
-            exampleBox(null, kitCol(eventCaption, basicLog.root)),
+            ExampleBox.NAME { add(Col.NAME { add(basicPicker, basicReadout.root) }) },
+            ExampleBox.NAME { add(Col.NAME { add(eventCaption, basicLog.root) }) },
         )
         body.append(basic.root)
 
@@ -218,7 +218,7 @@ internal class DatePickerPage : DemoPage() {
         texts.bind(validateDate) { it.validate }
         validateDate.clickEvent.addHandler { validatedPicker.validate() }
         validation.body.append(
-            exampleBox(null, kitCol(validatedPicker, kitRow(validateDate, validatedError.root))),
+            ExampleBox.NAME { add(Col.NAME { add(validatedPicker, Row.NAME { add(validateDate, validatedError.root) }) }) },
         )
         body.append(validation.root)
 
@@ -247,7 +247,7 @@ internal class DatePickerPage : DemoPage() {
         texts.bind(validateWeekday) { it.validate }
         validateWeekday.clickEvent.addHandler { weekdayPicker.validate() }
         weekday.body.append(
-            exampleBox(null, kitCol(weekdayPicker, kitRow(validateWeekday, weekdayError.root))),
+            ExampleBox.NAME { add(Col.NAME { add(weekdayPicker, Row.NAME { add(validateWeekday, weekdayError.root) }) }) },
         )
         body.append(weekday.root)
 
@@ -296,7 +296,7 @@ internal class DatePickerPage : DemoPage() {
             metadataValue = metadataPicker.value
             showReadouts()
         }
-        metadata.body.append(exampleBox(null, kitCol(metadataPicker, metadataReadout.root)))
+        metadata.body.append(ExampleBox.NAME { add(Col.NAME { add(metadataPicker, metadataReadout.root) }) })
         body.append(metadata.root)
 
         // --- 5. Week numbers (date-picker-week-numbers.ts) ------------------------------------------
@@ -307,7 +307,7 @@ internal class DatePickerPage : DemoPage() {
         texts.bind(weekPicker, { it.vacationStart }) { weekPicker.label = it }
         weekPicker.showWeekNumbers = true
         weekPicker.i18n = unsafeJso<DatePickerI18n> { firstDayOfWeek = 1.0 }
-        weekNumbers.body.append(exampleBox(null, weekPicker))
+        weekNumbers.body.append(ExampleBox.NAME { add(weekPicker) })
         body.append(weekNumbers.root)
 
         // --- 6. Initial position (date-picker-initial-position.ts) ----------------------------------
@@ -318,7 +318,7 @@ internal class DatePickerPage : DemoPage() {
         val initialPicker = createDatePicker()
         texts.bind(initialPicker, { it.q4Deadline }) { initialPicker.label = it }
         initialPicker.initialPosition = initialIso
-        initial.body.append(exampleBox(null, kitCol(initialPicker, Readout("initialPosition = $initialIso").root)))
+        initial.body.append(ExampleBox.NAME { add(Col.NAME { add(initialPicker, Readout("initialPosition = $initialIso").root) }) })
         body.append(initial.root)
 
         // --- 7. Auto open (date-picker-auto-open.ts) ------------------------------------------------
@@ -341,7 +341,7 @@ internal class DatePickerPage : DemoPage() {
         texts.bind(closeButton) { it.close }
         closeButton.clickEvent.addHandler { autoPicker.close() }
         autoOpen.body.append(
-            exampleBox(null, kitCol(autoPicker, kitRow(openButton, closeButton, autoOpened.root))),
+            ExampleBox.NAME { add(Col.NAME { add(autoPicker, Row.NAME { add(openButton, closeButton, autoOpened.root) }) }) },
         )
         body.append(autoOpen.root)
 
@@ -378,7 +378,7 @@ internal class DatePickerPage : DemoPage() {
             }
         val germanCaption = HtmlTagName.p()
         texts.bind(germanCaption, { it.germanCaption }) { germanCaption.textContent = it }
-        localization.body.append(exampleBox(null, kitCol(germanCaption, germanPicker)))
+        localization.body.append(ExampleBox.NAME { add(Col.NAME { add(germanCaption, germanPicker) }) })
         body.append(localization.root)
 
         // --- 9. Basic features (date-picker-basic-features.ts) --------------------------------------
@@ -394,7 +394,7 @@ internal class DatePickerPage : DemoPage() {
         texts.bind(tooltip, { it.tooltipText }) { tooltip.text = it }
         featuredPicker.append(tooltip)
         featuredPicker.append(createIcon { icon = "vaadin:vaadin-h" }.apply { slot = "prefix" })
-        basics.body.append(exampleBox(null, featuredPicker))
+        basics.body.append(ExampleBox.NAME { add(featuredPicker) })
         body.append(basics.root)
 
         // --- 10. Read-only and disabled (date-picker-readonly-and-disabled.ts) ----------------------
@@ -408,7 +408,7 @@ internal class DatePickerPage : DemoPage() {
         val disabledPicker = createDatePicker()
         texts.bind(disabledPicker, { it.disabled }) { disabledPicker.label = it }
         disabledPicker.disabled = true
-        states.body.append(exampleBox(null, kitRow(readOnlyPicker, disabledPicker)))
+        states.body.append(ExampleBox.NAME { add(Row.NAME { add(readOnlyPicker, disabledPicker) }) })
         body.append(states.root)
 
         // --- 11. Date range (date-picker-date-range.ts) ---------------------------------------------
@@ -428,7 +428,7 @@ internal class DatePickerPage : DemoPage() {
         }
         departurePicker.listen(DatePickerEvents.valueChanged) { syncRange() }
         returnPicker.listen(DatePickerEvents.valueChanged) { syncRange() }
-        range.body.append(exampleBox(null, kitCol(kitRow(departurePicker, returnPicker), rangeValue.root)))
+        range.body.append(ExampleBox.NAME { add(Col.NAME { add(Row.NAME { add(departurePicker, returnPicker) }, rangeValue.root) }) })
         body.append(range.root)
 
         // --- 12. Individual input fields (date-picker-individual-input-fields.ts) -------------------
@@ -472,7 +472,7 @@ internal class DatePickerPage : DemoPage() {
             selectedDay = joinValues(dayCombo.selectedItem).toIntOrNull()
             showReadouts()
         }
-        individual.body.append(exampleBox(null, kitCol(kitRow(yearCombo, monthCombo, dayCombo), individualReadout.root)))
+        individual.body.append(ExampleBox.NAME { add(Col.NAME { add(Row.NAME { add(yearCombo, monthCombo, dayCombo) }, individualReadout.root) }) })
         body.append(individual.root)
 
         // --- 13. Show the date format (date-picker-date-format-indicator.ts) -------------------------
@@ -483,7 +483,7 @@ internal class DatePickerPage : DemoPage() {
         texts.bind(formatPicker, { it.startDate }) { formatPicker.label = it }
         texts.bind(formatPicker, { it.formatHelper }) { formatPicker.helperText = it }
         formatPicker.placeholder = "DD/MM/YYYY"
-        formatHint.body.append(exampleBox(null, formatPicker))
+        formatHint.body.append(ExampleBox.NAME { add(formatPicker) })
         body.append(formatHint.root)
 
         // --- 14. Styles (date-picker-styles.ts) -----------------------------------------------------
@@ -495,7 +495,7 @@ internal class DatePickerPage : DemoPage() {
         texts.bind(styledPicker, { it.helperText }) { styledPicker.helperText = it }
         styledPicker.value = "2020-06-12"
         styledPicker.addTheme(DatePickerVariants.alignRight, DatePickerVariants.small, DatePickerVariants.helperAbove)
-        styles.body.append(exampleBox(null, styledPicker))
+        styles.body.append(ExampleBox.NAME { add(styledPicker) })
         body.append(styles.root)
 
         // --- 15. Custom format functions (date-formats.adoc, custom-functions.ts) -------------------
@@ -515,7 +515,7 @@ internal class DatePickerPage : DemoPage() {
             inputTextValue = customFunctionsPicker.value
             showReadouts()
         }
-        customFunctions.body.append(exampleBox(null, kitCol(customFunctionsPicker, customFunctionsText.root)))
+        customFunctions.body.append(ExampleBox.NAME { add(Col.NAME { add(customFunctionsPicker, customFunctionsText.root) }) })
         body.append(customFunctions.root)
 
         // --- 16. Custom parse formats (date-formats.adoc, custom-format.ts, Flow only) -------------
@@ -531,7 +531,7 @@ internal class DatePickerPage : DemoPage() {
                 formatDate = { parts -> isoOf(parts) }
                 parseDate = { text -> parseFlexibleDate(text) }
             }
-        customFormats.body.append(exampleBox(null, customFormatsPicker))
+        customFormats.body.append(ExampleBox.NAME { add(customFormatsPicker) })
         body.append(customFormats.root)
 
         // --- 17. Locale (date-formats.adoc, locale.ts, Flow only) -----------------------------------
@@ -553,7 +553,7 @@ internal class DatePickerPage : DemoPage() {
                 formatDate = { parts -> formatFinnishDate(parts) }
                 parseDate = { text -> parseFinnishDate(text) }
             }
-        locale.body.append(exampleBox(null, localePicker))
+        locale.body.append(ExampleBox.NAME { add(localePicker) })
         body.append(locale.root)
 
         applyTranslation(Langs.EN)

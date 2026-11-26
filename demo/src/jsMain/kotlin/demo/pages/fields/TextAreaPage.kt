@@ -1,8 +1,8 @@
 package demo.pages.fields
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -82,7 +82,7 @@ internal class TextAreaPage : DemoPage() {
             messageField.helperText = "$length/200"
             showCounter()
         }
-        basic.body.append(exampleBox(null, kitCol(messageField, counter.root)))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(messageField, counter.root) }) })
         body.append(basic.root)
 
         // --- Automatic height (text-area-auto-height.ts, text-area-height.ts) -----------------------
@@ -107,9 +107,9 @@ internal class TextAreaPage : DemoPage() {
         singleRow.minRows = 1.0
         singleRow.maxRows = 1.0
         height.body.append(
-            exampleBox(null, newCaption { it.growCaption }, autoHeight),
-            exampleBox(null, newCaption { it.boundedCaption }, boundedHeight),
-            exampleBox(null, newCaption { it.rowsCaption }, kitRow(rowsHeight, singleRow)),
+            ExampleBox.NAME { add(newCaption { it.growCaption }, autoHeight) },
+            ExampleBox.NAME { add(newCaption { it.boundedCaption }, boundedHeight) },
+            ExampleBox.NAME { add(newCaption { it.rowsCaption }, Row.NAME { add(rowsHeight, singleRow) }) },
         )
         body.append(height.root)
 
@@ -130,7 +130,7 @@ internal class TextAreaPage : DemoPage() {
             createIcon { icon = "vaadin:vaadin-h" }.apply { slot = "prefix" },
             HtmlTagName.span { textContent = ":)" }.apply { slot = "suffix" },
         )
-        features.body.append(exampleBox(null, featureField))
+        features.body.append(ExampleBox.NAME { add(featureField) })
         body.append(features.root)
 
         // --- Validation (text-area-validation.ts) ---------------------------------------------------
@@ -168,8 +168,8 @@ internal class TextAreaPage : DemoPage() {
             showManual()
         }
         validation.body.append(
-            exampleBox(null, newCaption { it.constraintsCaption }, kitCol(sentence, sentenceResult.root)),
-            exampleBox(null, newCaption { it.validateCaption }, kitCol(requiredArea, kitRow(validateButton, result.root))),
+            ExampleBox.NAME { add(newCaption { it.constraintsCaption }, Col.NAME { add(sentence, sentenceResult.root) }) },
+            ExampleBox.NAME { add(newCaption { it.validateCaption }, Col.NAME { add(requiredArea, Row.NAME { add(validateButton, result.root) }) }) },
         )
         body.append(validation.root)
 
@@ -180,7 +180,7 @@ internal class TextAreaPage : DemoPage() {
         val readonlyArea = area { it.readonly }
         texts.bind(readonlyArea, { it.value }) { readonlyArea.value = it }
         readonlyArea.readonly = true
-        states.body.append(exampleBox(null, kitRow(readonlyArea, area { it.disabled })))
+        states.body.append(ExampleBox.NAME { add(Row.NAME { add(readonlyArea, area { it.disabled }) }) })
         body.append(states.root)
 
         // --- Character counter (text-area-helper.ts) ------------------------------------------------
@@ -193,7 +193,7 @@ internal class TextAreaPage : DemoPage() {
         longArea.helperText = "${LOREM_IPSUM.length}/600"
         longArea.inlineStyle.width = 100.pct
         longArea.listen(TextAreaEvents.valueChanged) { longArea.helperText = "${longArea.value.length}/600" }
-        counterSection.body.append(exampleBox(null, longArea))
+        counterSection.body.append(ExampleBox.NAME { add(longArea) })
         body.append(counterSection.root)
 
         // --- Style variants (text-area-styles.ts) ---------------------------------------------------
@@ -205,7 +205,7 @@ internal class TextAreaPage : DemoPage() {
         texts.bind(styledArea, { it.value }) { styledArea.value = it }
         styledArea.addTheme(TextAreaVariants.alignRight, TextAreaVariants.small, TextAreaVariants.helperAbove)
         styledArea.inlineStyle.width = 100.pct
-        styles.body.append(exampleBox(null, styledArea))
+        styles.body.append(ExampleBox.NAME { add(styledArea) })
         body.append(styles.root)
 
         // --- Value change modes (text-area-value-change-mode.ts, Flow-only example) -----------------

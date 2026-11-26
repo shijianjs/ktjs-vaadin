@@ -5,9 +5,9 @@ import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -76,7 +76,7 @@ internal class ListBoxPage : DemoPage() {
         separated.listen(ListBoxEvents.selectedValuesChanged) {
             separatedReadout.set("selectedValues = ", joinValues(separated.selectedValues).ifEmpty { "[]" })
         }
-        dividers.body.append(exampleBox(null, kitCol(separated, separatedReadout.root)))
+        dividers.body.append(ExampleBox.NAME { add(Col.NAME { add(separated, separatedReadout.root) }) })
         body.append(dividers.root)
 
         val disabledItemsSection = SectionBlock.NAME { show() }
@@ -89,7 +89,7 @@ internal class ListBoxPage : DemoPage() {
         texts.bind(statusItems[2]) { it.cancelledWithCount }
         statusItems[2].disabled = true
         withDisabled.append(*statusItems.toTypedArray())
-        disabledItemsSection.body.append(exampleBox(null, withDisabled))
+        disabledItemsSection.body.append(ExampleBox.NAME { add(withDisabled) })
         body.append(disabledItemsSection.root)
 
         val single = SectionBlock.NAME { show() }
@@ -106,7 +106,7 @@ internal class ListBoxPage : DemoPage() {
         singleBox.listen(ListBoxEvents.selectedChanged) {
             readout.set("selected = ", singleBox.selected.toString())
         }
-        single.body.append(exampleBox(null, kitRow(singleBox, readout.root)))
+        single.body.append(ExampleBox.NAME { add(Row.NAME { add(singleBox, readout.root) }) })
         body.append(single.root)
 
         val multipleSection = SectionBlock.NAME { show() }
@@ -122,7 +122,7 @@ internal class ListBoxPage : DemoPage() {
         multiBox.listen(ListBoxEvents.selectedValuesChanged) {
             multiReadout.set("selectedValues = ", joinValues(multiBox.selectedValues).ifEmpty { "[]" })
         }
-        multipleSection.body.append(exampleBox(null, kitCol(multiBox, multiReadout.root)))
+        multipleSection.body.append(ExampleBox.NAME { add(Col.NAME { add(multiBox, multiReadout.root) }) })
         body.append(multipleSection.root)
 
         val presentation = SectionBlock.NAME { show() }
@@ -135,13 +135,10 @@ internal class ListBoxPage : DemoPage() {
             *people.mapIndexed { index, person ->
                 createItem {
                     append(
-                        kitRow(
-                            createAvatar {
+                        Row.NAME { add(createAvatar {
                                 name = person.displayName
                                 img = person.pictureUrl
-                            },
-                            kitCol(HtmlTagName.span { textContent = person.displayName }, professionSpans[index]),
-                        ),
+                            }, Col.NAME { add(HtmlTagName.span { textContent = person.displayName }, professionSpans[index]) }) },
                     )
                 }
             }.toTypedArray(),
@@ -149,7 +146,7 @@ internal class ListBoxPage : DemoPage() {
         professionSpans.forEachIndexed { index, span ->
             texts.bind(span) { copy -> copy.professions[index % copy.professions.size] }
         }
-        presentation.body.append(exampleBox(null, rich))
+        presentation.body.append(ExampleBox.NAME { add(rich) })
         body.append(presentation.root)
 
         val orientationSection = SectionBlock.NAME { show() }
@@ -165,7 +162,7 @@ internal class ListBoxPage : DemoPage() {
         texts.bind(disabledItems[0]) { it.disabledItemOne }
         texts.bind(disabledItems[1]) { it.disabledItemTwo }
         disabledBox.append(*disabledItems.toTypedArray())
-        orientationSection.body.append(exampleBox(null, kitRow(horizontal, disabledBox)))
+        orientationSection.body.append(ExampleBox.NAME { add(Row.NAME { add(horizontal, disabledBox) }) })
         body.append(orientationSection.root)
 
         applyTranslation(Langs.EN)

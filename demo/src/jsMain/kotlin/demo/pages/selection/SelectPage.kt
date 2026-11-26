@@ -1,8 +1,8 @@
 package demo.pages.selection
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
@@ -72,7 +72,7 @@ internal class SelectPage : DemoPage() {
         texts.bind(cities, { it.chooseOne }) { cities.placeholder = it }
         cities.dataset["test"] = "select-basic"
         cities.listen(SelectEvents.valueChanged) { showValue() }
-        basic.body.append(exampleBox(null, kitCol(cities, readout.root)))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(cities, readout.root) }) })
         body.append(basic.root)
 
         val features = SectionBlock.NAME { show() }
@@ -85,7 +85,7 @@ internal class SelectPage : DemoPage() {
         val tooltip = createTooltip().apply { slot = "tooltip" }
         texts.bind(tooltip, { it.tooltipText }) { tooltip.text = it }
         sortBy.append(tooltip, createIcon { icon = "vaadin:vaadin-h" }.apply { slot = "prefix" })
-        features.body.append(exampleBox(null, sortBy))
+        features.body.append(ExampleBox.NAME { add(sortBy) })
         body.append(features.root)
 
         val dividersAndDisabled = SectionBlock.NAME { show() }
@@ -97,7 +97,7 @@ internal class SelectPage : DemoPage() {
         val sizes = field { it.size }
         sizes.value = "xl"
         sizes.items = selectItems(SIZES_JSON)
-        dividersAndDisabled.body.append(exampleBox(null, kitRow(divided, sizes)))
+        dividersAndDisabled.body.append(ExampleBox.NAME { add(Row.NAME { add(divided, sizes) }) })
         body.append(dividersAndDisabled.root)
 
         val overlay = SectionBlock.NAME { show() }
@@ -118,7 +118,7 @@ internal class SelectPage : DemoPage() {
                     .joinToString(",", "[", "]"),
             )
         wide.setCustomProperty(SelectCustomProperties.OVERLAY_WIDTH, 350.px)
-        overlay.body.append(exampleBox(null, kitRow(noOverlap, wide)))
+        overlay.body.append(ExampleBox.NAME { add(Row.NAME { add(noOverlap, wide) }) })
         body.append(overlay.root)
 
         val placeholderSection = SectionBlock.NAME { show() }
@@ -138,7 +138,7 @@ internal class SelectPage : DemoPage() {
         team.listen(SelectEvents.valueChanged) { showTeam() }
         val clear = createButton().apply { clickEvent.addHandler { team.value = "" } }
         texts.bind(clear) { it.clear }
-        placeholderSection.body.append(exampleBox(null, kitCol(team, kitRow(clear, teamReadout.root))))
+        placeholderSection.body.append(ExampleBox.NAME { add(Col.NAME { add(team, Row.NAME { add(clear, teamReadout.root) }) }) })
         body.append(placeholderSection.root)
 
         val emptySelection = SectionBlock.NAME { show() }
@@ -158,17 +158,14 @@ internal class SelectPage : DemoPage() {
                     label = person.displayName
                 }.apply {
                     append(
-                        kitCol(
-                            HtmlTagName.span { textContent = person.displayName },
-                            HtmlTagName.span { textContent = person.profession },
-                        ),
+                        Col.NAME { add(HtmlTagName.span { textContent = person.displayName }, HtmlTagName.span { textContent = person.profession }) },
                     )
                 },
             )
         }
         assignee.append(assigneeBox)
         assignee.value = "${employees.first().id}"
-        customLabel.body.append(exampleBox(null, assignee))
+        customLabel.body.append(ExampleBox.NAME { add(assignee) })
         body.append(customLabel.root)
 
         val presentation = SectionBlock.NAME { show() }
@@ -181,23 +178,17 @@ internal class SelectPage : DemoPage() {
             doctorBox.append(
                 createSelectItem { value = "${person.id}" }.apply {
                     append(
-                        kitRow(
-                            createAvatar {
+                        Row.NAME { add(createAvatar {
                                 name = person.displayName
                                 img = person.pictureUrl
-                            },
-                            kitCol(
-                                HtmlTagName.span { textContent = person.displayName },
-                                HtmlTagName.span { textContent = person.profession },
-                            ),
-                        ),
+                            }, Col.NAME { add(HtmlTagName.span { textContent = person.displayName }, HtmlTagName.span { textContent = person.profession }) }) },
                     )
                 },
             )
         }
         doctors.append(doctorBox)
         doctors.value = "${employees.first().id}"
-        presentation.body.append(exampleBox(null, doctors))
+        presentation.body.append(ExampleBox.NAME { add(doctors) })
         body.append(presentation.root)
 
         val states = SectionBlock.NAME { show() }
@@ -233,7 +224,7 @@ internal class SelectPage : DemoPage() {
                     )
             }
         texts.bind(disabledSelect, { it.disabled }) { disabledSelect.label = it }
-        states.body.append(exampleBox(null, kitRow(readonlySelect, disabledSelect)))
+        states.body.append(ExampleBox.NAME { add(Row.NAME { add(readonlySelect, disabledSelect) }) })
         body.append(states.root)
 
         val styles = SectionBlock.NAME { show() }
@@ -243,7 +234,7 @@ internal class SelectPage : DemoPage() {
         texts.bind(styled, { it.label }) { styled.label = it }
         texts.bind(styled, { it.helperText }) { styled.helperText = it }
         styled.items = selectItems(SORT_ITEMS_JSON)
-        styles.body.append(exampleBox(null, styled))
+        styles.body.append(ExampleBox.NAME { add(styled) })
         body.append(styles.root)
 
         applyTranslation(Langs.EN)

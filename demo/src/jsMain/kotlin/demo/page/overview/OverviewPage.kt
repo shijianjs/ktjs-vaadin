@@ -18,7 +18,7 @@ import io.github.shijianjs.ktjs.demo.page.Blocks.anchor
 import io.github.shijianjs.ktjs.demo.page.Blocks.heading
 import io.github.shijianjs.ktjs.demo.page.Blocks.icon
 import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
-import io.github.shijianjs.ktjs.demo.page.Blocks.row
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.Readout
@@ -86,7 +86,7 @@ internal class OverviewPage : DemoPage() {
         val index = SectionBlock.NAME { show() }
         texts.bind(index.heading, { it.indexHeading })
         texts.bind(index.hint, { it.indexHint })
-        index.body.append(row(search, counter.root), *buildIndex().toTypedArray())
+        index.body.append(Row.NAME { add(search, counter.root) }, *buildIndex().toTypedArray())
 
         addSheet(INDEX_SHEET)
         body.append(what.root, index.root)
@@ -103,7 +103,7 @@ internal class OverviewPage : DemoPage() {
             // The mark sits beside the title on one line. A horizontal layout *is* that line — it
             // supplies the gap and the vertical centring through its `spacing` variant — so no
             // declaration is written by hand here.
-            val groupTitle = row(icon(group.icon), heading(3).apply { append(groupLabel) })
+            val groupTitle = Row.NAME { add(icon(group.icon), heading(3).apply { append(groupLabel) }) }
             // Cards flow in as many columns as the width allows: a component name plus its one-line
             // summary reads well in a card, and a vertical list of fifty-nine of them is a wall.
             val list = Grid.NAME { show(240) }

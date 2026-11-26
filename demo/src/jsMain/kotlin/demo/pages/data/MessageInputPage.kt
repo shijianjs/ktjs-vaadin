@@ -6,8 +6,8 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
 import demo.CatalogEntry
@@ -70,7 +70,7 @@ internal class MessageInputPage : DemoPage() {
             )
             input.value = ""
         }
-        basic.body.append(exampleBox(null, kitCol(input, readout.root, log.root)))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(input, readout.root, log.root) }) })
         body.append(basic.root)
 
         val combined = SectionBlock.NAME { show() }
@@ -98,7 +98,7 @@ internal class MessageInputPage : DemoPage() {
                 liveInput.value = ""
             }
         }
-        combined.body.append(exampleBox(null, kitCol(liveList, liveInput, liveLog.root)))
+        combined.body.append(ExampleBox.NAME { add(Col.NAME { add(liveList, liveInput, liveLog.root) }) })
         body.append(combined.root)
 
         val disabled = SectionBlock.NAME { show() }
@@ -106,7 +106,7 @@ internal class MessageInputPage : DemoPage() {
         texts.bind(disabled.hint) { it.disabledHint }
         val disabledInput = createMessageInput()
         disabledInput.disabled = true
-        disabled.body.append(exampleBox(null, disabledInput))
+        disabled.body.append(ExampleBox.NAME { add(disabledInput) })
         body.append(disabled.root)
 
         applyTranslation(Langs.EN)

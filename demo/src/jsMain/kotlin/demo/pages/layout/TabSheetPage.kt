@@ -5,8 +5,8 @@ import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import web.html.HtmlTagName
@@ -63,7 +63,7 @@ internal class TabSheetPage : DemoPage() {
         basicParts.sheet.listen(TabSheetEvents.selectedChanged) {
             selected.set("selected = ${basicParts.sheet.selected}")
         }
-        basic.body.append(exampleBox(null, kitCol(basicParts.sheet, selected.root)))
+        basic.body.append(ExampleBox.NAME { add(Col.NAME { add(basicParts.sheet, selected.root) }) })
         body.append(basic.root)
 
         val lazy = SectionBlock.NAME { show() }
@@ -79,7 +79,7 @@ internal class TabSheetPage : DemoPage() {
         }
         // The initially selected tab counts as visited; the others materialize on first selection.
         lazyParts.sheet.append(lazyParts.panels[0])
-        lazy.body.append(exampleBox(null, kitCol(lazyParts.sheet, visitedReadout.root)))
+        lazy.body.append(ExampleBox.NAME { add(Col.NAME { add(lazyParts.sheet, visitedReadout.root) }) })
         body.append(lazy.root)
 
         val prefixSuffix = SectionBlock.NAME { show() }
@@ -91,13 +91,13 @@ internal class TabSheetPage : DemoPage() {
         addTab.addTheme(ButtonVariants.icon)
         addTab.append(createIcon { icon = "vaadin:plus" })
         adornedParts.sheet.append(addTab)
-        prefixSuffix.body.append(exampleBox(null, adornedParts.sheet))
+        prefixSuffix.body.append(ExampleBox.NAME { add(adornedParts.sheet) })
         body.append(prefixSuffix.root)
 
         val bordered = SectionBlock.NAME { show() }
         texts.bind(bordered.heading) { it.themeHeading }
         texts.bind(bordered.hint) { it.themeHint }
-        bordered.body.append(exampleBox(null, borderedParts.sheet))
+        bordered.body.append(ExampleBox.NAME { add(borderedParts.sheet) })
         body.append(bordered.root)
 
         listOf(basicParts, lazyParts, adornedParts, borderedParts).forEach { parts ->
