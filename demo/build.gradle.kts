@@ -48,19 +48,36 @@ kotlin {
 // loader).
 //
 // `dist/lumo.css` is the pre-built, self-contained build of that stylesheet (no `@import`s, the
-// icon font is inlined), so it only has to be copied next to `index.html`.
+// icon font is inlined), so it only has to be copied next to `index.html`. The package arrives as
+// a transitive npm dependency, and npm decides where it lives: under the demo's own workspace
+// package, or hoisted to the workspace root. Both are checked, and the copy still filters — a
+// package's `dist/` is not always three files.
 // ---------------------------------------------------------------------------------------------
-val lumoStyles = rootProject.layout.buildDirectory.dir("js/node_modules/@vaadin/vaadin-lumo-styles/dist")
+val lumoDist = providers.provider {
+    listOf(
+        rootProject.layout.buildDirectory.dir("js/packages/${rootProject.name}-${project.name}/node_modules/@vaadin/vaadin-lumo-styles/dist"),
+        rootProject.layout.buildDirectory.dir("js/node_modules/@vaadin/vaadin-lumo-styles/dist"),
+    ).map { it.get().asFile }
+        .firstOrNull { it.resolve("lumo.css").isFile }
+        ?: rootProject.layout.buildDirectory.dir("js/packages/${rootProject.name}-${project.name}/node_modules/@vaadin/vaadin-lumo-styles/dist").get().asFile
+}
 
 val copyLumoStyles = tasks.register<Copy>("copyLumoStyles") {
-    description = "Copies the pre-built Lumo stylesheet into the demo resources."
-    // The file comes from the npm workspace, which the Kotlin/JS plugin installs at the root.
+    description = "Copies the pre-built Lumo stylesheets into the demo resources."
     dependsOn(":kotlinNpmInstall")
-    from(lumoStyles) {
+    from(lumoDist) {
         include("lumo.css")
         include("utility.css")
     }
     into(layout.buildDirectory.dir("generated/lumo"))
+    // `Copy` treats a missing source as nothing to copy, so a wrong path used to ship an empty
+    // directory and an unstyled page with no error at all.
+    doFirst {
+        check(lumoDist.get().resolve("lumo.css").isFile) {
+            "Lumo stylesheets not found under build/js — the npm install did not bring in " +
+                "@vaadin/vaadin-lumo-styles, or npm moved it somewhere else: ${lumoDist.get()}"
+        }
+    }
 }
 
 kotlin.sourceSets.getByName("jsMain").resources.srcDir(copyLumoStyles)
