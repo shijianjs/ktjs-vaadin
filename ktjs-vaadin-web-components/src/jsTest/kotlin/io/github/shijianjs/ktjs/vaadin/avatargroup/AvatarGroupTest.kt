@@ -1,5 +1,6 @@
 package io.github.shijianjs.ktjs.vaadin.avatargroup
 
+import web.cssom.px
 import kotlin.js.JsAny
 import kotlin.js.Promise
 import kotlin.js.js
@@ -22,6 +23,7 @@ import io.github.shijianjs.ktjs.vaadin.nextResize
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import io.github.shijianjs.ktjs.vaadin.timeout
+import io.github.shijianjs.ktjs.vaadin.typedStyle
 import web.dom.document
 import web.html.HTMLElement
 
@@ -321,7 +323,7 @@ class AvatarGroupTest {
     fun alwaysShowsAtLeastTwoAvatars(): Promise<Unit> = autoOverflowGroup()
         .then { group ->
             group.items = items("[{ abbr: '01' }, { abbr: '02' }]")
-            group.style.setProperty("width", "50px")
+            group.typedStyle.width = 50.px
             nextResize(group).then { group }
         }
         .then { group -> assertEquals(2, avatars(group).filter { !isHidden(it) }.size) }
@@ -329,7 +331,7 @@ class AvatarGroupTest {
     @Test
     fun doesNotShowTheOverflowWithOnlyOneAvatar(): Promise<Unit> = autoOverflowGroup()
         .then { group ->
-            group.style.setProperty("width", "170px")
+            group.typedStyle.width = 170.px
             nextResize(group).then { group }
         }
         .then { group -> assertTrue(isHidden(overflow(group))) }
@@ -337,7 +339,7 @@ class AvatarGroupTest {
     @Test
     fun reRendersTheAvatarsOnItemsChange(): Promise<Unit> = autoOverflowGroup()
         .then { group ->
-            group.style.setProperty("width", "110px")
+            group.typedStyle.width = 110.px
             group.items = items("[{ abbr: '01' }, { abbr: '02' }]")
             nextResize(group).then { group }
         }

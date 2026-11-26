@@ -1,5 +1,7 @@
 package io.github.shijianjs.ktjs.vaadin.grid
 
+import web.cssom.Length
+import web.cssom.px
 import kotlin.js.JsAny
 import kotlin.js.Promise
 import kotlin.js.js
@@ -15,6 +17,7 @@ import io.github.shijianjs.ktjs.vaadin.attach
 import io.github.shijianjs.ktjs.vaadin.detachAll
 import io.github.shijianjs.ktjs.vaadin.nextFrame
 import io.github.shijianjs.ktjs.vaadin.nextRender
+import io.github.shijianjs.ktjs.vaadin.typedStyle
 import web.dom.document
 import web.html.HTMLElement
 
@@ -48,10 +51,10 @@ class BasicTest {
         attached.clear()
     }
 
-    private fun newGrid(height: String = "300px"): GridElement {
+    private fun newGrid(height: Length = 300.px): GridElement {
         val grid = attach(createGrid())
-        grid.style.setProperty("width", "200px")
-        grid.style.setProperty("height", height)
+        grid.typedStyle.width = 200.px
+        grid.typedStyle.height = height
         grid.size = 1000.0
         val column = document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.gridColumn)
         grid.appendChild(column)

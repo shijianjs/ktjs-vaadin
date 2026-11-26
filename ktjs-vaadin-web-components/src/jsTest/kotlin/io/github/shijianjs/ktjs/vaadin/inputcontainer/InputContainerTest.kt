@@ -133,6 +133,9 @@ class InputContainerTest {
         val (container, _) = fixture()
 
         return nextUpdate(container).then {
+            // A custom property cannot go through the typed index: `CustomProperties.set` compiles to
+            // `style[name] = value`, and `CSSStyleDeclaration` ignores an index write for `--*`. Only
+            // `setProperty(name: String, value: String)` reaches the declaration, so this one stays.
             container.style.setProperty("--vaadin-input-field-height", "55px")
             val value = js("(element) => getComputedStyle(element).getPropertyValue('--vaadin-input-field-height')")(container)
             assertTrue(value == "55px", "expected 55px, got " + value)

@@ -1,5 +1,7 @@
 package io.github.shijianjs.ktjs.vaadin
 
+import js.reflect.unsafeCast
+import csstype.Properties
 import kotlin.js.JsAny
 import kotlin.js.Promise
 import kotlin.js.js
@@ -173,10 +175,13 @@ internal fun <T : HTMLElement> on(element: T, type: String, handler: (web.events
     js("(element, type, handler) => element.addEventListener(type, handler)")(element, type, handler)
 }
 
-/** Sets a CSS custom property on [element], used by the style-driven upstream assertions. */
-internal fun setStyleProperty(element: HTMLElement, name: String, value: String) {
-    js("(element, name, value) => element.style.setProperty(name, value)")(element, name, value)
-}
+/**
+ * The typed view of an element's inline style: the same one-line cast that `ktjs-dom-kit` exposes as
+ * `inlineStyle`. This klib ships against `ktjs-wrapper-kit` alone, so the test source set is the one
+ * place that repeats the cast rather than taking the whole DOM kit for a single property.
+ */
+internal val HTMLElement.typedStyle: Properties
+    get() = unsafeCast(style)
 
 /** Reads a computed CSS property of [element], mirroring `getComputedStyle(element).getPropertyValue()`. */
 internal fun computedStyleProperty(element: HTMLElement, name: String): String =

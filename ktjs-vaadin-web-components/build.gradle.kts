@@ -44,6 +44,11 @@ kotlin {
         }
         jsTest.dependencies {
             implementation(kotlin("test"))
+            // `csstype.Properties` is the typed view of `style`. The test source set casts it once as
+            // `typedStyle`, which is exactly what `ktjs-dom-kit`'s `inlineStyle` does — but dom-kit
+            // is not on this module's classpath (the klib ships against `ktjs-wrapper-kit` alone),
+            // and taking it just for one property would drag emotion's serializer along.
+            implementation(libs.kotlin.csstype)
         }
     }
 }

@@ -1,5 +1,6 @@
 package io.github.shijianjs.ktjs.vaadin.componentbase
 
+import web.cssom.px
 import kotlin.js.Promise
 import kotlin.js.js
 import kotlin.js.unsafeCast
@@ -22,6 +23,7 @@ import io.github.shijianjs.ktjs.vaadin.details.createDetailsSummary
 import io.github.shijianjs.ktjs.vaadin.details.registerDetailsSummary
 import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
+import io.github.shijianjs.ktjs.vaadin.typedStyle
 import web.html.HTMLElement
 
 /**
@@ -135,7 +137,7 @@ class ComponentBaseTest {
 
         return nextRender(group).then {
             // The mixin installs a ResizeObserver; a size change must not throw.
-            group.style.setProperty("width", "100px")
+            group.typedStyle.width = 100.px
             nextUpdate(group)
         }
     }
