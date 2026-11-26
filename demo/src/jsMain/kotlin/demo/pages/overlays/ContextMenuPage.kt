@@ -227,9 +227,9 @@ internal class ContextMenuPage : DemoPage() {
                 copyMenuItem(copy.copyAsMarkdown, "# Context Menu"),
             ).unsafeCast<Array<ContextMenuItemData>>()
         }
-        val copyHint = paragraph("")
+        val copyHint = paragraph()
         texts.bind(copyHint, { it.copyTextHint }) { copyHint.textContent = it }
-        copyMenu.append(kitCol(heading(2, "Context Menu"), copyHint))
+        copyMenu.append(kitCol(heading(2).apply { textContent = "Context Menu" }, copyHint))
         copyMenu.listen(ContextMenuEvents.itemSelected) {
             copied = js("(event) => event.detail.value.value")(it.unsafeCast<JsAny>()) as String?
             showCopied()

@@ -1125,7 +1125,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
             exampleBox(
                 null,
                 caption { it.variantsCaption },
-                Grid.NAME { show(260); add(*variantColumns.map { variant -> kitCol(paragraph(variant.name), themedGrid(variant)) }.toTypedArray()) },
+                Grid.NAME { show(260); add(*variantColumns.map { variant -> kitCol(paragraph().apply { textContent = variant.name }, themedGrid(variant)) }.toTypedArray()) },
             ),
         )
 

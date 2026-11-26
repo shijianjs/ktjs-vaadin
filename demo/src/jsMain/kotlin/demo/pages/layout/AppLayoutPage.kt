@@ -165,7 +165,7 @@ internal class AppLayoutPage : DemoPage() {
             NavLink.NAME().also { node -> texts.bind(node, copy) { node.show(it, icon) } }
 
         fun navTitle(copy: (AppLayoutTexts) -> String): HTMLElement {
-            val node = heading(3, "")
+            val node = heading(3)
             texts.bind(node, copy) { node.textContent = it }
             node.slot = "navbar"
             node.inlineStyle.margin = Margin(0.px, 0.px)
@@ -302,7 +302,7 @@ internal class AppLayoutPage : DemoPage() {
         texts.bind(secondary.hint) { it.secondaryHint }
         val secondaryLayout = boxedAppLayout(22.rem) { primarySection = AppLayoutPrimarySections.drawer }
         secondaryLayout.dataset["test"] = "app-layout-secondary"
-        val drawerTitle = heading(3, "")
+        val drawerTitle = heading(3)
         texts.bind(drawerTitle) { it.myApp }
         drawerTitle.slot = "drawer"
         drawerTitle.inlineStyle.margin = `var`(LumoCustomProperties.SPACE_M)
@@ -310,7 +310,7 @@ internal class AppLayoutPage : DemoPage() {
             slot = "navbar"
             inlineStyle.padding = Padding(`var`(LumoCustomProperties.SPACE_S), `var`(LumoCustomProperties.SPACE_M))
         }
-        val orderHeading = heading(4, "")
+        val orderHeading = heading(4)
         texts.bind(orderHeading) { it.orders }
         orderHeading.inlineStyle.margin = Margin(0.px, 0.px)
         secondaryNavbar.append(

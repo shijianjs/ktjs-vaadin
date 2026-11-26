@@ -25,7 +25,7 @@ internal class CardHeader : CustomElementAdapter(), CardTranslatable {
         inlineStyle.textTransform = TextTransform.uppercase
     }
 
-    private val headingNode = heading(2, "")
+    private val headingNode = heading(2)
 
     init {
         cardTexts.bind(kicker, { it.exoticNorth }) { kicker.textContent = it }

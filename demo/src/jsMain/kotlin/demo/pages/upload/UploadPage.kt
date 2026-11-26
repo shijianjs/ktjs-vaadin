@@ -222,7 +222,7 @@ internal class UploadPage : DemoPage() {
             }
         }
         report.listen(UploadEvents.fileReject) { event -> reportRejection(event) }
-        val reportHeading = heading(4, "")
+        val reportHeading = heading(4)
         texts.bind(reportHeading, { it.uploadReport }) { reportHeading.textContent = it }
         val accepted = HtmlTagName.p { className = MUTED }
         texts.bind(accepted, { it.acceptedPdf }) { accepted.textContent = it }
@@ -238,7 +238,7 @@ internal class UploadPage : DemoPage() {
             }
         }
         count.listen(UploadEvents.fileReject) { event -> reportRejection(event) }
-        val countHeading = heading(4, "")
+        val countHeading = heading(4)
         texts.bind(countHeading, { it.uploadFilesHeading }) { countHeading.textContent = it }
         val countHint = HtmlTagName.p { className = MUTED }
         texts.bind(countHint, { it.maxThreeFiles }) { countHint.textContent = it }
@@ -257,7 +257,7 @@ internal class UploadPage : DemoPage() {
             }
         }
         size.listen(UploadEvents.fileReject) { event -> reportRejection(event) }
-        val sizeHeading = heading(4, "")
+        val sizeHeading = heading(4)
         texts.bind(sizeHeading, { it.uploadFileHeading }) { sizeHeading.textContent = it }
         val sizeHint = HtmlTagName.p { className = MUTED }
         texts.bind(sizeHint, { it.maxSize10 }) { sizeHint.textContent = it }
@@ -434,7 +434,7 @@ internal class UploadPage : DemoPage() {
         spreadsheet.listen(UploadEvents.fileReject) { event -> reportRejection(event) }
         val helperCaption = HtmlTagName.p()
         texts.bind(helperCaption, { it.helperCaption }) { helperCaption.textContent = it }
-        val spreadsheetHeading = heading(4, "")
+        val spreadsheetHeading = heading(4)
         texts.bind(spreadsheetHeading, { it.uploadSpreadsheet }) { spreadsheetHeading.textContent = it }
         val sizeHint = HtmlTagName.p { className = MUTED }
         texts.bind(sizeHint, { it.tooBigOneMb }) { sizeHint.textContent = it }

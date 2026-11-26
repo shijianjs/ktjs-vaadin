@@ -165,7 +165,7 @@ internal class PopoverPage : DemoPage() {
         basicPopover.`for` = "popover-trigger"
         val overlayHeading = HtmlTagName.h3()
         texts.bind(overlayHeading, { it.overlayContent }) { overlayHeading.textContent = it }
-        val overlayText = paragraph("")
+        val overlayText = paragraph()
         texts.bind(overlayText, { it.anyDom }) { overlayText.textContent = it }
         basicPopover.append(kitCol(overlayHeading, overlayText))
         basicPopover.listen(PopoverEvents.openedChanged) {
@@ -184,7 +184,7 @@ internal class PopoverPage : DemoPage() {
         positionSelect.value = "bottom"
         positionPopover.`for` = "popover-position-target"
         positionPopover.position = "bottom"
-        val positionContent = paragraph("")
+        val positionContent = paragraph()
         texts.bind(positionContent, { it.popoverContent }) { positionContent.textContent = it }
         positionPopover.append(positionContent)
         positionSelect.listen(SelectEvents.change) {
@@ -240,7 +240,7 @@ internal class PopoverPage : DemoPage() {
         cvvPopover.position = "top"
         val cvvTitle = HtmlTagName.h3().apply { inlineStyle.fontSize = 1.rem }
         texts.bind(cvvTitle, { it.cvvHeading }) { cvvTitle.textContent = it }
-        val cvvText = paragraph("").apply { inlineStyle.maxWidth = 20.rem }
+        val cvvText = paragraph().apply { inlineStyle.maxWidth = 20.rem }
         texts.bind(cvvText, { it.cvvText }) { cvvText.textContent = it }
         val cvvAnchor = kitAnchor("", "https://www.cvvnumber.com/cvv.html")
         texts.bind(cvvAnchor, { it.cvvLink }) { cvvAnchor.textContent = it }

@@ -78,7 +78,7 @@ internal class ThemingPage : DemoPage() {
 
     private val elevatedCard = createCard()
 
-    private val cardText = paragraph("")
+    private val cardText = paragraph()
 
     private val styledButton = createButton()
 

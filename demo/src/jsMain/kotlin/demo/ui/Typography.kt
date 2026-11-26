@@ -7,7 +7,7 @@ import web.cssom.ClassName
 import web.cssom.CSSStyleSheet
 import web.cssom.px
 
-/** Secondary copy. Declared once, referenced by both the sheet and every `paragraph(...)` call. */
+/** Secondary copy. Declared once, referenced by both the sheet and the paragraphs that carry it. */
 val MUTED: ClassName = ClassName("muted")
 
 /** A smaller line, used for captions and metadata. */

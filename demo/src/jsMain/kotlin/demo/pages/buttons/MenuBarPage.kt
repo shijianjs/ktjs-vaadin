@@ -370,7 +370,7 @@ internal class MenuBarPage : DemoPage() {
         split.inlineStyle.height = 6.rem
         val splitBar = createMenuBar()
         items(splitBar) { sharedMenuItems(it) }
-        val splitHint = paragraph("")
+        val splitHint = paragraph()
         texts.bind(splitHint, { it.moveSplitter }) { splitHint.textContent = it }
         split.append(splitBar, splitHint)
         overflow.body.append(exampleBox(null, split))

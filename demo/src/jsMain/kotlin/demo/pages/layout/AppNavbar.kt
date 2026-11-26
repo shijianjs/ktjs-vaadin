@@ -23,7 +23,7 @@ import web.html.HTMLElement
 internal class AppNavbar : CustomElementAdapter() {
     private val toggle = createDrawerToggle().apply { inlineStyle.color = `var`(LumoCustomProperties.BODY_TEXT_COLOR) }
 
-    private val caption = heading(3, "").apply {
+    private val caption = heading(3).apply {
         inlineStyle.margin = Margin(0.px, 0.px)
         inlineStyle.whiteSpace = WhiteSpace.nowrap
     }

@@ -71,7 +71,7 @@ internal class DialogPage : DemoPage() {
             createButton().also { node -> texts.bind(node, copy) { node.textContent = it } }
 
         fun paragraphOf(copy: (DialogTexts) -> String) =
-            paragraph("").also { node -> texts.bind(node, copy) { node.textContent = it } }
+            paragraph().also { node -> texts.bind(node, copy) { node.textContent = it } }
 
         fun title(dialogNode: DialogElement, copy: (DialogTexts) -> String) {
             texts.bind(dialogNode, copy) { dialogNode.headerTitle = it }

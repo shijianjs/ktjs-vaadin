@@ -238,7 +238,7 @@ internal class NotificationPage : DemoPage() {
         persistentNote.duration = 0.0
         persistentNote.position = "middle"
         row(persistentBar) { copy, bar ->
-            bar.append(paragraph(copy.persistentText))
+            bar.append(paragraph().apply { textContent = copy.persistentText })
             actionButton(bar, copy.close, slotEnd = false) { persistentNote.opened = false }
         }
         persistentNote.renderer = { root, _ -> root.append(persistentBar) }

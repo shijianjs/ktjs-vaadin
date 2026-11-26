@@ -49,7 +49,7 @@ internal class MarkdownPage : DemoPage() {
 
     private val withoutBreaks: MarkdownElement = createMarkdown()
 
-    private val caption = paragraph("")
+    private val caption = paragraph()
 
     private val links = mutableListOf<HTMLAnchorElement>()
 

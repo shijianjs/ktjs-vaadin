@@ -19,7 +19,7 @@ internal class StateExample(readOnly: Boolean = false, invalid: Boolean = false,
         append(input)
     }
 
-    val caption: HTMLElement = paragraph("")
+    val caption: HTMLElement = paragraph()
 
     val root: HTMLElement = HtmlTagName.div().apply {
         inlineStyle.apply { width = 12.rem }

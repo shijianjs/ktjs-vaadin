@@ -55,7 +55,7 @@ internal class CardPage : DemoPage() {
         ) { content.heading.textContent = it }
         texts.bind(content.hint, { it.contentHint }) { content.hint.textContent = it }
         val contentCard = createCard()
-        contentCard.append(paragraph(""), paragraph(""))
+        contentCard.append(paragraph(), paragraph())
         val contentParagraphs = contentCard.children
         texts.bind(contentParagraphs.item(0) as HTMLElement, { it.longText }) {
             (contentParagraphs.item(0) as HTMLElement).textContent = it

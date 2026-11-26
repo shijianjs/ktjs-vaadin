@@ -82,7 +82,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         }
         layout.dataset["test"] = "master-detail-layout"
 
-        val detailName = heading(3, crew.first().displayName)
+        val detailName = heading(3).apply { textContent = crew.first().displayName }
         val firstName = createTextField()
         texts.bind(firstName, { it.firstName }) { firstName.label = it }
         val lastName = createTextField()
