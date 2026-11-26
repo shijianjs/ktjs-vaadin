@@ -8,6 +8,9 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
+import web.cssom.pct
+import web.cssom.rem
 import web.html.HTMLElement
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -115,7 +118,7 @@ internal class SideNavPage : DemoPage() {
                 onPath = { log.add("onNavigate · $it") },
             )
         basicNav.dataset["test"] = "side-nav"
-        basicNav.style.setProperty("width", "100%")
+        basicNav.inlineStyle.width = 100.pct
         basic.body.append(exampleBox(null, kitCol(basicNav, log.root)))
         body.append(basic.root)
 
@@ -125,7 +128,7 @@ internal class SideNavPage : DemoPage() {
         val currentNav =
             createSideNav {
                 onNavigate = { _ -> null }
-                style.setProperty("width", "100%")
+                inlineStyle.width = 100.pct
             }
         currentNav.dataset["test"] = "side-nav-current"
         currentNav.append(
@@ -150,7 +153,7 @@ internal class SideNavPage : DemoPage() {
                     append(badge)
                 },
             )
-        suffixNav.style.setProperty("width", "100%")
+        suffixNav.inlineStyle.width = 100.pct
         suffix.body.append(exampleBox(null, suffixNav))
         body.append(suffix.root)
 
@@ -173,7 +176,7 @@ internal class SideNavPage : DemoPage() {
                 )
             }
         val hierarchyNav = navOf(messages, admin)
-        hierarchyNav.style.setProperty("width", "100%")
+        hierarchyNav.inlineStyle.width = 100.pct
         hierarchy.body.append(exampleBox(null, hierarchyNav))
         body.append(hierarchy.root)
 
@@ -188,7 +191,7 @@ internal class SideNavPage : DemoPage() {
         val messagesNav =
             createSideNav {
                 onNavigate = { _ -> null }
-                style.setProperty("width", "100%")
+                inlineStyle.width = 100.pct
             }
         messagesNav.append(
             labelNode { it.messages },
@@ -198,7 +201,7 @@ internal class SideNavPage : DemoPage() {
         )
         adminNav.collapsible = true
         adminNav.onNavigate = { _ -> null }
-        adminNav.style.setProperty("width", "100%")
+        adminNav.inlineStyle.width = 100.pct
         adminNav.dataset["test"] = "side-nav-collapsible"
         adminNav.append(
             labelNode { it.admin },
@@ -211,7 +214,7 @@ internal class SideNavPage : DemoPage() {
                 null,
                 createVerticalLayout().apply {
                     addTheme(VerticalLayoutVariants.spacing)
-                    style.setProperty("width", "100%")
+                    inlineStyle.width = 100.pct
                     append(messagesNav, adminNav, collapsed.root)
                 },
             ),
@@ -223,7 +226,7 @@ internal class SideNavPage : DemoPage() {
         texts.bind(newTab.hint) { it.newTabHint }
         val newTabNav =
             navOf(item({ it.exampleSite }, path = "https://example.com") { target = "_blank" })
-        newTabNav.style.setProperty("width", "100%")
+        newTabNav.inlineStyle.width = 100.pct
         newTab.body.append(exampleBox(null, newTabNav))
         body.append(newTab.root)
 
@@ -232,10 +235,10 @@ internal class SideNavPage : DemoPage() {
         texts.bind(scrolling.hint) { it.scrollingHint }
         val longNav =
             navOf(*Array(12) { index -> item({ it.item(index + 1) }, "vaadin:folder", "/item-${index + 1}") })
-        longNav.style.setProperty("width", "100%")
+        longNav.inlineStyle.width = 100.pct
         val scroller = createScroller { scrollDirection = ScrollerScrollDirections.vertical }
         scroller.dataset["test"] = "side-nav-scroller"
-        scroller.style.setProperty("height", "12rem")
+        scroller.inlineStyle.height = 12.rem
         scroller.append(longNav)
         scrolling.body.append(exampleBox(null, scroller))
         body.append(scrolling.root)
@@ -252,7 +255,7 @@ internal class SideNavPage : DemoPage() {
                     target = "_blank"
                 },
             )
-        stylingNav.style.setProperty("width", "100%")
+        stylingNav.inlineStyle.width = 100.pct
         styling.body.append(exampleBox(null, stylingNav))
         body.append(styling.root)
 

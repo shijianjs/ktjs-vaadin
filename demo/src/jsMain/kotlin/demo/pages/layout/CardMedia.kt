@@ -1,9 +1,15 @@
 package demo.pages.layout
 
 import demo.ui.Images
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
+import web.cssom.Auto
+import web.cssom.Display
+import web.cssom.ObjectFit
+import web.cssom.pct
+import web.cssom.px
 import web.html.HTMLImageElement
 import web.html.HtmlTagName
 
@@ -18,10 +24,10 @@ internal class CardMediaImage : CustomElementAdapter() {
     private val image: HTMLImageElement = HtmlTagName.img().apply {
         src = Images.lapland
         alt = ""
-        style.setProperty("display", "block")
-        style.setProperty("width", "100%")
-        style.setProperty("height", "100%")
-        style.setProperty("object-fit", "cover")
+        inlineStyle.display = Display.block
+        inlineStyle.width = 100.pct
+        inlineStyle.height = 100.pct
+        inlineStyle.objectFit = ObjectFit.cover
     }
 
     private var fixedWidth: Int? = null
@@ -38,7 +44,7 @@ internal class CardMediaImage : CustomElementAdapter() {
      */
     override fun connectedCallback() {
         slot = "media"
-        style.setProperty("display", "block")
+        inlineStyle.display = Display.block
         show(fixedWidth)
     }
 
@@ -46,11 +52,11 @@ internal class CardMediaImage : CustomElementAdapter() {
     fun show(width: Int?) {
         fixedWidth = width
         if (width != null) {
-            style.setProperty("width", "${width}px")
-            style.setProperty("height", "auto")
+            inlineStyle.width = width.px
+            inlineStyle.height = Auto.auto
         } else {
-            style.setProperty("width", "100%")
-            style.setProperty("height", "100%")
+            inlineStyle.width = 100.pct
+            inlineStyle.height = 100.pct
         }
     }
 

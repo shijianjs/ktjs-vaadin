@@ -42,6 +42,7 @@ import io.github.shijianjs.ktjs.vaadin.splitlayout.createSplitLayout
 import io.github.shijianjs.ktjs.vaadin.switch.SwitchEvents
 import io.github.shijianjs.ktjs.vaadin.switch.createSwitch
 import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
+import web.cssom.pct
 import web.dom.document
 import web.cssom.`var`
 import web.cssom.rem
@@ -366,7 +367,7 @@ internal class MenuBarPage : DemoPage() {
         texts.bind(overflow.heading) { it.overflowHeading }
         texts.bind(overflow.hint) { it.overflowHint }
         val split = createSplitLayout()
-        split.style.setProperty("height", "6rem")
+        split.inlineStyle.height = 6.rem
         val splitBar = createMenuBar()
         items(splitBar) { sharedMenuItems(it) }
         val splitHint = paragraph("")
@@ -381,7 +382,7 @@ internal class MenuBarPage : DemoPage() {
         texts.bind(rightAligned.hint) { it.rightAlignedHint }
         val rightBar = createMenuBar().addTheme(MenuBarVariants.alignEnd)
         items(rightBar) { sharedMenuItems(it) }
-        rightBar.style.setProperty("width", "100%")
+        rightBar.inlineStyle.width = 100.pct
         rightAligned.body.append(exampleBox(null, rightBar))
         body.append(rightAligned.root)
 

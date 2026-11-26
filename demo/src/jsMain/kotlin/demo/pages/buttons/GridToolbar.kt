@@ -8,6 +8,7 @@ import io.github.shijianjs.ktjs.demo.page.PAGE_SHEET
 import io.github.shijianjs.ktjs.demo.page.Blocks.col
 import io.github.shijianjs.ktjs.demo.page.Blocks.row
 import io.github.shijianjs.ktjs.demo.style.RESET
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachStyledShadow
@@ -18,6 +19,7 @@ import io.github.shijianjs.ktjs.vaadin.grid.createGridColumn
 import io.github.shijianjs.ktjs.vaadin.grid.createGridSelectionColumn
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import kotlin.js.JsAny
+import web.cssom.rem
 import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HtmlTagName
@@ -108,7 +110,7 @@ class GridToolbar : CustomElementAdapter() {
 
     init {
         grid.dataset["test"] = "button-grid"
-        grid.style.setProperty("height", "14rem")
+        grid.inlineStyle.height = 14.rem
         grid.items = jsArray<JsAny>(GRID_USERS)
         grid.append(createGridSelectionColumn { autoSelect = true })
         for (path in listOf("firstName", "lastName", "email")) {

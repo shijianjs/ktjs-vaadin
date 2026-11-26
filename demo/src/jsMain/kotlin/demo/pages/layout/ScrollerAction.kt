@@ -1,10 +1,12 @@
 package demo.pages.layout
 
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.button.createButton
 import io.github.shijianjs.ktjs.vaadin.icon.createIcon
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
+import web.cssom.rem
 
         /**
          * `<vaadin-demo-scroller-action>`: the tall icon-prefixed button of the horizontal mobile scroller
@@ -15,7 +17,7 @@ internal class ScrollerAction : CustomElementAdapter() {
     private val button = createButton { textContent = "" }
 
     init {
-        button.style.setProperty("height", "6.25rem")
+        button.inlineStyle.height = 6.25.rem
         attachShadowRoot().append(button)
     }
 

@@ -9,7 +9,11 @@ import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import web.cssom.Margin
 import web.cssom.`var`
+import web.cssom.pct
+import web.cssom.px
+import web.cssom.rem
 import web.html.HTMLElement
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
@@ -97,8 +101,8 @@ internal class TabsPage : DemoPage() {
         val horizontalTabs =
             tabsOf({ it.analytics }, { it.customers }, { it.dashboards }, { it.documents }, { it.orders }).apply {
                 dataset["test"] = "tabs-horizontal"
-                style.setProperty("max-width", "100%")
-                style.setProperty("width", "400px")
+                inlineStyle.maxWidth = 100.pct
+                inlineStyle.width = 400.px
             }
         val hiddenScrollTabs =
             labelledTabs(
@@ -112,8 +116,8 @@ internal class TabsPage : DemoPage() {
             ).apply {
                 addTheme(TabsVariants.hideScrollButtons)
                 dataset["test"] = "tabs-hide-scroll-buttons"
-                style.setProperty("max-width", "100%")
-                style.setProperty("width", "400px")
+                inlineStyle.maxWidth = 100.pct
+                inlineStyle.width = 400.px
             }
         val verticalTabs =
             labelledTabs(
@@ -127,8 +131,8 @@ internal class TabsPage : DemoPage() {
                 configure = { this.orientation = ListOrientations.vertical },
             ).apply {
                 dataset["test"] = "tabs-vertical"
-                style.setProperty("height", "240px")
-                style.setProperty("width", "240px")
+                inlineStyle.height = 240.px
+                inlineStyle.width = 240.px
             }
         orientationSection.body.append(
             exampleBox(
@@ -239,8 +243,8 @@ internal class TabsPage : DemoPage() {
     /** A paragraph above an example, used where the caption is copy rather than a CSS snippet. */
     private fun newCaption(copy: (TabsTexts) -> String): HTMLElement =
         HtmlTagName.p().apply {
-            style.setProperty("margin", "0 0 0.75rem")
-            style.setProperty("font-size", "0.8125rem")
+            inlineStyle.margin = Margin(0.px, 0.px, 0.75.rem)
+            inlineStyle.fontSize = 0.8125.rem
             inlineStyle.color = `var`(LumoCustomProperties.SECONDARY_TEXT_COLOR)
             texts.bind(this, copy) { textContent = it }
         }

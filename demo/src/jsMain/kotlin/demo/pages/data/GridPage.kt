@@ -15,7 +15,11 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import web.aria.AriaExpanded
 import web.aria.`false`
 import web.aria.`true`
+import web.cssom.FontVariantNumeric
+import web.cssom.Length
 import web.cssom.`var`
+import web.cssom.pct
+import web.cssom.rem
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -191,7 +195,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         }
 
     /** A grid of this page; tracked so a language switch can redraw its cells. */
-    private fun grid(height: String = "18rem"): GridElement = newGrid(height).also { cells += it }
+    private fun grid(height: Length = 18.rem): GridElement = newGrid(height).also { cells += it }
 
     private fun showSelection() {
         selectionReadout.set(texts.current.selectedRows(selectedRows))
@@ -277,7 +281,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         val columns = section({ it.columnsHeading }, { it.columnsHint })
 
         // Column width: explicit width, auto width and flex-grow.
-        val widths = grid("16rem")
+        val widths = grid(16.rem)
         widths.fill(people(6))
         val firstColumn = createGridColumn {
             path = "firstName"
@@ -305,7 +309,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         columns.body.append(exampleBox(null, caption { it.widthCaption }, widths))
 
         // Column alignment: `text-align="end"` on the column plus tabular numbers.
-        val aligned = grid("14rem")
+        val aligned = grid(14.rem)
         aligned.fill(people(5))
         val alignedName = createGridColumn { path = "displayName" }
         header(alignedName) { it.columnName }
@@ -319,7 +323,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
                 root.append(
                     HtmlTagName.span {
                         textContent = euroAmount(itemId(model.item))
-                    }.apply { style.setProperty("font-variant-numeric", "tabular-nums") },
+                    }.apply { inlineStyle.fontVariantNumeric = FontVariantNumeric.tabularNums },
                 )
             }
         }
@@ -328,7 +332,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         columns.body.append(exampleBox(null, caption { it.alignCaption }, aligned))
 
         // Column freezing: a frozen first column and a frozen-to-end action column.
-        val frozenGrid = grid("14rem")
+        val frozenGrid = grid(14.rem)
         frozenGrid.fill(people(6))
         val frozenName = createGridColumn {
             frozen = true
@@ -362,7 +366,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         columns.body.append(exampleBox(null, caption { it.frozenCaption }, frozenGrid))
 
         // Column grouping.
-        val grouped = grid("16rem")
+        val grouped = grid(16.rem)
         grouped.fill(people(6))
         val nameGroup = createGridColumnGroup()
         nameGroup.append(createGridColumn { path = "firstName" }, createGridColumn { path = "lastName" })
@@ -379,7 +383,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         columns.body.append(exampleBox(null, caption { it.groupingCaption }, grouped))
 
         // Custom header and footer rendering, with the info icon of the docs example.
-        val headed = grid("16rem")
+        val headed = grid(16.rem)
         headed.fill(people(6))
         val totalMembers = textNode({ it.totalMembers })
         val subscriberHeader = GridHeader.NAME { show("", "vaadin:info-circle", "") }
@@ -412,7 +416,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         columns.body.append(exampleBox(null, caption { it.headersCaption }, headed))
 
         // Column reordering and resizing.
-        val rearrange = grid("16rem")
+        val rearrange = grid(16.rem)
         rearrange.fill(people(6))
         rearrange.columnReorderingAllowed = true
         val rearrangeName = createGridColumnGroup()
@@ -433,7 +437,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         columns.body.append(exampleBox(null, caption { it.rearrangeCaption }, rearrange))
 
         // Column visibility: the docs put the toggles in a popover; checkboxes keep it inline.
-        val visibility = grid("14rem")
+        val visibility = grid(14.rem)
         visibility.fill(people(6))
         val visibleName = createGridColumn { path = "displayName" }
         header(visibleName) { it.columnName }
@@ -470,9 +474,9 @@ internal class GridPage : DemoPage(), GridTranslatable {
         val binding = section({ it.bindingHeading }, { it.bindingHint })
 
         // Lazy loading through a data provider, with a search term that clears the cache.
-        val providerGrid = grid("16rem")
+        val providerGrid = grid(16.rem)
         val searchField = createTextField().also { field -> texts.bind(field, { it.search }) { field.placeholder = it } }
-        searchField.style.setProperty("width", "50%")
+        searchField.inlineStyle.width = 50.pct
         searchField.append(createIcon { icon = "vaadin:search"; slot = "prefix" })
         var searchTerm = ""
         val sourcePeople = people(24)
@@ -498,9 +502,9 @@ internal class GridPage : DemoPage(), GridTranslatable {
         )
 
         // External filtering: the items array is replaced on every keystroke.
-        val externalGrid = grid("16rem")
+        val externalGrid = grid(16.rem)
         val externalSearch = createTextField().also { field -> texts.bind(field, { it.search }) { field.placeholder = it } }
-        externalSearch.style.setProperty("width", "50%")
+        externalSearch.inlineStyle.width = 50.pct
         externalSearch.append(createIcon { icon = "vaadin:search"; slot = "prefix" })
         externalGrid.fill(sourcePeople)
         val externalName = createGridColumn {
@@ -522,7 +526,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         )
 
         // Filtering by column: the grid filters its own array items.
-        val filterGrid = grid("16rem")
+        val filterGrid = grid(16.rem)
         filterGrid.fill(sourcePeople)
         val filterName = createGridFilterColumn {
             path = "displayName"
@@ -543,7 +547,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
                     ).unsafeCast<Array<SelectItemData>>()
                 value = "5"
             }
-        pageSizeSelect.style.setProperty("width", "5rem")
+        pageSizeSelect.inlineStyle.width = 5.rem
         var pageSize = 5
         val pagedGrid = grid().apply { allRowsVisible = true }
         val pagedName = createGridColumn {
@@ -673,7 +677,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         sorted.append(sortedName, createGridSortColumn { path = "email" }, createGridSortColumn { path = "profession" }, sortedBirthday)
         sorting.body.append(exampleBox(null, caption { it.basicSortCaption }, sorted))
 
-        val multi = grid("16rem")
+        val multi = grid(16.rem)
         multi.fill(people(8))
         multi.multiSort = true
         multi.multiSortPriority = GridMultiSortPriorities.append
@@ -686,7 +690,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         multi.append(multiId, multiName, createGridSortColumn { path = "profession" }, multiBirthday)
         sorting.body.append(exampleBox(null, caption { it.multiSortCaption }, multi))
 
-        val programmatic = grid("16rem")
+        val programmatic = grid(16.rem)
         programmatic.fill(people(8))
         val programmaticName = createGridSortColumn { path = "displayName" }
         header(programmaticName) { it.columnName }
@@ -797,7 +801,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
 
     private fun appendGridEmptyState() {
         val empty = section({ it.emptyHeading }, { it.emptyHint })
-        val grid = grid("10rem")
+        val grid = grid(10.rem)
         val noEmployees =
             HtmlTagName.span().also { node ->
                 node.slot = "empty-state"
@@ -817,7 +821,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
     private fun appendGridMenus() {
         val menus = section({ it.menusHeading }, { it.menusHint })
 
-        val menuGrid = grid("16rem")
+        val menuGrid = grid(16.rem)
         menuGrid.fill(people(6))
         menuGrid.append(
             createGridColumn { path = "firstName" },
@@ -847,7 +851,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         menu.append(menuGrid)
         menus.body.append(exampleBox(null, kitCol(menu, menuReadout.root, caption { it.menuCaption })))
 
-        val tooltipGrid = grid("16rem")
+        val tooltipGrid = grid(16.rem)
         tooltipGrid.fill(people(6))
         val birthdayColumn = createGridColumn {
             path = "birthday"
@@ -892,7 +896,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
     private fun appendGridFocusAndScroll() {
         val focusSection = section({ it.focusHeading }, { it.focusHint })
 
-        val focusGrid = grid("16rem")
+        val focusGrid = grid(16.rem)
         focusGrid.fill(people(8))
         focusGrid.append(
             createGridColumn { path = "firstName" },
@@ -901,7 +905,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
             createGridColumn { path = "profession" },
         )
         texts.bind(focusInfo, { it.focusInfoLabel }) { focusInfo.label = it }
-        focusInfo.style.setProperty("width", "100%")
+        focusInfo.inlineStyle.width = 100.pct
         focusInfo.inlineStyle.marginTop = `var`(LumoCustomProperties.SPACE_L)
         focusGrid.listen(GridEvents.cellFocus) { event ->
             val copy = texts.current
@@ -914,7 +918,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         }
         focusSection.body.append(exampleBox(null, kitCol(focusGrid, focusInfo, caption { it.focusCaption })))
 
-        val scrollGrid = grid("14rem")
+        val scrollGrid = grid(14.rem)
         val rows = (1..200).map { """{"name": "Row $it"}""" }
         scrollGrid.items = jsArray<JsAny>("[${rows.joinToString(", ")}]")
         val scrollName = createGridColumn { path = "name" }
@@ -960,7 +964,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
 
         // Row reordering.
         val reorderItems = people(6).toMutableList()
-        val reorderGrid = grid("14rem")
+        val reorderGrid = grid(14.rem)
         reorderGrid.fill(reorderItems)
         reorderGrid.rowsDraggable = true
         var draggedId = -1
@@ -1011,7 +1015,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
 
         // Drag and drop filters.
         val filterItems = people(6).toMutableList()
-        val filterGrid = grid("14rem")
+        val filterGrid = grid(14.rem)
         filterGrid.fill(filterItems)
         filterGrid.rowsDraggable = true
         filterGrid.dragFilter = { model -> itemId(model.item) % 2 == 1 }
@@ -1033,7 +1037,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
     private fun appendGridSelection() {
         val selection = section({ it.selectionHeading }, { it.selectionHint })
 
-        val singleGrid = grid("14rem")
+        val singleGrid = grid(14.rem)
         singleGrid.fill(people(6))
         singleGrid.append(
             createGridColumn { path = "firstName" },
@@ -1053,7 +1057,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         }
         selection.body.append(exampleBox(null, kitCol(singleGrid, singleReadout.root, caption { it.singleCaption })))
 
-        val multiGrid = grid("14rem")
+        val multiGrid = grid(14.rem)
         multiGrid.fill(people(6))
         multiGrid.append(
             createGridSelectionColumn(),
@@ -1067,7 +1071,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         }
         selection.body.append(exampleBox(null, kitCol(multiGrid, multiReadout.root, caption { it.multiCaption })))
 
-        val rangeGrid = grid("14rem")
+        val rangeGrid = grid(14.rem)
         rangeGrid.itemIdPath = "id"
         rangeGrid.fill(people(8))
         rangeGrid.append(
@@ -1124,7 +1128,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
             ),
         )
 
-        val wrapped = grid("12rem")
+        val wrapped = grid(12.rem)
         wrapped.fill(people(5))
         wrapped.addTheme(GridVariants.wrapCellContent)
         val wrappedAddress = createGridColumn {
@@ -1137,7 +1141,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         wrapped.append(createGridColumn { path = "firstName" }, createGridColumn { path = "lastName" }, wrappedAddress)
         styling.body.append(exampleBox(null, caption { it.wrapCaption }, wrapped))
 
-        val partGrid = grid("14rem")
+        val partGrid = grid(14.rem)
         partGrid.items = gridItems(people(6), withRating = true)
         val ratingColumn = createGridColumn {
             renderer = { root, _, model -> root.textContent = fixed2(itemRating(model.item)) }
@@ -1158,7 +1162,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         }
         styling.body.append(exampleBox(null, caption { it.dynamicCaption }, partGrid))
 
-        val headerGrid = grid("12rem")
+        val headerGrid = grid(12.rem)
         headerGrid.fill(people(6))
         val avgRating = textNode({ it.avgRating })
         val headerRating = createGridColumn {
@@ -1181,7 +1185,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
 
     private fun appendGridLazyColumns() {
         val lazy = section({ it.lazyHeading }, { it.lazyHint })
-        val grid = grid("12rem")
+        val grid = grid(12.rem)
         grid.columnRendering = ColumnRenderings.lazy
         grid.fill(people(6))
         val columns = mutableListOf<HTMLElement>()

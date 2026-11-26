@@ -3,7 +3,11 @@ package demo.pages.layout
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
+import web.cssom.Display
 import web.cssom.`var`
+import web.cssom.fr
+import web.cssom.px
+import web.cssom.repeat
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
@@ -20,7 +24,7 @@ internal class SplitMaster : CustomElementAdapter() {
     }
 
     override fun connectedCallback() {
-        style.setProperty("display", "block")
+        inlineStyle.display = Display.block
         inlineStyle.padding = `var`(LumoCustomProperties.SPACE_S)
     }
 
@@ -30,16 +34,16 @@ internal class SplitMaster : CustomElementAdapter() {
             repeat(16) {
                 val row =
                     HtmlTagName.div {
-                        style.setProperty("display", "grid")
-                        style.setProperty("grid-template-columns", "repeat(6, 1fr)")
-                        style.setProperty("gap", "4px")
-                        style.setProperty("margin-bottom", "4px")
+                        inlineStyle.display = Display.grid
+                        inlineStyle.gridTemplateColumns = repeat(6, 1.fr)
+                        inlineStyle.gap = 4.px
+                        inlineStyle.marginBottom = 4.px
                     }
                 repeat(6) {
                     row.append(
                         HtmlTagName.div {
-                            style.setProperty("height", "12px")
-                            style.setProperty("border-radius", "2px")
+                            inlineStyle.height = 12.px
+                            inlineStyle.borderRadius = 2.px
                             inlineStyle.background = `var`(LumoCustomProperties.CONTRAST_10PCT)
                         },
                     )

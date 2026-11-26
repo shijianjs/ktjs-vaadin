@@ -9,6 +9,7 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
@@ -32,6 +33,7 @@ import io.github.shijianjs.ktjs.vaadin.formlayout.createFormLayout
 import io.github.shijianjs.ktjs.vaadin.icon.createIcon
 import io.github.shijianjs.ktjs.vaadin.textarea.createTextArea
 import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
+import web.cssom.Auto
 import web.dom.clickEvent
 import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
@@ -238,7 +240,7 @@ internal class DialogPage : DemoPage() {
         }
         val deleteText = paragraphOf { it.deleteQuestion }
         val deleteButton = button { it.delete }.addTheme(ButtonVariants.primary, ButtonVariants.error)
-        deleteButton.style.setProperty("margin-inline-end", "auto")
+        deleteButton.inlineStyle.marginInlineEnd = Auto.auto
         deleteButton.clickEvent.addHandler { deleteDialog.opened = false }
         val keepButton = button { it.cancel }.addTheme(ButtonVariants.tertiary)
         keepButton.clickEvent.addHandler { deleteDialog.opened = false }

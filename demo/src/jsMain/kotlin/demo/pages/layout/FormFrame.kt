@@ -7,6 +7,8 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.splitlayout.createSplitLayout
 import web.cssom.`var`
+import web.cssom.pct
+import web.cssom.rem
 import web.html.HTMLElement
 import web.html.HtmlTagName
 
@@ -18,12 +20,12 @@ import web.html.HtmlTagName
 
 internal class FormFrame : CustomElementAdapter() {
     private val split = createSplitLayout().apply {
-        style.setProperty("height", "18rem")
+        inlineStyle.height = 18.rem
     }
 
     /** Takes [form] into the frame; the form fills the first pane and nothing fills the second. */
     fun show(form: HTMLElement) {
-        form.style.setProperty("width", "100%")
+        form.inlineStyle.width = 100.pct
         split.append(form, HtmlTagName.div().apply { inlineStyle.background = `var`(LumoCustomProperties.CONTRAST_5PCT) })
     }
 

@@ -11,10 +11,16 @@ import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
+import web.cssom.AlignItems
+import web.cssom.AlignSelf
+import web.cssom.JustifyContent
+import web.cssom.Length
+import web.cssom.Margin
 import web.cssom.`var`
 import web.cssom.Border
 import web.cssom.LineStyle
 import web.cssom.px
+import web.cssom.rem
 import web.html.HTMLElement
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -35,16 +41,16 @@ internal class HorizontalLayoutPage : DemoPage() {
     init {
         frame.mount(this)
 
-        fun item(number: Int, height: String? = null): HTMLElement =
+        fun item(number: Int, height: Length? = null): HTMLElement =
             Box.NAME { show("") }.also { node ->
-                if (height != null) node.style.setProperty("height", height)
+                if (height != null) node.inlineStyle.height = height
                 texts.bind(node) { it.item(number) }
             }
 
         fun label(copy: (HorizontalLayoutTexts) -> String): HTMLElement =
             HtmlTagName.p().apply {
-                style.setProperty("margin", "0 0 0.75rem")
-                style.setProperty("font-size", "0.8125rem")
+                inlineStyle.margin = Margin(0.px, 0.px, 0.75.rem)
+                inlineStyle.fontSize = 0.8125.rem
                 inlineStyle.color = `var`(LumoCustomProperties.SECONDARY_TEXT_COLOR)
                 texts.bind(this, copy) { textContent = it }
             }
@@ -71,18 +77,18 @@ internal class HorizontalLayoutPage : DemoPage() {
                 "align-items: center",
                 createHorizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
-                    style.setProperty("height", "7rem")
-                    style.setProperty("align-items", "center")
-                    append(item(1, "2.5rem"), item(2), item(3, "4rem"))
+                    inlineStyle.height = 7.rem
+                    inlineStyle.alignItems = AlignItems.center
+                    append(item(1, 2.5.rem), item(2), item(3, 4.rem))
                 },
             ),
             exampleBox(
                 "align-items: end",
                 createHorizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
-                    style.setProperty("height", "7rem")
-                    style.setProperty("align-items", "end")
-                    append(item(1, "2.5rem"), item(2), item(3, "4rem"))
+                    inlineStyle.height = 7.rem
+                    inlineStyle.alignItems = AlignItems.end
+                    append(item(1, 2.5.rem), item(2), item(3, 4.rem))
                 },
             ),
         )
@@ -96,12 +102,12 @@ internal class HorizontalLayoutPage : DemoPage() {
                 null,
                 createHorizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
-                    style.setProperty("height", "8rem")
-                    style.setProperty("align-items", "stretch")
+                    inlineStyle.height = 8.rem
+                    inlineStyle.alignItems = AlignItems.stretch
                     append(
-                        item(1).apply { style.setProperty("align-self", "start") },
+                        item(1).apply { inlineStyle.alignSelf = AlignSelf.start },
                         item(2),
-                        item(3).apply { style.setProperty("align-self", "end") },
+                        item(3).apply { inlineStyle.alignSelf = AlignSelf.end },
                     )
                 },
             ),
@@ -132,7 +138,7 @@ internal class HorizontalLayoutPage : DemoPage() {
                 "justify-content: center",
                 createHorizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
-                    style.setProperty("justify-content", "center")
+                    inlineStyle.justifyContent = JustifyContent.center
                     append(item(1), item(2), item(3))
                 },
             ),
@@ -227,7 +233,7 @@ internal class HorizontalLayoutPage : DemoPage() {
                 label { it.withoutWrap },
                 createHorizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.margin, HorizontalLayoutVariants.padding)
-                    style.setProperty("width", "22rem")
+                    inlineStyle.width = 22.rem
                     append(item(1), item(2), item(3), item(4), item(5))
                 },
             ),
@@ -236,7 +242,7 @@ internal class HorizontalLayoutPage : DemoPage() {
                 label { it.withWrap },
                 createHorizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.wrap, HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.margin, HorizontalLayoutVariants.padding)
-                    style.setProperty("width", "22rem")
+                    inlineStyle.width = 22.rem
                     append(item(1), item(2), item(3), item(4), item(5))
                 },
             ),

@@ -9,7 +9,11 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
+import web.cssom.Border
+import web.cssom.None
+import web.cssom.Padding
 import web.cssom.`var`
+import web.cssom.px
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -105,9 +109,9 @@ internal class TooltipPage : DemoPage() {
         texts.bind(manualTooltip, { it.exactPhrase }) { manualTooltip.text = it }
         manualTooltip.slot = "tooltip"
         val infoButton = createButton { textContent = "" }.addTheme(ButtonVariants.tertiary).apply {
-            style.setProperty("padding", "0")
-            style.setProperty("border", "0")
-            style.setProperty("min-width", "0")
+            inlineStyle.padding = Padding(0.px, 0.px)
+            inlineStyle.border = Border(0.px, None.none)
+            inlineStyle.minWidth = 0.px
             append(createIcon { icon = "vaadin:info-circle" })
             clickEvent.addHandler { manualTooltip.opened = !manualTooltip.opened }
         }

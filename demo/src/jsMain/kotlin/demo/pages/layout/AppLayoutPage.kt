@@ -39,11 +39,19 @@ import io.github.shijianjs.ktjs.vaadin.grid.createGridColumn
 import io.github.shijianjs.ktjs.vaadin.horizontallayout.createHorizontalLayout
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
 import io.github.shijianjs.ktjs.vaadin.verticallayout.createVerticalLayout
+import web.cssom.AlignItems
+import web.cssom.Contain
+import web.cssom.JustifyContent
+import web.cssom.Length
+import web.cssom.Margin
+import web.cssom.Overflow
 import web.cssom.`var`
 import web.cssom.Border
 import web.cssom.LineStyle
 import web.cssom.Padding
+import web.cssom.pct
 import web.cssom.px
+import web.cssom.rem
 import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLElement
@@ -158,14 +166,14 @@ internal class AppLayoutPage : DemoPage() {
             val node = heading(3, "")
             texts.bind(node, copy) { node.textContent = it }
             node.slot = "navbar"
-            node.style.setProperty("margin", "0")
+            node.inlineStyle.margin = Margin(0.px, 0.px)
             return node
         }
 
         val basic = SectionBlock.NAME { show() }
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
-        val layout = boxedAppLayout("22rem")
+        val layout = boxedAppLayout(22.rem)
         layout.dataset["test"] = "app-layout"
         val navbar = AppNavbar.NAME()
         texts.bind(navbar.captionNode) { it.myApp }
@@ -180,14 +188,14 @@ internal class AppLayoutPage : DemoPage() {
         val navbarSection = SectionBlock.NAME { show() }
         texts.bind(navbarSection.heading) { it.navbarHeading }
         texts.bind(navbarSection.hint) { it.navbarHint }
-        val navbarLayout = boxedAppLayout("12rem")
+        val navbarLayout = boxedAppLayout(12.rem)
         navbarLayout.dataset["test"] = "app-layout-navbar"
         val navLinks = createHorizontalLayout().apply {
             slot = "navbar"
             style.setProperty("flex", "1")
-            style.setProperty("height", "2.25rem")
-            style.setProperty("justify-content", "center")
-            style.setProperty("gap", "0.5rem")
+            inlineStyle.height = 2.25.rem
+            inlineStyle.justifyContent = JustifyContent.center
+            inlineStyle.gap = 0.5.rem
             append(
                 link { it.dashboard },
                 link { it.orders },
@@ -202,7 +210,7 @@ internal class AppLayoutPage : DemoPage() {
         val placement = SectionBlock.NAME { show() }
         texts.bind(placement.heading) { it.placementHeading }
         texts.bind(placement.hint) { it.placementHint }
-        val sideLayout = boxedAppLayout("20rem") { primarySection = AppLayoutPrimarySections.drawer }
+        val sideLayout = boxedAppLayout(20.rem) { primarySection = AppLayoutPrimarySections.drawer }
         sideLayout.dataset["test"] = "app-layout-placement"
         val sideNavbar = AppNavbar.NAME()
         texts.bind(sideNavbar.captionNode) { it.dashboard }
@@ -230,7 +238,7 @@ internal class AppLayoutPage : DemoPage() {
         val autoFrame = HtmlTagName.div().apply {
             inlineStyle.border = Border(1.px, LineStyle.solid, `var`(LumoCustomProperties.CONTRAST_20PCT))
             inlineStyle.borderRadius = `var`(LumoCustomProperties.BORDER_RADIUS_L)
-            style.setProperty("overflow", "hidden")
+            inlineStyle.overflow = Overflow.hidden
         }
         val autoLayout = boxedAppLayout()
         autoLayout.append(
@@ -242,12 +250,12 @@ internal class AppLayoutPage : DemoPage() {
         val fullFrame = HtmlTagName.div().apply {
             inlineStyle.border = Border(1.px, LineStyle.solid, `var`(LumoCustomProperties.CONTRAST_20PCT))
             inlineStyle.borderRadius = `var`(LumoCustomProperties.BORDER_RADIUS_L)
-            style.setProperty("height", "18rem")
-            style.setProperty("overflow", "hidden")
+            inlineStyle.height = 18.rem
+            inlineStyle.overflow = Overflow.hidden
         }
-        val fullLayout = boxedAppLayout("100%")
+        val fullLayout = boxedAppLayout(100.pct)
         val fullGrid = appPeopleGrid(20, allRowsVisible = false).apply {
-            style.setProperty("height", "100%")
+            inlineStyle.height = 100.pct
             addTheme(GridVariants.noBorder)
         }
         fullLayout.append(
@@ -265,13 +273,13 @@ internal class AppLayoutPage : DemoPage() {
         val bottomNavbar = SectionBlock.NAME { show() }
         texts.bind(bottomNavbar.heading) { it.bottomHeading }
         texts.bind(bottomNavbar.hint) { it.bottomHint }
-        val bottomLayout = boxedAppLayout("18rem")
+        val bottomLayout = boxedAppLayout(18.rem)
         bottomLayout.dataset["test"] = "app-layout-bottom"
         bottomLayout.inlineStyle[AppLayoutCustomProperties.TOUCH_OPTIMIZED] = "true"
         val bottomNav = createHorizontalLayout().apply {
             slot = "navbar touch-optimized"
-            style.setProperty("width", "100%")
-            style.setProperty("justify-content", "space-evenly")
+            inlineStyle.width = 100.pct
+            inlineStyle.justifyContent = JustifyContent.spaceEvenly
             append(
                 link("vaadin:dashboard") { it.dashboard },
                 link("vaadin:cart") { it.orders },
@@ -290,7 +298,7 @@ internal class AppLayoutPage : DemoPage() {
         val secondary = SectionBlock.NAME { show() }
         texts.bind(secondary.heading) { it.secondaryHeading }
         texts.bind(secondary.hint) { it.secondaryHint }
-        val secondaryLayout = boxedAppLayout("22rem") { primarySection = AppLayoutPrimarySections.drawer }
+        val secondaryLayout = boxedAppLayout(22.rem) { primarySection = AppLayoutPrimarySections.drawer }
         secondaryLayout.dataset["test"] = "app-layout-secondary"
         val drawerTitle = heading(3, "")
         texts.bind(drawerTitle) { it.myApp }
@@ -302,19 +310,19 @@ internal class AppLayoutPage : DemoPage() {
         }
         val orderHeading = heading(4, "")
         texts.bind(orderHeading) { it.orders }
-        orderHeading.style.setProperty("margin", "0")
+        orderHeading.inlineStyle.margin = Margin(0.px, 0.px)
         secondaryNavbar.append(
             createHorizontalLayout().apply {
-                style.setProperty("align-items", "center")
+                inlineStyle.alignItems = AlignItems.center
                 append(
                     createDrawerToggle().apply { inlineStyle.marginInlineEnd = `var`(LumoCustomProperties.SPACE_S) },
                     orderHeading,
                 )
             },
             createHorizontalLayout().apply {
-                style.setProperty("height", "2.25rem")
-                style.setProperty("justify-content", "center")
-                style.setProperty("gap", "0.5rem")
+                inlineStyle.height = 2.25.rem
+                inlineStyle.justifyContent = JustifyContent.center
+                inlineStyle.gap = 0.5.rem
                 append(
                     link { it.all },
                     link { it.open },
@@ -372,12 +380,12 @@ internal class AppLayoutPage : DemoPage() {
  * the page chrome.
  */
 private fun boxedAppLayout(
-    height: String? = null,
+    height: Length? = null,
     configure: AppLayoutElement.() -> Unit = {},
 ): AppLayoutElement {
     val layout = createAppLayout(configure)
-    if (height != null) layout.style.setProperty("height", height)
-    layout.style.setProperty("contain", "paint")
+    if (height != null) layout.inlineStyle.height = height
+    layout.inlineStyle.contain = Contain.paint
     return layout
 }
 

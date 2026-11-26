@@ -9,8 +9,13 @@ import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import web.aria.AriaLive
 import web.aria.polite
+import web.cssom.Overflow
+import web.cssom.Position
+import web.cssom.WhiteSpace
+import web.cssom.px
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
@@ -242,12 +247,12 @@ internal class MessageListPage : DemoPage() {
         texts.bind(aiSection.hint) { it.aiHint }
         announcement.ariaLive = AriaLive.polite
         // Announced to assistive technology only: a one-pixel box clipped out of the layout.
-        announcement.style.setProperty("position", "absolute")
+        announcement.inlineStyle.position = Position.absolute
         announcement.style.setProperty("clip", "rect(0, 0, 0, 0)")
-        announcement.style.setProperty("width", "1px")
-        announcement.style.setProperty("height", "1px")
-        announcement.style.setProperty("overflow", "hidden")
-        announcement.style.setProperty("white-space", "nowrap")
+        announcement.inlineStyle.width = 1.px
+        announcement.inlineStyle.height = 1.px
+        announcement.inlineStyle.overflow = Overflow.hidden
+        announcement.inlineStyle.whiteSpace = WhiteSpace.nowrap
         chatLines += ChatLine(role = 0, copy = { it.greeting })
         chatInput.listen(MessageInputEvents.submit) {
             val prompt = chatInput.value

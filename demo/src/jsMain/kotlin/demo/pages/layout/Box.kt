@@ -5,6 +5,7 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import web.cssom.`var`
+import web.cssom.Length
 import web.cssom.Padding
 
 /**
@@ -16,7 +17,7 @@ import web.cssom.Padding
  * is why the box keeps its own rules in one place instead of in every page.
  */
 internal class Box : CustomElementAdapter() {
-    private var height: String? = null
+    private var height: Length? = null
 
     /**
      * Painted on connect: the constructor of a custom element may not set the element's attributes.
@@ -28,14 +29,14 @@ internal class Box : CustomElementAdapter() {
         inlineStyle.padding = Padding(`var`(LumoCustomProperties.SPACE_S), `var`(LumoCustomProperties.SPACE_M))
         inlineStyle.borderRadius = `var`(LumoCustomProperties.BORDER_RADIUS_M)
         inlineStyle.background = `var`(LumoCustomProperties.PRIMARY_COLOR_10PCT)
-        height?.let { style.setProperty("height", it) }
+        height?.let { inlineStyle.height = it }
     }
 
     /** Sets the placeholder's text, and the height the layout example asks for. */
-    fun show(text: String, height: String? = null) {
+    fun show(text: String, height: Length? = null) {
         textContent = text
         this.height = height
-        height?.let { style.setProperty("height", it) }
+        height?.let { inlineStyle.height = it }
     }
 
     companion object : BoxDefaultReference(name = "demo-layout-box")

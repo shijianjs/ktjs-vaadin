@@ -27,10 +27,14 @@ import io.github.shijianjs.ktjs.vaadin.horizontallayout.createHorizontalLayout
 import io.github.shijianjs.ktjs.vaadin.markdown.createMarkdown
 import io.github.shijianjs.ktjs.vaadin.scroller.ScrollerScrollDirections
 import io.github.shijianjs.ktjs.vaadin.scroller.createScroller
+import web.cssom.Display
+import web.cssom.Padding
 import web.cssom.`var`
 import web.cssom.Border
 import web.cssom.LineStyle
+import web.cssom.pct
 import web.cssom.px
+import web.cssom.rem
 import web.html.HTMLHeadingElement
 import web.html.HTMLImageElement
 import web.html.HtmlTagName
@@ -68,9 +72,9 @@ internal class ScrollerPage : DemoPage() {
         texts.bind(basic.hint) { it.basicHint }
         val scroller = createScroller().addTheme(ScrollerVariants.overflowIndicators)
         scroller.dataset["test"] = "scroller"
-        scroller.style.setProperty("max-height", "18rem")
+        scroller.inlineStyle.maxHeight = 18.rem
         scroller.append(eventMarkdown)
-        eventCard.style.setProperty("max-width", "25rem")
+        eventCard.inlineStyle.maxWidth = 25.rem
         addToCalendar.slot = "footer"
         eventCard.append(scroller, addToCalendar)
         basic.body.append(exampleBox(null, eventCard))
@@ -81,12 +85,12 @@ internal class ScrollerPage : DemoPage() {
         texts.bind(both.hint) { it.bothHint }
         val bothScroller = createScroller()
         bothScroller.dataset["test"] = "scroller-both"
-        bothScroller.style.setProperty("height", "18rem")
-        bothScroller.style.setProperty("width", "100%")
+        bothScroller.inlineStyle.height = 18.rem
+        bothScroller.inlineStyle.width = 100.pct
         // The photo is 800px wide, so cap the scroller to make a horizontal scrollbar appear as well.
-        bothScroller.style.setProperty("max-width", "40rem")
+        bothScroller.inlineStyle.maxWidth = 40.rem
         illustration.src = Images.reindeer
-        illustration.style.setProperty("display", "block")
+        illustration.inlineStyle.display = Display.block
         bothScroller.append(illustration)
         both.body.append(exampleBox(null, bothScroller))
         body.append(both.root)
@@ -97,16 +101,16 @@ internal class ScrollerPage : DemoPage() {
         val phone = HtmlTagName.div().apply {
             inlineStyle.border = Border(1.px, LineStyle.solid, `var`(LumoCustomProperties.CONTRAST_20PCT))
             inlineStyle.borderRadius = `var`(LumoCustomProperties.BORDER_RADIUS_L)
-            style.setProperty("max-width", "100%")
-            style.setProperty("width", "22.5rem")
+            inlineStyle.maxWidth = 100.pct
+            inlineStyle.width = 22.5.rem
         }
-        phoneHeading.style.setProperty("padding", "1rem 1rem 0")
-        phoneHeading.style.setProperty("font-size", "1.375rem")
+        phoneHeading.inlineStyle.padding = Padding(1.rem, 1.rem, 0.px)
+        phoneHeading.inlineStyle.fontSize = 1.375.rem
         phone.append(phoneHeading)
         val horizontalScroller = createScroller { scrollDirection = ScrollerScrollDirections.horizontal }
         horizontalScroller.append(
             createHorizontalLayout().apply {
-                style.setProperty("display", "inline-flex")
+                inlineStyle.display = Display.inlineFlex
                 addTheme(HorizontalLayoutVariants.padding, HorizontalLayoutVariants.spacing)
                 append(*actions.toTypedArray())
             },

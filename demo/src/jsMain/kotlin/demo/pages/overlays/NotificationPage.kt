@@ -9,6 +9,9 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
+import web.cssom.AlignItems
+import web.cssom.px
+import web.cssom.rem
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
@@ -126,7 +129,7 @@ internal class NotificationPage : DemoPage() {
     private fun mutedSpan(text: String): HTMLElement =
         HtmlTagName.span().apply {
             textContent = text
-            style.setProperty("font-size", "0.875rem")
+            inlineStyle.fontSize = 0.875.rem
             inlineStyle.color = `var`(VaadinSharedCustomProperties.TEXT_COLOR_SECONDARY)
         }
 
@@ -436,8 +439,8 @@ internal class NotificationPage : DemoPage() {
      */
     private fun bar(): HTMLElement {
         val bar = createHorizontalLayout { addTheme(HorizontalLayoutVariants.spacing) }
-        bar.style.setProperty("align-items", "center")
-        bar.style.setProperty("min-width", "300px")
+        bar.inlineStyle.alignItems = AlignItems.center
+        bar.inlineStyle.minWidth = 300.px
         return bar
     }
 

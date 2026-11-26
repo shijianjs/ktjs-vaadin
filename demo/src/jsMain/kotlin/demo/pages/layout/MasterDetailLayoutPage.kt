@@ -13,6 +13,8 @@ import web.aria.AriaCurrent
 import web.aria.`false`
 import web.aria.`true`
 import web.cssom.`var`
+import web.cssom.pct
+import web.cssom.rem
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -76,7 +78,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         texts.bind(basic.hint) { it.basicHint }
         val layout = createMasterDetailLayout {
             masterSize = "15rem"
-            style.setProperty("height", "24rem")
+            inlineStyle.height = 24.rem
         }
         layout.dataset["test"] = "master-detail-layout"
 
@@ -144,7 +146,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         val sized = createMasterDetailLayout {
             masterSize = "12rem"
             detailSize = "16rem"
-            style.setProperty("height", "12rem")
+            inlineStyle.height = 12.rem
         }
         sized.dataset["test"] = "master-detail-sizes"
         val sizedMaster = HtmlTagName.div()
@@ -178,7 +180,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         val oriented = createMasterDetailLayout {
             masterSize = "10rem"
             detailSize = "8rem"
-            style.setProperty("height", "16rem")
+            inlineStyle.height = 16.rem
         }
         val orientedMaster = HtmlTagName.div()
         texts.bind(orientedMaster) { it.master }
@@ -211,7 +213,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         val overlayLayout = createMasterDetailLayout {
             masterSize = "14rem"
             detailSize = "12rem"
-            style.setProperty("height", "12rem")
+            inlineStyle.height = 12.rem
         }
         overlayLayout.dataset["test"] = "master-detail-overlay"
         val overlayMaster = HtmlTagName.div()
@@ -270,7 +272,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         texts.bind(placeholderSection.hint) { it.placeholderHint }
         val placeholderLayout = createMasterDetailLayout {
             masterSize = "14rem"
-            style.setProperty("height", "12rem")
+            inlineStyle.height = 12.rem
         }
         placeholderLayout.dataset["test"] = "master-detail-placeholder"
         val placeholderDetail = HtmlTagName.div().apply {
@@ -307,7 +309,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         texts.bind(nestingSection.hint) { it.nestingHint }
         val inner = createMasterDetailLayout {
             masterSize = "8rem"
-            style.setProperty("height", "100%")
+            inlineStyle.height = 100.pct
         }
         val innerMaster = HtmlTagName.div()
         texts.bind(innerMaster) { it.innerMaster }
@@ -320,7 +322,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         val outer = createMasterDetailLayout {
             masterSize = "10rem"
             detailSize = "1fr"
-            style.setProperty("height", "16rem")
+            inlineStyle.height = 16.rem
         }
         val outerMaster = HtmlTagName.div()
         texts.bind(outerMaster) { it.outerMaster }

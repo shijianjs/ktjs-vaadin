@@ -11,10 +11,15 @@ import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
+import web.cssom.AlignItems
+import web.cssom.AlignSelf
+import web.cssom.JustifyContent
+import web.cssom.Margin
 import web.cssom.`var`
 import web.cssom.Border
 import web.cssom.LineStyle
 import web.cssom.px
+import web.cssom.rem
 import web.html.HTMLElement
 import web.html.HTMLParagraphElement
 import web.html.HtmlTagName
@@ -46,8 +51,8 @@ internal class VerticalLayoutPage : DemoPage() {
 
         fun caption(copy: (VerticalLayoutTexts) -> String): HTMLParagraphElement {
             val node = HtmlTagName.p().apply {
-                style.setProperty("margin", "0 0 0.75rem")
-                style.setProperty("font-size", "0.8125rem")
+                inlineStyle.margin = Margin(0.px, 0.px, 0.75.rem)
+                inlineStyle.fontSize = 0.8125.rem
                 inlineStyle.color = `var`(LumoCustomProperties.SECONDARY_TEXT_COLOR)
             }
             texts.bind(node, copy) { node.textContent = it }
@@ -77,8 +82,8 @@ internal class VerticalLayoutPage : DemoPage() {
                 "justify-content: center",
                 createVerticalLayout().apply {
                     addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
-                    style.setProperty("height", "12rem")
-                    style.setProperty("justify-content", "center")
+                    inlineStyle.height = 12.rem
+                    inlineStyle.justifyContent = JustifyContent.center
                     append(box(), box(), box())
                 },
             ),
@@ -93,7 +98,7 @@ internal class VerticalLayoutPage : DemoPage() {
                 "align-items: center",
                 createVerticalLayout().apply {
                     addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
-                    style.setProperty("align-items", "center")
+                    inlineStyle.alignItems = AlignItems.center
                     append(box(), box(), box())
                 },
             ),
@@ -108,10 +113,10 @@ internal class VerticalLayoutPage : DemoPage() {
                 null,
                 createVerticalLayout().apply {
                     addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
-                    style.setProperty("align-items", "start")
+                    inlineStyle.alignItems = AlignItems.start
                     append(
-                        box().apply { style.setProperty("align-self", "end") },
-                        box().apply { style.setProperty("align-self", "center") },
+                        box().apply { inlineStyle.alignSelf = AlignSelf.end },
+                        box().apply { inlineStyle.alignSelf = AlignSelf.center },
                         box(),
                     )
                 },
@@ -207,8 +212,8 @@ internal class VerticalLayoutPage : DemoPage() {
                 caption { it.withoutWrap },
                 createVerticalLayout().apply {
                     addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
-                    style.setProperty("height", "10rem")
-                    style.setProperty("align-items", "stretch")
+                    inlineStyle.height = 10.rem
+                    inlineStyle.alignItems = AlignItems.stretch
                     append(box(), box(), box(), box())
                 },
             ),
@@ -217,8 +222,8 @@ internal class VerticalLayoutPage : DemoPage() {
                 caption { it.withWrap },
                 createVerticalLayout().apply {
                     addTheme(VerticalLayoutVariants.wrap, VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
-                    style.setProperty("height", "10rem")
-                    style.setProperty("align-items", "stretch")
+                    inlineStyle.height = 10.rem
+                    inlineStyle.alignItems = AlignItems.stretch
                     append(box(), box(), box(), box())
                 },
             ),

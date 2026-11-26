@@ -8,7 +8,11 @@ import io.github.shijianjs.ktjs.demo.page.Blocks.heading
 import io.github.shijianjs.ktjs.vaadin.applayout.createDrawerToggle
 import io.github.shijianjs.ktjs.vaadin.horizontallayout.createHorizontalLayout
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
+import web.cssom.AlignItems
+import web.cssom.Margin
+import web.cssom.WhiteSpace
 import web.cssom.`var`
+import web.cssom.px
 import web.html.HTMLElement
 
 /**
@@ -20,8 +24,8 @@ internal class AppNavbar : CustomElementAdapter() {
     private val toggle = createDrawerToggle().apply { inlineStyle.color = `var`(LumoCustomProperties.BODY_TEXT_COLOR) }
 
     private val caption = heading(3, "").apply {
-        style.setProperty("margin", "0")
-        style.setProperty("white-space", "nowrap")
+        inlineStyle.margin = Margin(0.px, 0.px)
+        inlineStyle.whiteSpace = WhiteSpace.nowrap
     }
 
     /** The heading a page binds its title to; the caption lives in the shadow root. */
@@ -30,7 +34,7 @@ internal class AppNavbar : CustomElementAdapter() {
     init {
         attachShadowRoot().append(
             createHorizontalLayout().apply {
-                style.setProperty("align-items", "center")
+                inlineStyle.alignItems = AlignItems.center
                 inlineStyle.gap = `var`(LumoCustomProperties.SPACE_S)
                 append(toggle, caption)
             },

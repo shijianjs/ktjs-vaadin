@@ -10,6 +10,7 @@ import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.CatalogEntry
@@ -43,6 +44,7 @@ import io.github.shijianjs.ktjs.vaadin.datepicker.parseDate
 import io.github.shijianjs.ktjs.vaadin.icon.createIcon
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
 import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
+import web.cssom.em
 import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HtmlTagName
@@ -435,15 +437,15 @@ internal class DatePickerPage : DemoPage() {
         texts.bind(individual.hint) { it.individualHint }
         texts.bind(yearCombo, { it.year }) { yearCombo.label = it }
         yearCombo.items = numberItems((currentYear - 99..currentYear).toList())
-        yearCombo.style.setProperty("width", "7em")
+        yearCombo.inlineStyle.width = 7.em
         texts.bind(monthCombo, { it.month }) { monthCombo.label = it }
         monthCombo.items = jsArray<JsAny>(monthLabels.joinToString(",", "[", "]") { "\"$it\"" })
         monthCombo.disabled = true
-        monthCombo.style.setProperty("width", "10em")
+        monthCombo.inlineStyle.width = 10.em
         texts.bind(dayCombo, { it.day }) { dayCombo.label = it }
         dayCombo.items = numberItems(emptyList())
         dayCombo.disabled = true
-        dayCombo.style.setProperty("width", "6em")
+        dayCombo.inlineStyle.width = 6.em
         fun refreshDays() {
             val year = selectedYear
             val month = selectedMonth

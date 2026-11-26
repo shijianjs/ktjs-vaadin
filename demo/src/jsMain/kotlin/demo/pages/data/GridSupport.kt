@@ -1,9 +1,12 @@
 package demo.pages.data
 
 import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
+import web.cssom.Length
+import web.cssom.rem
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.pages.fixtures.Person
@@ -105,10 +108,10 @@ internal fun euroAmount(id: Int): String {
 
 private fun pad3(value: Int): String = if (value < 100) "0${twoDigits(value)}" else "$value"
 
-internal fun newGrid(height: String = "18rem"): GridElement =
+internal fun newGrid(height: Length = 18.rem): GridElement =
     createGrid().apply {
         // Grid defaults to `height: 100%`; inside an auto-height container it needs a fixed height.
-        style.setProperty("height", height)
+        inlineStyle.height = height
     }
 
 /**

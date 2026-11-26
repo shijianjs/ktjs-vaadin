@@ -11,6 +11,7 @@ import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import web.aria.AriaRole
 import web.aria.img
+import web.cssom.AlignItems
 import web.dom.ElementId
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -179,7 +180,7 @@ internal class IconSetsPage : DemoPage() {
                 if (visualSize != null) inlineStyle[IconCustomProperties.VISUAL_SIZE] = visualSize
             }
         val paddedRow = kitRow(paddedIcon(null), paddedIcon(2.rem), paddedIcon(1.rem))
-        paddedRow.style.setProperty("align-items", "flex-end")
+        paddedRow.inlineStyle.alignItems = AlignItems.flexEnd
         padding.body.append(exampleBox(null, paddedRow))
         body.append(padding.root)
 

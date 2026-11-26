@@ -9,6 +9,7 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
+import web.cssom.TextAlign
 import web.cssom.`var`
 import web.cssom.Border
 import web.cssom.LineStyle
@@ -147,7 +148,7 @@ internal class ContextMenuPage : DemoPage() {
             inlineStyle.padding = `var`(LumoCustomProperties.SPACE_L)
             inlineStyle.border = Border(1.px, LineStyle.dashed, `var`(LumoCustomProperties.CONTRAST_20PCT))
             inlineStyle.borderRadius = `var`(LumoCustomProperties.BORDER_RADIUS_L)
-            style.setProperty("text-align", "center")
+            inlineStyle.textAlign = TextAlign.center
         }
         texts.bind(surface, { it.surface }) { surface.textContent = it }
         surface.dataset["test"] = "context-menu-surface"

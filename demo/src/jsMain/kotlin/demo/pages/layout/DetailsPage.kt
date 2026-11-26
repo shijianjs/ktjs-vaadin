@@ -8,6 +8,8 @@ import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
 import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
 import io.github.shijianjs.ktjs.demo.page.DemoPage
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
+import web.cssom.AlignItems
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
@@ -131,7 +133,7 @@ internal class DetailsPage : DemoPage() {
         errorBadge.append(createIcon { icon = "vaadin:exclamation-circle" }.apply { slot = "icon" }, errorsSuffix)
         summaryNode.append(
             createHorizontalLayout { addTheme(HorizontalLayoutVariants.spacing) }.apply {
-                style.setProperty("align-items", "center")
+                inlineStyle.alignItems = AlignItems.center
                 append(summaryHeading, errorBadge)
             },
         )

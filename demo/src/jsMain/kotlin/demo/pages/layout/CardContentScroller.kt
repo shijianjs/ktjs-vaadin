@@ -2,12 +2,15 @@ package demo.pages.layout
 
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
 import io.github.shijianjs.ktjs.vaadin.scroller.ScrollerElement
 import io.github.shijianjs.ktjs.vaadin.scroller.createScroller
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
+import web.cssom.pct
+import web.cssom.px
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.vaadin.scroller.ScrollerVariants
 
@@ -22,8 +25,8 @@ internal class CardContentScroller : CustomElementAdapter(), CardTranslatable {
 
     private val scroller: ScrollerElement =
         createScroller { addTheme(ScrollerVariants.overflowIndicators) }.apply {
-            style.setProperty("max-height", "100px")
-            style.setProperty("min-height", "100%")
+            inlineStyle.maxHeight = 100.px
+            inlineStyle.minHeight = 100.pct
             append(text)
         }
 

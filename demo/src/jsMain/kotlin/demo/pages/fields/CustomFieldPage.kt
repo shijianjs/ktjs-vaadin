@@ -10,6 +10,7 @@ import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.CatalogEntry
@@ -31,6 +32,8 @@ import io.github.shijianjs.ktjs.vaadin.datepicker.createDatePicker
 import io.github.shijianjs.ktjs.vaadin.select.SelectItemData
 import io.github.shijianjs.ktjs.vaadin.select.createSelect
 import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
+import web.cssom.em
+import web.cssom.rem
 import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLInputElement
@@ -154,7 +157,7 @@ internal class CustomFieldPage : DemoPage() {
                 value = "usd"
             }.addTheme(SelectVariants.small)
         texts.bind(currency, { it.currency }) { currency.accessibleName = it }
-        currency.style.setProperty("width", "6em")
+        currency.inlineStyle.width = 6.em
         price.append(kitRow(amount, currency))
         styles.body.append(exampleBox(null, price))
         body.append(styles.root)
@@ -349,7 +352,7 @@ internal class CustomFieldPage : DemoPage() {
                 type = InputType.inputText
                 this.pattern = pattern
                 required = true
-                style.setProperty("width", "9rem")
+                inlineStyle.width = 9.rem
             }
     }
 }

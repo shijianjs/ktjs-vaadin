@@ -26,9 +26,11 @@ import demo.ui.Readout
 import demo.ui.jsObject
 import demo.ui.listen
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
+import web.cssom.BoxSizing
 import web.cssom.`var`
 import web.cssom.Border
 import web.cssom.LineStyle
+import web.cssom.pct
 import web.html.HTMLElement
 import web.cssom.AlignItems
 import web.cssom.Display
@@ -526,8 +528,8 @@ internal class UploadPage : DemoPage() {
         browseButton.manager = zoneManager
         val dropZone = createUploadDropZone()
         dropZone.manager = zoneManager
-        dropZone.style.setProperty("box-sizing", "border-box")
-        dropZone.style.setProperty("width", "100%")
+        dropZone.inlineStyle.boxSizing = BoxSizing.borderBox
+        dropZone.inlineStyle.width = 100.pct
         dropZone.inlineStyle.padding = `var`(LumoCustomProperties.SPACE_L)
         dropZone.inlineStyle.border = Border(1.px, LineStyle.dashed, `var`(LumoCustomProperties.CONTRAST_30PCT))
         dropZone.inlineStyle.borderRadius = `var`(LumoCustomProperties.BORDER_RADIUS_L)
@@ -608,7 +610,7 @@ internal class UploadPage : DemoPage() {
 
     /** Gives [node] the full width of the example box: an upload list is meant to fill it. */
     private fun <T : HTMLElement> fullWidth(node: T): T =
-        node.apply { style.setProperty("width", "100%") }
+        node.apply { inlineStyle.width = 100.pct }
 
     override fun applyTranslation(lang: Lang) {
         val meta = ENTRY.meta

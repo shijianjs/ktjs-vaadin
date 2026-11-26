@@ -8,7 +8,13 @@ import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
+import web.cssom.Clear
+import web.cssom.Float
+import web.cssom.Overflow
+import web.cssom.pct
+import web.cssom.rem
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import demo.CatalogEntry
@@ -41,7 +47,7 @@ internal class SplitLayoutPage : DemoPage() {
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
         val horizontal = createSplitLayout()
-        horizontal.style.setProperty("max-height", "17rem")
+        horizontal.inlineStyle.maxHeight = 17.rem
         horizontal.append(SplitMaster.NAME(), SplitDetail.NAME())
         basic.body.append(exampleBox(null, horizontal))
         body.append(basic.root)
@@ -50,10 +56,10 @@ internal class SplitLayoutPage : DemoPage() {
         texts.bind(position.heading) { it.positionHeading }
         texts.bind(position.hint) { it.positionHint }
         val positioned = createSplitLayout()
-        positioned.style.setProperty("max-height", "17rem")
+        positioned.inlineStyle.maxHeight = 17.rem
         positioned.append(
-            SplitMaster.NAME().apply { style.setProperty("width", "70%") },
-            SplitDetail.NAME().apply { style.setProperty("width", "30%") },
+            SplitMaster.NAME().apply { inlineStyle.width = 70.pct },
+            SplitDetail.NAME().apply { inlineStyle.width = 30.pct },
         )
         position.body.append(exampleBox(null, positioned))
         body.append(position.root)
@@ -62,11 +68,11 @@ internal class SplitLayoutPage : DemoPage() {
         texts.bind(minMax.heading) { it.minMaxHeading }
         texts.bind(minMax.hint) { it.minMaxHint }
         val bounded = createSplitLayout()
-        bounded.style.setProperty("max-height", "17rem")
+        bounded.inlineStyle.maxHeight = 17.rem
         bounded.append(
             SplitMaster.NAME().apply {
-                style.setProperty("min-width", "12rem")
-                style.setProperty("max-width", "24rem")
+                inlineStyle.minWidth = 12.rem
+                inlineStyle.maxWidth = 24.rem
             },
             SplitDetail.NAME(),
         )
@@ -77,7 +83,7 @@ internal class SplitLayoutPage : DemoPage() {
         texts.bind(orientation.heading) { it.orientationHeading }
         texts.bind(orientation.hint) { it.orientationHint }
         val vertical = createSplitLayout { this.orientation = SplitLayoutOrientations.vertical }
-        vertical.style.setProperty("max-height", "22rem")
+        vertical.inlineStyle.maxHeight = 22.rem
         vertical.append(SplitMaster.NAME(), SplitDetail.NAME())
         orientation.body.append(exampleBox(null, vertical))
         body.append(orientation.root)
@@ -87,12 +93,12 @@ internal class SplitLayoutPage : DemoPage() {
         texts.bind(themes.hint) { it.themesHint }
         val minimal = createSplitLayout().apply {
             addTheme(SplitLayoutVariants.minimal)
-            style.setProperty("max-height", "17rem")
+            inlineStyle.maxHeight = 17.rem
             append(SplitMaster.NAME(), SplitDetail.NAME())
         }
         val small = createSplitLayout().apply {
             addTheme(SplitLayoutVariants.small)
-            style.setProperty("max-height", "17rem")
+            inlineStyle.maxHeight = 17.rem
             append(SplitMaster.NAME(), SplitDetail.NAME())
         }
         themes.body.append(exampleBox("minimal", minimal), exampleBox("small", small))
@@ -103,21 +109,21 @@ internal class SplitLayoutPage : DemoPage() {
         texts.bind(toggle.hint) { it.toggleHint }
         val layout = createSplitLayout()
         layout.dataset["test"] = "split-collapse"
-        layout.style.setProperty("max-height", "17rem")
+        layout.inlineStyle.maxHeight = 17.rem
         val sidebar = HtmlTagName.div().apply {
             dataset["test"] = "split-sidebar"
-            style.setProperty("overflow", "hidden")
-            style.setProperty("width", "40%")
+            inlineStyle.overflow = Overflow.hidden
+            inlineStyle.width = 40.pct
         }
         val detail = SplitDetail.NAME()
         collapseButton.dataset["test"] = "split-collapse-button"
         collapseButton.addTheme(ButtonVariants.icon, ButtonVariants.tertiary)
-        collapseButton.style.setProperty("float", "right")
+        collapseButton.inlineStyle.float = Float.right
         var collapsed = false
         fun applyCollapsed() {
             val sidebarWidth = if (collapsed) 13 else 40
-            sidebar.style.setProperty("width", "$sidebarWidth%")
-            detail.style.setProperty("width", "${100 - sidebarWidth}%")
+            sidebar.inlineStyle.width = sidebarWidth.pct
+            detail.inlineStyle.width = (100 - sidebarWidth).pct
             collapseButton.replaceChildren(
                 createIcon { icon = if (collapsed) "vaadin:arrow-right" else "vaadin:arrow-left" },
             )
@@ -127,7 +133,7 @@ internal class SplitLayoutPage : DemoPage() {
             applyCollapsed()
         }
         applyCollapsed()
-        sidebar.append(collapseButton, SplitMaster.NAME().apply { style.setProperty("clear", "right") })
+        sidebar.append(collapseButton, SplitMaster.NAME().apply { inlineStyle.clear = Clear.right })
         layout.append(sidebar, detail)
         toggle.body.append(exampleBox(null, layout))
         body.append(toggle.root)

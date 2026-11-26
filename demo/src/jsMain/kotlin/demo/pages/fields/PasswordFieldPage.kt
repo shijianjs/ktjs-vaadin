@@ -10,7 +10,11 @@ import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import web.cssom.Margin
 import web.cssom.`var`
+import web.cssom.em
+import web.cssom.px
+import web.cssom.rem
 import web.html.HTMLElement
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
@@ -177,7 +181,7 @@ internal class PasswordFieldPage : DemoPage() {
         texts.bind(advanced, { it.password }) { advanced.label = it }
         advanced.pattern = PASSWORD_HELPER_PATTERN
         texts.bind(advanced, { it.invalidPassword }) { advanced.errorMessage = it }
-        advanced.style.setProperty("width", "14em")
+        advanced.inlineStyle.width = 14.em
         strengthCheck.slot = "suffix"
         strengthCheck.toggleAttribute("hidden", true)
         val helperSlot = HtmlTagName.div()
@@ -209,8 +213,8 @@ internal class PasswordFieldPage : DemoPage() {
     /** A paragraph above an example, used where the caption is copy rather than a CSS snippet. */
     private fun newCaption(copy: (PasswordFieldTexts) -> String): HTMLElement =
         HtmlTagName.p().apply {
-            style.setProperty("margin", "0 0 0.75rem")
-            style.setProperty("font-size", "0.8125rem")
+            inlineStyle.margin = Margin(0.px, 0.px, 0.75.rem)
+            inlineStyle.fontSize = 0.8125.rem
             inlineStyle.color = `var`(LumoCustomProperties.SECONDARY_TEXT_COLOR)
             texts.bind(this, copy) { textContent = it }
         }

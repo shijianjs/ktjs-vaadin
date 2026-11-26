@@ -8,6 +8,7 @@ import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
 import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
 import io.github.shijianjs.ktjs.demo.page.DemoPage
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.demo.page.Blocks.bulletList
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
@@ -26,6 +27,8 @@ import io.github.shijianjs.ktjs.vaadin.breadcrumbs.createBreadcrumbs
 import io.github.shijianjs.ktjs.vaadin.breadcrumbs.createBreadcrumbsItem
 import io.github.shijianjs.ktjs.vaadin.icon.createIcon
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
+import web.cssom.px
+import web.cssom.rem
 import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLLIElement
@@ -93,7 +96,7 @@ internal class BreadcrumbsPage : DemoPage() {
         texts.bind(overflow.hint) { it.overflowHint }
         val many = createBreadcrumbs()
         many.dataset["test"] = "breadcrumbs-overflow"
-        many.style.setProperty("width", "300px")
+        many.inlineStyle.width = 300.px
         many.append(*overflowTrail.toTypedArray())
         overflow.body.append(exampleBox(null, many))
         body.append(overflow.root)
@@ -102,7 +105,7 @@ internal class BreadcrumbsPage : DemoPage() {
         texts.bind(i18nSection.heading) { it.i18nHeading }
         texts.bind(i18nSection.hint) { it.i18nHint }
         localised.dataset["test"] = "breadcrumbs-i18n"
-        localised.style.setProperty("width", "16rem")
+        localised.inlineStyle.width = 16.rem
         localised.append(*localisedTrail.toTypedArray())
         i18nSection.body.append(exampleBox(null, localised))
         body.append(i18nSection.root)

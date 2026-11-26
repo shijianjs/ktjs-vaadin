@@ -9,6 +9,12 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
+import web.cssom.Color
+import web.cssom.TextAlign
+import web.cssom.deg
+import web.cssom.linearGradient
+import web.cssom.pct
+import web.cssom.stop
 import web.cssom.`var`
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
@@ -159,7 +165,7 @@ internal class LoginPage : DemoPage() {
         val footerNote = paragraph()
         texts.bind(footerNote) { it.privacyNote }
         footerNote.slot = "footer"
-        footerNote.style.setProperty("text-align", "center")
+        footerNote.inlineStyle.textAlign = TextAlign.center
         footerOverlay.append(footerNote)
         val openCode = openOverlay(codeOverlay)
         texts.bind(openCode) { it.openCode }
@@ -230,7 +236,11 @@ internal class LoginPage : DemoPage() {
             HtmlTagName.div().apply {
                 inlineStyle.padding = `var`(LumoCustomProperties.SPACE_L)
                 inlineStyle.borderRadius = `var`(LumoCustomProperties.BORDER_RADIUS_L)
-                style.setProperty("background", "linear-gradient(135deg, #1f4e9c, #7a3f8f)")
+                inlineStyle.background = linearGradient(
+                    135.deg,
+                    stop(Color("#1f4e9c"), 0.pct),
+                    stop(Color("#7a3f8f"), 100.pct),
+                )
                 append(richForm)
             }
         rich.body.append(exampleBox(null, richHost))

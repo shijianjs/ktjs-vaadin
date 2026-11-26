@@ -10,6 +10,13 @@ import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
+import web.cssom.Margin
+import web.cssom.Padding
+import web.cssom.Position
+import web.cssom.em
+import web.cssom.px
+import web.cssom.rem
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
@@ -340,14 +347,14 @@ internal class BadgePage : DemoPage() {
         val clear = createButton().addTheme(ButtonVariants.tertiary)
         clear.ariaLabel = copy.clearFilter(label)
         clear.title = copy.clearFilter(label)
-        clear.style.setProperty("height", "1.5rem")
-        clear.style.setProperty("min-width", "1.5rem")
-        clear.style.setProperty("margin", "0")
-        clear.style.setProperty("padding", "0")
+        clear.inlineStyle.height = 1.5.rem
+        clear.inlineStyle.minWidth = 1.5.rem
+        clear.inlineStyle.margin = Margin(0.px, 0.px)
+        clear.inlineStyle.padding = Padding(0.px, 0.px)
         clear.append(createIcon { icon = "vaadin:close" })
         clear.clickEvent.addHandler { removeProfession(key) }
         val chip = createBadge()
-        chip.style.setProperty("padding-right", "0")
+        chip.inlineStyle.paddingRight = 0.px
         val chipLabel = HtmlTagName.span()
         texts.bind(chipLabel, { copy -> copy.professionName(key) }) { chipLabel.textContent = it }
         texts.bind(clear, { copy -> copy.clearFilter(copy.professionName(key)) }) {
@@ -451,7 +458,7 @@ internal class BadgePage : DemoPage() {
         val iconOnly = SectionBlock.NAME { show() }
         texts.bind(iconOnly.heading) { it.iconOnlyHeading }
         texts.bind(iconOnly.hint) { it.iconOnlyHint }
-        permissions.style.setProperty("height", "14rem")
+        permissions.inlineStyle.height = 14.rem
         val nameColumn = createGridColumn { path = "name" }
         texts.bind(nameColumn, { it.name }) { nameColumn.header = it }
         permissions.append(
@@ -513,7 +520,7 @@ internal class BadgePage : DemoPage() {
         val highlight = SectionBlock.NAME { show() }
         texts.bind(highlight.heading) { it.highlightHeading }
         texts.bind(highlight.hint) { it.highlightHint }
-        reports.style.setProperty("height", "14rem")
+        reports.inlineStyle.height = 14.rem
         val reportColumn = createGridColumn { path = "report" }
         texts.bind(reportColumn, { it.report }) { reportColumn.header = it }
         val dueColumn = createGridColumn { path = "due" }
@@ -579,9 +586,9 @@ internal class BadgePage : DemoPage() {
         val completed = createBadge { number = 3.0 }.addTheme(BadgeVariants.dot, BadgeVariants.success)
         texts.bind(completed) { it.completedLower }
         completed.slot = "suffix"
-        completed.style.setProperty("position", "absolute")
-        completed.style.setProperty("top", "0.3em")
-        completed.style.setProperty("right", "0.3em")
+        completed.inlineStyle.position = Position.absolute
+        completed.inlineStyle.top = 0.3.em
+        completed.inlineStyle.right = 0.3.em
         download.append(completed)
         fun dotBadge(copy: (BadgeTexts) -> String, vararg themes: BadgeVariant): BadgeElement {
             val badge = textBadge("", BadgeVariants.dot, *themes)

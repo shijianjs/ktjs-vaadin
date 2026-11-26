@@ -6,6 +6,7 @@ import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
 
 import io.github.shijianjs.ktjs.demo.page.DemoPage
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
@@ -140,7 +141,7 @@ internal class CardPage : DemoPage() {
         texts.bind(footer.heading, { it.footerHeading }) { footer.heading.textContent = it }
         texts.bind(footer.hint, { it.footerHint }) { footer.hint.textContent = it }
         val footerCard = createCard()
-        footerCard.style.setProperty("height", "15rem")
+        footerCard.inlineStyle.height = 15.rem
         footerCard.append(
             CardSlotText.NAME { show("title", "") }.also { node -> texts.bind(node, { it.lapland }) { node.textContent = it } },
             HtmlTagName.div().also { node -> texts.bind(node, { it.shortText }) { node.textContent = it } },
@@ -179,7 +180,7 @@ internal class CardPage : DemoPage() {
         texts.bind(combined.hint, { it.combinedHint }) { combined.hint.textContent = it }
         val combinedCard = createCard()
         combinedCard.addTheme(CardVariants.outlined, CardVariants.elevated, CardVariants.horizontal, CardVariants.coverMedia)
-        combinedCard.style.setProperty("max-width", "34rem")
+        combinedCard.inlineStyle.maxWidth = 34.rem
         combinedCard.append(
             CardMediaImage.NAME { show(null) },
             CardSlotText.NAME { show("title", "") }.also { node -> texts.bind(node, { it.lapland }) { node.textContent = it } },

@@ -3,6 +3,7 @@ package demo.pages.layout
 import demo.ui.listen
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
@@ -16,6 +17,7 @@ import io.github.shijianjs.ktjs.vaadin.checkboxgroup.createCheckboxGroup
 import io.github.shijianjs.ktjs.vaadin.select.SelectEvents
 import io.github.shijianjs.ktjs.vaadin.select.createSelect
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
+import web.cssom.rem
 import web.html.HTMLElement
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.vaadin.badge.BadgeVariants
@@ -38,7 +40,7 @@ internal class CardPlayground : CustomElementAdapter(), CardTranslatable {
     private val playground: CardElement = createCard().apply {
         dataset["test"] = "card-playground"
         addTheme(CardVariants.outlined, CardVariants.elevated, CardVariants.coverMedia)
-        style.setProperty("max-width", "24rem")
+        inlineStyle.maxWidth = 24.rem
     }
 
     private val mediaNodes: Array<HTMLElement> = arrayOf(CardMediaImage.NAME { show(null) }, CardMediaIcon.NAME(), CardMediaAvatar.NAME { show("L") })

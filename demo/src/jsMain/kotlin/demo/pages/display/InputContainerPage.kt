@@ -22,6 +22,7 @@ import io.github.shijianjs.ktjs.vaadin.icon.createIcon
 import io.github.shijianjs.ktjs.vaadin.inputcontainer.createInputContainer
 import web.cssom.Border
 import web.cssom.Color
+import web.cssom.Globals
 import web.cssom.LineStyle
 import web.cssom.Outline
 import web.cssom.pct
@@ -56,7 +57,7 @@ internal fun containerInput(value: String = "") =
             color = Color("inherit")
             width = 100.pct
         }
-        style.setProperty("font", "inherit")
+        inlineStyle.font = Globals.inherit
     }
 
 /**

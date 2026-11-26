@@ -9,6 +9,7 @@ import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import web.cssom.`var`
+import web.cssom.pct
 import web.html.HtmlTagName
 
 /**
@@ -28,7 +29,7 @@ internal class CardContentImage : CustomElementAdapter(), CardTranslatable {
                     HtmlTagName.img().apply {
                         src = Images.lapland
                         alt = ""
-                        style.setProperty("max-width", "100%")
+                        inlineStyle.maxWidth = 100.pct
                         inlineStyle.borderRadius = `var`(LumoCustomProperties.BORDER_RADIUS_M)
                     },
                     caption,

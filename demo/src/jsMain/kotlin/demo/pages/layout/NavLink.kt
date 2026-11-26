@@ -1,9 +1,17 @@
 package demo.pages.layout
 
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import web.cssom.AlignItems
+import web.cssom.Display
+import web.cssom.Globals
+import web.cssom.None
+import web.cssom.Padding
+import web.cssom.px
+import web.cssom.rem
 import web.html.HtmlTagName
 
 /**
@@ -14,12 +22,12 @@ import web.html.HtmlTagName
 internal class NavLink : CustomElementAdapter() {
     private val anchor = HtmlTagName.a().apply {
         href = "#/app-layout"
-        style.setProperty("display", "flex")
-        style.setProperty("align-items", "center")
-        style.setProperty("padding", "0 1rem")
+        inlineStyle.display = Display.flex
+        inlineStyle.alignItems = AlignItems.center
+        inlineStyle.padding = Padding(0.px, 1.rem)
         style.setProperty("font-weight", "500")
-        style.setProperty("text-decoration", "none")
-        style.setProperty("color", "inherit")
+        inlineStyle.textDecoration = None.none
+        inlineStyle.color = Globals.inherit
     }
 
     init {

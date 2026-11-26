@@ -12,6 +12,10 @@ import io.github.shijianjs.ktjs.demo.page.DemoPage
 import web.aria.AriaRole
 import web.aria.menu
 import web.aria.menuitem
+import web.cssom.JustifyContent
+import web.cssom.None
+import web.cssom.pct
+import web.cssom.rem
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
@@ -190,7 +194,7 @@ internal class PopoverPage : DemoPage() {
             exampleBox(
                 null,
                 kitCol(
-                    kitRow(positionTarget, positionSelect).apply { style.setProperty("align-items", "flex-start") },
+                    kitRow(positionTarget, positionSelect).apply { inlineStyle.alignItems = AlignItems.flexStart },
                     positionPopover,
                 ),
             ),
@@ -230,13 +234,13 @@ internal class PopoverPage : DemoPage() {
         texts.bind(interactive.heading) { it.interactiveHeading }
         texts.bind(interactive.hint) { it.interactiveHint }
         cvvField.id = ElementId("popover-cvv-field")
-        cvvField.style.setProperty("width", "6rem")
+        cvvField.inlineStyle.width = 6.rem
         cvvPopover.`for` = "popover-cvv-field"
         cvvPopover.trigger = arrayOf(PopoverTriggers.hover, PopoverTriggers.focus)
         cvvPopover.position = "top"
-        val cvvTitle = HtmlTagName.h3().apply { style.setProperty("font-size", "1rem") }
+        val cvvTitle = HtmlTagName.h3().apply { inlineStyle.fontSize = 1.rem }
         texts.bind(cvvTitle, { it.cvvHeading }) { cvvTitle.textContent = it }
-        val cvvText = paragraph("").apply { style.setProperty("max-width", "20rem") }
+        val cvvText = paragraph("").apply { inlineStyle.maxWidth = 20.rem }
         texts.bind(cvvText, { it.cvvText }) { cvvText.textContent = it }
         val cvvAnchor = kitAnchor("", "https://www.cvvnumber.com/cvv.html")
         texts.bind(cvvAnchor, { it.cvvLink }) { cvvAnchor.textContent = it }
@@ -250,15 +254,15 @@ internal class PopoverPage : DemoPage() {
         texts.bind(rangeField.hint) { it.rangeHint }
         texts.bind(rangeInput, { it.searchRange }) { rangeInput.label = it }
         rangeInput.id = ElementId("popover-range-field")
-        rangeInput.style.setProperty("width", "340px")
+        rangeInput.inlineStyle.width = 340.px
         rangeInput.append(createIcon { icon = "lumo:dropdown" }.also { it.slot = "suffix" })
         texts.bind(presets, { it.commonRanges }) { presets.label = it }
         texts.bind(presets, { it.selectPreset }) { presets.placeholder = it }
-        presets.style.setProperty("width", "100%")
+        presets.inlineStyle.width = 100.pct
         texts.bind(fromPicker, { it.from }) { fromPicker.label = it }
-        fromPicker.style.setProperty("width", "150px")
+        fromPicker.inlineStyle.width = 150.px
         texts.bind(toPicker, { it.to }) { toPicker.label = it }
-        toPicker.style.setProperty("width", "150px")
+        toPicker.inlineStyle.width = 150.px
         rangePopover.`for` = "popover-range-field"
         rangePopover.modal = true
         rangePopover.position = "bottom-start"
@@ -316,7 +320,7 @@ internal class PopoverPage : DemoPage() {
         texts.bind(panelHeadingNode, { it.notifications }) { panelHeadingNode.textContent = it }
         val panelHeader =
             createHorizontalLayout().apply {
-                style.setProperty("align-items", "center")
+                inlineStyle.alignItems = AlignItems.center
                 inlineStyle.padding =
                     Padding(
                         `var`(VaadinSharedCustomProperties.PADDING_L),
@@ -341,8 +345,8 @@ internal class PopoverPage : DemoPage() {
         texts.bind(userMenuSection.heading) { it.userMenuHeading }
         texts.bind(userMenuSection.hint) { it.userMenuHint }
         val user = people(1).first()
-        avatarButton.style.setProperty("padding", "0")
-        avatarButton.style.setProperty("border-radius", "50%")
+        avatarButton.inlineStyle.padding = Padding(0.px, 0.px)
+        avatarButton.inlineStyle.borderRadius = 50.pct
         avatarButton.append(
             createAvatar { img = user.pictureUrl; name = user.displayName }
                 .also { it.tabIndex = -1 },
@@ -373,9 +377,9 @@ internal class PopoverPage : DemoPage() {
         fun menuLink(copy: (PopoverTexts) -> String) {
             val anchor = kitAnchor("", "#").apply {
                 role = AriaRole.menuitem
-                style.setProperty("display", "block")
-                style.setProperty("padding", "4px 16px")
-                style.setProperty("text-decoration", "none")
+                inlineStyle.display = Display.block
+                inlineStyle.padding = Padding(4.px, 16.px)
+                inlineStyle.textDecoration = None.none
             }
             texts.bind(anchor, copy) { anchor.textContent = it }
             menuLinks.append(anchor)
@@ -435,7 +439,7 @@ internal class PopoverPage : DemoPage() {
         }
         val columnsActions =
             createHorizontalLayout().apply {
-                style.setProperty("justify-content", "space-between")
+                inlineStyle.justifyContent = JustifyContent.spaceBetween
                 inlineStyle.gap = `var`(VaadinSharedCustomProperties.GAP_S)
                 append(showAllButton, resetButton)
             }

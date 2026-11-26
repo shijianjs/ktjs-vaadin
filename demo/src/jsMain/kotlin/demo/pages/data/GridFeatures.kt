@@ -5,6 +5,7 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
+import web.cssom.rem
 import web.events.Event
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
@@ -61,7 +62,7 @@ internal class PersonDetails : CustomElementAdapter(), GridTranslatable {
             display = Display.flex
             flexWrap = FlexWrap.wrap
         }
-        style.setProperty("gap", "8px")
+        inlineStyle.gap = 8.px
     }
 
     private val emailField: TextFieldElement = readOnlyField()
@@ -108,8 +109,8 @@ internal fun menuItems(vararg labels: String): Array<ContextMenuItemData> =
     labels.map { unsafeJso<ContextMenuItemData> { text = it } }.toTypedArray()
 
 internal fun dragGrid(items: MutableList<Person>, onDragStart: (Int) -> Unit): GridElement {
-    val grid = newGrid("12rem")
-    grid.style.setProperty("width", "20rem")
+    val grid = newGrid(12.rem)
+    grid.inlineStyle.width = 20.rem
     grid.fill(items)
     grid.rowsDraggable = true
     val nameColumn = createGridColumn {
@@ -126,7 +127,7 @@ internal fun dragGrid(items: MutableList<Person>, onDragStart: (Int) -> Unit): G
 }
 
 internal fun themedGrid(variant: GridVariant): GridElement {
-    val grid = newGrid("11rem")
+    val grid = newGrid(11.rem)
     grid.fill(people(4))
     grid.addTheme(variant)
     val nameColumn = createGridColumn {

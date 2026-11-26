@@ -10,6 +10,8 @@ import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
 import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
 import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
+import web.cssom.rem
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
@@ -109,7 +111,7 @@ internal class VirtualListPage : DemoPage() {
                 }
             container.replaceChildren(card)
         }
-        list.style.setProperty("height", "20rem")
+        list.inlineStyle.height = 20.rem
         basic.body.append(exampleBox(null, list))
         body.append(basic.root)
 
@@ -124,7 +126,7 @@ internal class VirtualListPage : DemoPage() {
             }
             container.replaceChildren(row)
         }
-        jumpList.style.setProperty("height", "12rem")
+        jumpList.inlineStyle.height = 12.rem
         jump.body.append(
             exampleBox(
                 null,

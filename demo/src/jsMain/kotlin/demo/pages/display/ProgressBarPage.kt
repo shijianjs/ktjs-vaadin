@@ -27,6 +27,7 @@ import io.github.shijianjs.ktjs.vaadin.button.createButton
 import io.github.shijianjs.ktjs.vaadin.progressbar.createProgressBar
 import io.github.shijianjs.ktjs.vaadin.switch.SwitchEvents
 import io.github.shijianjs.ktjs.vaadin.switch.createSwitch
+import web.cssom.JustifyContent
 import web.cssom.`var`
 import web.cssom.Margin
 import web.cssom.px
@@ -128,7 +129,7 @@ internal class ProgressBarPage : DemoPage() {
         val labelled = createProgressBar { value = 0.5 }
         labelled.setAttribute("aria-labelledby", labelId)
         val labelledHeader = kitRow(barLabel, HtmlTagName.span { textContent = "50%" })
-        labelledHeader.style.setProperty("justify-content", "space-between")
+        labelledHeader.inlineStyle.justifyContent = JustifyContent.spaceBetween
         labelledHeader.inlineStyle.marginBottom = `var`(LumoCustomProperties.SPACE_S)
         labelSection.body.append(exampleBox(null, kitCol(labelledHeader, labelled)))
         body.append(labelSection.root)
