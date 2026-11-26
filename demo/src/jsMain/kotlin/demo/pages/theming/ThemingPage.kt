@@ -5,8 +5,6 @@ import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.element.setCustomProperty
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
-import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
-import io.github.shijianjs.ktjs.demo.page.Blocks.codeText
 import demo.Catalog
 import demo.ui.REPO_SOURCE_ROOT
 import io.github.shijianjs.ktjs.demo.i18n.Binder
@@ -15,11 +13,15 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.demo.page.Blocks.anchor as kitAnchor
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row as kitRow
-import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
+import io.github.shijianjs.ktjs.demo.page.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ink
+import io.github.shijianjs.ktjs.demo.page.opensInNewTab
+import io.github.shijianjs.ktjs.demo.page.row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.vaadin.horizontallayout.HorizontalLayoutVariants
+import io.github.shijianjs.ktjs.vaadin.horizontallayout.createHorizontalLayout
+import io.github.shijianjs.ktjs.vaadin.verticallayout.VerticalLayoutVariants
+import io.github.shijianjs.ktjs.vaadin.verticallayout.createVerticalLayout
 import demo.CatalogEntry
 import demo.Groups
 import demo.Theme
@@ -78,7 +80,7 @@ internal class ThemingPage : DemoPage() {
 
     private val elevatedCard = createCard()
 
-    private val cardText = paragraph()
+    private val cardText = HtmlTagName.p()
 
     private val styledButton = createButton()
 
@@ -95,9 +97,9 @@ internal class ThemingPage : DemoPage() {
     init {
         addSheet(THEMING_SHEET)
 
-        val docs = kitAnchor("", meta.docsUrlFor(Langs.EN))
-        val source = kitAnchor("", "$REPO_SOURCE_ROOT/${meta.sourcePath}")
-        val api = kitAnchor("", Catalog.componentApiUrl(ENTRY.id))
+        val docs = HtmlTagName.a { href = meta.docsUrlFor(Langs.EN) }
+        val source = HtmlTagName.a { href = "$REPO_SOURCE_ROOT/${meta.sourcePath}" }
+        val api = HtmlTagName.a { href = Catalog.componentApiUrl(ENTRY.id) }
         links += docs
         links += source
         links += api
@@ -140,8 +142,15 @@ internal class ThemingPage : DemoPage() {
             sync()
             log.add("Theme.toggle()")
         }
+        val buttons = createHorizontalLayout { addTheme(HorizontalLayoutVariants.spacing); row() }
+            .apply { append(lightButton, darkButton, toggleButton) }
+        val column = createVerticalLayout { addTheme(VerticalLayoutVariants.spacing) }
+            .apply { append(buttons, readout.root, log.root) }
         section.body.append(
-            exampleBox(null, kitCol(kitRow(lightButton, darkButton, toggleButton), readout.root, log.root)),
+            createCard {
+                exampleBox()
+                append(column)
+            },
         )
         body.append(section.root)
     }
@@ -161,9 +170,18 @@ internal class ThemingPage : DemoPage() {
         val nodes = swatches.map { (variable, field) ->
             val label = HtmlTagName.p { className = MUTED_SMALL }
             texts.bind(label, field)
-            kitCol(SwatchChip.NAME { show(variable) }, label, codeText(variable))
+            createVerticalLayout { addTheme(VerticalLayoutVariants.spacing) }.apply {
+                append(SwatchChip.NAME { show(variable) }, label, HtmlTagName.code { textContent = variable; ink() })
+            }
         }
-        section.body.append(exampleBox(null, kitRow(*nodes.toTypedArray())))
+        val swatchRow = createHorizontalLayout { addTheme(HorizontalLayoutVariants.spacing); row() }
+            .apply { append(*nodes.toTypedArray()) }
+        section.body.append(
+            createCard {
+                exampleBox()
+                append(swatchRow)
+            },
+        )
         body.append(section.root)
     }
 
@@ -172,17 +190,20 @@ internal class ThemingPage : DemoPage() {
         texts.bind(section.heading, { it.entryTitle })
         texts.bind(section.hint, { it.entryHint })
         texts.bind(entryNote, { it.entryNote })
+        val entryPoints = createVerticalLayout { addTheme(VerticalLayoutVariants.spacing) }.apply {
+            append(
+                EntryPoint.NAME { show("LumoThemes.CSS", LumoThemes.CSS) },
+                EntryPoint.NAME { show("LumoThemes.COMPACT_CSS", LumoThemes.COMPACT_CSS) },
+                EntryPoint.NAME { show("LumoThemes.UTILITY_CSS", LumoThemes.UTILITY_CSS) },
+                EntryPoint.NAME { show("Aura.CSS", Aura.CSS) },
+                entryNote,
+            )
+        }
         section.body.append(
-            exampleBox(
-                null,
-                kitCol(
-                    EntryPoint.NAME { show("LumoThemes.CSS", LumoThemes.CSS) },
-                    EntryPoint.NAME { show("LumoThemes.COMPACT_CSS", LumoThemes.COMPACT_CSS) },
-                    EntryPoint.NAME { show("LumoThemes.UTILITY_CSS", LumoThemes.UTILITY_CSS) },
-                    EntryPoint.NAME { show("Aura.CSS", Aura.CSS) },
-                    entryNote,
-                ),
-            ),
+            createCard {
+                exampleBox()
+                append(entryPoints)
+            },
         )
         body.append(section.root)
     }
@@ -201,9 +222,17 @@ internal class ThemingPage : DemoPage() {
         elevatedCard.addTheme(CardVariants.elevated)
         texts.bind(cardText, { it.cardText })
         elevatedCard.append(cardText)
+        val fields = createHorizontalLayout { addTheme(HorizontalLayoutVariants.spacing); row() }
+            .apply { append(compactField, helperField) }
         section.body.append(
-            exampleBox(null, kitRow(compactField, helperField)),
-            exampleBox(null, elevatedCard),
+            createCard {
+                exampleBox()
+                append(fields)
+            },
+            createCard {
+                exampleBox()
+                append(elevatedCard)
+            },
         )
         body.append(section.root)
     }
@@ -216,16 +245,19 @@ internal class ThemingPage : DemoPage() {
         styledButton.setCustomProperty(ButtonCustomProperties.BACKGROUND, `var`(LumoCustomProperties.PRIMARY_COLOR))
         styledButton.setCustomProperty(ButtonCustomProperties.TEXT_COLOR, `var`(LumoCustomProperties.BASE_COLOR))
         styledButton.setCustomProperty(ButtonCustomProperties.BORDER_RADIUS, `var`(LumoCustomProperties.BORDER_RADIUS_L))
+        val properties = createVerticalLayout { addTheme(VerticalLayoutVariants.spacing) }.apply {
+            append(
+                styledButton,
+                HtmlTagName.code { textContent = "--vaadin-button-background: var(--lumo-primary-color)"; ink() },
+                HtmlTagName.code { textContent = "--vaadin-button-text-color: var(--lumo-base-color)"; ink() },
+                HtmlTagName.code { textContent = "--vaadin-button-border-radius: var(--lumo-border-radius-l)"; ink() },
+            )
+        }
         section.body.append(
-            exampleBox(
-                null,
-                kitCol(
-                    styledButton,
-                    codeText("--vaadin-button-background: var(--lumo-primary-color)"),
-                    codeText("--vaadin-button-text-color: var(--lumo-base-color)"),
-                    codeText("--vaadin-button-border-radius: var(--lumo-border-radius-l)"),
-                ),
-            ),
+            createCard {
+                exampleBox()
+                append(properties)
+            },
         )
         body.append(section.root)
     }
@@ -235,11 +267,20 @@ internal class ThemingPage : DemoPage() {
         texts.bind(section.heading, { it.partsTitle })
         texts.bind(section.hint, { it.partsHint })
         texts.bind(partButton, { it.partButton })
+        val parts = createVerticalLayout { addTheme(VerticalLayoutVariants.spacing) }.apply {
+            append(
+                partButton,
+                HtmlTagName.code {
+                    textContent = ".theming-part::part(label) { color: var(--lumo-primary-color); }"
+                    ink()
+                },
+            )
+        }
         section.body.append(
-            exampleBox(
-                null,
-                kitCol(partButton, codeText(".theming-part::part(label) { color: var(--lumo-primary-color); }")),
-            ),
+            createCard {
+                exampleBox()
+                append(parts)
+            },
         )
         body.append(section.root)
     }
@@ -250,11 +291,20 @@ internal class ThemingPage : DemoPage() {
         texts.bind(section.hint, { it.utilitiesHint })
         texts.bind(utilityText, { it.utilitiesText })
         utilityBox.append(createIcon { icon = "lumo:info" }, utilityText)
+        val utilities = createVerticalLayout { addTheme(VerticalLayoutVariants.spacing) }.apply {
+            append(
+                utilityBox,
+                HtmlTagName.code {
+                    textContent = "flex gap-m items-center p-m bg-contrast-5 rounded-m shadow-s"
+                    ink()
+                },
+            )
+        }
         section.body.append(
-            exampleBox(
-                null,
-                kitCol(utilityBox, codeText("flex gap-m items-center p-m bg-contrast-5 rounded-m shadow-s")),
-            ),
+            createCard {
+                exampleBox()
+                append(utilities)
+            },
         )
         body.append(section.root)
     }
@@ -265,7 +315,12 @@ internal class ThemingPage : DemoPage() {
         texts.bind(section.hint, { it.i18nHint })
         val note = HtmlTagName.p { className = MUTED_SMALL }
         texts.bind(note, { it.i18nText })
-        section.body.append(exampleBox(null, note))
+        section.body.append(
+            createCard {
+                exampleBox()
+                append(note)
+            },
+        )
         body.append(section.root)
     }
 
@@ -275,17 +330,20 @@ internal class ThemingPage : DemoPage() {
         texts.bind(section.hint, { it.internalsHint })
         val intro = HtmlTagName.p { className = SMALL }
         texts.bind(intro, { it.internalsIntro })
+        val internals = createVerticalLayout { addTheme(VerticalLayoutVariants.spacing) }.apply {
+            append(
+                intro,
+                DescribedEntryPoint.NAME { show("io.github.shijianjs.ktjs.vaadin.componentbase.ElementMixin", texts, { it.elementMixin }) },
+                DescribedEntryPoint.NAME { show("io.github.shijianjs.ktjs.vaadin.fieldbase.InputControlMixin", texts, { it.inputControl }) },
+                EntryPoint.NAME { show("io.github.shijianjs.ktjs.vaadin.themablemixin.CssResult", "registerStyles / LumoStyles") },
+                DescribedEntryPoint.NAME { show("io.github.shijianjs.ktjs.vaadin.VaadinTagName", texts, { it.tagNames }) },
+            )
+        }
         section.body.append(
-            exampleBox(
-                null,
-                kitCol(
-                    intro,
-                    DescribedEntryPoint.NAME { show("io.github.shijianjs.ktjs.vaadin.componentbase.ElementMixin", texts, { it.elementMixin }) },
-                    DescribedEntryPoint.NAME { show("io.github.shijianjs.ktjs.vaadin.fieldbase.InputControlMixin", texts, { it.inputControl }) },
-                    EntryPoint.NAME { show("io.github.shijianjs.ktjs.vaadin.themablemixin.CssResult", "registerStyles / LumoStyles") },
-                    DescribedEntryPoint.NAME { show("io.github.shijianjs.ktjs.vaadin.VaadinTagName", texts, { it.tagNames }) },
-                ),
-            ),
+            createCard {
+                exampleBox()
+                append(internals)
+            },
         )
         body.append(section.root)
     }

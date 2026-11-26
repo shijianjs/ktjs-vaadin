@@ -5,11 +5,12 @@ import demo.Catalog
 import demo.frameTexts
 import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.page.Blocks.anchor as kitAnchor
-import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
 import io.github.shijianjs.ktjs.demo.page.DemoPage
+import io.github.shijianjs.ktjs.demo.page.opensInNewTab
+import io.github.shijianjs.ktjs.dom.element.invoke
 import web.html.HTMLAnchorElement
 import web.html.HTMLElement
+import web.html.HtmlTagName
 
 internal const val REPO_SOURCE_ROOT = "https://github.com/shijianjs/ktjs-vaadin/blob/main/demo/src/jsMain/kotlin/demo"
 
@@ -26,17 +27,21 @@ internal const val REPO_SOURCE_ROOT = "https://github.com/shijianjs/ktjs-vaadin/
 internal class PageFrame(private val entry: CatalogEntry) {
     private val meta: PageMeta get() = entry.meta
 
-    private val docsLink: HTMLAnchorElement = kitAnchor("", "", external = true)
+    private val docsLink: HTMLAnchorElement = HtmlTagName.a { opensInNewTab() }
 
-    private val sourceLink: HTMLAnchorElement = kitAnchor("", "$REPO_SOURCE_ROOT/${meta.sourcePath}", external = true)
+    private val sourceLink: HTMLAnchorElement =
+        HtmlTagName.a {
+            href = "$REPO_SOURCE_ROOT/${meta.sourcePath}"
+            opensInNewTab()
+        }
 
-    private val apiLink: HTMLAnchorElement = kitAnchor("", Catalog.componentApiUrl(entry.id))
+    private val apiLink: HTMLAnchorElement = HtmlTagName.a { href = Catalog.componentApiUrl(entry.id) }
 
     /**
      * The note explains the docs link rather than being one, so it belongs to the body; the link row
      * accepts anchors only and gives every node it takes the link class.
      */
-    private val note: HTMLElement? = if (meta.docsNoteFor(Langs.EN) == null) null else paragraph()
+    private val note: HTMLElement? = if (meta.docsNoteFor(Langs.EN) == null) null else HtmlTagName.p()
 
     /** Adds the frame to [page]; the copy arrives with [show]. */
     fun mount(page: DemoPage) {
