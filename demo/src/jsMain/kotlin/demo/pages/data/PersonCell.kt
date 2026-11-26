@@ -12,6 +12,7 @@ import io.github.shijianjs.ktjs.vaadin.avatar.createAvatar
 import web.cssom.AlignItems
 import web.cssom.Display
 import web.cssom.FlexDirection
+import web.cssom.integer
 import web.cssom.px
 
 /**
@@ -22,7 +23,7 @@ import web.cssom.px
 
 internal class PersonCell : CustomElementAdapter() {
     private val avatar = createAvatar { }
-    private val displayName = HtmlTagName.span().apply { style.setProperty("font-weight", "600") }
+    private val displayName = HtmlTagName.span().apply { inlineStyle.fontWeight = integer(600) }
     private val email = HtmlTagName.span().apply {
         inlineStyle.apply {
             color = Palette.muted
