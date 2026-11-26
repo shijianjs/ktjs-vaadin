@@ -5,6 +5,7 @@ import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.element.setCustomProperty
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import demo.Catalog
 import demo.ui.REPO_SOURCE_ROOT
 import io.github.shijianjs.ktjs.demo.i18n.Binder
@@ -142,7 +143,7 @@ internal class ThemingPage : DemoPage() {
             sync()
             log.add("Theme.toggle()")
         }
-        val buttons = createHorizontalLayout { addTheme(HorizontalLayoutVariants.spacing); row() }
+        val buttons = VaadinTagName.horizontalLayout { addTheme(HorizontalLayoutVariants.spacing); row() }
             .apply { append(lightButton, darkButton, toggleButton) }
         val column = createVerticalLayout { addTheme(VerticalLayoutVariants.spacing) }
             .apply { append(buttons, readout.root, log.root) }

@@ -40,11 +40,9 @@ private external object ContextMenuListBoxElementModule {
 /** Imports `@vaadin/context-menu/src/vaadin-context-menu-list-box.js`, registering `<vaadin-context-menu-list-box>`, and returns the element class. */
 fun registerContextMenuListBox(): web.components.CustomElementConstructor<ContextMenuListBoxElement> = ContextMenuListBoxElementModule.ContextMenuListBox
 
-/** Creates a `<vaadin-context-menu-list-box>` element. The custom element is registered on first use. */
-fun createContextMenuListBox(configure: ContextMenuListBoxElement.() -> Unit = {}): ContextMenuListBoxElement {
-    registerContextMenuListBox()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.contextMenuListBox).apply(configure)
-}
+/** Creates a `<vaadin-context-menu-list-box>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createContextMenuListBox(configure: ContextMenuListBoxElement.() -> Unit = {}): ContextMenuListBoxElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.contextMenuListBox).apply(configure)
 
 /** Typed attributes of `<vaadin-context-menu-list-box>`: read and write them through an `Attribute` instead of a name string. */
 /**

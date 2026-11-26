@@ -47,11 +47,9 @@ private external object GridColumnGroupElementModule {
 /** Imports `@vaadin/grid/src/vaadin-grid-column-group.js`, registering `<vaadin-grid-column-group>`, and returns the element class. */
 fun registerGridColumnGroup(): web.components.CustomElementConstructor<GridColumnGroupElement> = GridColumnGroupElementModule.GridColumnGroup
 
-/** Creates a `<vaadin-grid-column-group>` element. The custom element is registered on first use. */
-fun createGridColumnGroup(configure: GridColumnGroupElement.() -> Unit = {}): GridColumnGroupElement {
-    registerGridColumnGroup()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.gridColumnGroup).apply(configure)
-}
+/** Creates a `<vaadin-grid-column-group>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createGridColumnGroup(configure: GridColumnGroupElement.() -> Unit = {}): GridColumnGroupElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.gridColumnGroup).apply(configure)
 
 /** Typed attributes of `<vaadin-grid-column-group>`: read and write them through an `Attribute` instead of a name string. */
 /**

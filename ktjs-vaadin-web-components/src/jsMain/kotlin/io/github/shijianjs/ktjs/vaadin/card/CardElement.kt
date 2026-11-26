@@ -73,11 +73,9 @@ private external object CardElementModule {
 /** Imports `@vaadin/card/src/vaadin-card.js`, registering `<vaadin-card>`, and returns the element class. */
 fun registerCard(): web.components.CustomElementConstructor<CardElement> = CardElementModule.Card
 
-/** Creates a `<vaadin-card>` element. The custom element is registered on first use. */
-fun createCard(configure: CardElement.() -> Unit = {}): CardElement {
-    registerCard()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.card).apply(configure)
-}
+/** Creates a `<vaadin-card>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createCard(configure: CardElement.() -> Unit = {}): CardElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.card).apply(configure)
 
 /** Typed attributes of `<vaadin-card>`: read and write them through an `Attribute` instead of a name string. */
 /**

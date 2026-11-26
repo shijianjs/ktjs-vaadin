@@ -11,33 +11,33 @@ package io.github.shijianjs.ktjs.vaadin
  * ```
  */
 object VaadinTagName {
-    /** `<vaadin-accordion>` */
+    /** `<vaadin-accordion>`. Reading the name registers the element. */
     inline val accordion: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.accordion.AccordionElement>
-        get() = web.dom.TagName("vaadin-accordion")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.accordion.AccordionElement>("vaadin-accordion").also { io.github.shijianjs.ktjs.vaadin.accordion.registerAccordion() }
 
-    /** `<vaadin-accordion-heading>` */
+    /** `<vaadin-accordion-heading>`. Reading the name registers the element. */
     inline val accordionHeading: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.accordion.AccordionHeadingElement>
-        get() = web.dom.TagName("vaadin-accordion-heading")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.accordion.AccordionHeadingElement>("vaadin-accordion-heading").also { io.github.shijianjs.ktjs.vaadin.accordion.registerAccordionHeading() }
 
-    /** `<vaadin-accordion-panel>` */
+    /** `<vaadin-accordion-panel>`. Reading the name registers the element. */
     inline val accordionPanel: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.accordion.AccordionPanelElement>
-        get() = web.dom.TagName("vaadin-accordion-panel")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.accordion.AccordionPanelElement>("vaadin-accordion-panel").also { io.github.shijianjs.ktjs.vaadin.accordion.registerAccordionPanel() }
 
     /** `<vaadin-ai-field-marker>` */
     inline val aiFieldMarker: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.fieldhighlighter.AiFieldMarkerElement>
         get() = web.dom.TagName("vaadin-ai-field-marker")
 
-    /** `<vaadin-app-layout>` */
+    /** `<vaadin-app-layout>`. Reading the name registers the element. */
     inline val appLayout: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.applayout.AppLayoutElement>
-        get() = web.dom.TagName("vaadin-app-layout")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.applayout.AppLayoutElement>("vaadin-app-layout").also { io.github.shijianjs.ktjs.vaadin.applayout.registerAppLayout() }
 
-    /** `<vaadin-avatar>` */
+    /** `<vaadin-avatar>`. Reading the name registers the element. */
     inline val avatar: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.avatar.AvatarElement>
-        get() = web.dom.TagName("vaadin-avatar")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.avatar.AvatarElement>("vaadin-avatar").also { io.github.shijianjs.ktjs.vaadin.avatar.registerAvatar() }
 
-    /** `<vaadin-avatar-group>` */
+    /** `<vaadin-avatar-group>`. Reading the name registers the element. */
     inline val avatarGroup: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.avatargroup.AvatarGroupElement>
-        get() = web.dom.TagName("vaadin-avatar-group")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.avatargroup.AvatarGroupElement>("vaadin-avatar-group").also { io.github.shijianjs.ktjs.vaadin.avatargroup.registerAvatarGroup() }
 
     /** `<vaadin-avatar-group-menu>` */
     inline val avatarGroupMenu: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.avatargroup.AvatarGroupMenuElement>
@@ -47,89 +47,89 @@ object VaadinTagName {
     inline val avatarGroupMenuItem: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.avatargroup.AvatarGroupMenuItemElement>
         get() = web.dom.TagName("vaadin-avatar-group-menu-item")
 
-    /** `<vaadin-badge>` */
+    /** `<vaadin-badge>`. Reading the name registers the element. */
     inline val badge: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.badge.BadgeElement>
-        get() = web.dom.TagName("vaadin-badge")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.badge.BadgeElement>("vaadin-badge").also { io.github.shijianjs.ktjs.vaadin.badge.registerBadge() }
 
-    /** `<vaadin-breadcrumbs>` */
+    /** `<vaadin-breadcrumbs>`. Reading the name registers the element. */
     inline val breadcrumbs: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.breadcrumbs.BreadcrumbsElement>
-        get() = web.dom.TagName("vaadin-breadcrumbs")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.breadcrumbs.BreadcrumbsElement>("vaadin-breadcrumbs").also { io.github.shijianjs.ktjs.vaadin.breadcrumbs.registerBreadcrumbs() }
 
-    /** `<vaadin-breadcrumbs-item>` */
+    /** `<vaadin-breadcrumbs-item>`. Reading the name registers the element. */
     inline val breadcrumbsItem: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.breadcrumbs.BreadcrumbsItemElement>
-        get() = web.dom.TagName("vaadin-breadcrumbs-item")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.breadcrumbs.BreadcrumbsItemElement>("vaadin-breadcrumbs-item").also { io.github.shijianjs.ktjs.vaadin.breadcrumbs.registerBreadcrumbsItem() }
 
-    /** `<vaadin-button>` */
+    /** `<vaadin-button>`. Reading the name registers the element. */
     inline val button: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.button.ButtonElement>
-        get() = web.dom.TagName("vaadin-button")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.button.ButtonElement>("vaadin-button").also { io.github.shijianjs.ktjs.vaadin.button.registerButton() }
 
-    /** `<vaadin-card>` */
+    /** `<vaadin-card>`. Reading the name registers the element. */
     inline val card: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.card.CardElement>
-        get() = web.dom.TagName("vaadin-card")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.card.CardElement>("vaadin-card").also { io.github.shijianjs.ktjs.vaadin.card.registerCard() }
 
-    /** `<vaadin-checkbox>` */
+    /** `<vaadin-checkbox>`. Reading the name registers the element. */
     inline val checkbox: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.checkbox.CheckboxElement>
-        get() = web.dom.TagName("vaadin-checkbox")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.checkbox.CheckboxElement>("vaadin-checkbox").also { io.github.shijianjs.ktjs.vaadin.checkbox.registerCheckbox() }
 
-    /** `<vaadin-checkbox-group>` */
+    /** `<vaadin-checkbox-group>`. Reading the name registers the element. */
     inline val checkboxGroup: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.checkboxgroup.CheckboxGroupElement>
-        get() = web.dom.TagName("vaadin-checkbox-group")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.checkboxgroup.CheckboxGroupElement>("vaadin-checkbox-group").also { io.github.shijianjs.ktjs.vaadin.checkboxgroup.registerCheckboxGroup() }
 
-    /** `<vaadin-combo-box>` */
+    /** `<vaadin-combo-box>`. Reading the name registers the element. */
     inline val comboBox: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.combobox.ComboBoxElement>
-        get() = web.dom.TagName("vaadin-combo-box")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.combobox.ComboBoxElement>("vaadin-combo-box").also { io.github.shijianjs.ktjs.vaadin.combobox.registerComboBox() }
 
     /** `<vaadin-combo-box-item>` */
     inline val comboBoxItem: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.combobox.ComboBoxItemElement>
         get() = web.dom.TagName("vaadin-combo-box-item")
 
-    /** `<vaadin-confirm-dialog>` */
+    /** `<vaadin-confirm-dialog>`. Reading the name registers the element. */
     inline val confirmDialog: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.confirmdialog.ConfirmDialogElement>
-        get() = web.dom.TagName("vaadin-confirm-dialog")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.confirmdialog.ConfirmDialogElement>("vaadin-confirm-dialog").also { io.github.shijianjs.ktjs.vaadin.confirmdialog.registerConfirmDialog() }
 
-    /** `<vaadin-context-menu>` */
+    /** `<vaadin-context-menu>`. Reading the name registers the element. */
     inline val contextMenu: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.contextmenu.ContextMenuElement>
-        get() = web.dom.TagName("vaadin-context-menu")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.contextmenu.ContextMenuElement>("vaadin-context-menu").also { io.github.shijianjs.ktjs.vaadin.contextmenu.registerContextMenu() }
 
-    /** `<vaadin-context-menu-item>` */
+    /** `<vaadin-context-menu-item>`. Reading the name registers the element. */
     inline val contextMenuItem: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.contextmenu.ContextMenuItemElement>
-        get() = web.dom.TagName("vaadin-context-menu-item")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.contextmenu.ContextMenuItemElement>("vaadin-context-menu-item").also { io.github.shijianjs.ktjs.vaadin.contextmenu.registerContextMenuItem() }
 
-    /** `<vaadin-context-menu-list-box>` */
+    /** `<vaadin-context-menu-list-box>`. Reading the name registers the element. */
     inline val contextMenuListBox: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.contextmenu.ContextMenuListBoxElement>
-        get() = web.dom.TagName("vaadin-context-menu-list-box")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.contextmenu.ContextMenuListBoxElement>("vaadin-context-menu-list-box").also { io.github.shijianjs.ktjs.vaadin.contextmenu.registerContextMenuListBox() }
 
-    /** `<vaadin-custom-field>` */
+    /** `<vaadin-custom-field>`. Reading the name registers the element. */
     inline val customField: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.customfield.CustomFieldElement>
-        get() = web.dom.TagName("vaadin-custom-field")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.customfield.CustomFieldElement>("vaadin-custom-field").also { io.github.shijianjs.ktjs.vaadin.customfield.registerCustomField() }
 
-    /** `<vaadin-date-picker>` */
+    /** `<vaadin-date-picker>`. Reading the name registers the element. */
     inline val datePicker: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.datepicker.DatePickerElement>
-        get() = web.dom.TagName("vaadin-date-picker")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.datepicker.DatePickerElement>("vaadin-date-picker").also { io.github.shijianjs.ktjs.vaadin.datepicker.registerDatePicker() }
 
-    /** `<vaadin-date-time-picker>` */
+    /** `<vaadin-date-time-picker>`. Reading the name registers the element. */
     inline val dateTimePicker: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.datetimepicker.DateTimePickerElement>
-        get() = web.dom.TagName("vaadin-date-time-picker")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.datetimepicker.DateTimePickerElement>("vaadin-date-time-picker").also { io.github.shijianjs.ktjs.vaadin.datetimepicker.registerDateTimePicker() }
 
-    /** `<vaadin-details>` */
+    /** `<vaadin-details>`. Reading the name registers the element. */
     inline val details: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.details.DetailsElement>
-        get() = web.dom.TagName("vaadin-details")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.details.DetailsElement>("vaadin-details").also { io.github.shijianjs.ktjs.vaadin.details.registerDetails() }
 
-    /** `<vaadin-details-summary>` */
+    /** `<vaadin-details-summary>`. Reading the name registers the element. */
     inline val detailsSummary: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.details.DetailsSummaryElement>
-        get() = web.dom.TagName("vaadin-details-summary")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.details.DetailsSummaryElement>("vaadin-details-summary").also { io.github.shijianjs.ktjs.vaadin.details.registerDetailsSummary() }
 
-    /** `<vaadin-dialog>` */
+    /** `<vaadin-dialog>`. Reading the name registers the element. */
     inline val dialog: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.dialog.DialogElement>
-        get() = web.dom.TagName("vaadin-dialog")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.dialog.DialogElement>("vaadin-dialog").also { io.github.shijianjs.ktjs.vaadin.dialog.registerDialog() }
 
-    /** `<vaadin-drawer-toggle>` */
+    /** `<vaadin-drawer-toggle>`. Reading the name registers the element. */
     inline val drawerToggle: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.applayout.DrawerToggleElement>
-        get() = web.dom.TagName("vaadin-drawer-toggle")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.applayout.DrawerToggleElement>("vaadin-drawer-toggle").also { io.github.shijianjs.ktjs.vaadin.applayout.registerDrawerToggle() }
 
-    /** `<vaadin-email-field>` */
+    /** `<vaadin-email-field>`. Reading the name registers the element. */
     inline val emailField: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.emailfield.EmailFieldElement>
-        get() = web.dom.TagName("vaadin-email-field")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.emailfield.EmailFieldElement>("vaadin-email-field").also { io.github.shijianjs.ktjs.vaadin.emailfield.registerEmailField() }
 
     /** `<vaadin-field-highlighter>` */
     inline val fieldHighlighter: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.fieldhighlighter.FieldHighlighterElement>
@@ -139,105 +139,105 @@ object VaadinTagName {
     inline val fieldOutline: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.fieldhighlighter.FieldOutlineElement>
         get() = web.dom.TagName("vaadin-field-outline")
 
-    /** `<vaadin-form-item>` */
+    /** `<vaadin-form-item>`. Reading the name registers the element. */
     inline val formItem: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.formlayout.FormItemElement>
-        get() = web.dom.TagName("vaadin-form-item")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.formlayout.FormItemElement>("vaadin-form-item").also { io.github.shijianjs.ktjs.vaadin.formlayout.registerFormItem() }
 
-    /** `<vaadin-form-layout>` */
+    /** `<vaadin-form-layout>`. Reading the name registers the element. */
     inline val formLayout: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.formlayout.FormLayoutElement>
-        get() = web.dom.TagName("vaadin-form-layout")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.formlayout.FormLayoutElement>("vaadin-form-layout").also { io.github.shijianjs.ktjs.vaadin.formlayout.registerFormLayout() }
 
-    /** `<vaadin-form-row>` */
+    /** `<vaadin-form-row>`. Reading the name registers the element. */
     inline val formRow: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.formlayout.FormRowElement>
-        get() = web.dom.TagName("vaadin-form-row")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.formlayout.FormRowElement>("vaadin-form-row").also { io.github.shijianjs.ktjs.vaadin.formlayout.registerFormRow() }
 
-    /** `<vaadin-grid>` */
+    /** `<vaadin-grid>`. Reading the name registers the element. */
     inline val grid: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.grid.GridElement>
-        get() = web.dom.TagName("vaadin-grid")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.grid.GridElement>("vaadin-grid").also { io.github.shijianjs.ktjs.vaadin.grid.registerGrid() }
 
-    /** `<vaadin-grid-column>` */
+    /** `<vaadin-grid-column>`. Reading the name registers the element. */
     inline val gridColumn: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.grid.GridColumnElement>
-        get() = web.dom.TagName("vaadin-grid-column")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.grid.GridColumnElement>("vaadin-grid-column").also { io.github.shijianjs.ktjs.vaadin.grid.registerGridColumn() }
 
-    /** `<vaadin-grid-column-group>` */
+    /** `<vaadin-grid-column-group>`. Reading the name registers the element. */
     inline val gridColumnGroup: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.grid.GridColumnGroupElement>
-        get() = web.dom.TagName("vaadin-grid-column-group")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.grid.GridColumnGroupElement>("vaadin-grid-column-group").also { io.github.shijianjs.ktjs.vaadin.grid.registerGridColumnGroup() }
 
-    /** `<vaadin-grid-filter>` */
+    /** `<vaadin-grid-filter>`. Reading the name registers the element. */
     inline val gridFilter: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.grid.GridFilterElement>
-        get() = web.dom.TagName("vaadin-grid-filter")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.grid.GridFilterElement>("vaadin-grid-filter").also { io.github.shijianjs.ktjs.vaadin.grid.registerGridFilter() }
 
-    /** `<vaadin-grid-filter-column>` */
+    /** `<vaadin-grid-filter-column>`. Reading the name registers the element. */
     inline val gridFilterColumn: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.grid.GridFilterColumnElement>
-        get() = web.dom.TagName("vaadin-grid-filter-column")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.grid.GridFilterColumnElement>("vaadin-grid-filter-column").also { io.github.shijianjs.ktjs.vaadin.grid.registerGridFilterColumn() }
 
-    /** `<vaadin-grid-selection-column>` */
+    /** `<vaadin-grid-selection-column>`. Reading the name registers the element. */
     inline val gridSelectionColumn: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.grid.GridSelectionColumnElement>
-        get() = web.dom.TagName("vaadin-grid-selection-column")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.grid.GridSelectionColumnElement>("vaadin-grid-selection-column").also { io.github.shijianjs.ktjs.vaadin.grid.registerGridSelectionColumn() }
 
-    /** `<vaadin-grid-sort-column>` */
+    /** `<vaadin-grid-sort-column>`. Reading the name registers the element. */
     inline val gridSortColumn: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.grid.GridSortColumnElement>
-        get() = web.dom.TagName("vaadin-grid-sort-column")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.grid.GridSortColumnElement>("vaadin-grid-sort-column").also { io.github.shijianjs.ktjs.vaadin.grid.registerGridSortColumn() }
 
-    /** `<vaadin-grid-sorter>` */
+    /** `<vaadin-grid-sorter>`. Reading the name registers the element. */
     inline val gridSorter: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.grid.GridSorterElement>
-        get() = web.dom.TagName("vaadin-grid-sorter")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.grid.GridSorterElement>("vaadin-grid-sorter").also { io.github.shijianjs.ktjs.vaadin.grid.registerGridSorter() }
 
-    /** `<vaadin-grid-tree-column>` */
+    /** `<vaadin-grid-tree-column>`. Reading the name registers the element. */
     inline val gridTreeColumn: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.grid.GridTreeColumnElement>
-        get() = web.dom.TagName("vaadin-grid-tree-column")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.grid.GridTreeColumnElement>("vaadin-grid-tree-column").also { io.github.shijianjs.ktjs.vaadin.grid.registerGridTreeColumn() }
 
-    /** `<vaadin-grid-tree-toggle>` */
+    /** `<vaadin-grid-tree-toggle>`. Reading the name registers the element. */
     inline val gridTreeToggle: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.grid.GridTreeToggleElement>
-        get() = web.dom.TagName("vaadin-grid-tree-toggle")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.grid.GridTreeToggleElement>("vaadin-grid-tree-toggle").also { io.github.shijianjs.ktjs.vaadin.grid.registerGridTreeToggle() }
 
-    /** `<vaadin-horizontal-layout>` */
+    /** `<vaadin-horizontal-layout>`. Reading the name registers the element. */
     inline val horizontalLayout: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.horizontallayout.HorizontalLayoutElement>
-        get() = web.dom.TagName("vaadin-horizontal-layout")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.horizontallayout.HorizontalLayoutElement>("vaadin-horizontal-layout").also { io.github.shijianjs.ktjs.vaadin.horizontallayout.registerHorizontalLayout() }
 
-    /** `<vaadin-icon>` */
+    /** `<vaadin-icon>`. Reading the name registers the element. */
     inline val icon: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.icon.IconElement>
-        get() = web.dom.TagName("vaadin-icon")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.icon.IconElement>("vaadin-icon").also { io.github.shijianjs.ktjs.vaadin.icon.registerIcon() }
 
-    /** `<vaadin-iconset>` */
+    /** `<vaadin-iconset>`. Reading the name registers the element. */
     inline val iconset: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.icon.IconsetElement>
-        get() = web.dom.TagName("vaadin-iconset")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.icon.IconsetElement>("vaadin-iconset").also { io.github.shijianjs.ktjs.vaadin.icon.registerIconset() }
 
-    /** `<vaadin-input-container>` */
+    /** `<vaadin-input-container>`. Reading the name registers the element. */
     inline val inputContainer: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.inputcontainer.InputContainerElement>
-        get() = web.dom.TagName("vaadin-input-container")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.inputcontainer.InputContainerElement>("vaadin-input-container").also { io.github.shijianjs.ktjs.vaadin.inputcontainer.registerInputContainer() }
 
-    /** `<vaadin-integer-field>` */
+    /** `<vaadin-integer-field>`. Reading the name registers the element. */
     inline val integerField: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.integerfield.IntegerFieldElement>
-        get() = web.dom.TagName("vaadin-integer-field")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.integerfield.IntegerFieldElement>("vaadin-integer-field").also { io.github.shijianjs.ktjs.vaadin.integerfield.registerIntegerField() }
 
-    /** `<vaadin-item>` */
+    /** `<vaadin-item>`. Reading the name registers the element. */
     inline val item: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.item.ItemElement>
-        get() = web.dom.TagName("vaadin-item")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.item.ItemElement>("vaadin-item").also { io.github.shijianjs.ktjs.vaadin.item.registerItem() }
 
-    /** `<vaadin-list-box>` */
+    /** `<vaadin-list-box>`. Reading the name registers the element. */
     inline val listBox: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.listbox.ListBoxElement>
-        get() = web.dom.TagName("vaadin-list-box")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.listbox.ListBoxElement>("vaadin-list-box").also { io.github.shijianjs.ktjs.vaadin.listbox.registerListBox() }
 
-    /** `<vaadin-login-form>` */
+    /** `<vaadin-login-form>`. Reading the name registers the element. */
     inline val loginForm: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.login.LoginFormElement>
-        get() = web.dom.TagName("vaadin-login-form")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.login.LoginFormElement>("vaadin-login-form").also { io.github.shijianjs.ktjs.vaadin.login.registerLoginForm() }
 
-    /** `<vaadin-login-overlay>` */
+    /** `<vaadin-login-overlay>`. Reading the name registers the element. */
     inline val loginOverlay: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.login.LoginOverlayElement>
-        get() = web.dom.TagName("vaadin-login-overlay")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.login.LoginOverlayElement>("vaadin-login-overlay").also { io.github.shijianjs.ktjs.vaadin.login.registerLoginOverlay() }
 
-    /** `<vaadin-markdown>` */
+    /** `<vaadin-markdown>`. Reading the name registers the element. */
     inline val markdown: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.markdown.MarkdownElement>
-        get() = web.dom.TagName("vaadin-markdown")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.markdown.MarkdownElement>("vaadin-markdown").also { io.github.shijianjs.ktjs.vaadin.markdown.registerMarkdown() }
 
-    /** `<vaadin-master-detail-layout>` */
+    /** `<vaadin-master-detail-layout>`. Reading the name registers the element. */
     inline val masterDetailLayout: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.masterdetaillayout.MasterDetailLayoutElement>
-        get() = web.dom.TagName("vaadin-master-detail-layout")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.masterdetaillayout.MasterDetailLayoutElement>("vaadin-master-detail-layout").also { io.github.shijianjs.ktjs.vaadin.masterdetaillayout.registerMasterDetailLayout() }
 
-    /** `<vaadin-menu-bar>` */
+    /** `<vaadin-menu-bar>`. Reading the name registers the element. */
     inline val menuBar: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.menubar.MenuBarElement>
-        get() = web.dom.TagName("vaadin-menu-bar")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.menubar.MenuBarElement>("vaadin-menu-bar").also { io.github.shijianjs.ktjs.vaadin.menubar.registerMenuBar() }
 
     /** `<vaadin-menu-bar-button>` */
     inline val menuBarButton: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.menubar.MenuBarButtonElement>
@@ -255,25 +255,25 @@ object VaadinTagName {
     inline val menuBarSubmenu: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.menubar.MenuBarSubmenuElement>
         get() = web.dom.TagName("vaadin-menu-bar-submenu")
 
-    /** `<vaadin-message>` */
+    /** `<vaadin-message>`. Reading the name registers the element. */
     inline val message: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.messagelist.MessageElement>
-        get() = web.dom.TagName("vaadin-message")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.messagelist.MessageElement>("vaadin-message").also { io.github.shijianjs.ktjs.vaadin.messagelist.registerMessage() }
 
-    /** `<vaadin-message-input>` */
+    /** `<vaadin-message-input>`. Reading the name registers the element. */
     inline val messageInput: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.messageinput.MessageInputElement>
-        get() = web.dom.TagName("vaadin-message-input")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.messageinput.MessageInputElement>("vaadin-message-input").also { io.github.shijianjs.ktjs.vaadin.messageinput.registerMessageInput() }
 
     /** `<vaadin-message-input-button>` */
     inline val messageInputButton: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.messageinput.MessageInputButtonElement>
         get() = web.dom.TagName("vaadin-message-input-button")
 
-    /** `<vaadin-message-list>` */
+    /** `<vaadin-message-list>`. Reading the name registers the element. */
     inline val messageList: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.messagelist.MessageListElement>
-        get() = web.dom.TagName("vaadin-message-list")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.messagelist.MessageListElement>("vaadin-message-list").also { io.github.shijianjs.ktjs.vaadin.messagelist.registerMessageList() }
 
-    /** `<vaadin-multi-select-combo-box>` */
+    /** `<vaadin-multi-select-combo-box>`. Reading the name registers the element. */
     inline val multiSelectComboBox: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.multiselectcombobox.MultiSelectComboBoxElement>
-        get() = web.dom.TagName("vaadin-multi-select-combo-box")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.multiselectcombobox.MultiSelectComboBoxElement>("vaadin-multi-select-combo-box").also { io.github.shijianjs.ktjs.vaadin.multiselectcombobox.registerMultiSelectComboBox() }
 
     /** `<vaadin-multi-select-combo-box-chip>` */
     inline val multiSelectComboBoxChip: web.dom.TagName<web.html.HTMLElement>
@@ -283,133 +283,133 @@ object VaadinTagName {
     inline val multiSelectComboBoxItem: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.multiselectcombobox.MultiSelectComboBoxItemElement>
         get() = web.dom.TagName("vaadin-multi-select-combo-box-item")
 
-    /** `<vaadin-notification>` */
+    /** `<vaadin-notification>`. Reading the name registers the element. */
     inline val notification: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.notification.NotificationElement>
-        get() = web.dom.TagName("vaadin-notification")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.notification.NotificationElement>("vaadin-notification").also { io.github.shijianjs.ktjs.vaadin.notification.registerNotification() }
 
-    /** `<vaadin-number-field>` */
+    /** `<vaadin-number-field>`. Reading the name registers the element. */
     inline val numberField: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.numberfield.NumberFieldElement>
-        get() = web.dom.TagName("vaadin-number-field")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.numberfield.NumberFieldElement>("vaadin-number-field").also { io.github.shijianjs.ktjs.vaadin.numberfield.registerNumberField() }
 
-    /** `<vaadin-overlay>` */
+    /** `<vaadin-overlay>`. Reading the name registers the element. */
     inline val overlay: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.overlay.OverlayElement>
-        get() = web.dom.TagName("vaadin-overlay")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.overlay.OverlayElement>("vaadin-overlay").also { io.github.shijianjs.ktjs.vaadin.overlay.registerOverlay() }
 
-    /** `<vaadin-password-field>` */
+    /** `<vaadin-password-field>`. Reading the name registers the element. */
     inline val passwordField: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.passwordfield.PasswordFieldElement>
-        get() = web.dom.TagName("vaadin-password-field")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.passwordfield.PasswordFieldElement>("vaadin-password-field").also { io.github.shijianjs.ktjs.vaadin.passwordfield.registerPasswordField() }
 
-    /** `<vaadin-popover>` */
+    /** `<vaadin-popover>`. Reading the name registers the element. */
     inline val popover: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.popover.PopoverElement>
-        get() = web.dom.TagName("vaadin-popover")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.popover.PopoverElement>("vaadin-popover").also { io.github.shijianjs.ktjs.vaadin.popover.registerPopover() }
 
-    /** `<vaadin-progress-bar>` */
+    /** `<vaadin-progress-bar>`. Reading the name registers the element. */
     inline val progressBar: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.progressbar.ProgressBarElement>
-        get() = web.dom.TagName("vaadin-progress-bar")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.progressbar.ProgressBarElement>("vaadin-progress-bar").also { io.github.shijianjs.ktjs.vaadin.progressbar.registerProgressBar() }
 
-    /** `<vaadin-radio-button>` */
+    /** `<vaadin-radio-button>`. Reading the name registers the element. */
     inline val radioButton: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.radiogroup.RadioButtonElement>
-        get() = web.dom.TagName("vaadin-radio-button")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.radiogroup.RadioButtonElement>("vaadin-radio-button").also { io.github.shijianjs.ktjs.vaadin.radiogroup.registerRadioButton() }
 
-    /** `<vaadin-radio-group>` */
+    /** `<vaadin-radio-group>`. Reading the name registers the element. */
     inline val radioGroup: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.radiogroup.RadioGroupElement>
-        get() = web.dom.TagName("vaadin-radio-group")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.radiogroup.RadioGroupElement>("vaadin-radio-group").also { io.github.shijianjs.ktjs.vaadin.radiogroup.registerRadioGroup() }
 
-    /** `<vaadin-range-slider>` */
+    /** `<vaadin-range-slider>`. Reading the name registers the element. */
     inline val rangeSlider: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.slider.RangeSliderElement>
-        get() = web.dom.TagName("vaadin-range-slider")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.slider.RangeSliderElement>("vaadin-range-slider").also { io.github.shijianjs.ktjs.vaadin.slider.registerRangeSlider() }
 
-    /** `<vaadin-scroller>` */
+    /** `<vaadin-scroller>`. Reading the name registers the element. */
     inline val scroller: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.scroller.ScrollerElement>
-        get() = web.dom.TagName("vaadin-scroller")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.scroller.ScrollerElement>("vaadin-scroller").also { io.github.shijianjs.ktjs.vaadin.scroller.registerScroller() }
 
-    /** `<vaadin-select>` */
+    /** `<vaadin-select>`. Reading the name registers the element. */
     inline val select: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.select.SelectElement>
-        get() = web.dom.TagName("vaadin-select")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.select.SelectElement>("vaadin-select").also { io.github.shijianjs.ktjs.vaadin.select.registerSelect() }
 
-    /** `<vaadin-select-item>` */
+    /** `<vaadin-select-item>`. Reading the name registers the element. */
     inline val selectItem: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.select.SelectItemElement>
-        get() = web.dom.TagName("vaadin-select-item")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.select.SelectItemElement>("vaadin-select-item").also { io.github.shijianjs.ktjs.vaadin.select.registerSelectItem() }
 
-    /** `<vaadin-select-list-box>` */
+    /** `<vaadin-select-list-box>`. Reading the name registers the element. */
     inline val selectListBox: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.select.SelectListBoxElement>
-        get() = web.dom.TagName("vaadin-select-list-box")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.select.SelectListBoxElement>("vaadin-select-list-box").also { io.github.shijianjs.ktjs.vaadin.select.registerSelectListBox() }
 
     /** `<vaadin-select-value-button>` */
     inline val selectValueButton: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.select.SelectValueButtonElement>
         get() = web.dom.TagName("vaadin-select-value-button")
 
-    /** `<vaadin-side-nav>` */
+    /** `<vaadin-side-nav>`. Reading the name registers the element. */
     inline val sideNav: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.sidenav.SideNavElement>
-        get() = web.dom.TagName("vaadin-side-nav")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.sidenav.SideNavElement>("vaadin-side-nav").also { io.github.shijianjs.ktjs.vaadin.sidenav.registerSideNav() }
 
-    /** `<vaadin-side-nav-item>` */
+    /** `<vaadin-side-nav-item>`. Reading the name registers the element. */
     inline val sideNavItem: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.sidenav.SideNavItemElement>
-        get() = web.dom.TagName("vaadin-side-nav-item")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.sidenav.SideNavItemElement>("vaadin-side-nav-item").also { io.github.shijianjs.ktjs.vaadin.sidenav.registerSideNavItem() }
 
-    /** `<vaadin-slider>` */
+    /** `<vaadin-slider>`. Reading the name registers the element. */
     inline val slider: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.slider.SliderElement>
-        get() = web.dom.TagName("vaadin-slider")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.slider.SliderElement>("vaadin-slider").also { io.github.shijianjs.ktjs.vaadin.slider.registerSlider() }
 
-    /** `<vaadin-split-layout>` */
+    /** `<vaadin-split-layout>`. Reading the name registers the element. */
     inline val splitLayout: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.splitlayout.SplitLayoutElement>
-        get() = web.dom.TagName("vaadin-split-layout")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.splitlayout.SplitLayoutElement>("vaadin-split-layout").also { io.github.shijianjs.ktjs.vaadin.splitlayout.registerSplitLayout() }
 
-    /** `<vaadin-switch>` */
+    /** `<vaadin-switch>`. Reading the name registers the element. */
     inline val switch: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.switch.SwitchElement>
-        get() = web.dom.TagName("vaadin-switch")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.switch.SwitchElement>("vaadin-switch").also { io.github.shijianjs.ktjs.vaadin.switch.registerSwitch() }
 
-    /** `<vaadin-tab>` */
+    /** `<vaadin-tab>`. Reading the name registers the element. */
     inline val tab: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.tabs.TabElement>
-        get() = web.dom.TagName("vaadin-tab")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.tabs.TabElement>("vaadin-tab").also { io.github.shijianjs.ktjs.vaadin.tabs.registerTab() }
 
-    /** `<vaadin-tabs>` */
+    /** `<vaadin-tabs>`. Reading the name registers the element. */
     inline val tabs: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.tabs.TabsElement>
-        get() = web.dom.TagName("vaadin-tabs")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.tabs.TabsElement>("vaadin-tabs").also { io.github.shijianjs.ktjs.vaadin.tabs.registerTabs() }
 
-    /** `<vaadin-tabsheet>` */
+    /** `<vaadin-tabsheet>`. Reading the name registers the element. */
     inline val tabsheet: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.tabsheet.TabSheetElement>
-        get() = web.dom.TagName("vaadin-tabsheet")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.tabsheet.TabSheetElement>("vaadin-tabsheet").also { io.github.shijianjs.ktjs.vaadin.tabsheet.registerTabSheet() }
 
-    /** `<vaadin-text-area>` */
+    /** `<vaadin-text-area>`. Reading the name registers the element. */
     inline val textArea: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.textarea.TextAreaElement>
-        get() = web.dom.TagName("vaadin-text-area")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.textarea.TextAreaElement>("vaadin-text-area").also { io.github.shijianjs.ktjs.vaadin.textarea.registerTextArea() }
 
-    /** `<vaadin-text-field>` */
+    /** `<vaadin-text-field>`. Reading the name registers the element. */
     inline val textField: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.textfield.TextFieldElement>
-        get() = web.dom.TagName("vaadin-text-field")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.textfield.TextFieldElement>("vaadin-text-field").also { io.github.shijianjs.ktjs.vaadin.textfield.registerTextField() }
 
-    /** `<vaadin-time-picker>` */
+    /** `<vaadin-time-picker>`. Reading the name registers the element. */
     inline val timePicker: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.timepicker.TimePickerElement>
-        get() = web.dom.TagName("vaadin-time-picker")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.timepicker.TimePickerElement>("vaadin-time-picker").also { io.github.shijianjs.ktjs.vaadin.timepicker.registerTimePicker() }
 
     /** `<vaadin-time-picker-item>` */
     inline val timePickerItem: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.timepicker.TimePickerItemElement>
         get() = web.dom.TagName("vaadin-time-picker-item")
 
-    /** `<vaadin-tooltip>` */
+    /** `<vaadin-tooltip>`. Reading the name registers the element. */
     inline val tooltip: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.tooltip.TooltipElement>
-        get() = web.dom.TagName("vaadin-tooltip")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.tooltip.TooltipElement>("vaadin-tooltip").also { io.github.shijianjs.ktjs.vaadin.tooltip.registerTooltip() }
 
-    /** `<vaadin-upload>` */
+    /** `<vaadin-upload>`. Reading the name registers the element. */
     inline val upload: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.upload.UploadElement>
-        get() = web.dom.TagName("vaadin-upload")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.upload.UploadElement>("vaadin-upload").also { io.github.shijianjs.ktjs.vaadin.upload.registerUpload() }
 
-    /** `<vaadin-upload-button>` */
+    /** `<vaadin-upload-button>`. Reading the name registers the element. */
     inline val uploadButton: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.upload.UploadButtonElement>
-        get() = web.dom.TagName("vaadin-upload-button")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.upload.UploadButtonElement>("vaadin-upload-button").also { io.github.shijianjs.ktjs.vaadin.upload.registerUploadButton() }
 
-    /** `<vaadin-upload-drop-zone>` */
+    /** `<vaadin-upload-drop-zone>`. Reading the name registers the element. */
     inline val uploadDropZone: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.upload.UploadDropZoneElement>
-        get() = web.dom.TagName("vaadin-upload-drop-zone")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.upload.UploadDropZoneElement>("vaadin-upload-drop-zone").also { io.github.shijianjs.ktjs.vaadin.upload.registerUploadDropZone() }
 
-    /** `<vaadin-upload-file>` */
+    /** `<vaadin-upload-file>`. Reading the name registers the element. */
     inline val uploadFile: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.upload.UploadFileElement>
-        get() = web.dom.TagName("vaadin-upload-file")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.upload.UploadFileElement>("vaadin-upload-file").also { io.github.shijianjs.ktjs.vaadin.upload.registerUploadFile() }
 
-    /** `<vaadin-upload-file-list>` */
+    /** `<vaadin-upload-file-list>`. Reading the name registers the element. */
     inline val uploadFileList: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.upload.UploadFileListElement>
-        get() = web.dom.TagName("vaadin-upload-file-list")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.upload.UploadFileListElement>("vaadin-upload-file-list").also { io.github.shijianjs.ktjs.vaadin.upload.registerUploadFileList() }
 
     /** `<vaadin-user-tag>` */
     inline val userTag: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.fieldhighlighter.UserTagElement>
@@ -419,12 +419,12 @@ object VaadinTagName {
     inline val userTags: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.fieldhighlighter.UserTagsElement>
         get() = web.dom.TagName("vaadin-user-tags")
 
-    /** `<vaadin-vertical-layout>` */
+    /** `<vaadin-vertical-layout>`. Reading the name registers the element. */
     inline val verticalLayout: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.verticallayout.VerticalLayoutElement>
-        get() = web.dom.TagName("vaadin-vertical-layout")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.verticallayout.VerticalLayoutElement>("vaadin-vertical-layout").also { io.github.shijianjs.ktjs.vaadin.verticallayout.registerVerticalLayout() }
 
-    /** `<vaadin-virtual-list>` */
+    /** `<vaadin-virtual-list>`. Reading the name registers the element. */
     inline val virtualList: web.dom.TagName<io.github.shijianjs.ktjs.vaadin.virtuallist.VirtualListElement>
-        get() = web.dom.TagName("vaadin-virtual-list")
+        get() = web.dom.TagName<io.github.shijianjs.ktjs.vaadin.virtuallist.VirtualListElement>("vaadin-virtual-list").also { io.github.shijianjs.ktjs.vaadin.virtuallist.registerVirtualList() }
 
 }

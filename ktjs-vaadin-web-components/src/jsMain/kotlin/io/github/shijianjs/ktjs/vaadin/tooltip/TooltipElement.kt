@@ -121,11 +121,9 @@ object Tooltip {
 /** Imports `@vaadin/tooltip/src/vaadin-tooltip.js`, registering `<vaadin-tooltip>`, and returns the element class. */
 fun registerTooltip(): web.components.CustomElementConstructor<TooltipElement> = TooltipElementModule.Tooltip
 
-/** Creates a `<vaadin-tooltip>` element. The custom element is registered on first use. */
-fun createTooltip(configure: TooltipElement.() -> Unit = {}): TooltipElement {
-    registerTooltip()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.tooltip).apply(configure)
-}
+/** Creates a `<vaadin-tooltip>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createTooltip(configure: TooltipElement.() -> Unit = {}): TooltipElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.tooltip).apply(configure)
 
 /** Typed attributes of `<vaadin-tooltip>`: read and write them through an `Attribute` instead of a name string. */
 /**

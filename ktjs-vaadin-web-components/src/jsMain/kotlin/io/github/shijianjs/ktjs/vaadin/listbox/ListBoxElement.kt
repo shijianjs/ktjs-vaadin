@@ -46,11 +46,9 @@ private external object ListBoxElementModule {
 /** Imports `@vaadin/list-box/src/vaadin-list-box.js`, registering `<vaadin-list-box>`, and returns the element class. */
 fun registerListBox(): web.components.CustomElementConstructor<ListBoxElement> = ListBoxElementModule.ListBox
 
-/** Creates a `<vaadin-list-box>` element. The custom element is registered on first use. */
-fun createListBox(configure: ListBoxElement.() -> Unit = {}): ListBoxElement {
-    registerListBox()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.listBox).apply(configure)
-}
+/** Creates a `<vaadin-list-box>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createListBox(configure: ListBoxElement.() -> Unit = {}): ListBoxElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.listBox).apply(configure)
 
 /** Typed attributes of `<vaadin-list-box>`: read and write them through an `Attribute` instead of a name string. */
 /**

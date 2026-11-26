@@ -67,11 +67,9 @@ private external object LoginFormElementModule {
 /** Imports `@vaadin/login/src/vaadin-login-form.js`, registering `<vaadin-login-form>`, and returns the element class. */
 fun registerLoginForm(): web.components.CustomElementConstructor<LoginFormElement> = LoginFormElementModule.LoginForm
 
-/** Creates a `<vaadin-login-form>` element. The custom element is registered on first use. */
-fun createLoginForm(configure: LoginFormElement.() -> Unit = {}): LoginFormElement {
-    registerLoginForm()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.loginForm).apply(configure)
-}
+/** Creates a `<vaadin-login-form>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createLoginForm(configure: LoginFormElement.() -> Unit = {}): LoginFormElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.loginForm).apply(configure)
 
 /** Typed attributes of `<vaadin-login-form>`: read and write them through an `Attribute` instead of a name string. */
 /**

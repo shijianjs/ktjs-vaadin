@@ -157,11 +157,9 @@ private external object MasterDetailLayoutElementModule {
 /** Imports `@vaadin/master-detail-layout/src/vaadin-master-detail-layout.js`, registering `<vaadin-master-detail-layout>`, and returns the element class. */
 fun registerMasterDetailLayout(): web.components.CustomElementConstructor<MasterDetailLayoutElement> = MasterDetailLayoutElementModule.MasterDetailLayout
 
-/** Creates a `<vaadin-master-detail-layout>` element. The custom element is registered on first use. */
-fun createMasterDetailLayout(configure: MasterDetailLayoutElement.() -> Unit = {}): MasterDetailLayoutElement {
-    registerMasterDetailLayout()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.masterDetailLayout).apply(configure)
-}
+/** Creates a `<vaadin-master-detail-layout>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createMasterDetailLayout(configure: MasterDetailLayoutElement.() -> Unit = {}): MasterDetailLayoutElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.masterDetailLayout).apply(configure)
 
 /** Typed attributes of `<vaadin-master-detail-layout>`: read and write them through an `Attribute` instead of a name string. */
 /**

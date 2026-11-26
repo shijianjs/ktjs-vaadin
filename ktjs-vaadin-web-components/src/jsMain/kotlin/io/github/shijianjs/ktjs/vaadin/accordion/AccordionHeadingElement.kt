@@ -67,11 +67,9 @@ private external object AccordionHeadingElementModule {
 /** Imports `@vaadin/accordion/src/vaadin-accordion-heading.js`, registering `<vaadin-accordion-heading>`, and returns the element class. */
 fun registerAccordionHeading(): web.components.CustomElementConstructor<AccordionHeadingElement> = AccordionHeadingElementModule.AccordionHeading
 
-/** Creates a `<vaadin-accordion-heading>` element. The custom element is registered on first use. */
-fun createAccordionHeading(configure: AccordionHeadingElement.() -> Unit = {}): AccordionHeadingElement {
-    registerAccordionHeading()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.accordionHeading).apply(configure)
-}
+/** Creates a `<vaadin-accordion-heading>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createAccordionHeading(configure: AccordionHeadingElement.() -> Unit = {}): AccordionHeadingElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.accordionHeading).apply(configure)
 
 /** Typed attributes of `<vaadin-accordion-heading>`: read and write them through an `Attribute` instead of a name string. */
 /**

@@ -63,11 +63,9 @@ private external object UploadDropZoneElementModule {
 /** Imports `@vaadin/upload/src/vaadin-upload-drop-zone.js`, registering `<vaadin-upload-drop-zone>`, and returns the element class. */
 fun registerUploadDropZone(): web.components.CustomElementConstructor<UploadDropZoneElement> = UploadDropZoneElementModule.UploadDropZone
 
-/** Creates a `<vaadin-upload-drop-zone>` element. The custom element is registered on first use. */
-fun createUploadDropZone(configure: UploadDropZoneElement.() -> Unit = {}): UploadDropZoneElement {
-    registerUploadDropZone()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.uploadDropZone).apply(configure)
-}
+/** Creates a `<vaadin-upload-drop-zone>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createUploadDropZone(configure: UploadDropZoneElement.() -> Unit = {}): UploadDropZoneElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.uploadDropZone).apply(configure)
 
 /** Typed attributes of `<vaadin-upload-drop-zone>`: read and write them through an `Attribute` instead of a name string. */
 /**

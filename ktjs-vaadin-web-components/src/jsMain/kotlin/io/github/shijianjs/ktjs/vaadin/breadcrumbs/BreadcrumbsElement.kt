@@ -65,8 +65,6 @@ private external object BreadcrumbsElementModule {
 /** Imports `@vaadin/breadcrumbs/src/vaadin-breadcrumbs.js`, registering `<vaadin-breadcrumbs>`, and returns the element class. */
 fun registerBreadcrumbs(): web.components.CustomElementConstructor<BreadcrumbsElement> = BreadcrumbsElementModule.Breadcrumbs
 
-/** Creates a `<vaadin-breadcrumbs>` element. The custom element is registered on first use. */
-fun createBreadcrumbs(configure: BreadcrumbsElement.() -> Unit = {}): BreadcrumbsElement {
-    registerBreadcrumbs()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.breadcrumbs).apply(configure)
-}
+/** Creates a `<vaadin-breadcrumbs>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createBreadcrumbs(configure: BreadcrumbsElement.() -> Unit = {}): BreadcrumbsElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.breadcrumbs).apply(configure)

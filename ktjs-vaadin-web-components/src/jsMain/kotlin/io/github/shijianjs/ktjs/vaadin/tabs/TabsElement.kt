@@ -62,11 +62,9 @@ private external object TabsElementModule {
 /** Imports `@vaadin/tabs/src/vaadin-tabs.js`, registering `<vaadin-tabs>`, and returns the element class. */
 fun registerTabs(): web.components.CustomElementConstructor<TabsElement> = TabsElementModule.Tabs
 
-/** Creates a `<vaadin-tabs>` element. The custom element is registered on first use. */
-fun createTabs(configure: TabsElement.() -> Unit = {}): TabsElement {
-    registerTabs()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.tabs).apply(configure)
-}
+/** Creates a `<vaadin-tabs>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createTabs(configure: TabsElement.() -> Unit = {}): TabsElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.tabs).apply(configure)
 
 /** Typed attributes of `<vaadin-tabs>`: read and write them through an `Attribute` instead of a name string. */
 /**

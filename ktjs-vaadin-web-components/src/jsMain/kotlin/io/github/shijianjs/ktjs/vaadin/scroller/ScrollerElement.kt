@@ -58,11 +58,9 @@ private external object ScrollerElementModule {
 /** Imports `@vaadin/scroller/src/vaadin-scroller.js`, registering `<vaadin-scroller>`, and returns the element class. */
 fun registerScroller(): web.components.CustomElementConstructor<ScrollerElement> = ScrollerElementModule.Scroller
 
-/** Creates a `<vaadin-scroller>` element. The custom element is registered on first use. */
-fun createScroller(configure: ScrollerElement.() -> Unit = {}): ScrollerElement {
-    registerScroller()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.scroller).apply(configure)
-}
+/** Creates a `<vaadin-scroller>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createScroller(configure: ScrollerElement.() -> Unit = {}): ScrollerElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.scroller).apply(configure)
 
 /** Typed attributes of `<vaadin-scroller>`: read and write them through an `Attribute` instead of a name string. */
 /**

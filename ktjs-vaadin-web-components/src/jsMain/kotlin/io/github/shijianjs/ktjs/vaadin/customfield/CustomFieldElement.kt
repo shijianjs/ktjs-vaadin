@@ -75,11 +75,9 @@ private external object CustomFieldElementModule {
 /** Imports `@vaadin/custom-field/src/vaadin-custom-field.js`, registering `<vaadin-custom-field>`, and returns the element class. */
 fun registerCustomField(): web.components.CustomElementConstructor<CustomFieldElement> = CustomFieldElementModule.CustomField
 
-/** Creates a `<vaadin-custom-field>` element. The custom element is registered on first use. */
-fun createCustomField(configure: CustomFieldElement.() -> Unit = {}): CustomFieldElement {
-    registerCustomField()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.customField).apply(configure)
-}
+/** Creates a `<vaadin-custom-field>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createCustomField(configure: CustomFieldElement.() -> Unit = {}): CustomFieldElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.customField).apply(configure)
 
 /** Typed attributes of `<vaadin-custom-field>`: read and write them through an `Attribute` instead of a name string. */
 /**

@@ -31,11 +31,9 @@ private external object GridSortColumnElementModule {
 /** Imports `@vaadin/grid/src/vaadin-grid-sort-column.js`, registering `<vaadin-grid-sort-column>`, and returns the element class. */
 fun registerGridSortColumn(): web.components.CustomElementConstructor<GridSortColumnElement> = GridSortColumnElementModule.GridSortColumn
 
-/** Creates a `<vaadin-grid-sort-column>` element. The custom element is registered on first use. */
-fun createGridSortColumn(configure: GridSortColumnElement.() -> Unit = {}): GridSortColumnElement {
-    registerGridSortColumn()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.gridSortColumn).apply(configure)
-}
+/** Creates a `<vaadin-grid-sort-column>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createGridSortColumn(configure: GridSortColumnElement.() -> Unit = {}): GridSortColumnElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.gridSortColumn).apply(configure)
 
 /** Typed attributes of `<vaadin-grid-sort-column>`: read and write them through an `Attribute` instead of a name string. */
 /**

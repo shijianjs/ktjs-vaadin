@@ -115,11 +115,9 @@ private external object SliderElementModule {
 /** Imports `@vaadin/slider/src/vaadin-slider.js`, registering `<vaadin-slider>`, and returns the element class. */
 fun registerSlider(): web.components.CustomElementConstructor<SliderElement> = SliderElementModule.Slider
 
-/** Creates a `<vaadin-slider>` element. The custom element is registered on first use. */
-fun createSlider(configure: SliderElement.() -> Unit = {}): SliderElement {
-    registerSlider()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.slider).apply(configure)
-}
+/** Creates a `<vaadin-slider>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createSlider(configure: SliderElement.() -> Unit = {}): SliderElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.slider).apply(configure)
 
 /** Typed attributes of `<vaadin-slider>`: read and write them through an `Attribute` instead of a name string. */
 /**

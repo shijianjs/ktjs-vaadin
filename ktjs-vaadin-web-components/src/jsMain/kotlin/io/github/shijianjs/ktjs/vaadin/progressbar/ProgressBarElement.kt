@@ -56,11 +56,9 @@ private external object ProgressBarElementModule {
 /** Imports `@vaadin/progress-bar/src/vaadin-progress-bar.js`, registering `<vaadin-progress-bar>`, and returns the element class. */
 fun registerProgressBar(): web.components.CustomElementConstructor<ProgressBarElement> = ProgressBarElementModule.ProgressBar
 
-/** Creates a `<vaadin-progress-bar>` element. The custom element is registered on first use. */
-fun createProgressBar(configure: ProgressBarElement.() -> Unit = {}): ProgressBarElement {
-    registerProgressBar()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.progressBar).apply(configure)
-}
+/** Creates a `<vaadin-progress-bar>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createProgressBar(configure: ProgressBarElement.() -> Unit = {}): ProgressBarElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.progressBar).apply(configure)
 
 /** Typed attributes of `<vaadin-progress-bar>`: read and write them through an `Attribute` instead of a name string. */
 /**

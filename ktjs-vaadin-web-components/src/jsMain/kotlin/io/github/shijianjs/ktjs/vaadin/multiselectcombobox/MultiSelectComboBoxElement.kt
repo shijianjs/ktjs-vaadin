@@ -134,11 +134,9 @@ private external object MultiSelectComboBoxElementModule {
 /** Imports `@vaadin/multi-select-combo-box/src/vaadin-multi-select-combo-box.js`, registering `<vaadin-multi-select-combo-box>`, and returns the element class. */
 fun registerMultiSelectComboBox(): web.components.CustomElementConstructor<MultiSelectComboBoxElement> = MultiSelectComboBoxElementModule.MultiSelectComboBox
 
-/** Creates a `<vaadin-multi-select-combo-box>` element. The custom element is registered on first use. */
-fun createMultiSelectComboBox(configure: MultiSelectComboBoxElement.() -> Unit = {}): MultiSelectComboBoxElement {
-    registerMultiSelectComboBox()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.multiSelectComboBox).apply(configure)
-}
+/** Creates a `<vaadin-multi-select-combo-box>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createMultiSelectComboBox(configure: MultiSelectComboBoxElement.() -> Unit = {}): MultiSelectComboBoxElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.multiSelectComboBox).apply(configure)
 
 /** Typed attributes of `<vaadin-multi-select-combo-box>`: read and write them through an `Attribute` instead of a name string. */
 /**

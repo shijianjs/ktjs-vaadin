@@ -205,11 +205,9 @@ private external object FormLayoutElementModule {
 /** Imports `@vaadin/form-layout/src/vaadin-form-layout.js`, registering `<vaadin-form-layout>`, and returns the element class. */
 fun registerFormLayout(): web.components.CustomElementConstructor<FormLayoutElement> = FormLayoutElementModule.FormLayout
 
-/** Creates a `<vaadin-form-layout>` element. The custom element is registered on first use. */
-fun createFormLayout(configure: FormLayoutElement.() -> Unit = {}): FormLayoutElement {
-    registerFormLayout()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.formLayout).apply(configure)
-}
+/** Creates a `<vaadin-form-layout>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createFormLayout(configure: FormLayoutElement.() -> Unit = {}): FormLayoutElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.formLayout).apply(configure)
 
 /** Typed attributes of `<vaadin-form-layout>`: read and write them through an `Attribute` instead of a name string. */
 /**

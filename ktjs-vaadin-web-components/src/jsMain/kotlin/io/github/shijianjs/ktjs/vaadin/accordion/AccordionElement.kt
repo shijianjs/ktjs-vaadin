@@ -52,11 +52,9 @@ private external object AccordionElementModule {
 /** Imports `@vaadin/accordion/src/vaadin-accordion.js`, registering `<vaadin-accordion>`, and returns the element class. */
 fun registerAccordion(): web.components.CustomElementConstructor<AccordionElement> = AccordionElementModule.Accordion
 
-/** Creates a `<vaadin-accordion>` element. The custom element is registered on first use. */
-fun createAccordion(configure: AccordionElement.() -> Unit = {}): AccordionElement {
-    registerAccordion()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.accordion).apply(configure)
-}
+/** Creates a `<vaadin-accordion>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createAccordion(configure: AccordionElement.() -> Unit = {}): AccordionElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.accordion).apply(configure)
 
 /** Typed attributes of `<vaadin-accordion>`: read and write them through an `Attribute` instead of a name string. */
 /**

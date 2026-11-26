@@ -75,11 +75,9 @@ private external object RadioGroupElementModule {
 /** Imports `@vaadin/radio-group/src/vaadin-radio-group.js`, registering `<vaadin-radio-group>`, and returns the element class. */
 fun registerRadioGroup(): web.components.CustomElementConstructor<RadioGroupElement> = RadioGroupElementModule.RadioGroup
 
-/** Creates a `<vaadin-radio-group>` element. The custom element is registered on first use. */
-fun createRadioGroup(configure: RadioGroupElement.() -> Unit = {}): RadioGroupElement {
-    registerRadioGroup()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.radioGroup).apply(configure)
-}
+/** Creates a `<vaadin-radio-group>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createRadioGroup(configure: RadioGroupElement.() -> Unit = {}): RadioGroupElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.radioGroup).apply(configure)
 
 /** Typed attributes of `<vaadin-radio-group>`: read and write them through an `Attribute` instead of a name string. */
 /**

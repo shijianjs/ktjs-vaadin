@@ -177,11 +177,9 @@ private external object ComboBoxElementModule {
 /** Imports `@vaadin/combo-box/src/vaadin-combo-box.js`, registering `<vaadin-combo-box>`, and returns the element class. */
 fun registerComboBox(): web.components.CustomElementConstructor<ComboBoxElement> = ComboBoxElementModule.ComboBox
 
-/** Creates a `<vaadin-combo-box>` element. The custom element is registered on first use. */
-fun createComboBox(configure: ComboBoxElement.() -> Unit = {}): ComboBoxElement {
-    registerComboBox()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.comboBox).apply(configure)
-}
+/** Creates a `<vaadin-combo-box>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createComboBox(configure: ComboBoxElement.() -> Unit = {}): ComboBoxElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.comboBox).apply(configure)
 
 /** Typed attributes of `<vaadin-combo-box>`: read and write them through an `Attribute` instead of a name string. */
 /**

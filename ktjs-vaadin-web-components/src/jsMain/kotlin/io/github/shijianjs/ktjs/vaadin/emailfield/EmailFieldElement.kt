@@ -98,11 +98,9 @@ private external object EmailFieldElementModule {
 /** Imports `@vaadin/email-field/src/vaadin-email-field.js`, registering `<vaadin-email-field>`, and returns the element class. */
 fun registerEmailField(): web.components.CustomElementConstructor<EmailFieldElement> = EmailFieldElementModule.EmailField
 
-/** Creates a `<vaadin-email-field>` element. The custom element is registered on first use. */
-fun createEmailField(configure: EmailFieldElement.() -> Unit = {}): EmailFieldElement {
-    registerEmailField()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.emailField).apply(configure)
-}
+/** Creates a `<vaadin-email-field>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createEmailField(configure: EmailFieldElement.() -> Unit = {}): EmailFieldElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.emailField).apply(configure)
 
 /** Typed attributes of `<vaadin-email-field>`: read and write them through an `Attribute` instead of a name string. */
 /**

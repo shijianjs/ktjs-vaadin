@@ -66,11 +66,9 @@ private external object RadioButtonElementModule {
 /** Imports `@vaadin/radio-group/src/vaadin-radio-button.js`, registering `<vaadin-radio-button>`, and returns the element class. */
 fun registerRadioButton(): web.components.CustomElementConstructor<RadioButtonElement> = RadioButtonElementModule.RadioButton
 
-/** Creates a `<vaadin-radio-button>` element. The custom element is registered on first use. */
-fun createRadioButton(configure: RadioButtonElement.() -> Unit = {}): RadioButtonElement {
-    registerRadioButton()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.radioButton).apply(configure)
-}
+/** Creates a `<vaadin-radio-button>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createRadioButton(configure: RadioButtonElement.() -> Unit = {}): RadioButtonElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.radioButton).apply(configure)
 
 /** Typed attributes of `<vaadin-radio-button>`: read and write them through an `Attribute` instead of a name string. */
 /**

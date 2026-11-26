@@ -31,11 +31,9 @@ private external object GridFilterColumnElementModule {
 /** Imports `@vaadin/grid/src/vaadin-grid-filter-column.js`, registering `<vaadin-grid-filter-column>`, and returns the element class. */
 fun registerGridFilterColumn(): web.components.CustomElementConstructor<GridFilterColumnElement> = GridFilterColumnElementModule.GridFilterColumn
 
-/** Creates a `<vaadin-grid-filter-column>` element. The custom element is registered on first use. */
-fun createGridFilterColumn(configure: GridFilterColumnElement.() -> Unit = {}): GridFilterColumnElement {
-    registerGridFilterColumn()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.gridFilterColumn).apply(configure)
-}
+/** Creates a `<vaadin-grid-filter-column>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createGridFilterColumn(configure: GridFilterColumnElement.() -> Unit = {}): GridFilterColumnElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.gridFilterColumn).apply(configure)
 
 /** Typed attributes of `<vaadin-grid-filter-column>`: read and write them through an `Attribute` instead of a name string. */
 /**

@@ -130,11 +130,9 @@ private external object RangeSliderElementModule {
 /** Imports `@vaadin/slider/src/vaadin-range-slider.js`, registering `<vaadin-range-slider>`, and returns the element class. */
 fun registerRangeSlider(): web.components.CustomElementConstructor<RangeSliderElement> = RangeSliderElementModule.RangeSlider
 
-/** Creates a `<vaadin-range-slider>` element. The custom element is registered on first use. */
-fun createRangeSlider(configure: RangeSliderElement.() -> Unit = {}): RangeSliderElement {
-    registerRangeSlider()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.rangeSlider).apply(configure)
-}
+/** Creates a `<vaadin-range-slider>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createRangeSlider(configure: RangeSliderElement.() -> Unit = {}): RangeSliderElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.rangeSlider).apply(configure)
 
 /** Typed attributes of `<vaadin-range-slider>`: read and write them through an `Attribute` instead of a name string. */
 /**

@@ -1537,11 +1537,9 @@ function emitClass(declaration) {
       `/** Imports \`${declaration.pkg}/${declaration.module}\`, registering \`<${declaration.tagName}>\`, and returns the element class. */`,
       `fun register${baseName}(): ${constructorType} = ${moduleName}.${id(declaration.name)}`,
       '',
-      `/** Creates a \`<${declaration.tagName}>\` element. The custom element is registered on first use. */`,
-      `fun create${baseName}(configure: ${declaration.kotlinName}.() -> Unit = {}): ${declaration.kotlinName} {`,
-      `    register${baseName}()`,
-      `    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.${id(tagProperty)}).apply(configure)`,
-      '}',
+      `/** Creates a \`<${declaration.tagName}>\` element. Reading its tag registers the element, so no explicit \`register…\` call is needed here. */`,
+      `fun create${baseName}(configure: ${declaration.kotlinName}.() -> Unit = {}): ${declaration.kotlinName} =`,
+      `    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.${id(tagProperty)}).apply(configure)`,
     );
 
     const attributes = typedAttributes(declaration);
@@ -1680,13 +1678,33 @@ function emitVaadinTagName() {
     ' */',
     'object VaadinTagName {',
   ];
+  const elementByFqn = new Map(
+    declarations
+      .filter((declaration) => declaration.isExported && declaration.kind === 'class' && declaration.tagName)
+      .map((declaration) => [declaration.kotlinFqn, declaration]),
+  );
   for (const entry of entries) {
-    lines.push(
-      `    /** \`<${entry.tag}>\` */`,
-      `    inline val ${id(entry.property)}: web.dom.TagName<${entry.kotlinFqn}>`,
-      `        get() = web.dom.TagName("${entry.tag}")`,
-      '',
-    );
+    const declaration = elementByFqn.get(entry.kotlinFqn);
+    if (declaration) {
+      // Reading the name is what registers the element: `register…` reads the `@JsModule` object, and
+      // a JS module runs once however often it is imported. That is why a creation path (`create…`,
+      // or `VaadinTagName.x { }` through dom-kit's `TagName.invoke`) needs no `register…` call of its
+      // own — the tag it reads already carries it.
+      const register = `${entry.kotlinFqn.slice(0, entry.kotlinFqn.lastIndexOf('.'))}.register${declaration.name}`;
+      lines.push(
+        `    /** \`<${entry.tag}>\`. Reading the name registers the element. */`,
+        `    inline val ${id(entry.property)}: web.dom.TagName<${entry.kotlinFqn}>`,
+        `        get() = web.dom.TagName<${entry.kotlinFqn}>("${entry.tag}").also { ${register}() }`,
+        '',
+      );
+    } else {
+      lines.push(
+        `    /** \`<${entry.tag}>\` */`,
+        `    inline val ${id(entry.property)}: web.dom.TagName<${entry.kotlinFqn}>`,
+        `        get() = web.dom.TagName("${entry.tag}")`,
+        '',
+      );
+    }
   }
   lines.push('}');
   writeFile(path.join(MAIN_OUT, 'VaadinTagName.kt'), lines.join('\n'));

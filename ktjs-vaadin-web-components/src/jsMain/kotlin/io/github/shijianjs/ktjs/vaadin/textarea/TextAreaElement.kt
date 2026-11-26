@@ -112,11 +112,9 @@ private external object TextAreaElementModule {
 /** Imports `@vaadin/text-area/src/vaadin-text-area.js`, registering `<vaadin-text-area>`, and returns the element class. */
 fun registerTextArea(): web.components.CustomElementConstructor<TextAreaElement> = TextAreaElementModule.TextArea
 
-/** Creates a `<vaadin-text-area>` element. The custom element is registered on first use. */
-fun createTextArea(configure: TextAreaElement.() -> Unit = {}): TextAreaElement {
-    registerTextArea()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.textArea).apply(configure)
-}
+/** Creates a `<vaadin-text-area>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createTextArea(configure: TextAreaElement.() -> Unit = {}): TextAreaElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.textArea).apply(configure)
 
 /** Typed attributes of `<vaadin-text-area>`: read and write them through an `Attribute` instead of a name string. */
 /**

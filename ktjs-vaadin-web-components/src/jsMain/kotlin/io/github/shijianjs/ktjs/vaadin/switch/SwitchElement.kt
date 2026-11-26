@@ -91,11 +91,9 @@ private external object SwitchElementModule {
 /** Imports `@vaadin/switch/src/vaadin-switch.js`, registering `<vaadin-switch>`, and returns the element class. */
 fun registerSwitch(): web.components.CustomElementConstructor<SwitchElement> = SwitchElementModule.Switch
 
-/** Creates a `<vaadin-switch>` element. The custom element is registered on first use. */
-fun createSwitch(configure: SwitchElement.() -> Unit = {}): SwitchElement {
-    registerSwitch()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.switch).apply(configure)
-}
+/** Creates a `<vaadin-switch>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createSwitch(configure: SwitchElement.() -> Unit = {}): SwitchElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.switch).apply(configure)
 
 /** Typed attributes of `<vaadin-switch>`: read and write them through an `Attribute` instead of a name string. */
 /**

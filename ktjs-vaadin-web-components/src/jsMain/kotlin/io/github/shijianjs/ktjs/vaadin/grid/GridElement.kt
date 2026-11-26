@@ -297,11 +297,9 @@ object Grid {
 /** Imports `@vaadin/grid/src/vaadin-grid.js`, registering `<vaadin-grid>`, and returns the element class. */
 fun registerGrid(): web.components.CustomElementConstructor<GridElement> = GridElementModule.Grid
 
-/** Creates a `<vaadin-grid>` element. The custom element is registered on first use. */
-fun createGrid(configure: GridElement.() -> Unit = {}): GridElement {
-    registerGrid()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.grid).apply(configure)
-}
+/** Creates a `<vaadin-grid>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createGrid(configure: GridElement.() -> Unit = {}): GridElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.grid).apply(configure)
 
 /** Typed attributes of `<vaadin-grid>`: read and write them through an `Attribute` instead of a name string. */
 /**

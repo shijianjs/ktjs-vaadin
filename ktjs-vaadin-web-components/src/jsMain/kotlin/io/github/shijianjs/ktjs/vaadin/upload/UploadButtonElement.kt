@@ -95,11 +95,9 @@ private external object UploadButtonElementModule {
 /** Imports `@vaadin/upload/src/vaadin-upload-button.js`, registering `<vaadin-upload-button>`, and returns the element class. */
 fun registerUploadButton(): web.components.CustomElementConstructor<UploadButtonElement> = UploadButtonElementModule.UploadButton
 
-/** Creates a `<vaadin-upload-button>` element. The custom element is registered on first use. */
-fun createUploadButton(configure: UploadButtonElement.() -> Unit = {}): UploadButtonElement {
-    registerUploadButton()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.uploadButton).apply(configure)
-}
+/** Creates a `<vaadin-upload-button>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createUploadButton(configure: UploadButtonElement.() -> Unit = {}): UploadButtonElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.uploadButton).apply(configure)
 
 /** Typed attributes of `<vaadin-upload-button>`: read and write them through an `Attribute` instead of a name string. */
 /**

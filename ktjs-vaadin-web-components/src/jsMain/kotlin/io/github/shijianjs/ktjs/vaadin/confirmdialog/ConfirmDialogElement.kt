@@ -76,11 +76,9 @@ private external object ConfirmDialogElementModule {
 /** Imports `@vaadin/confirm-dialog/src/vaadin-confirm-dialog.js`, registering `<vaadin-confirm-dialog>`, and returns the element class. */
 fun registerConfirmDialog(): web.components.CustomElementConstructor<ConfirmDialogElement> = ConfirmDialogElementModule.ConfirmDialog
 
-/** Creates a `<vaadin-confirm-dialog>` element. The custom element is registered on first use. */
-fun createConfirmDialog(configure: ConfirmDialogElement.() -> Unit = {}): ConfirmDialogElement {
-    registerConfirmDialog()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.confirmDialog).apply(configure)
-}
+/** Creates a `<vaadin-confirm-dialog>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createConfirmDialog(configure: ConfirmDialogElement.() -> Unit = {}): ConfirmDialogElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.confirmDialog).apply(configure)
 
 /** Typed attributes of `<vaadin-confirm-dialog>`: read and write them through an `Attribute` instead of a name string. */
 /**

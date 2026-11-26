@@ -57,11 +57,9 @@ private external object AvatarElementModule {
 /** Imports `@vaadin/avatar/src/vaadin-avatar.js`, registering `<vaadin-avatar>`, and returns the element class. */
 fun registerAvatar(): web.components.CustomElementConstructor<AvatarElement> = AvatarElementModule.Avatar
 
-/** Creates a `<vaadin-avatar>` element. The custom element is registered on first use. */
-fun createAvatar(configure: AvatarElement.() -> Unit = {}): AvatarElement {
-    registerAvatar()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.avatar).apply(configure)
-}
+/** Creates a `<vaadin-avatar>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createAvatar(configure: AvatarElement.() -> Unit = {}): AvatarElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.avatar).apply(configure)
 
 /** Typed attributes of `<vaadin-avatar>`: read and write them through an `Attribute` instead of a name string. */
 /**

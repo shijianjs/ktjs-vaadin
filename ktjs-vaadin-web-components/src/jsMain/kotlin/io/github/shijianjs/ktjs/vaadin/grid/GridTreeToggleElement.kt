@@ -64,11 +64,9 @@ private external object GridTreeToggleElementModule {
 /** Imports `@vaadin/grid/src/vaadin-grid-tree-toggle.js`, registering `<vaadin-grid-tree-toggle>`, and returns the element class. */
 fun registerGridTreeToggle(): web.components.CustomElementConstructor<GridTreeToggleElement> = GridTreeToggleElementModule.GridTreeToggle
 
-/** Creates a `<vaadin-grid-tree-toggle>` element. The custom element is registered on first use. */
-fun createGridTreeToggle(configure: GridTreeToggleElement.() -> Unit = {}): GridTreeToggleElement {
-    registerGridTreeToggle()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.gridTreeToggle).apply(configure)
-}
+/** Creates a `<vaadin-grid-tree-toggle>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createGridTreeToggle(configure: GridTreeToggleElement.() -> Unit = {}): GridTreeToggleElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.gridTreeToggle).apply(configure)
 
 /** Typed attributes of `<vaadin-grid-tree-toggle>`: read and write them through an `Attribute` instead of a name string. */
 /**

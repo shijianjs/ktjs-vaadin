@@ -91,11 +91,9 @@ private external object UploadElementModule {
 /** Imports `@vaadin/upload/src/vaadin-upload.js`, registering `<vaadin-upload>`, and returns the element class. */
 fun registerUpload(): web.components.CustomElementConstructor<UploadElement> = UploadElementModule.Upload
 
-/** Creates a `<vaadin-upload>` element. The custom element is registered on first use. */
-fun createUpload(configure: UploadElement.() -> Unit = {}): UploadElement {
-    registerUpload()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.upload).apply(configure)
-}
+/** Creates a `<vaadin-upload>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createUpload(configure: UploadElement.() -> Unit = {}): UploadElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.upload).apply(configure)
 
 /** Typed attributes of `<vaadin-upload>`: read and write them through an `Attribute` instead of a name string. */
 /**

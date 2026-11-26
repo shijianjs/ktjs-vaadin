@@ -80,11 +80,9 @@ private external object UploadFileListElementModule {
 /** Imports `@vaadin/upload/src/vaadin-upload-file-list.js`, registering `<vaadin-upload-file-list>`, and returns the element class. */
 fun registerUploadFileList(): web.components.CustomElementConstructor<UploadFileListElement> = UploadFileListElementModule.UploadFileList
 
-/** Creates a `<vaadin-upload-file-list>` element. The custom element is registered on first use. */
-fun createUploadFileList(configure: UploadFileListElement.() -> Unit = {}): UploadFileListElement {
-    registerUploadFileList()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.uploadFileList).apply(configure)
-}
+/** Creates a `<vaadin-upload-file-list>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createUploadFileList(configure: UploadFileListElement.() -> Unit = {}): UploadFileListElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.uploadFileList).apply(configure)
 
 /** Typed attributes of `<vaadin-upload-file-list>`: read and write them through an `Attribute` instead of a name string. */
 /**

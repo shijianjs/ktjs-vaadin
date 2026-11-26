@@ -227,11 +227,9 @@ object Popover {
 /** Imports `@vaadin/popover/src/vaadin-popover.js`, registering `<vaadin-popover>`, and returns the element class. */
 fun registerPopover(): web.components.CustomElementConstructor<PopoverElement> = PopoverElementModule.Popover
 
-/** Creates a `<vaadin-popover>` element. The custom element is registered on first use. */
-fun createPopover(configure: PopoverElement.() -> Unit = {}): PopoverElement {
-    registerPopover()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.popover).apply(configure)
-}
+/** Creates a `<vaadin-popover>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createPopover(configure: PopoverElement.() -> Unit = {}): PopoverElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.popover).apply(configure)
 
 /** Typed attributes of `<vaadin-popover>`: read and write them through an `Attribute` instead of a name string. */
 /**

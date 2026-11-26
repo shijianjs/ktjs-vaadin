@@ -135,11 +135,9 @@ private external object SideNavItemElementModule {
 /** Imports `@vaadin/side-nav/src/vaadin-side-nav-item.js`, registering `<vaadin-side-nav-item>`, and returns the element class. */
 fun registerSideNavItem(): web.components.CustomElementConstructor<SideNavItemElement> = SideNavItemElementModule.SideNavItem
 
-/** Creates a `<vaadin-side-nav-item>` element. The custom element is registered on first use. */
-fun createSideNavItem(configure: SideNavItemElement.() -> Unit = {}): SideNavItemElement {
-    registerSideNavItem()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.sideNavItem).apply(configure)
-}
+/** Creates a `<vaadin-side-nav-item>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createSideNavItem(configure: SideNavItemElement.() -> Unit = {}): SideNavItemElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.sideNavItem).apply(configure)
 
 /** Typed attributes of `<vaadin-side-nav-item>`: read and write them through an `Attribute` instead of a name string. */
 /**

@@ -79,11 +79,9 @@ private external object ButtonElementModule {
 /** Imports `@vaadin/button/src/vaadin-button.js`, registering `<vaadin-button>`, and returns the element class. */
 fun registerButton(): web.components.CustomElementConstructor<ButtonElement> = ButtonElementModule.Button
 
-/** Creates a `<vaadin-button>` element. The custom element is registered on first use. */
-fun createButton(configure: ButtonElement.() -> Unit = {}): ButtonElement {
-    registerButton()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.button).apply(configure)
-}
+/** Creates a `<vaadin-button>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createButton(configure: ButtonElement.() -> Unit = {}): ButtonElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.button).apply(configure)
 
 /** Typed attributes of `<vaadin-button>`: read and write them through an `Attribute` instead of a name string. */
 /**

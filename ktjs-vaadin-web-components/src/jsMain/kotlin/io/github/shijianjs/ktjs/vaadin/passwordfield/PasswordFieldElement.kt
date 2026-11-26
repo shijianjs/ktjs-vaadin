@@ -100,11 +100,9 @@ private external object PasswordFieldElementModule {
 /** Imports `@vaadin/password-field/src/vaadin-password-field.js`, registering `<vaadin-password-field>`, and returns the element class. */
 fun registerPasswordField(): web.components.CustomElementConstructor<PasswordFieldElement> = PasswordFieldElementModule.PasswordField
 
-/** Creates a `<vaadin-password-field>` element. The custom element is registered on first use. */
-fun createPasswordField(configure: PasswordFieldElement.() -> Unit = {}): PasswordFieldElement {
-    registerPasswordField()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.passwordField).apply(configure)
-}
+/** Creates a `<vaadin-password-field>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createPasswordField(configure: PasswordFieldElement.() -> Unit = {}): PasswordFieldElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.passwordField).apply(configure)
 
 /** Typed attributes of `<vaadin-password-field>`: read and write them through an `Attribute` instead of a name string. */
 /**

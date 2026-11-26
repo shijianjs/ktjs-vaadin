@@ -57,8 +57,6 @@ private external object HorizontalLayoutElementModule {
 /** Imports `@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js`, registering `<vaadin-horizontal-layout>`, and returns the element class. */
 fun registerHorizontalLayout(): web.components.CustomElementConstructor<HorizontalLayoutElement> = HorizontalLayoutElementModule.HorizontalLayout
 
-/** Creates a `<vaadin-horizontal-layout>` element. The custom element is registered on first use. */
-fun createHorizontalLayout(configure: HorizontalLayoutElement.() -> Unit = {}): HorizontalLayoutElement {
-    registerHorizontalLayout()
-    return web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.horizontalLayout).apply(configure)
-}
+/** Creates a `<vaadin-horizontal-layout>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
+fun createHorizontalLayout(configure: HorizontalLayoutElement.() -> Unit = {}): HorizontalLayoutElement =
+    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.horizontalLayout).apply(configure)
