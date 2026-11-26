@@ -33,6 +33,7 @@ import io.github.shijianjs.ktjs.vaadin.button.createButton
 import io.github.shijianjs.ktjs.vaadin.card.createCard
 import io.github.shijianjs.ktjs.vaadin.icon.createIcon
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoThemes
+import io.github.shijianjs.ktjs.vaadin.theme.PageTheme
 import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import io.github.shijianjs.ktjs.dom.css.cssSheet
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
@@ -125,14 +126,14 @@ internal class ThemingPage : DemoPage() {
         texts.bind(darkButton, { it.dark })
         texts.bind(toggleButton, { it.toggle })
         lightButton.clickEvent.addHandler {
-            Theme.apply(false)
+            Theme.apply(PageTheme.LIGHT)
             sync()
-            log.add("Theme.apply(false)")
+            log.add("Theme.apply(PageTheme.LIGHT)")
         }
         darkButton.clickEvent.addHandler {
-            Theme.apply(true)
+            Theme.apply(PageTheme.DARK)
             sync()
-            log.add("Theme.apply(true)")
+            log.add("Theme.apply(PageTheme.DARK)")
         }
         toggleButton.clickEvent.addHandler {
             Theme.toggle()
