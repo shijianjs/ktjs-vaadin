@@ -16,7 +16,7 @@ import web.cssom.LineHeight
  * the kind of value the component expects:
  *
  * ```kotlin
- * inlineStyle[SliderCustomProperties.BUBBLE_ARROW_BORDER_RADIUS] = var(LumoCustomProperties.SPACE_M)
+ * setCustomProperty(SliderCustomProperties.BUBBLE_ARROW_BORDER_RADIUS, var(LumoCustomProperties.SPACE_M))
  * ```
  *
  * Members keep their upstream names verbatim; the KDoc lists the CSS properties the component

@@ -13,7 +13,7 @@ import web.cssom.Length
  * the kind of value the component expects:
  *
  * ```kotlin
- * inlineStyle[LumoStylesCustomProperties.RADIO_BUTTON_DISABLED_BACKGROUND] = var(LumoCustomProperties.PRIMARY_TEXT_COLOR)
+ * setCustomProperty(LumoStylesCustomProperties.RADIO_BUTTON_DISABLED_BACKGROUND, var(LumoCustomProperties.PRIMARY_TEXT_COLOR))
  * ```
  *
  * Members keep their upstream names verbatim; the KDoc lists the CSS properties the component

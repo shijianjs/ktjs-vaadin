@@ -13,7 +13,7 @@ import web.cssom.Length
  * the kind of value the component expects:
  *
  * ```kotlin
- * inlineStyle[DatePickerCustomProperties.DATE_BORDER_RADIUS] = var(LumoCustomProperties.SPACE_M)
+ * setCustomProperty(DatePickerCustomProperties.DATE_BORDER_RADIUS, var(LumoCustomProperties.SPACE_M))
  * ```
  *
  * Members keep their upstream names verbatim; the KDoc lists the CSS properties the component

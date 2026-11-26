@@ -13,7 +13,7 @@ import web.cssom.NumberType
  * the kind of value the component expects:
  *
  * ```kotlin
- * inlineStyle[VirtualListCustomProperties.OVERFLOW_INDICATOR_COLOR] = var(LumoCustomProperties.PRIMARY_TEXT_COLOR)
+ * setCustomProperty(VirtualListCustomProperties.OVERFLOW_INDICATOR_COLOR, var(LumoCustomProperties.PRIMARY_TEXT_COLOR))
  * ```
  *
  * Members keep their upstream names verbatim; the KDoc lists the CSS properties the component

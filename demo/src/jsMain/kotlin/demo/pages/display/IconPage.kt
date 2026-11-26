@@ -11,6 +11,7 @@ import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
 import io.github.shijianjs.ktjs.demo.page.Blocks.col as kitCol
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.element.setCustomProperty
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.CatalogEntry
 import demo.Catalog
@@ -75,7 +76,7 @@ internal class IconPage : DemoPage() {
                 createIcon { icon = "lumo:calendar" },
                 createIcon { icon = "vaadin:phone" },
             )
-        picker.inlineStyle[IconCustomProperties.SIZE] = 2.rem
+        picker.setCustomProperty(IconCustomProperties.SIZE, 2.rem)
         texts.bind(nextIcon) { it.nextIcon }
         nextIcon.clickEvent.addHandler {
             iconIndex = (iconIndex + 1) % iconNames.size
@@ -91,7 +92,7 @@ internal class IconPage : DemoPage() {
         texts.bind(sizing.hint) { it.sizingHint }
         fun sizedIcon(size: Length): HTMLElement =
             createIcon { src = Images.codeBranchIcon }.apply {
-                inlineStyle[IconCustomProperties.SIZE] = size
+                setCustomProperty(IconCustomProperties.SIZE, size)
             }
         sizing.body.append(
             exampleBox(null, kitRow(sizedIcon(1.rem), sizedIcon(2.rem), sizedIcon(3.rem), sizedIcon(4.rem))),
@@ -109,7 +110,7 @@ internal class IconPage : DemoPage() {
                 char = "ea26"
             }.apply { style.color = "red" }
         fun tintedIcon(fill: Color): HTMLElement =
-            createIcon { icon = "lumo:bell" }.apply { inlineStyle[IconCustomProperties.COLOR] = fill }
+            createIcon { icon = "lumo:bell" }.apply { setCustomProperty(IconCustomProperties.COLOR, fill) }
         colours.body.append(
             exampleBox(
                 null,
@@ -126,7 +127,7 @@ internal class IconPage : DemoPage() {
             createIcon {
                 fontFamily = "lumo-icons"
                 this.char = char
-            }.apply { inlineStyle[IconCustomProperties.SIZE] = size }
+            }.apply { setCustomProperty(IconCustomProperties.SIZE, size) }
         fonts.body.append(
             exampleBox(null, kitRow(fontIcon("ea0f"), fontIcon("ea04"), fontIcon("ea26"), fontIcon("ea0f", 3.rem))),
         )
@@ -140,14 +141,14 @@ internal class IconPage : DemoPage() {
             svg = unsafeSvgLiteral(STAR_SVG_FRAGMENT)
             size = 24.0
         }
-        star.inlineStyle[IconCustomProperties.SIZE] = 2.rem
+        star.setCustomProperty(IconCustomProperties.SIZE, 2.rem)
         star.inlineStyle.color = `var`(LumoCustomProperties.PRIMARY_COLOR)
         val fromSet = Iconset.getIconSvg("lumo:photo", null)
         val reused = createIcon {
             svg = fromSet.svg
             size = fromSet.size ?: 24.0
         }
-        reused.inlineStyle[IconCustomProperties.SIZE] = 2.rem
+        reused.setCustomProperty(IconCustomProperties.SIZE, 2.rem)
         literals.body.append(exampleBox(null, kitRow(star, reused)))
         body.append(literals.root)
 

@@ -11,7 +11,7 @@ import web.cssom.Length
  * the kind of value the component expects:
  *
  * ```kotlin
- * inlineStyle[MultiSelectComboBoxCustomProperties.CHIP_MIN_WIDTH] = var(LumoCustomProperties.SPACE_M)
+ * setCustomProperty(MultiSelectComboBoxCustomProperties.CHIP_MIN_WIDTH, var(LumoCustomProperties.SPACE_M))
  * ```
  *
  * Members keep their upstream names verbatim; the KDoc lists the CSS properties the component

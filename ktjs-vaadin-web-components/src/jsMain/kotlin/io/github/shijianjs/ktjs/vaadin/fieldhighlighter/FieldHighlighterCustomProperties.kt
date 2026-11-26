@@ -13,7 +13,7 @@ import web.cssom.LineHeight
  * the kind of value the component expects:
  *
  * ```kotlin
- * inlineStyle[FieldHighlighterCustomProperties.USER_TAG_BORDER_RADIUS] = var(LumoCustomProperties.SPACE_M)
+ * setCustomProperty(FieldHighlighterCustomProperties.USER_TAG_BORDER_RADIUS, var(LumoCustomProperties.SPACE_M))
  * ```
  *
  * Members keep their upstream names verbatim; the KDoc lists the CSS properties the component

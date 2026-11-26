@@ -2,8 +2,8 @@ package demo.pages.layout
 
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
-import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.element.setCustomProperty
 import io.github.shijianjs.ktjs.vaadin.icon.IconCustomProperties
 import io.github.shijianjs.ktjs.vaadin.icon.createIcon
 import web.cssom.rem
@@ -18,7 +18,7 @@ import web.cssom.rem
 internal class CompletionIcon : CustomElementAdapter() {
     private val icon = createIcon {
         icon = "vaadin:check"
-        inlineStyle[IconCustomProperties.SIZE] = 1.rem
+        setCustomProperty(IconCustomProperties.SIZE, 1.rem)
     }
 
     private var startedHidden = false

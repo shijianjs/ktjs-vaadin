@@ -14,7 +14,7 @@ import web.cssom.LineHeight
  * the kind of value the component expects:
  *
  * ```kotlin
- * inlineStyle[SideNavCustomProperties.CHILD_INDENT] = var(LumoCustomProperties.SPACE_M)
+ * setCustomProperty(SideNavCustomProperties.CHILD_INDENT, var(LumoCustomProperties.SPACE_M))
  * ```
  *
  * Members keep their upstream names verbatim; the KDoc lists the CSS properties the component

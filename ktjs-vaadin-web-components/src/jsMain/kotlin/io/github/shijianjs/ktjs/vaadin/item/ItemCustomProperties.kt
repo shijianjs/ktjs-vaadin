@@ -14,7 +14,7 @@ import web.cssom.TextAlign
  * the kind of value the component expects:
  *
  * ```kotlin
- * inlineStyle[ItemCustomProperties.BORDER_RADIUS] = var(LumoCustomProperties.SPACE_M)
+ * setCustomProperty(ItemCustomProperties.BORDER_RADIUS, var(LumoCustomProperties.SPACE_M))
  * ```
  *
  * Members keep their upstream names verbatim; the KDoc lists the CSS properties the component

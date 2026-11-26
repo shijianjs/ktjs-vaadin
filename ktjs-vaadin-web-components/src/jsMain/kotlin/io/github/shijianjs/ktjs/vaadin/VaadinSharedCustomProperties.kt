@@ -14,7 +14,7 @@ import web.cssom.Length
  * the kind of value the component expects:
  *
  * ```kotlin
- * inlineStyle[VaadinSharedCustomProperties.BACKGROUND_COLOR] = var(LumoCustomProperties.PRIMARY_TEXT_COLOR)
+ * setCustomProperty(VaadinSharedCustomProperties.BACKGROUND_COLOR, var(LumoCustomProperties.PRIMARY_TEXT_COLOR))
  * ```
  *
  * Members keep their upstream names verbatim; the KDoc lists the CSS properties the component

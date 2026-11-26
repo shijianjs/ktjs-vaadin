@@ -11,8 +11,8 @@ import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import web.html.HtmlTagName
-import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.element.setCustomProperty
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.CatalogEntry
 import demo.Catalog
@@ -117,7 +117,7 @@ internal class SelectPage : DemoPage() {
                     }
                     .joinToString(",", "[", "]"),
             )
-        wide.inlineStyle[SelectCustomProperties.OVERLAY_WIDTH] = 350.px
+        wide.setCustomProperty(SelectCustomProperties.OVERLAY_WIDTH, 350.px)
         overlay.body.append(exampleBox(null, kitRow(noOverlap, wide)))
         body.append(overlay.root)
 

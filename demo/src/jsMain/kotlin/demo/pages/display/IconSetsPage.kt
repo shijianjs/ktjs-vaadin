@@ -15,6 +15,7 @@ import web.cssom.AlignItems
 import web.dom.ElementId
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.element.setCustomProperty
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.demo.page.Blocks.codeText
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
@@ -176,8 +177,8 @@ internal class IconSetsPage : DemoPage() {
         texts.bind(padding.hint) { it.paddingHint }
         fun paddedIcon(visualSize: Length?): HTMLElement =
             createIcon { src = Images.codeBranchIcon }.apply {
-                inlineStyle[IconCustomProperties.SIZE] = 3.rem
-                if (visualSize != null) inlineStyle[IconCustomProperties.VISUAL_SIZE] = visualSize
+                setCustomProperty(IconCustomProperties.SIZE, 3.rem)
+                if (visualSize != null) setCustomProperty(IconCustomProperties.VISUAL_SIZE, visualSize)
             }
         val paddedRow = kitRow(paddedIcon(null), paddedIcon(2.rem), paddedIcon(1.rem))
         paddedRow.inlineStyle.alignItems = AlignItems.flexEnd

@@ -14,7 +14,7 @@ import web.cssom.TextOverflow
  * the kind of value the component expects:
  *
  * ```kotlin
- * inlineStyle[GridCustomProperties.BACKGROUND] = var(LumoCustomProperties.PRIMARY_TEXT_COLOR)
+ * setCustomProperty(GridCustomProperties.BACKGROUND, var(LumoCustomProperties.PRIMARY_TEXT_COLOR))
  * ```
  *
  * Members keep their upstream names verbatim; the KDoc lists the CSS properties the component

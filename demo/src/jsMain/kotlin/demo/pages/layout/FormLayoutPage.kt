@@ -8,8 +8,8 @@ import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
-import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.element.setCustomProperty
 import demo.CatalogEntry
 import demo.Catalog
 import demo.Groups
@@ -166,7 +166,7 @@ internal class FormLayoutPage : DemoPage() {
         )
 
         val stepsAsideForm = createFormLayout()
-        stepsAsideForm.inlineStyle[FormLayoutCustomProperties.LABEL_WIDTH] = 92.px
+        stepsAsideForm.setCustomProperty(FormLayoutCustomProperties.LABEL_WIDTH, 92.px)
         stepsAsideForm.append(
             item({ it.firstName }, createTextField()),
             item({ it.lastName }, createTextField()),

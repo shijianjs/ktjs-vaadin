@@ -11,6 +11,7 @@ import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.element.setCustomProperty
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.CatalogEntry
 import demo.Catalog
@@ -28,7 +29,6 @@ import demo.ui.listen
 import kotlin.js.JsAny
 import kotlin.js.js
 import kotlin.js.unsafeCast
-import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.vaadin.button.createButton
 import io.github.shijianjs.ktjs.vaadin.combobox.ComboBoxCustomProperties
 import io.github.shijianjs.ktjs.vaadin.combobox.ComboBoxElement
@@ -162,7 +162,7 @@ internal class ComboBoxPage : DemoPage() {
         employee.itemLabelPath = "displayName"
         employee.itemValuePath = "id"
         employee.items = employeeItems
-        employee.inlineStyle[ComboBoxCustomProperties.OVERLAY_WIDTH] = 350.px
+        employee.setCustomProperty(ComboBoxCustomProperties.OVERLAY_WIDTH, 350.px)
         popupWidth.body.append(exampleBox(null, employee))
         body.append(popupWidth.root)
 
@@ -257,7 +257,7 @@ internal class ComboBoxPage : DemoPage() {
                 container.replaceChildren(ComboPersonRow.NAME { show(person) })
             }
         }
-        doctorCombo.inlineStyle[ComboBoxCustomProperties.OVERLAY_WIDTH] = 16.em
+        doctorCombo.setCustomProperty(ComboBoxCustomProperties.OVERLAY_WIDTH, 16.em)
         doctorCombo.listen(ComboBoxEvents.filterChanged) {
             val filter = detailText(it).lowercase()
             visibleDoctors =

@@ -11,6 +11,7 @@ import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.element.setCustomProperty
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.demo.page.Blocks.heading
@@ -276,7 +277,7 @@ internal class AppLayoutPage : DemoPage() {
         texts.bind(bottomNavbar.hint) { it.bottomHint }
         val bottomLayout = boxedAppLayout(18.rem)
         bottomLayout.dataset["test"] = "app-layout-bottom"
-        bottomLayout.inlineStyle[AppLayoutCustomProperties.TOUCH_OPTIMIZED] = "true"
+        bottomLayout.setCustomProperty(AppLayoutCustomProperties.TOUCH_OPTIMIZED, "true")
         val bottomNav = createHorizontalLayout().apply {
             slot = "navbar touch-optimized"
             inlineStyle.width = 100.pct

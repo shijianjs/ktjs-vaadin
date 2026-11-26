@@ -17,7 +17,7 @@ import web.cssom.NumberType
  * the kind of value the component expects:
  *
  * ```kotlin
- * inlineStyle[FieldBaseCustomProperties.DEFAULT_WIDTH] = var(LumoCustomProperties.SPACE_M)
+ * setCustomProperty(FieldBaseCustomProperties.DEFAULT_WIDTH, var(LumoCustomProperties.SPACE_M))
  * ```
  *
  * Members keep their upstream names verbatim; the KDoc lists the CSS properties the component

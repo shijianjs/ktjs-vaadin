@@ -15,7 +15,7 @@ import web.cssom.Mask
  * the kind of value the component expects:
  *
  * ```kotlin
- * inlineStyle[BreadcrumbsCustomProperties.FONT_SIZE] = var(LumoCustomProperties.SPACE_M)
+ * setCustomProperty(BreadcrumbsCustomProperties.FONT_SIZE, var(LumoCustomProperties.SPACE_M))
  * ```
  *
  * Members keep their upstream names verbatim; the KDoc lists the CSS properties the component

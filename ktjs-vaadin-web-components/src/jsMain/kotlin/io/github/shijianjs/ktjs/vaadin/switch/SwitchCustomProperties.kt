@@ -15,7 +15,7 @@ import web.cssom.Scale
  * the kind of value the component expects:
  *
  * ```kotlin
- * inlineStyle[SwitchCustomProperties.BACKGROUND] = var(LumoCustomProperties.PRIMARY_TEXT_COLOR)
+ * setCustomProperty(SwitchCustomProperties.BACKGROUND, var(LumoCustomProperties.PRIMARY_TEXT_COLOR))
  * ```
  *
  * Members keep their upstream names verbatim; the KDoc lists the CSS properties the component

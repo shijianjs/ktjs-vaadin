@@ -14,7 +14,7 @@ import web.cssom.LineHeight
  * the kind of value the component expects:
  *
  * ```kotlin
- * inlineStyle[FormLayoutCustomProperties.FORM_ITEM_LABEL_COLOR] = var(LumoCustomProperties.PRIMARY_TEXT_COLOR)
+ * setCustomProperty(FormLayoutCustomProperties.FORM_ITEM_LABEL_COLOR, var(LumoCustomProperties.PRIMARY_TEXT_COLOR))
  * ```
  *
  * Members keep their upstream names verbatim; the KDoc lists the CSS properties the component

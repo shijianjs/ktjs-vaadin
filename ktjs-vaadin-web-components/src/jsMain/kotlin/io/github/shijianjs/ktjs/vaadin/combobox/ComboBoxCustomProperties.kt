@@ -11,7 +11,7 @@ import web.cssom.Length
  * the kind of value the component expects:
  *
  * ```kotlin
- * inlineStyle[ComboBoxCustomProperties.OVERLAY_MAX_HEIGHT] = var(LumoCustomProperties.SPACE_M)
+ * setCustomProperty(ComboBoxCustomProperties.OVERLAY_MAX_HEIGHT, var(LumoCustomProperties.SPACE_M))
  * ```
  *
  * Members keep their upstream names verbatim; the KDoc lists the CSS properties the component

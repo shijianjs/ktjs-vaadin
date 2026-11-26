@@ -13,7 +13,7 @@ import web.cssom.TransitionDuration
  * the kind of value the component expects:
  *
  * ```kotlin
- * inlineStyle[AppLayoutCustomProperties.DRAWER_BACKGROUND] = var(LumoCustomProperties.PRIMARY_TEXT_COLOR)
+ * setCustomProperty(AppLayoutCustomProperties.DRAWER_BACKGROUND, var(LumoCustomProperties.PRIMARY_TEXT_COLOR))
  * ```
  *
  * Members keep their upstream names verbatim; the KDoc lists the CSS properties the component
