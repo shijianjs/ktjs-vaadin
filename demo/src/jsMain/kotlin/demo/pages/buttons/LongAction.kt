@@ -1,6 +1,7 @@
 package demo.pages.buttons
 
 import io.github.shijianjs.ktjs.demo.page.PAGE_SHEET
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.demo.page.Blocks.row
 import io.github.shijianjs.ktjs.demo.style.RESET
@@ -9,6 +10,7 @@ import io.github.shijianjs.ktjs.dom.webcomponent.attachStyledShadow
 import io.github.shijianjs.ktjs.vaadin.button.createButton
 import io.github.shijianjs.ktjs.vaadin.progressbar.createProgressBar
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
+import web.cssom.number
 import web.dom.clickEvent
 import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
@@ -22,7 +24,7 @@ import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 class LongAction : CustomElementAdapter() {
     private val perform = createButton().addTheme(ButtonVariants.primary)
 
-    private val progress = createProgressBar { value = 0.0 }.apply { style.setProperty("flex", "1") }
+    private val progress = createProgressBar { value = 0.0 }.apply { inlineStyle.flex = number(1.0) }
 
     /** Text on the action button. */
     var performLabel: String = ""

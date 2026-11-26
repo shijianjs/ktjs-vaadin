@@ -13,14 +13,15 @@ import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import web.cssom.AlignItems
 import web.cssom.AlignSelf
+import web.cssom.Border
 import web.cssom.JustifyContent
 import web.cssom.Length
-import web.cssom.Margin
-import web.cssom.`var`
-import web.cssom.Border
 import web.cssom.LineStyle
+import web.cssom.Margin
+import web.cssom.number
 import web.cssom.px
 import web.cssom.rem
+import web.cssom.`var`
 import web.html.HTMLElement
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -286,7 +287,7 @@ internal class HorizontalLayoutPage : DemoPage() {
                 createHorizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.padding, HorizontalLayoutVariants.spacing)
                     append(
-                        item(1).apply { style.setProperty("flex-grow", "1") },
+                        item(1).apply { inlineStyle.flexGrow = number(1.0) },
                         item(2),
                         item(3),
                     )

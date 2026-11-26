@@ -15,18 +15,8 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import web.aria.AriaExpanded
 import web.aria.`false`
 import web.aria.`true`
-import web.cssom.FontVariantNumeric
-import web.cssom.Length
-import web.cssom.`var`
-import web.cssom.pct
-import web.cssom.rem
-import web.html.HtmlTagName
-import io.github.shijianjs.ktjs.dom.element.inlineStyle
-import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
-import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
-import demo.CatalogEntry
 import demo.Catalog
+import demo.CatalogEntry
 import demo.Groups
 import demo.bi
 import demo.pages.fixtures.Person
@@ -39,7 +29,8 @@ import demo.ui.PageMeta
 import demo.ui.jsArray
 import demo.ui.jsObject
 import demo.ui.listen
-import kotlin.js.unsafeCast
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
+import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.badge.createBadge
 import io.github.shijianjs.ktjs.vaadin.button.createButton
 import io.github.shijianjs.ktjs.vaadin.checkbox.CheckboxEvents
@@ -61,14 +52,24 @@ import io.github.shijianjs.ktjs.vaadin.grid.createGridFilterColumn
 import io.github.shijianjs.ktjs.vaadin.grid.createGridSelectionColumn
 import io.github.shijianjs.ktjs.vaadin.grid.createGridSortColumn
 import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.select.SelectEvents
 import io.github.shijianjs.ktjs.vaadin.select.SelectItemData
 import io.github.shijianjs.ktjs.vaadin.select.createSelect
 import io.github.shijianjs.ktjs.vaadin.textarea.createTextArea
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldEvents
 import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
+import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
+import kotlin.js.unsafeCast
+import web.cssom.FontVariantNumeric
+import web.cssom.Length
 import web.cssom.TextAlign
+import web.cssom.number
+import web.cssom.pct
+import web.cssom.rem
+import web.cssom.`var`
+import web.html.HtmlTagName
 import web.dom.clickEvent
 import web.dom.contextMenuEvent
 import web.events.addHandler
@@ -603,7 +604,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
                 itemLabelPath = "displayName"
                 itemValuePath = "id"
             }
-        invitedCombo.style.setProperty("flex", "1")
+        invitedCombo.inlineStyle.flex = number(1.0)
         val inviteGrid = grid().apply { allRowsVisible = true }
         inviteGrid.inlineStyle.marginTop = `var`(LumoCustomProperties.SPACE_S)
         val emptyInvite =

@@ -8,6 +8,7 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
 import web.cssom.TextTransform
+import web.cssom.number
 import web.cssom.rem
 import web.html.HtmlTagName
 
@@ -31,7 +32,7 @@ internal class CardHeader : CustomElementAdapter(), CardTranslatable {
         cardTexts.bind(headingNode, { it.lapland }) { headingNode.textContent = it }
         attachShadowRoot().append(
             HtmlTagName.div().apply {
-                style.setProperty("line-height", "1.25")
+                inlineStyle.lineHeight = number(1.25)
                 append(kicker, headingNode)
             },
         )

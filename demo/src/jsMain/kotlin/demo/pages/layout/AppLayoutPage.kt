@@ -40,18 +40,19 @@ import io.github.shijianjs.ktjs.vaadin.horizontallayout.createHorizontalLayout
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
 import io.github.shijianjs.ktjs.vaadin.verticallayout.createVerticalLayout
 import web.cssom.AlignItems
+import web.cssom.Border
 import web.cssom.Contain
 import web.cssom.JustifyContent
 import web.cssom.Length
+import web.cssom.LineStyle
 import web.cssom.Margin
 import web.cssom.Overflow
-import web.cssom.`var`
-import web.cssom.Border
-import web.cssom.LineStyle
 import web.cssom.Padding
+import web.cssom.number
 import web.cssom.pct
 import web.cssom.px
 import web.cssom.rem
+import web.cssom.`var`
 import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLElement
@@ -192,7 +193,7 @@ internal class AppLayoutPage : DemoPage() {
         navbarLayout.dataset["test"] = "app-layout-navbar"
         val navLinks = createHorizontalLayout().apply {
             slot = "navbar"
-            style.setProperty("flex", "1")
+            inlineStyle.flex = number(1.0)
             inlineStyle.height = 2.25.rem
             inlineStyle.justifyContent = JustifyContent.center
             inlineStyle.gap = 0.5.rem

@@ -5,12 +5,14 @@ import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.css.dsl.invoke
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
-import web.cssom.Display
-import web.cssom.`var`
+import web.cssom.Background
 import web.cssom.Border
+import web.cssom.CustomPropertyName
+import web.cssom.Display
 import web.cssom.LineStyle
 import web.cssom.px
 import web.cssom.rem
+import web.cssom.`var`
 
         /**
          * `<vaadin-demo-swatch-chip>`: a colour chip bound to one Lumo custom property.
@@ -29,7 +31,7 @@ internal class SwatchChip : CustomElementAdapter() {
         inlineStyle.height = 3.rem
         inlineStyle.borderRadius = `var`(LumoCustomProperties.BORDER_RADIUS_M)
         inlineStyle.border = Border(1.px, LineStyle.solid, `var`(LumoCustomProperties.CONTRAST_20PCT))
-        style.setProperty("background", "var($cssVariable)")
+        inlineStyle.background = `var`(CustomPropertyName<Background>(cssVariable))
     }
 
     override fun connectedCallback() {
