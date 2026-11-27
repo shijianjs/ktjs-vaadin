@@ -7,6 +7,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.invoke
 import demo.CatalogEntry
 import demo.Catalog
@@ -48,7 +49,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
         multi.itemIdPath = "id"
         multi.items = countries
         multiSelectComboBoxTexts.bind(multi) { multi.label = it.countries }
-        multi.dataset["test"] = "multi-select-combo-box"
+        multi.dataTestAttr.value = "multi-select-combo-box"
         multi.style.width = "300px"
         multi.listen(MultiSelectComboBoxEvents.selectedItemsChanged) { showSelection() }
         basic.body.append(ExampleBox.NAME { add(Col.NAME { add(multi, readout.root) }) })

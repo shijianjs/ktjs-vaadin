@@ -6,6 +6,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import web.aria.AriaLive
 import web.aria.polite
@@ -100,7 +101,7 @@ internal class MessageListPage : DemoPage() {
                 ),
             )
         }
-        messages.dataset["test"] = "message-list"
+        messages.dataTestAttr.value = "message-list"
         basic.body.append(ExampleBox.NAME { add(messages) })
         body.append(basic.root)
 

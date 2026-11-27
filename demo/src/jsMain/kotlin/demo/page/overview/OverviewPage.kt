@@ -16,6 +16,7 @@ import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.iconify.createDecorativeIcon
 import io.github.shijianjs.ktjs.demo.page.Readout
+import io.github.shijianjs.ktjs.demo.marker.dataRouteAttr
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.card.CardVariants
@@ -136,7 +137,7 @@ internal class OverviewPage : DemoPage() {
         val link = HtmlTagName.a {
             href = "#/${entry.id}"
             className = COMPONENT_CARD
-            dataset["route"] = entry.id
+            dataRouteAttr.value = entry.id
             append(node)
         }
         return Card(entry, node, link, summary)

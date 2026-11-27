@@ -7,6 +7,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
@@ -70,7 +71,7 @@ internal class CustomFieldPage : DemoPage() {
         period.parseValue = { text -> splitByTab(text) }
         customFieldTexts.bind(period) { period.label = it.periodLabel }
         customFieldTexts.bind(period) { period.helperText = it.periodHelper }
-        period.dataset["test"] = "custom-field"
+        period.dataTestAttr.value = "custom-field"
         val startDate = VaadinTagName.datePicker()
         customFieldTexts.bind(startDate) { copy ->
             startDate.accessibleName = copy.startDate
@@ -99,7 +100,7 @@ internal class CustomFieldPage : DemoPage() {
         fullName.parseValue = { text -> splitInputs(text) }
         customFieldTexts.bind(fullName) { fullName.label = it.fullName }
         customFieldTexts.bind(fullName) { fullName.helperText = it.fullNameHelper }
-        fullName.dataset["test"] = "custom-field-format"
+        fullName.dataTestAttr.value = "custom-field-format"
         fullName.append(firstName, lastName)
         fullName.listen(CustomFieldEvents.valueChanged) { showName() }
         formatting.body.append(ExampleBox.NAME { add(Col.NAME { add(fullName, Row.NAME { add(nameReadout.root, inputCount.root) }) }) })
@@ -110,7 +111,7 @@ internal class CustomFieldPage : DemoPage() {
         customFieldTexts.bind(native.heading) { textContent = it.nativeHeading }
         customFieldTexts.bind(native.hint) { textContent = it.nativeHint }
         customFieldTexts.bind(payment) { payment.label = it.payment }
-        payment.dataset["test"] = "custom-field-native"
+        payment.dataTestAttr.value = "custom-field-native"
         val cardholder = nativeInput("""[\p{L} \-]+""")
         customFieldTexts.bind(cardholder) { cardholder.nativeText(it.cardholder) }
         val cardNumber = nativeInput("""[\d ]{12,23}""")
@@ -129,7 +130,7 @@ internal class CustomFieldPage : DemoPage() {
         val price = VaadinTagName.customField().addTheme(CustomFieldVariants.small, CustomFieldVariants.helperAbove)
         customFieldTexts.bind(price) { price.label = it.price }
         customFieldTexts.bind(price) { price.helperText = it.priceHelper }
-        price.dataset["test"] = "custom-field-styles"
+        price.dataTestAttr.value = "custom-field-styles"
         val amount = VaadinTagName.textField().addTheme(TextFieldVariants.small)
         customFieldTexts.bind(amount) { amount.accessibleName = it.amount }
         val currency =

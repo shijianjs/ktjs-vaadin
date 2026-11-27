@@ -7,6 +7,7 @@ import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import web.cssom.rem
 import web.html.HtmlTagName
@@ -54,7 +55,7 @@ internal class VirtualListPage : DemoPage() {
         val basic = SectionBlock.NAME { show() }
         virtualListTexts.bind(basic.heading) { textContent = it.basicHeading }
         virtualListTexts.bind(basic.hint) { textContent = it.basicHint }
-        list.dataset["test"] = "virtual-list"
+        list.dataTestAttr.value = "virtual-list"
         list.items = jsArray<JsAny>((0 until people.size).joinToString(",", "[", "]"))
         list.renderer = { container, _, model ->
             val index = model.index.toInt()

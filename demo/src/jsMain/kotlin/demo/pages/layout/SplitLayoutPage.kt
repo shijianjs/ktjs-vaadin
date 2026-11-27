@@ -5,6 +5,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import web.cssom.Clear
@@ -102,15 +103,15 @@ internal class SplitLayoutPage : DemoPage() {
         splitLayoutTexts.bind(toggle.heading) { textContent = it.toggleHeading }
         splitLayoutTexts.bind(toggle.hint) { textContent = it.toggleHint }
         val layout = VaadinTagName.splitLayout()
-        layout.dataset["test"] = "split-collapse"
+        layout.dataTestAttr.value = "split-collapse"
         layout.inlineStyle.maxHeight = 17.rem
         val sidebar = HtmlTagName.div().apply {
-            dataset["test"] = "split-sidebar"
+            dataTestAttr.value = "split-sidebar"
             inlineStyle.overflow = Overflow.hidden
             inlineStyle.width = 40.pct
         }
         val detail = SplitDetail.NAME()
-        collapseButton.dataset["test"] = "split-collapse-button"
+        collapseButton.dataTestAttr.value = "split-collapse-button"
         collapseButton.addTheme(ButtonVariants.icon, ButtonVariants.tertiary)
         collapseButton.inlineStyle.float = Float.right
         var collapsed = false

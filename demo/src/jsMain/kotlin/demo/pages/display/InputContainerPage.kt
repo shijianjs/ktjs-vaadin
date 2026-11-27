@@ -13,6 +13,7 @@ import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.cssom.Border
@@ -65,7 +66,7 @@ internal class InputContainerPage : DemoPage() {
     private val meta: PageMeta = ENTRY.meta
 
     private val basicContainer: HTMLElement = VaadinTagName.inputContainer().apply {
-        dataset["test"] = "input-container"
+        dataTestAttr.value = "input-container"
         append(VaadinTagName.icon { icon = "lumo:search" }.apply { slot = "prefix" })
         append(containerInput())
         append(VaadinTagName.icon { icon = "lumo:checkmark" }.apply { slot = "suffix" })

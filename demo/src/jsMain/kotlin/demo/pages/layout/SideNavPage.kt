@@ -14,6 +14,7 @@ import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import demo.CatalogEntry
 import demo.Catalog
 import demo.Groups
@@ -107,7 +108,7 @@ internal class SideNavPage : DemoPage() {
                 item({ it.website }, "vaadin:vaadin-h", "https://vaadin.com") { target = "_blank" },
                 onPath = { log.add("onNavigate · $it") },
             )
-        basicNav.dataset["test"] = "side-nav"
+        basicNav.dataTestAttr.value = "side-nav"
         basicNav.inlineStyle.width = 100.pct
         basic.body.append(ExampleBox.NAME { add(Col.NAME { add(basicNav, log.root) }) })
         body.append(basic.root)
@@ -120,7 +121,7 @@ internal class SideNavPage : DemoPage() {
                 onNavigate = { _ -> null }
                 inlineStyle.width = 100.pct
             }
-        currentNav.dataset["test"] = "side-nav-current"
+        currentNav.dataTestAttr.value = "side-nav-current"
         currentNav.append(
             item({ it.currentPage }, "vaadin:dashboard", location.pathname),
             item({ it.anotherPage }, "vaadin:envelope", "/inbox"),
@@ -192,7 +193,7 @@ internal class SideNavPage : DemoPage() {
         adminNav.collapsible = true
         adminNav.onNavigate = { _ -> null }
         adminNav.inlineStyle.width = 100.pct
-        adminNav.dataset["test"] = "side-nav-collapsible"
+        adminNav.dataTestAttr.value = "side-nav-collapsible"
         adminNav.append(
             labelNode { it.admin },
             item({ it.users }, "vaadin:group", "/users"),
@@ -224,7 +225,7 @@ internal class SideNavPage : DemoPage() {
             navOf(*Array(12) { index -> item({ it.item(index + 1) }, "vaadin:folder", "/item-${index + 1}") })
         longNav.inlineStyle.width = 100.pct
         val scroller = VaadinTagName.scroller { scrollDirection = ScrollerScrollDirections.vertical }
-        scroller.dataset["test"] = "side-nav-scroller"
+        scroller.dataTestAttr.value = "side-nav-scroller"
         scroller.inlineStyle.height = 12.rem
         scroller.append(longNav)
         scrolling.body.append(ExampleBox.NAME { add(scroller) })

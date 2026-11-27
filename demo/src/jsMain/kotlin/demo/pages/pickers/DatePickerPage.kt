@@ -7,6 +7,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
@@ -161,7 +162,7 @@ internal class DatePickerPage : DemoPage() {
         datePickerTexts.bind(basicPicker) { basicPicker.helperText = it.basicHelper }
         basicPicker.value = "2026-10-25"
         basicPicker.clearButtonVisible = true
-        basicPicker.dataset["test"] = "date-picker-basic"
+        basicPicker.dataTestAttr.value = "date-picker-basic"
         basicPicker.listen(DatePickerEvents.valueChanged) {
             basicValue = basicPicker.value
             showReadouts()
@@ -321,7 +322,7 @@ internal class DatePickerPage : DemoPage() {
         datePickerTexts.bind(autoPicker) { autoPicker.label = it.startDate }
         autoPicker.autoOpenDisabled = true
         autoPicker.value = "2026-01-15"
-        autoPicker.dataset["test"] = "date-picker-manual"
+        autoPicker.dataTestAttr.value = "date-picker-manual"
         val autoOpened = Readout("opened = false")
         autoPicker.listen(DatePickerEvents.openedChanged) {
             autoOpened.set("opened = ${autoPicker.opened}")

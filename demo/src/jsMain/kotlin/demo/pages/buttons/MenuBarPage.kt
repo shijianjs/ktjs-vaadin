@@ -9,6 +9,7 @@ import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import demo.CatalogEntry
 import demo.Catalog
 import demo.Groups
@@ -102,7 +103,7 @@ internal class MenuBarPage : DemoPage() {
         menuBarTexts.bind(basic.hint) { textContent = it.basicHint }
         val menuBar = VaadinTagName.menuBar()
         items(menuBar) { sharedMenuItems(it) }
-        menuBar.dataset["test"] = "menu-bar"
+        menuBar.dataTestAttr.value = "menu-bar"
         menuBar.listen(MenuBarEvents.itemSelected) { event ->
             val text = selectedMenuItem(event).text ?: ""
             selectedText = text

@@ -9,6 +9,7 @@ import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import demo.CatalogEntry
 import demo.Catalog
 import demo.Groups
@@ -72,7 +73,7 @@ internal class BreadcrumbsPage : DemoPage() {
         breadcrumbsTexts.bind(basic.heading) { textContent = it.basicHeading }
         breadcrumbsTexts.bind(basic.hint) { textContent = it.basicHint }
         val crumbs = VaadinTagName.breadcrumbs()
-        crumbs.dataset["test"] = "breadcrumbs"
+        crumbs.dataTestAttr.value = "breadcrumbs"
         crumbs.append(*basicTrail.toTypedArray())
         basic.body.append(ExampleBox.NAME { add(Col.NAME { add(crumbs, log.root) }) })
         body.append(basic.root)
@@ -81,7 +82,7 @@ internal class BreadcrumbsPage : DemoPage() {
         breadcrumbsTexts.bind(items.heading) { textContent = it.itemsHeading }
         breadcrumbsTexts.bind(items.hint) { textContent = it.itemsHint }
         val iconCrumbs = VaadinTagName.breadcrumbs()
-        iconCrumbs.dataset["test"] = "breadcrumbs-icons"
+        iconCrumbs.dataTestAttr.value = "breadcrumbs-icons"
         iconCrumbs.append(*iconTrail.toTypedArray())
         items.body.append(ExampleBox.NAME { add(iconCrumbs) })
         body.append(items.root)
@@ -90,7 +91,7 @@ internal class BreadcrumbsPage : DemoPage() {
         breadcrumbsTexts.bind(overflow.heading) { textContent = it.overflowHeading }
         breadcrumbsTexts.bind(overflow.hint) { textContent = it.overflowHint }
         val many = VaadinTagName.breadcrumbs()
-        many.dataset["test"] = "breadcrumbs-overflow"
+        many.dataTestAttr.value = "breadcrumbs-overflow"
         many.inlineStyle.width = 300.px
         many.append(*overflowTrail.toTypedArray())
         overflow.body.append(ExampleBox.NAME { add(many) })
@@ -99,7 +100,7 @@ internal class BreadcrumbsPage : DemoPage() {
         val i18nSection = SectionBlock.NAME { show() }
         breadcrumbsTexts.bind(i18nSection.heading) { textContent = it.i18nHeading }
         breadcrumbsTexts.bind(i18nSection.hint) { textContent = it.i18nHint }
-        localised.dataset["test"] = "breadcrumbs-i18n"
+        localised.dataTestAttr.value = "breadcrumbs-i18n"
         localised.inlineStyle.width = 16.rem
         localised.append(*localisedTrail.toTypedArray())
         i18nSection.body.append(ExampleBox.NAME { add(localised) })

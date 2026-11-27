@@ -14,6 +14,7 @@ import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.vaadin.markdown.MarkdownElement
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.html.HTMLAnchorElement
@@ -35,7 +36,7 @@ internal class MarkdownPage : DemoPage() {
 
     private val lineBreaks = SectionBlock.NAME { show() }
 
-    private val rich: MarkdownElement = VaadinTagName.markdown().apply { dataset["test"] = "markdown" }
+    private val rich: MarkdownElement = VaadinTagName.markdown().apply { dataTestAttr.value = "markdown" }
 
     private val withBreaks: MarkdownElement = VaadinTagName.markdown { lineBreaks = true }
 

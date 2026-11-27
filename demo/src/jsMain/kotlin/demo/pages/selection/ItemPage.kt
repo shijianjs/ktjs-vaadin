@@ -15,6 +15,7 @@ import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.Readout
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.dom.clickEvent
 import web.events.addHandler
@@ -33,7 +34,7 @@ internal class ItemPage : DemoPage() {
     private val readout = Readout.NAME { show("selected = true") }
 
     private val itemOne = VaadinTagName.item { value = "one" }.apply {
-        dataset["test"] = "item-one"
+        dataTestAttr.value = "item-one"
         itemTexts.bind(this) { textContent = it.itemLabel }
     }
 

@@ -7,6 +7,7 @@ import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.invoke
 import demo.CatalogEntry
 import demo.Catalog
@@ -90,7 +91,7 @@ internal class ListBoxPage : DemoPage() {
         listBoxTexts.bind(single.heading) { textContent = it.singleHeading }
         listBoxTexts.bind(single.hint) { textContent = it.singleHint }
         val singleBox = VaadinTagName.listBox()
-        singleBox.dataset["test"] = "list-box-single"
+        singleBox.dataTestAttr.value = "list-box-single"
         singleBox.selected = 0.0
         listBoxTexts.bind(singleItems[0]) { textContent = it.inProgress }
         listBoxTexts.bind(singleItems[1]) { textContent = it.done }

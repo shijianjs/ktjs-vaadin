@@ -9,6 +9,7 @@ import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import demo.CatalogEntry
 import demo.Catalog
 import demo.Groups
@@ -53,7 +54,7 @@ internal class ConfirmDialogPage : DemoPage() {
         confirmDialogTexts.bind(basic.hint) { textContent = it.basicHint }
         val log = EventLog(6)
         val confirm = VaadinTagName.confirmDialog()
-        confirm.dataset["test"] = "confirm-dialog-basic"
+        confirm.dataTestAttr.value = "confirm-dialog-basic"
         confirmDialogTexts.bind(confirm) { confirm.header = it.deleteHeader }
         confirmDialogTexts.bind(confirm) { confirm.message = it.deleteMessage }
         confirmDialogTexts.bind(confirm) { confirm.confirmText = it.delete }

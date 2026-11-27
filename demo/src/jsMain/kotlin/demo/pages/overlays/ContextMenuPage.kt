@@ -19,6 +19,7 @@ import io.github.shijianjs.ktjs.vaadin.VaadinSharedCustomProperties
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import demo.CatalogEntry
 import demo.Catalog
 import demo.Groups
@@ -136,7 +137,7 @@ internal class ContextMenuPage : DemoPage() {
             inlineStyle.textAlign = TextAlign.center
         }
         contextMenuTexts.bind(surface) { surface.textContent = it.surface }
-        surface.dataset["test"] = "context-menu-surface"
+        surface.dataTestAttr.value = "context-menu-surface"
         menu.openOn = "contextmenu"
         menu.listenOn = surface
         menus += menu to primaryItems

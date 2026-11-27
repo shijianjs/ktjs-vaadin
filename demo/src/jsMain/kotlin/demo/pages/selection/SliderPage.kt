@@ -7,6 +7,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.invoke
 import demo.CatalogEntry
 import demo.Catalog
@@ -73,7 +74,7 @@ internal class SliderPage : DemoPage() {
         sliderTexts.bind(basic.heading) { textContent = it.basicHeading }
         sliderTexts.bind(basic.hint) { textContent = it.basicHint }
         sliderTexts.bind(slider) { slider.label = it.volume }
-        slider.dataset["test"] = "slider-basic"
+        slider.dataTestAttr.value = "slider-basic"
         slider.listen(SliderEvents.input) {
             basicLine = { copy, value -> copy.valuePrefix to value }
             showBasic()

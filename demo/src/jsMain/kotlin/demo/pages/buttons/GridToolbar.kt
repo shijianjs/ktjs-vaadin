@@ -8,6 +8,7 @@ import io.github.shijianjs.ktjs.demo.page.PAGE_SHEET
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.style.RESET
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
@@ -106,7 +107,7 @@ class GridToolbar : CustomElementAdapter() {
         }
 
     init {
-        grid.dataset["test"] = "button-grid"
+        grid.dataTestAttr.value = "button-grid"
         grid.inlineStyle.height = 14.rem
         grid.items = jsArray<JsAny>(GRID_USERS)
         grid.append(VaadinTagName.gridSelectionColumn { autoSelect = true })

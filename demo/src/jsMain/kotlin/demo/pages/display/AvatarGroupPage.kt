@@ -6,6 +6,7 @@ import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.CatalogEntry
@@ -51,7 +52,7 @@ internal class AvatarGroupPage : DemoPage() {
         avatarGroupTexts.bind(basic.hint) { textContent = it.basicHint }
         val three = SIMULATED_PEOPLE.take(3).map { groupItem(name = it) }
         val group = VaadinTagName.avatarGroup()
-        group.dataset["test"] = "avatar-group"
+        group.dataTestAttr.value = "avatar-group"
         group.items = three.toTypedArray()
         basic.body.append(ExampleBox.NAME { add(group) })
         body.append(basic.root)

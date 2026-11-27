@@ -10,6 +10,7 @@ import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import demo.CatalogEntry
 import demo.Catalog
 import demo.Groups
@@ -44,7 +45,7 @@ internal class AccordionPage : DemoPage() {
         accordionTexts.bind(basic.hint) { textContent = it.basicHint }
         val accordion = infoAccordion()
         accordion.headingLevel = 3.0
-        accordion.dataset["test"] = "accordion"
+        accordion.dataTestAttr.value = "accordion"
         basic.body.append(ExampleBox.NAME { add(accordion) })
         body.append(basic.root)
 
@@ -52,7 +53,7 @@ internal class AccordionPage : DemoPage() {
         accordionTexts.bind(summarySection.heading) { textContent = it.summaryHeading }
         accordionTexts.bind(summarySection.hint) { textContent = it.summaryHint }
         val wizard = VaadinTagName.accordion { opened = 0.0 }
-        wizard.dataset["test"] = "accordion-wizard"
+        wizard.dataTestAttr.value = "accordion-wizard"
         val customerIcon = CompletionIcon.NAME()
         val billingIcon = CompletionIcon.NAME()
         val paymentIcon = CompletionIcon.NAME()

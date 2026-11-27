@@ -6,6 +6,7 @@ import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.invoke
 import demo.CatalogEntry
 import demo.Catalog
@@ -52,7 +53,7 @@ internal class MessageInputPage : DemoPage() {
         messageInputTexts.bind(basic.hint) { textContent = it.basicHint }
 
         val input = VaadinTagName.messageInput()
-        input.dataset["test"] = "message-input"
+        input.dataTestAttr.value = "message-input"
         input.listen(MessageInputEvents.submit) {
             val text = input.value
             val copy = messageInputTexts.current

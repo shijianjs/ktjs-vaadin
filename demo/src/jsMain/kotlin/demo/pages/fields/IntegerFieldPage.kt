@@ -7,6 +7,7 @@ import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.CatalogEntry
@@ -64,7 +65,7 @@ internal class IntegerFieldPage : DemoPage() {
         count.step = 1.0
         count.min = 0.0
         count.stepButtonsVisible = true
-        count.dataset["test"] = "integer-field-basic"
+        count.dataTestAttr.value = "integer-field-basic"
         count.listen(IntegerFieldEvents.valueChanged) {
             lastValue = count.value
             renderReadout()

@@ -6,6 +6,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import web.cssom.Margin
 import web.cssom.`var`
 import web.cssom.pct
@@ -71,7 +72,7 @@ internal class TabsPage : DemoPage() {
         tabsTexts.bind(basic.heading) { textContent = it.basicHeading }
         tabsTexts.bind(basic.hint) { textContent = it.basicHint }
         val tabs = tabsOf({ it.details }, { it.payment }, { it.shipping })
-        tabs.dataset["test"] = "tabs"
+        tabs.dataTestAttr.value = "tabs"
         log.placeholder("")
         tabs.listen(TabsEvents.selectedChanged) {
             log.add(tabsTexts.current.selectedChanged(tabs.selected.toInt()))
@@ -83,7 +84,7 @@ internal class TabsPage : DemoPage() {
         tabsTexts.bind(states.heading) { textContent = it.statesHeading }
         tabsTexts.bind(states.hint) { textContent = it.statesHint }
         val stateTabs = tabsOf({ it.selected }, { it.unselected })
-        stateTabs.dataset["test"] = "tabs-states"
+        stateTabs.dataTestAttr.value = "tabs-states"
         stateTabs.append(tab { it.disabled }.also { it.disabled = true })
         states.body.append(ExampleBox.NAME { add(stateTabs) })
         body.append(states.root)
@@ -93,7 +94,7 @@ internal class TabsPage : DemoPage() {
         tabsTexts.bind(orientationSection.hint) { textContent = it.orientationHint }
         val horizontalTabs =
             tabsOf({ it.analytics }, { it.customers }, { it.dashboards }, { it.documents }, { it.orders }).apply {
-                dataset["test"] = "tabs-horizontal"
+                dataTestAttr.value = "tabs-horizontal"
                 inlineStyle.maxWidth = 100.pct
                 inlineStyle.width = 400.px
             }
@@ -108,7 +109,7 @@ internal class TabsPage : DemoPage() {
                 { it.tasks },
             ).apply {
                 addTheme(TabsVariants.hideScrollButtons)
-                dataset["test"] = "tabs-hide-scroll-buttons"
+                dataTestAttr.value = "tabs-hide-scroll-buttons"
                 inlineStyle.maxWidth = 100.pct
                 inlineStyle.width = 400.px
             }
@@ -123,7 +124,7 @@ internal class TabsPage : DemoPage() {
                 { it.tasks },
                 configure = { this.orientation = ListOrientations.vertical },
             ).apply {
-                dataset["test"] = "tabs-vertical"
+                dataTestAttr.value = "tabs-vertical"
                 inlineStyle.height = 240.px
                 inlineStyle.width = 240.px
             }
@@ -151,15 +152,15 @@ internal class TabsPage : DemoPage() {
                 "vaadin:bell" to { copy: TabsTexts -> copy.notifications },
             )
         val iconTabs = VaadinTagName.tabs()
-        iconTabs.dataset["test"] = "tabs-icons"
+        iconTabs.dataTestAttr.value = "tabs-icons"
         val verticalIconTabs = VaadinTagName.tabs { orientation = ListOrientations.vertical }
-        verticalIconTabs.dataset["test"] = "tabs-icons-vertical"
+        verticalIconTabs.dataTestAttr.value = "tabs-icons-vertical"
         iconEntries.forEach { (icon, copy) ->
             iconTabs.append(iconTab(icon, copy, onTop = true))
             verticalIconTabs.append(iconTab(icon, copy, onTop = false))
         }
         val badgeTabs = VaadinTagName.tabs()
-        badgeTabs.dataset["test"] = "tabs-badges"
+        badgeTabs.dataTestAttr.value = "tabs-badges"
         listOf(
             ({ copy: TabsTexts -> copy.open }) to 24.0,
             ({ copy: TabsTexts -> copy.completed }) to 49.0,
@@ -188,7 +189,7 @@ internal class TabsPage : DemoPage() {
             themes.body.append(
                 ExampleBox.NAME { show(variant.name); add(tabsOf({ it.details }, { it.payment }, { it.shipping }).apply {
                         addTheme(variant)
-                        dataset["test"] = "tabs-theme-${variant.name}"
+                        dataTestAttr.value = "tabs-theme-${variant.name}"
                     }) },
             )
         }
@@ -198,7 +199,7 @@ internal class TabsPage : DemoPage() {
         tabsTexts.bind(focus.heading) { textContent = it.focusHeading }
         tabsTexts.bind(focus.hint) { textContent = it.focusHint }
         val focusTabs = tabsOf({ it.details }, { it.payment }, { it.shipping })
-        focusTabs.dataset["test"] = "tabs-focus-ring"
+        focusTabs.dataTestAttr.value = "tabs-focus-ring"
         focusTabs.firstElementChild?.setAttribute("focus-ring", "")
         focus.body.append(ExampleBox.NAME { add(focusTabs) })
         body.append(focus.root)
@@ -206,7 +207,7 @@ internal class TabsPage : DemoPage() {
         val switching = SectionBlock.NAME { show() }
         tabsTexts.bind(switching.heading) { textContent = it.switchingHeading }
         tabsTexts.bind(switching.hint) { textContent = it.switchingHint }
-        contentTabs.dataset["test"] = "tabs-content"
+        contentTabs.dataTestAttr.value = "tabs-content"
         contentPages += "dashboard" to { copy: TabsTexts -> copy.dashboard }
         contentPages += "payment" to { copy: TabsTexts -> copy.payment }
         contentPages += "shipping" to { copy: TabsTexts -> copy.shipping }

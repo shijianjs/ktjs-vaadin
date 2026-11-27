@@ -7,6 +7,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.CatalogEntry
@@ -75,7 +76,7 @@ internal class EmailFieldPage : DemoPage() {
         emailFieldTexts.bind(emailField) { emailField.label = it.emailAddress }
         emailFieldTexts.bind(emailField) { emailField.helperText = it.helper }
         emailFieldTexts.bind(emailField) { emailField.errorMessage = it.invalidMessage }
-        emailField.dataset["test"] = "email-field"
+        emailField.dataTestAttr.value = "email-field"
         emailField.append(VaadinTagName.icon { icon = "lumo:user" }.apply { slot = "prefix" })
         fun syncValidity() {
             showValidity()

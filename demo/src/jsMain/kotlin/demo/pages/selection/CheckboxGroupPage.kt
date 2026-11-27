@@ -7,6 +7,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.CatalogEntry
@@ -45,7 +46,7 @@ internal class CheckboxGroupPage : DemoPage() {
         val group = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
         checkboxGroupTexts.bind(group) { group.label = it.groupLabel }
         checkboxGroupTexts.bind(group) { group.helperText = it.groupHelper }
-        group.dataset["test"] = "checkbox-group"
+        group.dataTestAttr.value = "checkbox-group"
         group.append(
             VaadinTagName.checkbox {
                 value = "kotlin"

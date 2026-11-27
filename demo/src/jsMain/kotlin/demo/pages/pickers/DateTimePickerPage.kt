@@ -7,6 +7,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.CatalogEntry
@@ -103,7 +104,7 @@ internal class DateTimePickerPage : DemoPage() {
         dateTimePickerTexts.bind(picker) { picker.label = it.meetingDateTime }
         dateTimePickerTexts.bind(picker) { picker.datePlaceholder = it.dateWord }
         dateTimePickerTexts.bind(picker) { picker.timePlaceholder = it.timeWord }
-        picker.dataset["test"] = "date-time-picker-basic"
+        picker.dataTestAttr.value = "date-time-picker-basic"
         picker.listen(DateTimePickerEvents.valueChanged) {
             basicValue = picker.value
             showReadouts()

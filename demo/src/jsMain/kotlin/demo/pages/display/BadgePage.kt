@@ -7,6 +7,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import web.cssom.Margin
 import web.cssom.Padding
@@ -371,7 +372,7 @@ internal class BadgePage : DemoPage() {
         badgeTexts.bind(labelSection.heading) { textContent = it.labelHeading }
         badgeTexts.bind(labelSection.hint) { textContent = it.labelHint }
         val numeric = VaadinTagName.badge { number = 4.0 }
-        numeric.dataset["test"] = "badge"
+        numeric.dataTestAttr.value = "badge"
         val pendingBadge = textBadge("")
         badgeTexts.bind(pendingBadge) { textContent = it.pending }
         val confirmedBadge = textBadge("", BadgeVariants.success)
@@ -578,7 +579,7 @@ internal class BadgePage : DemoPage() {
         badgeTexts.bind(live.heading) { textContent = it.liveHeading }
         badgeTexts.bind(live.hint) { textContent = it.liveHint }
         val liveBadge = VaadinTagName.badge { number = 0.0 }
-        liveBadge.dataset["test"] = "badge-live"
+        liveBadge.dataTestAttr.value = "badge-live"
         val addOne = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
         badgeTexts.bind(addOne) { textContent = it.addOne }
         addOne.clickEvent.addHandler { liveBadge.number += 1.0 }

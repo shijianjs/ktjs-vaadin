@@ -9,6 +9,7 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import demo.CatalogEntry
 import demo.Catalog
 import demo.Groups
@@ -62,7 +63,7 @@ internal class ScrollerPage : DemoPage() {
         scrollerTexts.bind(basic.heading) { textContent = it.basicHeading }
         scrollerTexts.bind(basic.hint) { textContent = it.basicHint }
         val scroller = VaadinTagName.scroller().addTheme(ScrollerVariants.overflowIndicators)
-        scroller.dataset["test"] = "scroller"
+        scroller.dataTestAttr.value = "scroller"
         scroller.inlineStyle.maxHeight = 18.rem
         scroller.append(eventMarkdown)
         eventCard.inlineStyle.maxWidth = 25.rem
@@ -75,7 +76,7 @@ internal class ScrollerPage : DemoPage() {
         scrollerTexts.bind(both.heading) { textContent = it.bothHeading }
         scrollerTexts.bind(both.hint) { textContent = it.bothHint }
         val bothScroller = VaadinTagName.scroller()
-        bothScroller.dataset["test"] = "scroller-both"
+        bothScroller.dataTestAttr.value = "scroller-both"
         bothScroller.inlineStyle.height = 18.rem
         bothScroller.inlineStyle.width = 100.pct
         // The photo is 800px wide, so cap the scroller to make a horizontal scrollbar appear as well.

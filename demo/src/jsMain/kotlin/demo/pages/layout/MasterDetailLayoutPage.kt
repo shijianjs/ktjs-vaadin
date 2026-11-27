@@ -18,6 +18,7 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import demo.CatalogEntry
 import demo.Catalog
 import demo.Groups
@@ -68,7 +69,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
             masterSize = "15rem"
             inlineStyle.height = 24.rem
         }
-        layout.dataset["test"] = "master-detail-layout"
+        layout.dataTestAttr.value = "master-detail-layout"
 
         val detailName = HtmlTagName.h3().apply { textContent = crew.first().displayName }
         val firstName = VaadinTagName.textField()
@@ -136,7 +137,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
             detailSize = "16rem"
             inlineStyle.height = 12.rem
         }
-        sized.dataset["test"] = "master-detail-sizes"
+        sized.dataTestAttr.value = "master-detail-sizes"
         val sizedMaster = HtmlTagName.div()
         masterDetailLayoutTexts.bind(sizedMaster) { textContent = it.master12 }
         val sizedDetail = HtmlTagName.div().apply {
@@ -203,7 +204,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
             detailSize = "12rem"
             inlineStyle.height = 12.rem
         }
-        overlayLayout.dataset["test"] = "master-detail-overlay"
+        overlayLayout.dataTestAttr.value = "master-detail-overlay"
         val overlayMaster = HtmlTagName.div()
         masterDetailLayoutTexts.bind(overlayMaster) { textContent = it.master }
         val overlayDetail = HtmlTagName.div().apply {
@@ -259,7 +260,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
             masterSize = "14rem"
             inlineStyle.height = 12.rem
         }
-        placeholderLayout.dataset["test"] = "master-detail-placeholder"
+        placeholderLayout.dataTestAttr.value = "master-detail-placeholder"
         val placeholderDetail = HtmlTagName.div().apply {
             slot = "detail"
             inlineStyle.padding = `var`(LumoCustomProperties.SPACE_M)

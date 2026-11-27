@@ -9,6 +9,7 @@ import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import demo.CatalogEntry
 import demo.Catalog
 import demo.Groups
@@ -42,7 +43,7 @@ internal class OverlayPage : DemoPage() {
         overlayTexts.bind(basic.heading) { textContent = it.basicHeading }
         overlayTexts.bind(basic.hint) { textContent = it.basicHint }
         val overlay = VaadinTagName.overlay()
-        overlay.dataset["test"] = "overlay-basic"
+        overlay.dataTestAttr.value = "overlay-basic"
         overlay.withBackdrop = true
         val bareOverlay = HtmlTagName.p()
         overlayTexts.bind(bareOverlay) { textContent = it.bareOverlay }

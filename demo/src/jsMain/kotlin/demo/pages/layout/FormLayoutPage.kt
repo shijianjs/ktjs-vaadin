@@ -5,6 +5,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.element.setCustomProperty
 import demo.CatalogEntry
@@ -13,6 +14,7 @@ import demo.Groups
 import demo.bi
 import demo.ui.PageFrame
 import demo.ui.PageMeta
+import demo.dataColspanAttr
 import js.objects.unsafeJso
 import io.github.shijianjs.ktjs.vaadin.emailfield.EmailFieldElement
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
@@ -55,7 +57,7 @@ internal class FormLayoutPage : DemoPage() {
         formLayoutTexts.bind(autoSection.heading) { textContent = it.autoHeading }
         formLayoutTexts.bind(autoSection.hint) { textContent = it.autoHint }
         val basicForm = VaadinTagName.formLayout { autoResponsive = true }
-        basicForm.dataset["test"] = "form-layout"
+        basicForm.dataTestAttr.value = "form-layout"
         basicForm.append(
             formRow(field { it.firstName }, field { it.lastName }),
             formRow(mail { it.emailAddress }),
@@ -71,7 +73,7 @@ internal class FormLayoutPage : DemoPage() {
             autoResponsive = true
             labelsAside = true
         }
-        asideForm.dataset["test"] = "form-labels-aside"
+        asideForm.dataTestAttr.value = "form-labels-aside"
         asideForm.append(
             item({ it.firstName }, VaadinTagName.textField()),
             item({ it.lastName }, VaadinTagName.textField()),
@@ -118,14 +120,14 @@ internal class FormLayoutPage : DemoPage() {
             columnWidth = "8em"
             expandFields = true
         }
-        spanForm.dataset["test"] = "form-colspan"
+        spanForm.dataTestAttr.value = "form-colspan"
         spanForm.append(
-            formRow(field { it.street }.apply { dataset["colspan"] = "3" }),
+            formRow(field { it.street }.apply { dataColspanAttr.value = 3 }),
             formRow(
                 field { it.postal },
-                field { it.city }.apply { dataset["colspan"] = "2" },
+                field { it.city }.apply { dataColspanAttr.value = 2 },
             ),
-            formRow(field { it.country }.apply { dataset["colspan"] = "2" }),
+            formRow(field { it.country }.apply { dataColspanAttr.value = 2 }),
         )
         colspan.body.append(ExampleBox.NAME { add(FormFrame.NAME { show(spanForm) }) })
         body.append(colspan.root)

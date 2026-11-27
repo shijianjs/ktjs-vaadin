@@ -7,6 +7,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import web.cssom.Margin
 import web.cssom.`var`
 import web.cssom.pct
@@ -69,7 +70,7 @@ internal class TextAreaPage : DemoPage() {
         messageField.value = initialComment
         messageField.maxlength = 200.0
         messageField.helperText = "${initialComment.length}/200"
-        messageField.dataset["test"] = "text-area-basic"
+        messageField.dataTestAttr.value = "text-area-basic"
         messageField.listen(TextAreaEvents.valueChanged) {
             val length = messageField.value.length
             messageField.helperText = "$length/200"
@@ -153,7 +154,7 @@ internal class TextAreaPage : DemoPage() {
         textAreaTexts.bind(requiredArea) { requiredArea.label = it.requiredNote }
         textAreaTexts.bind(requiredArea) { requiredArea.errorMessage = it.requiredError }
         requiredArea.required = true
-        requiredArea.dataset["test"] = "text-area-required"
+        requiredArea.dataTestAttr.value = "text-area-required"
         val validateButton = VaadinTagName.button()
         textAreaTexts.bind(validateButton) { textContent = it.validate }
         validateButton.clickEvent.addHandler {

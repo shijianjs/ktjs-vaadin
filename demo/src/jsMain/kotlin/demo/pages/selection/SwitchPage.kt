@@ -7,6 +7,7 @@ import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.invoke
 import demo.CatalogEntry
 import demo.Catalog
@@ -56,7 +57,7 @@ internal class SwitchPage : DemoPage() {
         switchTexts.bind(basic.heading) { textContent = it.basicHeading }
         switchTexts.bind(basic.hint) { textContent = it.basicHint }
         notifications.checked = true
-        notifications.dataset["test"] = "switch-basic"
+        notifications.dataTestAttr.value = "switch-basic"
         notifications.listen(SwitchEvents.checkedChanged) { renderState() }
         basic.body.append(ExampleBox.NAME { add(Col.NAME { add(notifications, readout.root) }) })
         body.append(basic.root)

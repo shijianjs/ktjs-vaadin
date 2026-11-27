@@ -8,6 +8,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import web.cssom.Margin
 import web.cssom.`var`
 import web.cssom.em
@@ -76,7 +77,7 @@ internal class PasswordFieldPage : DemoPage() {
         passwordFieldTexts.bind(passwordField) { passwordField.label = it.password }
         passwordFieldTexts.bind(passwordField) { passwordField.helperText = it.atLeastEight }
         passwordField.clearButtonVisible = false
-        passwordField.dataset["test"] = "password-field"
+        passwordField.dataTestAttr.value = "password-field"
         passwordField.listen(PasswordFieldEvents.input) { showVisibility() }
         // `passwordVisible` is read-only and has no change event; the reveal button's click is composed,
         // so a click listener on the host is enough to refresh the read-out.

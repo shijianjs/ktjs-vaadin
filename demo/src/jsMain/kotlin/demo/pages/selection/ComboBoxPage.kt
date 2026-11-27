@@ -7,6 +7,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.element.setCustomProperty
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
@@ -84,7 +85,7 @@ internal class ComboBoxPage : DemoPage() {
         owners.value = "grace"
         owners.clearButtonVisible = true
         comboBoxTexts.bind(owners) { owners.label = it.owner }
-        owners.dataset["test"] = "combo-box-basic"
+        owners.dataTestAttr.value = "combo-box-basic"
         owners.listen(ComboBoxEvents.valueChanged) { showOwner() }
         basic.body.append(ExampleBox.NAME { add(Col.NAME { add(owners, readout.root) }) })
         body.append(basic.root)

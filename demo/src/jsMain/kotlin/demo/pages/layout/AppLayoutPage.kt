@@ -12,6 +12,7 @@ import io.github.shijianjs.ktjs.dom.element.setCustomProperty
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import demo.CatalogEntry
 import demo.Catalog
 import demo.Groups
@@ -167,7 +168,7 @@ internal class AppLayoutPage : DemoPage() {
         appLayoutTexts.bind(basic.heading) { textContent = it.basicHeading }
         appLayoutTexts.bind(basic.hint) { textContent = it.basicHint }
         val layout = boxedAppLayout(22.rem)
-        layout.dataset["test"] = "app-layout"
+        layout.dataTestAttr.value = "app-layout"
         val navbar = AppNavbar.NAME()
         appLayoutTexts.bind(navbar.captionNode) { textContent = it.myApp }
         layout.append(navbar, drawer(), content { it.contentText })
@@ -182,7 +183,7 @@ internal class AppLayoutPage : DemoPage() {
         appLayoutTexts.bind(navbarSection.heading) { textContent = it.navbarHeading }
         appLayoutTexts.bind(navbarSection.hint) { textContent = it.navbarHint }
         val navbarLayout = boxedAppLayout(12.rem)
-        navbarLayout.dataset["test"] = "app-layout-navbar"
+        navbarLayout.dataTestAttr.value = "app-layout-navbar"
         val navLinks = VaadinTagName.horizontalLayout().apply {
             slot = "navbar"
             inlineStyle.flex = number(1.0)
@@ -204,7 +205,7 @@ internal class AppLayoutPage : DemoPage() {
         appLayoutTexts.bind(placement.heading) { textContent = it.placementHeading }
         appLayoutTexts.bind(placement.hint) { textContent = it.placementHint }
         val sideLayout = boxedAppLayout(20.rem) { primarySection = AppLayoutPrimarySections.drawer }
-        sideLayout.dataset["test"] = "app-layout-placement"
+        sideLayout.dataTestAttr.value = "app-layout-placement"
         val sideNavbar = AppNavbar.NAME()
         appLayoutTexts.bind(sideNavbar.captionNode) { textContent = it.dashboard }
         sideLayout.append(sideNavbar, drawer(), content { it.dashboardContent })
@@ -267,7 +268,7 @@ internal class AppLayoutPage : DemoPage() {
         appLayoutTexts.bind(bottomNavbar.heading) { textContent = it.bottomHeading }
         appLayoutTexts.bind(bottomNavbar.hint) { textContent = it.bottomHint }
         val bottomLayout = boxedAppLayout(18.rem)
-        bottomLayout.dataset["test"] = "app-layout-bottom"
+        bottomLayout.dataTestAttr.value = "app-layout-bottom"
         bottomLayout.setCustomProperty(AppLayoutCustomProperties.TOUCH_OPTIMIZED, "true")
         val bottomNav = VaadinTagName.horizontalLayout().apply {
             slot = "navbar touch-optimized"
@@ -292,7 +293,7 @@ internal class AppLayoutPage : DemoPage() {
         appLayoutTexts.bind(secondary.heading) { textContent = it.secondaryHeading }
         appLayoutTexts.bind(secondary.hint) { textContent = it.secondaryHint }
         val secondaryLayout = boxedAppLayout(22.rem) { primarySection = AppLayoutPrimarySections.drawer }
-        secondaryLayout.dataset["test"] = "app-layout-secondary"
+        secondaryLayout.dataTestAttr.value = "app-layout-secondary"
         val drawerTitle = HtmlTagName.h3()
         appLayoutTexts.bind(drawerTitle) { textContent = it.myApp }
         drawerTitle.slot = "drawer"

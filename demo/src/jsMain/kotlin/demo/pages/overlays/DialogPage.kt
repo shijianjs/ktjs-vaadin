@@ -10,6 +10,7 @@ import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import demo.CatalogEntry
 import demo.Catalog
 import demo.Groups
@@ -70,7 +71,7 @@ internal class DialogPage : DemoPage() {
         val basic = SectionBlock.NAME { show() }
         dialogTexts.bind(basic.heading) { textContent = it.basicHeading }
         dialogTexts.bind(basic.hint) { textContent = it.basicHint }
-        dialog.dataset["test"] = "dialog-basic"
+        dialog.dataTestAttr.value = "dialog-basic"
         val content =
             Col.NAME { add(paragraphOf { it.basicContent }, paragraphOf { it.basicEscape }) }
         val closeButton = button { it.close }.addTheme(ButtonVariants.primary)

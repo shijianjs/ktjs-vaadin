@@ -10,6 +10,7 @@ import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.Grid
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import demo.CatalogEntry
 import demo.Catalog
 import demo.Groups
@@ -100,7 +101,7 @@ internal class UploadPage : DemoPage() {
         uploadTexts.bind(basic.heading) { textContent = it.basicHeading }
         uploadTexts.bind(basic.hint) { textContent = it.basicHint }
         val upload = mockedUpload { target = "/api/fileupload" }
-        upload.dataset["test"] = "upload-basic"
+        upload.dataTestAttr.value = "upload-basic"
         files(upload) { copy ->
             uploadFiles(
                 """
@@ -122,9 +123,9 @@ internal class UploadPage : DemoPage() {
         uploadTexts.bind(dragAndDrop.heading) { textContent = it.dragHeading }
         uploadTexts.bind(dragAndDrop.hint) { textContent = it.dragHint }
         val dropEnabled = mockedUpload { nodrop = false }
-        dropEnabled.dataset["test"] = "upload-drop-enabled"
+        dropEnabled.dataTestAttr.value = "upload-drop-enabled"
         val dropDisabled = mockedUpload { nodrop = true }
-        dropDisabled.dataset["test"] = "upload-drop-disabled"
+        dropDisabled.dataTestAttr.value = "upload-drop-disabled"
         val enabledLabel = HtmlTagName.strong()
         uploadTexts.bind(enabledLabel) { textContent = it.dragEnabled }
         val disabledLabel = HtmlTagName.strong()
@@ -144,7 +145,7 @@ internal class UploadPage : DemoPage() {
             noAuto = true
             target = "/api/fileupload"
         }
-        manual.dataset["test"] = "upload-no-auto"
+        manual.dataTestAttr.value = "upload-no-auto"
         i18n(manual) { copy ->
             unsafeJso<UploadI18n> {
                 addFiles = unsafeJso { many = copy.selectFilesMany }
@@ -157,7 +158,7 @@ internal class UploadPage : DemoPage() {
             noAuto = true
             target = "/api/fileupload"
         }
-        uploadAll.dataset["test"] = "upload-all"
+        uploadAll.dataTestAttr.value = "upload-all"
         i18n(uploadAll) { copy ->
             unsafeJso<UploadI18n> {
                 addFiles = unsafeJso { many = copy.selectFilesMany }
@@ -200,7 +201,7 @@ internal class UploadPage : DemoPage() {
             accept = "application/pdf,.pdf"
             maxFiles = 1.0
         }
-        report.dataset["test"] = "upload-format"
+        report.dataTestAttr.value = "upload-format"
         i18n(report) { copy ->
             unsafeJso<UploadI18n> {
                 addFiles = unsafeJso { one = copy.uploadReportOne }
@@ -218,7 +219,7 @@ internal class UploadPage : DemoPage() {
         )
 
         val count = mockedUpload { maxFiles = 3.0 }
-        count.dataset["test"] = "upload-count"
+        count.dataTestAttr.value = "upload-count"
         i18n(count) { copy ->
             unsafeJso<UploadI18n> {
                 error = unsafeJso { tooManyFiles = copy.tooManyFiles }
@@ -237,7 +238,7 @@ internal class UploadPage : DemoPage() {
             maxFiles = 1.0
             maxFileSize = 10.0 * 1024 * 1024
         }
-        size.dataset["test"] = "upload-size"
+        size.dataTestAttr.value = "upload-size"
         i18n(size) { copy ->
             unsafeJso<UploadI18n> {
                 error = unsafeJso { fileIsTooBig = copy.fileTooBig }
@@ -259,7 +260,7 @@ internal class UploadPage : DemoPage() {
         uploadTexts.bind(actions.heading) { textContent = it.actionsHeading }
         uploadTexts.bind(actions.hint) { textContent = it.actionsHint }
         val inProgress = mockedUpload()
-        inProgress.dataset["test"] = "upload-clear"
+        inProgress.dataTestAttr.value = "upload-clear"
         inProgress.files =
             uploadFiles(
                 """
@@ -275,7 +276,7 @@ internal class UploadPage : DemoPage() {
         actions.body.append(ExampleBox.NAME { add(Col.NAME { add(clearCaption, inProgress) }) })
 
         val failed = mockedUpload()
-        failed.dataset["test"] = "upload-retry"
+        failed.dataTestAttr.value = "upload-retry"
         files(failed) { copy ->
             uploadFiles("""[{"name": "Financials.xlsx", "error": "${copy.somethingWrong}"}]""")
         }
@@ -284,7 +285,7 @@ internal class UploadPage : DemoPage() {
         actions.body.append(ExampleBox.NAME { add(Col.NAME { add(retryCaption, failed) }) })
 
         val queued = mockedUpload()
-        queued.dataset["test"] = "upload-start"
+        queued.dataTestAttr.value = "upload-start"
         files(queued) { copy -> heldFiles(copy.queued, "Workflow.pdf") }
         val startCaption = HtmlTagName.p()
         uploadTexts.bind(startCaption) { startCaption.textContent = it.startCaption }
@@ -297,7 +298,7 @@ internal class UploadPage : DemoPage() {
         uploadTexts.bind(i18nSection.heading) { textContent = it.i18nHeading }
         uploadTexts.bind(i18nSection.hint) { textContent = it.i18nHint }
         val upload = mockedUpload()
-        upload.dataset["test"] = "upload-i18n"
+        upload.dataTestAttr.value = "upload-i18n"
         // The Finnish copy is the point of the example, so it does not follow the page language.
         upload.i18nProperty = jsObject(FINNISH_I18N.trimIndent()).unsafeCast<UploadI18n>()
         i18nSection.body.append(ExampleBox.NAME { add(upload) })
@@ -317,7 +318,7 @@ internal class UploadPage : DemoPage() {
             maxFiles = 1.0
             accept = "application/pdf,.pdf"
         }
-        buttonUpload.dataset["test"] = "upload-button-variant"
+        buttonUpload.dataTestAttr.value = "upload-button-variant"
         i18n(buttonUpload) { copy ->
             unsafeJso<UploadI18n> {
                 dropFiles = unsafeJso { one = copy.dropPdf }
@@ -340,7 +341,7 @@ internal class UploadPage : DemoPage() {
         )
 
         val dropLabel = mockedUpload()
-        dropLabel.dataset["test"] = "upload-drop-label"
+        dropLabel.dataTestAttr.value = "upload-drop-label"
         val dropLabelText = HtmlTagName.span()
         uploadTexts.bind(dropLabelText) { dropLabelText.textContent = it.cloudText }
         val privacy = HtmlTagName.a { textContent = ""; href = "https://vaadin.com/privacy-policy" }
@@ -364,7 +365,7 @@ internal class UploadPage : DemoPage() {
         uploadTexts.bind(listeners.heading) { textContent = it.listenersHeading }
         uploadTexts.bind(listeners.hint) { textContent = it.listenersHint }
         val upload = mockedUpload { target = "/api/fileupload" }
-        upload.dataset["test"] = "upload-listeners"
+        upload.dataTestAttr.value = "upload-listeners"
         upload.files = heldFiles(uploadTexts.current.queued, "Workflow.pdf")
         val log = EventLog(6)
         upload.listen(UploadEvents.uploadStart) { log.add("upload-start") }
@@ -390,7 +391,7 @@ internal class UploadPage : DemoPage() {
             maxFiles = 1.0
             accept = "application/pdf,.pdf"
         }
-        labelled.dataset["test"] = "upload-labelling"
+        labelled.dataTestAttr.value = "upload-labelling"
         i18n(labelled) { copy ->
             unsafeJso<UploadI18n> {
                 addFiles = unsafeJso { one = copy.uploadReportOne }
@@ -410,7 +411,7 @@ internal class UploadPage : DemoPage() {
                 "application/vnd.ms-excel,.xls," +
                     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.xlsx,text/csv,.csv"
         }
-        spreadsheet.dataset["test"] = "upload-helper"
+        spreadsheet.dataTestAttr.value = "upload-helper"
         i18n(spreadsheet) { copy ->
             unsafeJso<UploadI18n> {
                 addFiles = unsafeJso { one = copy.uploadSpreadsheetOne }
@@ -438,7 +439,7 @@ internal class UploadPage : DemoPage() {
         uploadTexts.bind(errorMessages.heading) { textContent = it.errorsHeading }
         uploadTexts.bind(errorMessages.hint) { textContent = it.errorsHint }
         val caution = mockedUpload { nodrop = true }
-        caution.dataset["test"] = "upload-caution"
+        caution.dataTestAttr.value = "upload-caution"
         i18n(caution) { copy ->
             unsafeJso<UploadI18n> {
                 uploading = unsafeJso { error = unsafeJso { unexpectedServerError = copy.unexpectedServerError } }
@@ -449,7 +450,7 @@ internal class UploadPage : DemoPage() {
         }
 
         val recommended = mockedUpload { nodrop = true }
-        recommended.dataset["test"] = "upload-recommended"
+        recommended.dataTestAttr.value = "upload-recommended"
         i18n(recommended) { copy ->
             unsafeJso<UploadI18n> {
                 uploading = unsafeJso {
@@ -574,7 +575,7 @@ internal class UploadPage : DemoPage() {
             noAuto = true
             this.disabled = true
         }
-        upload.dataset["test"] = "upload-disabled"
+        upload.dataTestAttr.value = "upload-disabled"
         disabled.body.append(ExampleBox.NAME { add(upload) })
 
         val lockedManager = createUploadManager(unsafeJso<UploadManagerOptions> { target = "/api/fileupload" })

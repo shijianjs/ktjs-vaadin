@@ -7,6 +7,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.element.setCustomProperty
@@ -60,7 +61,7 @@ internal class SelectPage : DemoPage() {
         cities.items = selectItems(CITIES_JSON)
         selectTexts.bind(cities) { cities.label = it.city }
         selectTexts.bind(cities) { cities.placeholder = it.chooseOne }
-        cities.dataset["test"] = "select-basic"
+        cities.dataTestAttr.value = "select-basic"
         cities.listen(SelectEvents.valueChanged) { showValue() }
         basic.body.append(ExampleBox.NAME { add(Col.NAME { add(cities, readout.root) }) })
         body.append(basic.root)

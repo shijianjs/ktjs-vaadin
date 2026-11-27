@@ -6,6 +6,7 @@ import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
@@ -45,8 +46,8 @@ internal class TabSheetPage : DemoPage() {
         frame.mount(this)
         registerVaadinIcons()
 
-        basicParts.sheet.dataset["test"] = "tab-sheet"
-        lazyParts.sheet.dataset["test"] = "tab-sheet-lazy"
+        basicParts.sheet.dataTestAttr.value = "tab-sheet"
+        lazyParts.sheet.dataTestAttr.value = "tab-sheet-lazy"
 
         val basic = SectionBlock.NAME { show() }
         tabSheetTexts.bind(basic.heading) { textContent = it.basicHeading }

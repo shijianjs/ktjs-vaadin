@@ -7,6 +7,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.CatalogEntry
@@ -101,7 +102,7 @@ internal class NumberFieldPage : DemoPage() {
         numberFieldTexts.bind(basic.hint) { textContent = it.basicHint }
         balance.value = "200"
         numberFieldTexts.bind(balance) { balance.label = it.balance }
-        balance.dataset["test"] = "number-field-basic"
+        balance.dataTestAttr.value = "number-field-basic"
         balance.append(HtmlTagName.span { textContent = "$" }.apply { slot = "prefix" })
         val balanceEur = number { it.balance }
         balanceEur.value = "200"
@@ -154,7 +155,7 @@ internal class NumberFieldPage : DemoPage() {
         numberFieldTexts.bind(quantity) { quantity.label = it.quantity }
         numberFieldTexts.bind(quantity) { quantity.helperText = it.quantityHelper }
         quantity.required = true
-        quantity.dataset["test"] = "number-field-validation"
+        quantity.dataTestAttr.value = "number-field-validation"
         quantity.listen(IntegerFieldEvents.validated) {
             val validity = validityOf(quantity)
             validationKind =
@@ -176,7 +177,7 @@ internal class NumberFieldPage : DemoPage() {
         numberFieldTexts.bind(fractional.heading) { textContent = it.stepUnitHeading }
         numberFieldTexts.bind(fractional.hint) { textContent = it.stepUnitHint }
         numberFieldTexts.bind(duration) { duration.label = it.duration }
-        duration.dataset["test"] = "number-field-step"
+        duration.dataTestAttr.value = "number-field-step"
         duration.listen(NumberFieldEvents.validated) {
             val validity = validityOf(duration)
             stepKind =
@@ -215,7 +216,7 @@ internal class NumberFieldPage : DemoPage() {
         numberFieldTexts.bind(featured) { featured.helperText = it.helperText }
         numberFieldTexts.bind(featured) { featured.placeholder = it.placeholder }
         featured.clearButtonVisible = true
-        featured.dataset["test"] = "number-field-features"
+        featured.dataTestAttr.value = "number-field-features"
         val featuredTooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
         numberFieldTexts.bind(featuredTooltip) { featuredTooltip.text = it.tooltipText }
         featured.append(
@@ -251,7 +252,7 @@ internal class NumberFieldPage : DemoPage() {
         numberFieldTexts.bind(price) { price.label = it.unitPrice }
         numberFieldTexts.bind(price) { price.errorMessage = it.unitPriceError }
         price.stepButtonsVisible = true
-        price.dataset["test"] = "number-field-range"
+        price.dataTestAttr.value = "number-field-range"
         val validateButton = VaadinTagName.button()
         numberFieldTexts.bind(validateButton) { textContent = it.validate }
         validateButton.clickEvent.addHandler {

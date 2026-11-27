@@ -17,6 +17,7 @@ import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import demo.CatalogEntry
 import demo.Catalog
 import demo.Groups
@@ -138,7 +139,7 @@ internal class PopoverPage : DemoPage() {
         val trigger = VaadinTagName.button().addTheme(ButtonVariants.primary)
         popoverTexts.bind(trigger) { textContent = it.clickToOpen }
         trigger.id = ElementId("popover-trigger")
-        trigger.dataset["test"] = "popover-trigger"
+        trigger.dataTestAttr.value = "popover-trigger"
         basicPopover.`for` = "popover-trigger"
         val overlayHeading = HtmlTagName.h3()
         popoverTexts.bind(overlayHeading) { overlayHeading.textContent = it.overlayContent }

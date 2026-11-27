@@ -7,6 +7,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.CatalogEntry
@@ -55,7 +56,7 @@ internal class CheckboxPage : DemoPage() {
         checkboxTexts.bind(basic.heading) { textContent = it.basicHeading }
         checkboxTexts.bind(basic.hint) { textContent = it.basicHint }
         checkboxTexts.bind(terms) { terms.label = it.acceptTerms }
-        terms.dataset["test"] = "checkbox-basic"
+        terms.dataTestAttr.value = "checkbox-basic"
         // `change` only fires for user interaction, so the event stream stays readable; the read-out
         // shows `checked-changed` working for programmatic updates as well.
         terms.listen(CheckboxEvents.change) {

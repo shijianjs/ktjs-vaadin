@@ -12,6 +12,7 @@ import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import demo.CatalogEntry
 import demo.Catalog
 import demo.Groups
@@ -91,7 +92,7 @@ internal class DetailsPage : DemoPage() {
         detailsTexts.bind(basic.heading) { textContent = it.basicHeading }
         detailsTexts.bind(basic.hint) { textContent = it.basicHint }
         basicDetails.opened = true
-        basicDetails.dataset["test"] = "details"
+        basicDetails.dataTestAttr.value = "details"
         basicDetails.append(
             Col.NAME { add(HtmlTagName.span { textContent = "Sophia Williams" }, HtmlTagName.span { textContent = "sophia.williams@company.com" }, HtmlTagName.span { textContent = "(501) 555-9128" }) },
         )
@@ -110,7 +111,7 @@ internal class DetailsPage : DemoPage() {
         val summarySection = SectionBlock.NAME { show() }
         detailsTexts.bind(summarySection.heading) { textContent = it.summaryHeading }
         detailsTexts.bind(summarySection.hint) { textContent = it.summaryHint }
-        customDetails.dataset["test"] = "details-custom-summary"
+        customDetails.dataTestAttr.value = "details-custom-summary"
         val summaryNode = VaadinTagName.detailsSummary()
         summaryNode.slot = "summary"
         errorBadge.addTheme(BadgeVariants.error)

@@ -26,6 +26,7 @@ import io.github.shijianjs.ktjs.dom.css.dsl.nextSibling
 import io.github.shijianjs.ktjs.dom.css.dsl.invoke
 import io.github.shijianjs.ktjs.dom.css.dsl.tag
 import io.github.shijianjs.ktjs.demo.style.Palette
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import web.cssom.CSSStyleSheet
 import web.cssom.ClassName
 import web.html.HtmlTagName
@@ -74,7 +75,7 @@ internal class RadioGroupPage : DemoPage() {
         val group = VaadinTagName.radioGroup().addTheme(RadioGroupVariants.vertical)
         radioGroupTexts.bind(group) { group.label = it.plan }
         group.value = "standard"
-        group.dataset["test"] = "radio-group"
+        group.dataTestAttr.value = "radio-group"
         val basicButton = VaadinTagName.radioButton { value = "basic" }
         radioGroupTexts.bind(basicButton) { textContent = it.basicOption }
         val standardButton = VaadinTagName.radioButton { value = "standard" }

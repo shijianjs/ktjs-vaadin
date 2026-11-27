@@ -23,6 +23,7 @@ import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
 import io.github.shijianjs.ktjs.vaadin.fieldhighlighter.AiFieldMarkerElement
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldElement
@@ -55,7 +56,7 @@ internal class FieldHighlighterPage : DemoPage() {
     private val copy: FieldHighlighterTexts get() = fieldHighlighterTexts[language]
 
     private val field: TextFieldElement = VaadinTagName.textField().apply {
-        dataset["test"] = "highlighted-field"
+        dataTestAttr.value = "highlighted-field"
         inlineStyle.width = 100.pct
     }
 

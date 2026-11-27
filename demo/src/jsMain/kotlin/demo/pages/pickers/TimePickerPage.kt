@@ -18,6 +18,7 @@ import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.Readout
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
 import io.github.shijianjs.ktjs.vaadin.timepicker.TimePickerEvents
@@ -43,7 +44,7 @@ import web.html.HtmlTagName
 internal class TimePickerPage : DemoPage() {
     private val meta: PageMeta = ENTRY.meta
 
-    private val basicPicker = VaadinTagName.timePicker { value = "07:00" }.apply { dataset["test"] = "time-picker-basic" }
+    private val basicPicker = VaadinTagName.timePicker { value = "07:00" }.apply { dataTestAttr.value = "time-picker-basic" }
 
     private val basicReadout = Readout.NAME { show("") }
 

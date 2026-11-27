@@ -17,6 +17,7 @@ import io.github.shijianjs.ktjs.vaadin.badge.BadgeVariants
 import io.github.shijianjs.ktjs.vaadin.card.CardVariants
 import io.github.shijianjs.ktjs.vaadin.checkboxgroup.CheckboxGroupVariants
 import io.github.shijianjs.ktjs.vaadin.card.CardVariant
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 
 /**
  * `<demo-card-playground>`: the interactive card of the card page — the preview on the left, the slot,
@@ -31,7 +32,7 @@ internal class CardPlayground : CustomElementAdapter() {
     private val preview: HTMLElement = HtmlTagName.div()
 
     private val playground: CardElement = VaadinTagName.card().apply {
-        dataset["test"] = "card-playground"
+        dataTestAttr.value = "card-playground"
         addTheme(CardVariants.outlined, CardVariants.elevated, CardVariants.coverMedia)
         inlineStyle.maxWidth = 24.rem
     }

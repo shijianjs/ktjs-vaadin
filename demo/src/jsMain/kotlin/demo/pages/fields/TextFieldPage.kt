@@ -7,6 +7,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import web.cssom.Margin
 import web.cssom.`var`
 import web.cssom.px
@@ -86,7 +87,7 @@ internal class TextFieldPage : DemoPage() {
         textFieldTexts.bind(nameField) { nameField.label = it.name }
         textFieldTexts.bind(nameField) { nameField.placeholder = it.namePlaceholder }
         textFieldTexts.bind(nameField) { nameField.helperText = it.nameHelper }
-        nameField.dataset["test"] = "text-field-basic"
+        nameField.dataTestAttr.value = "text-field-basic"
         nameField.listen(TextFieldEvents.input) { showValue() }
         nameField.listen(TextFieldEvents.change) {
             log.add("change:${nameField.value}") { token ->
@@ -154,7 +155,7 @@ internal class TextFieldPage : DemoPage() {
         codeField.required = true
         codeField.pattern = "[a-z]{3,6}"
         textFieldTexts.bind(codeField) { codeField.errorMessage = it.codeError }
-        codeField.dataset["test"] = "text-field-validated"
+        codeField.dataTestAttr.value = "text-field-validated"
         val validateButton = VaadinTagName.button()
         textFieldTexts.bind(validateButton) { textContent = it.validate }
         validateButton.clickEvent.addHandler {

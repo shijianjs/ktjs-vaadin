@@ -19,6 +19,7 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import demo.CatalogEntry
 import demo.Catalog
 import demo.Groups
@@ -64,7 +65,7 @@ internal class LoginPage : DemoPage() {
         loginTexts.bind(formSection.hint) { textContent = it.formHint }
         val log = EventLog(5)
         val loginForm = VaadinTagName.loginForm()
-        loginForm.dataset["test"] = "login-form"
+        loginForm.dataTestAttr.value = "login-form"
         loginForm.noAutofocus = true
         loginForm.listen(LoginFormEvents.login) { log.add("login") }
         loginForm.listen(LoginFormEvents.forgotPassword) { log.add("forgot-password") }
@@ -132,7 +133,7 @@ internal class LoginPage : DemoPage() {
         loginTexts.bind(overlay.heading) { textContent = it.overlayHeading }
         loginTexts.bind(overlay.hint) { textContent = it.overlayHint }
         val loginOverlay = VaadinTagName.loginOverlay { opened = false }
-        loginOverlay.dataset["test"] = "login-overlay"
+        loginOverlay.dataTestAttr.value = "login-overlay"
         loginTexts.bind(loginOverlay) { loginOverlay.description = it.overlayDescription }
         loginOverlay.noAutofocus = true
         loginOverlay.listen(LoginFormEvents.login) { loginOverlay.opened = false }

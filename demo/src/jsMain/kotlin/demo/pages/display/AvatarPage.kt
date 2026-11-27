@@ -6,6 +6,7 @@ import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.avatar.AvatarElement
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
@@ -41,7 +42,7 @@ internal class AvatarPage : DemoPage() {
         avatarTexts.bind(basic.heading) { textContent = it.basicHeading }
         avatarTexts.bind(basic.hint) { textContent = it.basicHint }
         val anonymous = VaadinTagName.avatar()
-        anonymous.dataset["test"] = "avatar-anonymous"
+        anonymous.dataTestAttr.value = "avatar-anonymous"
         basic.body.append(
             ExampleBox.NAME { add(Row.NAME { add(anonymous, VaadinTagName.avatar { name = "Ada Lovelace" }, VaadinTagName.avatar {
                         name = "Grace Hopper"

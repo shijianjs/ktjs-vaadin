@@ -7,6 +7,7 @@ import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.Readout
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.Grid
+import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import web.aria.AriaExpanded
 import web.aria.`false`
 import web.aria.`true`
@@ -24,6 +25,7 @@ import demo.ui.PageMeta
 import demo.ui.jsArray
 import demo.ui.jsObject
 import demo.ui.listen
+import demo.dataIndexAttr
 import io.github.shijianjs.ktjs.dom.element.hiddenAttr
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -234,7 +236,7 @@ internal class GridPage : DemoPage() {
         val basic = section({ it.basicHeading }, { it.basicHint })
         val log = EventLog(6)
         val basicGrid = grid()
-        basicGrid.dataset["test"] = "grid-basic"
+        basicGrid.dataTestAttr.value = "grid-basic"
         basicGrid.fill(people(8))
         val nameColumn = VaadinTagName.gridColumn { path = "displayName" }
         header(nameColumn) { it.columnName }
@@ -632,7 +634,7 @@ internal class GridPage : DemoPage() {
         val sorting = section({ it.sortingHeading }, { it.sortingHint })
 
         val sorted = grid()
-        sorted.dataset["test"] = "grid-sorted"
+        sorted.dataTestAttr.value = "grid-sorted"
         sorted.fill(people(8))
         val sortedName = VaadinTagName.gridSortColumn {
             path = "displayName"
@@ -1155,8 +1157,8 @@ internal class GridPage : DemoPage() {
             columns +=
                 VaadinTagName.gridColumn {
                     header = "Col $index"
-                    dataset["index"] = "$index"
-                    renderer = { root, column, model -> root.textContent = "${column.dataset["index"]} - ${model.index.toInt()}" }
+                    dataIndexAttr.value = index
+                    renderer = { root, column, model -> root.textContent = "${column.dataIndexAttr.value} - ${model.index.toInt()}" }
                 }
         }
         grid.append(*columns.toTypedArray())
