@@ -3,6 +3,7 @@ package demo.pages.selection
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
+import io.github.shijianjs.ktjs.dom.element.hiddenAttr
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
@@ -204,9 +205,9 @@ internal class RadioGroupPage : DemoPage() {
         cardGroup.append(visa, other)
         val cardNumber = VaadinTagName.textField()
         radioGroupTexts.bind(cardNumber) { cardNumber.label = it.cardNumber }
-        cardNumber.toggleAttribute("hidden", true)
+        cardNumber.hiddenAttr.value = true
         cardGroup.listen(RadioGroupEvents.valueChanged) {
-            cardNumber.toggleAttribute("hidden", cardGroup.value != "-1")
+            cardNumber.hiddenAttr.value = cardGroup.value != "-1"
         }
         customOption.body.append(ExampleBox.NAME { add(Col.NAME { add(cardGroup, cardNumber) }) })
         body.append(customOption.root)

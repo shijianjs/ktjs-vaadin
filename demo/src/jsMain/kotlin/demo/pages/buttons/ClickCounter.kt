@@ -3,6 +3,7 @@ package demo.pages.buttons
 import demo.ui.EventLog
 import demo.ui.Readout
 import io.github.shijianjs.ktjs.demo.page.PAGE_SHEET
+import io.github.shijianjs.ktjs.dom.element.hiddenAttr
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
@@ -59,7 +60,7 @@ class ClickCounter : CustomElementAdapter() {
         set(value) {
             field = value
             caption.textContent = value
-            caption.toggleAttribute("hidden", value.isEmpty())
+            caption.hiddenAttr.value = value.isEmpty()
         }
 
     init {
