@@ -3,7 +3,7 @@ package demo.pages.fields
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.dom.element.hiddenAttr
+import io.github.shijianjs.ktjs.dom.element.Hidden
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
@@ -175,7 +175,7 @@ internal class PasswordFieldPage : DemoPage() {
         passwordFieldTexts.bind(advanced) { advanced.errorMessage = it.invalidPassword }
         advanced.inlineStyle.width = 14.em
         strengthCheck.slot = "suffix"
-        strengthCheck.hiddenAttr.value = true
+        strengthCheck.hidden = Hidden(true)
         val helperSlot = HtmlTagName.div()
         helperSlot.slot = "helper"
         val strengthPrefix = HtmlTagName.span()
@@ -249,7 +249,7 @@ internal class PasswordFieldPage : DemoPage() {
                 moderate -> `var`(LumoCustomProperties.WARNING_TEXT_COLOR)
                 else -> `var`(LumoCustomProperties.ERROR_TEXT_COLOR)
             }
-        strengthCheck.hiddenAttr.value = !strong
+        strengthCheck.hidden = Hidden(!strong)
     }
 
     /** Writes the page's copy into the nodes that are not bound one by one. */

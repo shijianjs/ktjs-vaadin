@@ -1,6 +1,6 @@
 package demo.pages.layout
 
-import io.github.shijianjs.ktjs.dom.element.hiddenAttr
+import io.github.shijianjs.ktjs.dom.element.Hidden
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -32,7 +32,7 @@ internal class CompletionIcon : CustomElementAdapter() {
     override fun connectedCallback() {
         if (startedHidden) return
         startedHidden = true
-        hiddenAttr.value = true
+        hidden = Hidden(true)
     }
 
     companion object : CompletionIconDefaultReference()

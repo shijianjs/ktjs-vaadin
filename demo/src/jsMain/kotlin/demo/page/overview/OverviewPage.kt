@@ -8,7 +8,7 @@ import demo.bi
 import demo.ui.PageMeta
 import demo.ui.REPO_SOURCE_ROOT
 import demo.ui.listen
-import io.github.shijianjs.ktjs.dom.element.hiddenAttr
+import io.github.shijianjs.ktjs.dom.element.Hidden
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.Row
@@ -152,10 +152,10 @@ internal class OverviewPage : DemoPage() {
                 card.entry.meta.summaryFor(overviewTexts.current.i18nLang).lowercase().contains(needle)
             // Filtering only flips `hidden` on the link that holds the whole card, so the entries
             // stay in the DOM and a language switch keeps them.
-            card.link.hiddenAttr.value = !matches
+            card.link.hidden = Hidden(!matches)
         }
         groups.forEach { section ->
-            section.title.hiddenAttr.value = section.cards.none { !it.link.hasAttribute("hidden") }
+            section.title.hidden = Hidden(section.cards.none { !it.link.hasAttribute("hidden") })
         }
         val visible = cards.count { !it.link.hasAttribute("hidden") }
         counter.set(overviewTexts.current.showing(visible, cards.size))

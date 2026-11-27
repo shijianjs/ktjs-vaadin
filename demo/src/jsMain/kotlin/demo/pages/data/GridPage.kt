@@ -26,7 +26,7 @@ import demo.ui.jsArray
 import demo.ui.jsObject
 import demo.ui.listen
 import demo.dataIndexAttr
-import io.github.shijianjs.ktjs.dom.element.hiddenAttr
+import io.github.shijianjs.ktjs.dom.element.Hidden
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
@@ -596,8 +596,8 @@ internal class GridPage : DemoPage() {
                         clickEvent.addHandler {
                             invited.removeAll { it.id == personId }
                             inviteGrid.fill(invited)
-                            emptyInvite.hiddenAttr.value = invited.isNotEmpty()
-                            inviteGrid.hiddenAttr.value = invited.isEmpty()
+                            emptyInvite.hidden = Hidden(invited.isNotEmpty())
+                            inviteGrid.hidden = Hidden(invited.isEmpty())
                         }
                     },
                 )
@@ -605,7 +605,7 @@ internal class GridPage : DemoPage() {
         }
         header(inviteManage) { it.columnManage }
         inviteGrid.append(inviteName, VaadinTagName.gridColumn { path = "email" }, VaadinTagName.gridColumn { path = "address.phone" }, inviteManage)
-        inviteGrid.hiddenAttr.value = true
+        inviteGrid.hidden = Hidden(true)
         val inviteButton = VaadinTagName.button().addTheme(ButtonVariants.primary)
         gridTranslations.bind(inviteButton) { inviteButton.textContent = it.sendInvite }
         inviteButton.clickEvent.addHandler {
@@ -614,8 +614,8 @@ internal class GridPage : DemoPage() {
             if (invited.none { it.id == id }) {
                 invited += person
                 inviteGrid.fill(invited)
-                emptyInvite.hiddenAttr.value = true
-                inviteGrid.hiddenAttr.value = false
+                emptyInvite.hidden = Hidden(true)
+                inviteGrid.hidden = Hidden(false)
                 invitedCombo.value = ""
             }
         }
