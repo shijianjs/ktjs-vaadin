@@ -1,8 +1,8 @@
 package demo
 
 import demo.site.Site
-import demo.site.siteMenu
-import demo.site.siteTexts
+import demo.site.SiteMenu
+import demo.site.SiteTexts
 import io.github.shijianjs.ktjs.dom.i18n.LanguageState
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.demo.layout.DemoLayout
@@ -43,10 +43,10 @@ fun main() {
 
     layout.mount(
         LayoutConfig(
-            menu = siteMenu(),
+            menu = SiteMenu.menu,
             language = language,
             theme = theme,
-            texts = siteTexts,
+            texts = SiteTexts.translations,
             siteVersion = Site.VERSION,
             docsUrl = Site.DOCS_URL,
             apiUrl = Site.API_URL,
