@@ -1310,6 +1310,25 @@ function collectEvents(declaration) {
   return [...result.values()];
 }
 
+// Events whose payload is known. The manifests say `CustomEvent` and stop there — the shape lives in
+// the component's `.d.ts` (`type MenuBarItemSelectedEvent = CustomEvent<{ value: MenuBarItem }>`), out
+// of the generator's reach. Naming the detail here types the emitted `EventType`, so a caller reads
+// `event.detail.value` instead of casting the whole event to `dynamic`.
+//
+// The detail interface itself is maintained by hand next to the component's other types
+// (`menubar/MenuBarTypes.kt`), for the same reason the manifest stops at `CustomEvent`.
+const EVENT_DETAILS = new Map([
+  ['@vaadin/menu-bar|item-selected', 'io.github.shijianjs.ktjs.vaadin.menubar.MenuBarItemSelectedDetail'],
+]);
+
+/** The Kotlin type of one event: a `CustomEvent` of its detail where the payload is known, else `Event`. */
+function eventTypeType(declaration, event) {
+  const detail = EVENT_DETAILS.get(`${declaration.pkg}|${event.name}`);
+  return detail
+    ? `web.events.EventType<web.events.CustomEvent<${detail}>>`
+    : 'web.events.EventType<web.events.Event>';
+}
+
 function collectAttributes(declaration) {
   const result = new Map();
   for (const attribute of declaration.attributes || []) {
@@ -1566,7 +1585,7 @@ function emitClass(declaration) {
         events
           .map(
             (event) =>
-              `${kdoc(event.description, 4)}    val ${id(event.kotlinProperty)}: web.events.EventType<web.events.Event>\n        get() = web.events.EventType("${event.name}")`,
+              `${kdoc(event.description, 4)}    val ${id(event.kotlinProperty)}: ${eventTypeType(declaration, event)}\n        get() = web.events.EventType("${event.name}")`,
           )
           .join('\n\n'),
         '}',

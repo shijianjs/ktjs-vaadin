@@ -60,6 +60,27 @@ external interface SubMenuItem : MenuBarItem {
 }
 
 /**
+ * The `detail` of `<vaadin-menu-bar>`'s `item-selected`.
+ *
+ * Upstream declares `type MenuBarItemSelectedEvent<TItem> = CustomEvent<{ value: TItem }>`; the
+ * manifest only records that the event is a `CustomEvent`, so the payload is maintained here — the
+ * event type itself is generated against this interface.
+ */
+external interface MenuBarItemSelectedDetail {
+    /** The item the user picked: the very object the menu was built with. */
+    val value: MenuBarItem
+}
+
+/**
+ * The element this item renders its content with, or `null` when it is only a tag name.
+ *
+ * `component` is a union, and the `item-selected` event hands the item back as data rather than as
+ * the element that travelled into the overlay; this is the read side of [HTMLElementOrString].
+ */
+val MenuBarItem.componentElement: HTMLElement?
+    get() = component as? HTMLElement
+
+/**
  * Localisation texts of `<vaadin-menu-bar>`, declared as `MenuBarI18n` in the upstream `.d.ts`.
  * The manifest only records the `i18n` property as `object`, so the interface is maintained here.
  */
