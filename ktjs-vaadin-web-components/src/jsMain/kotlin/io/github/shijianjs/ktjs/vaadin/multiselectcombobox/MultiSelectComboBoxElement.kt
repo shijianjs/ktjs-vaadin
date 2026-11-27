@@ -443,25 +443,25 @@ object MultiSelectComboBoxEvents {
     /**
      * Fired when the user sets a custom value.
      */
-    val customValueSet: web.events.EventType<web.events.Event>
+    val customValueSet: web.events.EventType<web.events.CustomEvent<String>>
         get() = web.events.EventType("custom-value-set")
 
     /**
      * Fired when the `filter` property changes.
      */
-    val filterChanged: web.events.EventType<web.events.Event>
+    val filterChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<String>>>
         get() = web.events.EventType("filter-changed")
 
     /**
      * Fired when the `invalid` property changes.
      */
-    val invalidChanged: web.events.EventType<web.events.Event>
+    val invalidChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Boolean>>>
         get() = web.events.EventType("invalid-changed")
 
     /**
      * Fired when the `opened` property changes.
      */
-    val openedChanged: web.events.EventType<web.events.Event>
+    val openedChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Boolean>>>
         get() = web.events.EventType("opened-changed")
 
     /**

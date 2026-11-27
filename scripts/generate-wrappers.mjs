@@ -868,6 +868,7 @@ function jsTypeArg(type) {
 }
 
 function mapSingle(text, pkg) {
+
   const { value: raw } = stripMarkers(text);
   const value = raw.trim();
   if (!value) return 'kotlin.js.JsAny';
@@ -913,6 +914,7 @@ function mapSingle(text, pkg) {
   if (/^'.*'$/.test(value) || /^".*"$/.test(value)) return 'String';
 
   if (TYPE_ALIASES.has(value)) return TYPE_ALIASES.get(value);
+
 
   const declaration = findDeclaration(value, pkg);
   if (declaration) return declaration.kotlinFqn;
@@ -1320,23 +1322,82 @@ function collectEvents(declaration) {
 // A shape the table does not know is reported, not guessed: the event stays `EventType<Event>` so the
 // gap is visible instead of being filled with `dynamic`.
 const VAADIN_EVENTS = 'io.github.shijianjs.ktjs.vaadin.events';
-const EVENT_DETAIL_OVERRIDES = new Map([
-  ['{ width: string; height: string; top: string; left: string }', 'io.github.shijianjs.ktjs.vaadin.dialog.DialogResizeDimensions'],
-  ['{ shiftClick: boolean; fromSorterClick: boolean }', 'io.github.shijianjs.ktjs.vaadin.grid.GridSorterChangedDetail'],
-  ['{ overlay: HTMLElement }', 'io.github.shijianjs.ktjs.vaadin.overlay.OverlayDetail'],
-  ['{ overlay: HTMLElement; sourceEvent?: Event }', 'io.github.shijianjs.ktjs.vaadin.overlay.OverlayCloseDetail'],
-  ['{ sourceEvent: MouseEvent }', `${VAADIN_EVENTS}.SourceEventDetail<web.mouse.MouseEvent>`],
-  ['{ sourceEvent: KeyboardEvent }', `${VAADIN_EVENTS}.SourceEventDetail<web.keyboard.KeyboardEvent>`],
-  ['{ content: string }', `${VAADIN_EVENTS}.ContentDetail`],
-  ['{ file: File }', 'io.github.shijianjs.ktjs.vaadin.upload.UploadFileEventDetail'],
-  ['{ file: UploadFile }', 'io.github.shijianjs.ktjs.vaadin.upload.UploadFileRemoveDetail'],
-  ['{ file: UploadFile; error: string }', 'io.github.shijianjs.ktjs.vaadin.upload.UploadFileRejectDetail'],
-  ['{ xhr: XMLHttpRequest; file: UploadFile }', 'io.github.shijianjs.ktjs.vaadin.upload.UploadTransferDetail'],
-  [
-    '{ xhr: XMLHttpRequest; file: UploadFile; uploadFormat: UploadFormat; requestBody: FormData | File; formData?: FormData }',
-    'io.github.shijianjs.ktjs.vaadin.upload.UploadRequestDetail',
-  ],
-]);
+
+/**
+ * Payload shapes the `{ value: T }` rule cannot express, matched by field name rather than by spelling:
+ * upstream writes `{ file: UploadFile, xhr: XMLHttpRequest }` in one event and
+ * `{ xhr: XMLHttpRequest; file: UploadFile }` in another, so the table keys on the fields and their
+ * types, not on the punctuation or the order. `types` only constrains the fields it lists.
+ */
+const EVENT_DETAIL_OVERRIDES = [
+  {
+    fields: ['width', 'height', 'top', 'left'],
+    detail: 'io.github.shijianjs.ktjs.vaadin.dialog.DialogResizeDimensions',
+  },
+  {
+    fields: ['shiftClick', 'fromSorterClick'],
+    detail: 'io.github.shijianjs.ktjs.vaadin.grid.GridSorterChangedDetail',
+  },
+  {
+    fields: ['overlay'],
+    types: { overlay: 'HTMLElement' },
+    detail: 'io.github.shijianjs.ktjs.vaadin.overlay.OverlayDetail',
+  },
+  { fields: ['overlay', 'sourceEvent'], detail: 'io.github.shijianjs.ktjs.vaadin.overlay.OverlayCloseDetail' },
+  {
+    fields: ['sourceEvent'],
+    types: { sourceEvent: 'MouseEvent' },
+    detail: `${VAADIN_EVENTS}.SourceEventDetail<web.mouse.MouseEvent>`,
+  },
+  {
+    fields: ['sourceEvent'],
+    types: { sourceEvent: 'KeyboardEvent' },
+    detail: `${VAADIN_EVENTS}.SourceEventDetail<web.keyboard.KeyboardEvent>`,
+  },
+  { fields: ['content'], types: { content: 'string' }, detail: `${VAADIN_EVENTS}.ContentDetail` },
+  {
+    fields: ['file'],
+    types: { file: 'File' },
+    detail: 'io.github.shijianjs.ktjs.vaadin.upload.UploadFileEventDetail',
+  },
+  {
+    fields: ['file'],
+    types: { file: 'UploadFile' },
+    detail: 'io.github.shijianjs.ktjs.vaadin.upload.UploadFileRemoveDetail',
+  },
+  { fields: ['file', 'fileIndex'], detail: 'io.github.shijianjs.ktjs.vaadin.upload.UploadFileRemoveDetail' },
+  { fields: ['file', 'error'], detail: 'io.github.shijianjs.ktjs.vaadin.upload.UploadFileRejectDetail' },
+  { fields: ['file', 'xhr'], detail: 'io.github.shijianjs.ktjs.vaadin.upload.UploadTransferDetail' },
+  {
+    fields: ['file', 'xhr', 'uploadFormat', 'requestBody', 'formData'],
+    detail: 'io.github.shijianjs.ktjs.vaadin.upload.UploadRequestDetail',
+  },
+];
+
+/** `{ file: UploadFile, error: FileRejectError }` → `[['file', 'UploadFile'], ['error', 'FileRejectError']]`. */
+function shapeFields(inner) {
+  const body = inner.replace(/^\{\s*/, '').replace(/\s*\}$/, '');
+  const result = new Map();
+  for (const part of splitTypeArgs(body.replace(/;/g, ','))) {
+    const match = /^([A-Za-z_$][\w$]*)\??:\s*([\s\S]+)$/.exec(part.trim());
+    if (match) result.set(match[1], match[2].trim());
+  }
+  return result;
+}
+
+/** The named detail type for one payload shape, or `null` when the table does not describe it. */
+function overrideDetail(inner) {
+  const fields = shapeFields(inner);
+  if (!fields.size) return null;
+  for (const override of EVENT_DETAIL_OVERRIDES) {
+    if (fields.size !== override.fields.length) continue;
+    if (!override.fields.every((name) => fields.has(name))) continue;
+    const types = override.types ?? {};
+    if (!Object.entries(types).every(([name, text]) => fields.get(name) === text)) continue;
+    return override.detail;
+  }
+  return null;
+}
 
 /** The typed `.d.ts` files a package ships: at the root and under `src/`. */
 function declarationFiles(dir) {
@@ -1350,10 +1411,48 @@ function declarationFiles(dir) {
   return [...pick(dir), ...pick(path.join(dir, 'src'))];
 }
 
-/** `type Name = <body>;` pairs, with `;` inside an object or generic body not ending the alias. */
+/** Splits a type argument list on top-level commas (`Record<string, A<B, C>>` is two args, not four). */
+function splitTypeArgs(text) {
+  const parts = [];
+  let depth = 0;
+  let current = '';
+  for (const ch of text) {
+    if (ch === '<' || ch === '{' || ch === '[' || ch === '(') depth += 1;
+    else if (ch === '>' || ch === '}' || ch === ']' || ch === ')') depth -= 1;
+    else if (ch === ',' && depth === 0) {
+      parts.push(current);
+      current = '';
+      continue;
+    }
+    current += ch;
+  }
+  if (current.trim()) parts.push(current);
+  return parts;
+}
+
+/** `TItem extends MenuBarItem = MenuBarItem` → `{ name, constraint, fallback }`. */
+function parseTypeParams(text) {
+  const params = [];
+  for (const part of splitTypeArgs(text.trim())) {
+    const match = /^([A-Za-z_$][\w$]*)(?:\s+extends\s+([^=]+?))?(?:\s*=\s*([\s\S]+))?$/.exec(part.trim());
+    if (!match) continue;
+    params.push({
+      name: match[1],
+      constraint: (match[2] ?? '').trim(),
+      fallback: (match[3] ?? '').trim(),
+    });
+  }
+  return params;
+}
+
+/**
+ * `type Name<P…> = <body>;` pairs, with `;` inside an object or generic body not ending the alias.
+ * Generic aliases keep their parameters: `MenuBarItemSelectedEvent<TItem> = CustomEvent<{ value: TItem }>`
+ * only turns into a Kotlin type once the argument is substituted.
+ */
 function scanTypeAliases(text) {
   const result = [];
-  const start = /(?:export\s+)?type\s+([A-Za-z_$][\w$]*)(?:<[^>]*>)?\s*=\s*/g;
+  const start = /(?:export\s+)?type\s+([A-Za-z_$][\w$]*)(<[^>]*>)?\s*=\s*/g;
   let match;
   while ((match = start.exec(text))) {
     let depth = 0;
@@ -1368,7 +1467,11 @@ function scanTypeAliases(text) {
       }
     }
     if (end < 0) break;
-    result.push([match[1], text.slice(start.lastIndex, end).replace(/\s+/g, ' ').trim()]);
+    result.push([
+      match[1],
+      text.slice(start.lastIndex, end).replace(/\s+/g, ' ').trim(),
+      parseTypeParams(match[2] ? match[2].slice(1, -1) : ''),
+    ]);
     start.lastIndex = end + 1;
   }
   return result;
@@ -1377,30 +1480,63 @@ function scanTypeAliases(text) {
 const typeAliasesCache = new Map();
 const eventAliasCache = new Map();
 
-/** Every `type` alias a package declares, by name. */
+/** Every `type` alias a package declares, by name: `{ body, params }`. */
 function typeAliases(pkg, dir) {
   let aliases = typeAliasesCache.get(pkg);
   if (aliases) return aliases;
   aliases = new Map();
   for (const file of declarationFiles(dir)) {
-    for (const [name, body] of scanTypeAliases(fs.readFileSync(file, 'utf8'))) {
-      if (!aliases.has(name)) aliases.set(name, body);
+    for (const [name, body, params] of scanTypeAliases(fs.readFileSync(file, 'utf8'))) {
+      if (!aliases.has(name)) aliases.set(name, { body, params });
     }
   }
   typeAliasesCache.set(pkg, aliases);
   return aliases;
 }
 
-/** The alias each event's `*EventMap` entry points at. */
+/** The `{ … }` body of every `interface XxxEventMap` (an `extends` clause or type parameters may sit before it). */
+function eventMapBodies(text) {
+  const bodies = [];
+  for (const head of text.matchAll(/interface\s+[A-Za-z_$][\w$]*EventMap\b/g)) {
+    let i = head.index + head[0].length;
+    let depth = 0;
+    for (; i < text.length; i += 1) {
+      const ch = text[i];
+      if (ch === '<' || ch === '(') depth += 1;
+      else if (ch === '>' || ch === ')') depth -= 1;
+      else if ((ch === '{' && depth === 0) || (ch === '}' && depth === 0)) break;
+    }
+    if (text[i] !== '{') continue;
+    let j = i + 1;
+    let braces = 1;
+    for (; j < text.length && braces > 0; j += 1) {
+      if (text[j] === '{') braces += 1;
+      else if (text[j] === '}') braces -= 1;
+    }
+    if (braces === 0) bodies.push(text.slice(i + 1, j - 1));
+  }
+  return bodies;
+}
+
+/**
+ * The type each event's `*EventMap` entry points at, verbatim — `Foo`, `Foo<TItem>`, `CustomEvent`.
+ * A package may declare the same event in more than one file (`vaadin-upload.d.ts` types the element's
+ * `file-reject`, `vaadin-upload-manager.d.ts` types the internal manager's), so every occurrence is
+ * kept and the one from the component's own module wins (see `eventAliasFor`).
+ */
 function eventAliases(pkg, dir) {
   let events = eventAliasCache.get(pkg);
   if (events) return events;
   events = new Map();
   for (const file of declarationFiles(dir)) {
     const text = fs.readFileSync(file, 'utf8');
-    for (const map of text.matchAll(/interface\s+\w+EventMap\s*\{([^}]*)\}/g)) {
-      for (const entry of map[1].matchAll(/'([^']+)':\s*([A-Za-z_$][\w$]*)/g)) {
-        if (!events.has(entry[1])) events.set(entry[1], entry[2]);
+    for (const body of eventMapBodies(text)) {
+      for (const entry of splitTypeArgs(body.replace(/;/g, ','))) {
+        const match = /^'([^']+)':\s*([\s\S]+)$/.exec(entry.trim());
+        if (!match) continue;
+        const existing = events.get(match[1]) ?? [];
+        existing.push({ type: match[2].trim(), file });
+        events.set(match[1], existing);
       }
     }
   }
@@ -1408,17 +1544,78 @@ function eventAliases(pkg, dir) {
   return events;
 }
 
+/** The `.d.ts` files a component renders through: its own module and the mixins it uses. */
+function componentDeclarationFiles(declaration, depth = 0) {
+  const files = new Set();
+  if (!declaration || depth > 6) return files;
+  const dir = packageDirs.get(declaration.pkg);
+  if (dir && declaration.module) {
+    const base = declaration.module.replace(/\.(js|ts)$/, '');
+    files.add(path.join(dir, `${base}.d.ts`));
+    files.add(path.join(dir, `src/${path.basename(base)}.d.ts`));
+  }
+  for (const mixin of directMixins(declaration)) {
+    for (const file of componentDeclarationFiles(mixin.declaration, depth + 1)) files.add(file);
+  }
+  return files;
+}
+
+/** The event's type from the component's own declarations, falling back to the first one the package writes. */
+function eventAliasFor(declaration, event) {
+  const dir = packageDirs.get(declaration.pkg);
+  if (!dir) return null;
+  const entries = eventAliases(declaration.pkg, dir).get(event) ?? [];
+  const own = componentDeclarationFiles(declaration);
+  const match = entries.find((entry) => own.has(entry.file));
+
+  return (match ?? entries[0])?.type ?? null;
+}
+
+/** A type argument we cannot resolve: the map's own type parameter, passed straight through. */
+function resolveTypeArg(argument, param, aliases) {
+  const text = argument.trim();
+  if (!text) return param.fallback || param.constraint;
+  if (text === param.name && /^T/.test(text)) return param.fallback || param.constraint;
+  if (/^T[A-Z][\w$]*$/.test(text) && !aliases.has(text)) return param.fallback || param.constraint;
+  return text;
+}
+
+/** Expands one alias application (`Name` or `Name<A, B>`) into its body with the parameters substituted. */
+function expandAlias(name, argumentText, aliases) {
+  const alias = aliases.get(name);
+  if (!alias) return null;
+  const args = argumentText ? splitTypeArgs(argumentText) : [];
+  let body = alias.body;
+  for (const [index, param] of alias.params.entries()) {
+    const value = resolveTypeArg(args[index] ?? '', param, aliases);
+    if (!value) continue;
+    body = body.replace(new RegExp(`\\b${param.name}\\b`, 'g'), value);
+  }
+  return body;
+}
+
+/** Follows a chain of aliases — plain or applied — until the text is no longer an alias. */
 function followAliases(text, aliases) {
   let value = text.trim();
-  for (let i = 0; i < 4 && /^[A-Za-z_$][\w$]*$/.test(value) && aliases.has(value); i += 1) {
-    value = aliases.get(value);
+  for (let i = 0; i < 4; i += 1) {
+    const match = /^([A-Za-z_$][\w$]*)(?:<([\s\S]+)>)?$/.exec(value);
+    if (!match || !aliases.has(match[1])) break;
+    const next = expandAlias(match[1], match[2], aliases);
+    if (!next) break;
+    value = next.trim();
   }
   return value;
 }
 
-/** One spelling of an object shape: upstream writes `{ a: X; }` in one place and `{ a: X }` in another. */
-function normalizeShape(text) {
-  return text.replace(/\s+/g, ' ').replace(/;\s*\}/g, ' }').trim();
+/**
+ * The Kotlin type of one payload field. A name the type tables already know stays as written — some of
+ * them (`MenuBarItem`, `ContextMenuItemData`) are *also* upstream type aliases, and expanding those
+ * would replace the interface we publish with an anonymous object shape.
+ */
+function payloadType(text, aliases, pkg) {
+  const value = text.trim().replace(/;$/, '').trim();
+  if (TYPE_ALIASES.has(value) || SIMPLE_TYPES.has(value) || WEB_TYPES.has(value)) return value;
+  return followAliases(value, aliases);
 }
 
 /** Events that ended up with a typed detail, and payloads upstream declares that stayed untyped. */
@@ -1429,25 +1626,43 @@ const untypedPayloads = [];
 function eventDetailKotlin(declaration, event) {
   const dir = packageDirs.get(declaration.pkg);
   if (!dir) return null;
-  const alias = eventAliases(declaration.pkg, dir).get(event.name);
-  if (!alias) return null;
   const aliases = typeAliases(declaration.pkg, dir);
-  const body = followAliases(aliases.get(alias) ?? '', aliases);
-  const wrapped = /^(?:CustomEvent|UploadEvent)\s*<(.+)>$/s.exec(body);
+  const alias = eventAliasFor(declaration, event.name);
+  if (!alias) return null;
+  const body = followAliases(alias, aliases);
+  // `UploadEvent<T> = CustomEvent<T> & { target: Upload }` — the intersection only narrows `target`,
+  // which a listener never reads, so the `CustomEvent` half is what the detail comes from.
+  const wrapped = /^(?:CustomEvent|UploadEvent)\s*<(.+)>$/s.exec(splitTop(body, '&')[0].trim());
   if (!wrapped) return null;
-  const inner = followAliases(wrapped[1], aliases);
-  const value = /^\{\s*value:\s*(.+?)\s*\}$/s.exec(inner);
-  if (value) {
-    const mapped = mapType(followAliases(value[1], aliases), declaration.pkg);
+  const inner = payloadType(wrapped[1], aliases, declaration.pkg);
+
+  // `CustomEvent<string>` — the payload is the argument itself, not an `{ value }` wrapper.
+  if (!inner.startsWith('{')) {
+    const mapped = mapType(inner, declaration.pkg);
     if (mapped.includes('JsAny')) {
       untypedPayloads.push(`${declaration.pkg}|${event.name}: ${inner}`);
       return null;
     }
-    const detail = `${VAADIN_EVENTS}.ValueDetail<${mapped}>`;
     typedEvents.push(`${declaration.pkg}|${event.name}`);
-    return detail;
+    return mapped;
   }
-  const override = EVENT_DETAIL_OVERRIDES.get(normalizeShape(inner));
+
+  const value = /^\{\s*value:\s*(.+?)\s*;?\s*\}$/s.exec(inner);
+  if (value) {
+    const mapped = mapType(payloadType(value[1], aliases, declaration.pkg), declaration.pkg);
+    if (mapped.includes('JsAny')) {
+      untypedPayloads.push(`${declaration.pkg}|${event.name}: ${inner}`);
+      return null;
+    }
+    typedEvents.push(`${declaration.pkg}|${event.name}`);
+    return `${VAADIN_EVENTS}.ValueDetail<${mapped}>`;
+  }
+  const override = overrideDetail(inner);
+  if (override) {
+    typedEvents.push(`${declaration.pkg}|${event.name}`);
+  } else {
+    untypedPayloads.push(`${declaration.pkg}|${event.name}: ${inner}`);
+  }
   if (override) {
     typedEvents.push(`${declaration.pkg}|${event.name}`);
   } else {
@@ -2055,4 +2270,5 @@ walk(TEST_OUT);
 
 for (const warning of warnings) console.warn(`warning: ${warning}`);
 console.log(`generated ${written.size} files`);
+
 console.log(`typed ${typedEvents.length} event payloads; ${untypedPayloads.length} declared but untyped`);

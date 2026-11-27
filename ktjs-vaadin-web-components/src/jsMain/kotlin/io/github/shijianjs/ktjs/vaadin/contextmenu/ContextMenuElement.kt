@@ -313,7 +313,7 @@ object ContextMenuEvents {
     /**
      * Fired when an item is selected when the context menu is populated using the `items` API.
      */
-    val itemSelected: web.events.EventType<web.events.Event>
+    val itemSelected: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<io.github.shijianjs.ktjs.vaadin.contextmenu.ContextMenuItemData>>>
         get() = web.events.EventType("item-selected")
 
     /**
@@ -325,6 +325,6 @@ object ContextMenuEvents {
     /**
      * Fired when the `opened` property changes.
      */
-    val openedChanged: web.events.EventType<web.events.Event>
+    val openedChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Boolean>>>
         get() = web.events.EventType("opened-changed")
 }

@@ -525,7 +525,7 @@ object GridEvents {
     /**
      * Fired when the `loading` property changes.
      */
-    val loadingChanged: web.events.EventType<web.events.Event>
+    val loadingChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Boolean>>>
         get() = web.events.EventType("loading-changed")
 
     /**
@@ -537,6 +537,6 @@ object GridEvents {
     /**
      * Fired when the `size` property changes.
      */
-    val sizeChanged: web.events.EventType<web.events.Event>
+    val sizeChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Double>>>
         get() = web.events.EventType("size-changed")
 }

@@ -225,7 +225,7 @@ object UploadEvents {
     /**
      * Fired when a file cannot be added to the queue due to a constraint: file size, file type, or maxFiles.
      */
-    val fileReject: web.events.EventType<web.events.Event>
+    val fileReject: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.upload.UploadFileRejectDetail>>
         get() = web.events.EventType("file-reject")
 
     /**
