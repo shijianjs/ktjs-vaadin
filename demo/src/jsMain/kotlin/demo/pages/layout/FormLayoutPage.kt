@@ -120,12 +120,12 @@ internal class FormLayoutPage : DemoPage() {
         }
         spanForm.dataset["test"] = "form-colspan"
         spanForm.append(
-            formRow(field { it.street }.apply { setAttribute("data-colspan", "3") }),
+            formRow(field { it.street }.apply { dataset["colspan"] = "3" }),
             formRow(
                 field { it.postal },
-                field { it.city }.apply { setAttribute("data-colspan", "2") },
+                field { it.city }.apply { dataset["colspan"] = "2" },
             ),
-            formRow(field { it.country }.apply { setAttribute("data-colspan", "2") }),
+            formRow(field { it.country }.apply { dataset["colspan"] = "2" }),
         )
         colspan.body.append(ExampleBox.NAME { add(FormFrame.NAME { show(spanForm) }) })
         body.append(colspan.root)
