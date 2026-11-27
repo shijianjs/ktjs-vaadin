@@ -1,27 +1,23 @@
 package demo.pages.data
 
 import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.demo.page.Blocks.anchor as kitAnchor
 import demo.CatalogEntry
 import demo.Catalog
 import demo.Groups
 import demo.bi
 import demo.ui.PageMeta
 import demo.ui.REPO_SOURCE_ROOT
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.vaadin.markdown.MarkdownElement
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.html.HTMLAnchorElement
+import web.html.HtmlTagName
 
 /**
  * The page on kit blocks.
@@ -33,11 +29,7 @@ import web.html.HTMLAnchorElement
 internal class MarkdownPage : DemoPage() {
     private val meta: PageMeta = ENTRY.meta
 
-    private val texts = Binder(markdownTexts)
-
-    private var language: Lang = Langs.EN
-
-    private val copy: MarkdownTexts get() = markdownTexts[language]
+    private val copy: MarkdownTexts get() = markdownTexts.current
 
     private val basic = SectionBlock.NAME { show() }
 
@@ -49,20 +41,20 @@ internal class MarkdownPage : DemoPage() {
 
     private val withoutBreaks: MarkdownElement = VaadinTagName.markdown()
 
-    private val caption = paragraph()
+    private val caption = HtmlTagName.p()
 
     private val links = mutableListOf<HTMLAnchorElement>()
 
     init {
-        val docs = kitAnchor("", "${Catalog.DOCS_BASE}/markdown")
-        val source = kitAnchor("", "$REPO_SOURCE_ROOT/${meta.sourcePath}")
-        val api = kitAnchor("", Catalog.componentApiUrl(ENTRY.id))
+        val docs = HtmlTagName.a { textContent = ""; href = "${Catalog.DOCS_BASE}/markdown" }
+        val source = HtmlTagName.a { textContent = ""; href = "$REPO_SOURCE_ROOT/${meta.sourcePath}" }
+        val api = HtmlTagName.a { textContent = ""; href = Catalog.componentApiUrl(ENTRY.id) }
         links += docs
         links += source
         links += api
-        addLink(texts.bind(docs, { it.docsLink }))
-        addLink(texts.bind(source, { it.sourceLink }))
-        addLink(texts.bind(api, { it.apiLink }))
+        addLink(markdownTexts.bind(docs) { textContent = it.docsLink })
+        addLink(markdownTexts.bind(source) { textContent = it.sourceLink })
+        addLink(markdownTexts.bind(api) { textContent = it.apiLink })
 
         basic.body.append(ExampleBox.NAME { add(rich) })
         body.append(basic.root)
@@ -70,21 +62,20 @@ internal class MarkdownPage : DemoPage() {
         lineBreaks.body.append(ExampleBox.NAME { add(Col.NAME { add(caption, Row.NAME { add(withBreaks, withoutBreaks) }) }) })
         body.append(lineBreaks.root)
 
-        applyTranslation(Langs.EN)
+        markdownTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
-        language = lang
-        texts.apply(lang)
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: MarkdownTexts) {
         basic.setText(copy.basicTitle, copy.basicHint)
         lineBreaks.setText(copy.lineTitle, copy.lineHint)
         rich.content = copy.richContent
         withBreaks.content = copy.letterContent
         withoutBreaks.content = copy.letterContent
         caption.textContent = copy.lineCaption
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        links.first().href = meta.docsUrlFor(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+        links.first().href = meta.docsUrlFor(copy.i18nLang)
     }
 
     companion object : MarkdownPageDefaultReference() {
@@ -117,6 +108,7 @@ internal class MarkdownPage : DemoPage() {
         // ---------------------------------------------------------------------------------------------
 
         private val markdownEnglish: MarkdownTexts = MarkdownTexts(
+            i18nLang = Langs.EN,
             docsLink = "Vaadin documentation",
             sourceLink = "Kotlin source",
             apiLink = "Kotlin API reference",
@@ -167,6 +159,7 @@ internal class MarkdownPage : DemoPage() {
             lineCaption = "Left: lineBreaks on. Right: default.",
         )
         private val markdownChinese: MarkdownTexts = MarkdownTexts(
+            i18nLang = Langs.ZH_HANS,
             docsLink = "Vaadin 官方文档",
             sourceLink = "查看 Kotlin 源码",
             apiLink = "Kotlin API 文档",
@@ -214,9 +207,9 @@ internal class MarkdownPage : DemoPage() {
             """.trimIndent(),
             lineCaption = "左：lineBreaks 打开　右：默认",
         )
-        private val markdownTexts: Translations<MarkdownTexts> = texts(
-            Langs.EN to markdownEnglish,
-            Langs.ZH_HANS to markdownChinese,
+        private val markdownTexts: Translations<MarkdownTexts> = Translations(
+            markdownEnglish,
+            markdownChinese,
         )
     }
 }

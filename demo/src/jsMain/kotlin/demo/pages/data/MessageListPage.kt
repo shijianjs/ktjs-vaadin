@@ -2,11 +2,8 @@ package demo.pages.data
 
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
@@ -49,7 +46,6 @@ import web.cssom.ident
 import io.github.shijianjs.ktjs.vaadin.messagelist.MessageListVariants
 
 internal class MessageListPage : DemoPage() {
-    private val texts = Binder(messageTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -85,8 +81,8 @@ internal class MessageListPage : DemoPage() {
         ): MessageListElement = VaadinTagName.messageList(configure).also { lists += it to fill }
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        messageTexts.bind(basic.heading) { textContent = it.basicHeading }
+        messageTexts.bind(basic.hint) { textContent = it.basicHint }
         val messages = list { copy ->
             arrayOf(
                 message(
@@ -109,8 +105,8 @@ internal class MessageListPage : DemoPage() {
         body.append(basic.root)
 
         val markdownSection = SectionBlock.NAME { show() }
-        texts.bind(markdownSection.heading) { it.markdownHeading }
-        texts.bind(markdownSection.hint) { it.markdownHint }
+        messageTexts.bind(markdownSection.heading) { textContent = it.markdownHeading }
+        messageTexts.bind(markdownSection.hint) { textContent = it.markdownHint }
         val markdownList =
             list(configure = { markdown = true }) { copy ->
                 arrayOf(
@@ -122,8 +118,8 @@ internal class MessageListPage : DemoPage() {
         body.append(markdownSection.root)
 
         val attachmentsSection = SectionBlock.NAME { show() }
-        texts.bind(attachmentsSection.heading) { it.attachmentsHeading }
-        texts.bind(attachmentsSection.hint) { it.attachmentsHint }
+        messageTexts.bind(attachmentsSection.heading) { textContent = it.attachmentsHeading }
+        messageTexts.bind(attachmentsSection.hint) { textContent = it.attachmentsHint }
         val attachmentList =
             list { copy ->
                 arrayOf(
@@ -163,8 +159,8 @@ internal class MessageListPage : DemoPage() {
         body.append(attachmentsSection.root)
 
         val bubbleSection = SectionBlock.NAME { show() }
-        texts.bind(bubbleSection.heading) { it.bubbleHeading }
-        texts.bind(bubbleSection.hint) { it.bubbleHint }
+        messageTexts.bind(bubbleSection.heading) { textContent = it.bubbleHeading }
+        messageTexts.bind(bubbleSection.hint) { textContent = it.bubbleHint }
         val bubbles =
             list(configure = { addTheme(MessageListVariants.bubble) }) { copy ->
                 arrayOf(
@@ -193,8 +189,8 @@ internal class MessageListPage : DemoPage() {
         body.append(bubbleSection.root)
 
         val oneToOneSection = SectionBlock.NAME { show() }
-        texts.bind(oneToOneSection.heading) { it.oneToOneHeading }
-        texts.bind(oneToOneSection.hint) { it.oneToOneHint }
+        messageTexts.bind(oneToOneSection.heading) { textContent = it.oneToOneHeading }
+        messageTexts.bind(oneToOneSection.hint) { textContent = it.oneToOneHint }
         val oneToOne =
             list(configure = {
                 addTheme(MessageListVariants.bubble, MessageListVariants.oneToOne)
@@ -219,8 +215,8 @@ internal class MessageListPage : DemoPage() {
         body.append(oneToOneSection.root)
 
         val classNameSection = SectionBlock.NAME { show() }
-        texts.bind(classNameSection.heading) { it.classNameHeading }
-        texts.bind(classNameSection.hint) { it.classNameHint }
+        messageTexts.bind(classNameSection.heading) { textContent = it.classNameHeading }
+        messageTexts.bind(classNameSection.hint) { textContent = it.classNameHint }
         val classNameList =
             list { copy ->
                 arrayOf(
@@ -243,8 +239,8 @@ internal class MessageListPage : DemoPage() {
         body.append(classNameSection.root)
 
         val aiSection = SectionBlock.NAME { show() }
-        texts.bind(aiSection.heading) { it.aiHeading }
-        texts.bind(aiSection.hint) { it.aiHint }
+        messageTexts.bind(aiSection.heading) { textContent = it.aiHeading }
+        messageTexts.bind(aiSection.hint) { textContent = it.aiHint }
         announcement.ariaLive = AriaLive.polite
         // Announced to assistive technology only: a one-pixel box clipped out of the layout.
         // `clip` is deprecated (CSS Masking); `clip-path: inset(100%)` is the supported equivalent.
@@ -263,10 +259,10 @@ internal class MessageListPage : DemoPage() {
                 val reply = ChatLine(role = 2)
                 chatLines += reply
                 showChat()
-                announcement.textContent = texts.current.processing
-                streamReply(reply.message(), texts.current.plan, texts.current.joiner) {
+                announcement.textContent = messageTexts.current.processing
+                streamReply(reply.message(), messageTexts.current.plan, messageTexts.current.joiner) {
                     showChat()
-                    if (it) announcement.textContent = texts.current.newMessage
+                    if (it) announcement.textContent = messageTexts.current.newMessage
                 }
             }
         }
@@ -274,15 +270,15 @@ internal class MessageListPage : DemoPage() {
         body.append(aiSection.root)
 
         val typingSection = SectionBlock.NAME { show() }
-        texts.bind(typingSection.heading) { it.typingHeading }
-        texts.bind(typingSection.hint) { it.typingHint }
+        messageTexts.bind(typingSection.heading) { textContent = it.typingHeading }
+        messageTexts.bind(typingSection.hint) { textContent = it.typingHint }
         body.append(typingSection.root)
 
-        applyTranslation(Langs.EN)
+        messageTexts.bind(this) { showCopy(it) }
     }
 
     private fun ChatLine.message(): MessageListItem {
-        val copy = texts.current
+        val copy = messageTexts.current
         val name = if (role == 1) copy.me else copy.assistant
         return chatReplies.getOrPut(this) {
             message(text = "", userName = name, userColorIndex = if (role == 1) 1 else 2)
@@ -290,7 +286,7 @@ internal class MessageListPage : DemoPage() {
     }
 
     private fun showChat() {
-        val copy = texts.current
+        val copy = messageTexts.current
         chat.items =
             chatLines
                 .map { line ->
@@ -310,17 +306,17 @@ internal class MessageListPage : DemoPage() {
     }
 
     private fun showAttachment() {
-        val copy = texts.current
+        val copy = messageTexts.current
         attachmentReadout.set(lastAttachment?.let { copy.clickedPrefix + it } ?: copy.clickHint)
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: MessageTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
-        lists.forEach { (list, fill) -> list.items = fill(texts.current) }
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
+        lists.forEach { (list, fill) -> list.items = fill(messageTexts.current) }
         showAttachment()
         showChat()
     }
@@ -357,6 +353,7 @@ internal class MessageListPage : DemoPage() {
         private val CURRENT_USER: ClassName = ClassName("current-user")
         private val english: MessageTexts =
             MessageTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "Each item provides text / userName / time / userImg / userColorIndex; the avatar " +
                     "falls back to the user's initials.",
@@ -431,6 +428,7 @@ internal class MessageListPage : DemoPage() {
             )
         private val chinese: MessageTexts =
             MessageTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "items 里每条消息提供 text / userName / time / userImg / userColorIndex；" +
                     "头像缺省时用姓名缩写。",
@@ -512,9 +510,9 @@ internal class MessageListPage : DemoPage() {
                 pseudo(pseudoElement("part"), ident("name")),
             ).invoke { fontWeight = FontWeight.bold }
         }
-        private val messageTexts: Translations<MessageTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val messageTexts: Translations<MessageTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

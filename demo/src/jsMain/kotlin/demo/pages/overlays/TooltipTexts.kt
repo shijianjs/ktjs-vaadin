@@ -1,9 +1,12 @@
 package demo.pages.overlays
 
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Localized
 
 /** Every string this page shows, in one language. */
 internal class TooltipTexts(
+    override val i18nLang: Lang,
     val slottedHeading: String,
     val slottedHint: String,
     val hoverMe: String,
@@ -35,4 +38,4 @@ internal class TooltipTexts(
     val generatedHintFor: (Int) -> String,
     val positionsHeading: String,
     val positionsHint: String,
-)
+) : Localized

@@ -1,18 +1,14 @@
 package demo.pages.display
 
 import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.demo.page.Blocks.anchor as kitAnchor
 import demo.CatalogEntry
 import demo.Catalog
 import demo.Groups
 import demo.bi
 import demo.ui.PageMeta
 import demo.ui.REPO_SOURCE_ROOT
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
@@ -68,8 +64,6 @@ internal fun containerInput(value: String = "") =
 internal class InputContainerPage : DemoPage() {
     private val meta: PageMeta = ENTRY.meta
 
-    private val texts = Binder(inputContainerTexts)
-
     private val basicContainer: HTMLElement = VaadinTagName.inputContainer().apply {
         dataset["test"] = "input-container"
         append(VaadinTagName.icon { icon = "lumo:search" }.apply { slot = "prefix" })
@@ -86,43 +80,43 @@ internal class InputContainerPage : DemoPage() {
     private val links = mutableListOf<HTMLAnchorElement>()
 
     init {
-        val docs = kitAnchor("", meta.docsUrlFor(Langs.EN))
-        val source = kitAnchor("", "$REPO_SOURCE_ROOT/${meta.sourcePath}")
-        val api = kitAnchor("", Catalog.componentApiUrl(ENTRY.id))
+        val docs = HtmlTagName.a { textContent = ""; href = meta.docsUrlFor(Langs.EN) }
+        val source = HtmlTagName.a { textContent = ""; href = "$REPO_SOURCE_ROOT/${meta.sourcePath}" }
+        val api = HtmlTagName.a { textContent = ""; href = Catalog.componentApiUrl(ENTRY.id) }
         links += docs
         links += source
         links += api
-        addLink(texts.bind(docs, { it.docsLink }))
-        addLink(texts.bind(source, { it.sourceLink }))
-        addLink(texts.bind(api, { it.apiLink }))
+        addLink(inputContainerTexts.bind(docs) { textContent = it.docsLink })
+        addLink(inputContainerTexts.bind(source) { textContent = it.sourceLink })
+        addLink(inputContainerTexts.bind(api) { textContent = it.apiLink })
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading, { it.basicTitle })
-        texts.bind(basic.hint, { it.basicHint })
+        inputContainerTexts.bind(basic.heading) { textContent = it.basicTitle }
+        inputContainerTexts.bind(basic.hint) { textContent = it.basicHint }
         basic.body.append(ExampleBox.NAME { add(basicContainer) })
         body.append(basic.root)
 
         val states = SectionBlock.NAME { show() }
-        texts.bind(states.heading, { it.statesTitle })
-        texts.bind(states.hint, { it.statesHint })
-        texts.bind(readOnly.caption, { it.readOnly })
-        texts.bind(invalid.caption, { it.invalid })
-        texts.bind(disabled.caption, { it.disabled })
+        inputContainerTexts.bind(states.heading) { textContent = it.statesTitle }
+        inputContainerTexts.bind(states.hint) { textContent = it.statesHint }
+        inputContainerTexts.bind(readOnly.caption) { textContent = it.readOnly }
+        inputContainerTexts.bind(invalid.caption) { textContent = it.invalid }
+        inputContainerTexts.bind(disabled.caption) { textContent = it.disabled }
         states.body.append(ExampleBox.NAME { add(Row.NAME { add(readOnly.root, invalid.root, disabled.root) }) })
         body.append(states.root)
 
-        applyTranslation(Langs.EN)
+        inputContainerTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
-        texts.apply(lang)
-        val copy = inputContainerTexts[lang]
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: InputContainerTexts) {
+        val copy = inputContainerTexts[copy.i18nLang]
         readOnly.input.value = copy.readOnly
         invalid.input.value = copy.invalid
         disabled.input.value = copy.disabled
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        links.first().href = meta.docsUrlFor(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+        links.first().href = meta.docsUrlFor(copy.i18nLang)
     }
 
     companion object : InputContainerPageDefaultReference() {
@@ -154,6 +148,7 @@ internal class InputContainerPage : DemoPage() {
         // ---------------------------------------------------------------------------------------------
 
         private val inputContainerEnglish: InputContainerTexts = InputContainerTexts(
+            i18nLang = Langs.EN,
             docsLink = "Vaadin documentation",
             sourceLink = "Kotlin source",
             apiLink = "Kotlin API reference",
@@ -167,6 +162,7 @@ internal class InputContainerPage : DemoPage() {
             disabled = "Disabled",
         )
         private val inputContainerChinese: InputContainerTexts = InputContainerTexts(
+            i18nLang = Langs.ZH_HANS,
             docsLink = "Vaadin 官方文档",
             sourceLink = "查看 Kotlin 源码",
             apiLink = "Kotlin API 文档",
@@ -178,9 +174,9 @@ internal class InputContainerPage : DemoPage() {
             invalid = "无效",
             disabled = "禁用",
         )
-        private val inputContainerTexts: Translations<InputContainerTexts> = texts(
-            Langs.EN to inputContainerEnglish,
-            Langs.ZH_HANS to inputContainerChinese,
+        private val inputContainerTexts: Translations<InputContainerTexts> = Translations(
+            inputContainerEnglish,
+            inputContainerChinese,
         )
     }
 }

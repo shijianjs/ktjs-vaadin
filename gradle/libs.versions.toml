@@ -43,6 +43,8 @@ ktjs-docusaurus-kit = "0.1.0-SNAPSHOT"
 ktjs-wrapper-kit = "0.1.0-SNAPSHOT"
 ktjs-demo-kit = "0.1.0-SNAPSHOT"
 ktjs-dom-kit = "0.1.0-SNAPSHOT"
+# The component index draws a group's mark with Iconify, the same icons the drawer uses.
+ktjs-iconify-icon = "3.0.5-kt.6-SNAPSHOT"
 
 # npm versions Gradle has to know about (the npm dependency list itself is `package.json`):
 # `@docusaurus/theme-mermaid` has to stay on the wrapper's `@docusaurus/*` line, and the npm
@@ -66,6 +68,7 @@ ktjs-wrapper-kit = { module = "io.github.shijianjs:ktjs-wrapper-kit", version.re
 # The demo shell is consumed as its JS variant: the demo page links it directly.
 ktjs-demo-kit-js = { module = "io.github.shijianjs:ktjs-demo-kit-js", version.ref = "ktjs-demo-kit" }
 ktjs-dom-kit-ksp = { module = "io.github.shijianjs:ktjs-dom-kit-ksp", version.ref = "ktjs-dom-kit" }
+ktjs-iconify-icon-js = { module = "io.github.shijianjs:ktjs-iconify-icon-js", version.ref = "ktjs-iconify-icon" }
 
 ktjs-docusaurus = { module = "io.github.shijianjs:ktjs-docusaurus", version.ref = "ktjs-docusaurus" }
 ktjs-docusaurus-kit = { module = "io.github.shijianjs:ktjs-docusaurus-kit", version.ref = "ktjs-docusaurus-kit" }

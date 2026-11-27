@@ -3,15 +3,11 @@ package demo.pages.overlays
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
-import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import demo.CatalogEntry
 import demo.Catalog
@@ -28,9 +24,9 @@ import io.github.shijianjs.ktjs.vaadin.confirmdialog.ConfirmDialogEvents
 import web.dom.clickEvent
 import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
+import web.html.HtmlTagName
 
 internal class ConfirmDialogPage : DemoPage() {
-    private val texts = Binder(confirmDialogTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -53,16 +49,16 @@ internal class ConfirmDialogPage : DemoPage() {
         frame.mount(this)
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        confirmDialogTexts.bind(basic.heading) { textContent = it.basicHeading }
+        confirmDialogTexts.bind(basic.hint) { textContent = it.basicHint }
         val log = EventLog(6)
         val confirm = VaadinTagName.confirmDialog()
         confirm.dataset["test"] = "confirm-dialog-basic"
-        texts.bind(confirm, { it.deleteHeader }) { confirm.header = it }
-        texts.bind(confirm, { it.deleteMessage }) { confirm.message = it }
-        texts.bind(confirm, { it.delete }) { confirm.confirmText = it }
-        texts.bind(confirm, { it.keep }) { confirm.cancelText = it }
-        texts.bind(confirm, { it.rejectButton }) { confirm.rejectText = it }
+        confirmDialogTexts.bind(confirm) { confirm.header = it.deleteHeader }
+        confirmDialogTexts.bind(confirm) { confirm.message = it.deleteMessage }
+        confirmDialogTexts.bind(confirm) { confirm.confirmText = it.delete }
+        confirmDialogTexts.bind(confirm) { confirm.cancelText = it.keep }
+        confirmDialogTexts.bind(confirm) { confirm.rejectText = it.rejectButton }
         confirm.cancelButtonVisible = true
         confirm.listen(ConfirmDialogEvents.confirm) {
             log.add("confirm")
@@ -83,50 +79,50 @@ internal class ConfirmDialogPage : DemoPage() {
                 showStatus()
             }
         }
-        texts.bind(openButton) { it.deleteRecord }
+        confirmDialogTexts.bind(openButton) { textContent = it.deleteRecord }
         basic.body.append(ExampleBox.NAME { add(Col.NAME { add(Row.NAME { add(openButton, status.root) }, confirm, log.root) }) })
         body.append(basic.root)
 
         val threeWay = SectionBlock.NAME { show() }
-        texts.bind(threeWay.heading) { it.threeHeading }
-        texts.bind(threeWay.hint) { it.threeHint }
+        confirmDialogTexts.bind(threeWay.heading) { textContent = it.threeHeading }
+        confirmDialogTexts.bind(threeWay.hint) { textContent = it.threeHint }
         val threeWayDialog = VaadinTagName.confirmDialog()
-        texts.bind(threeWayDialog, { it.saveHeader }) { threeWayDialog.header = it }
-        texts.bind(threeWayDialog, { it.saveMessage }) { threeWayDialog.message = it }
-        texts.bind(threeWayDialog, { it.save }) { threeWayDialog.confirmText = it }
-        texts.bind(threeWayDialog, { it.discard }) { threeWayDialog.rejectText = it }
-        texts.bind(threeWayDialog, { it.back }) { threeWayDialog.cancelText = it }
+        confirmDialogTexts.bind(threeWayDialog) { threeWayDialog.header = it.saveHeader }
+        confirmDialogTexts.bind(threeWayDialog) { threeWayDialog.message = it.saveMessage }
+        confirmDialogTexts.bind(threeWayDialog) { threeWayDialog.confirmText = it.save }
+        confirmDialogTexts.bind(threeWayDialog) { threeWayDialog.rejectText = it.discard }
+        confirmDialogTexts.bind(threeWayDialog) { threeWayDialog.cancelText = it.back }
         threeWayDialog.cancelButtonVisible = true
         threeWayDialog.rejectButtonVisible = true
         threeWayDialog.rejectTheme = "error tertiary"
         threeWayDialog.listen(ConfirmDialogEvents.confirm) {
-            threeLog.add(texts.current, { copy -> copy.logConfirmSave })
+            threeLog.add(confirmDialogTexts.current, { copy -> copy.logConfirmSave })
         }
         threeWayDialog.listen(ConfirmDialogEvents.reject) {
-            threeLog.add(texts.current, { copy -> copy.logRejectDiscard })
+            threeLog.add(confirmDialogTexts.current, { copy -> copy.logRejectDiscard })
         }
         threeWayDialog.listen(ConfirmDialogEvents.cancel) {
-            threeLog.add(texts.current, { copy -> copy.logCancelBack })
+            threeLog.add(confirmDialogTexts.current, { copy -> copy.logCancelBack })
         }
 
         val openThree = VaadinTagName.button().addTheme(ButtonVariants.tertiary).apply {
             clickEvent.addHandler { threeWayDialog.opened = true }
         }
-        texts.bind(openThree) { it.openThree }
+        confirmDialogTexts.bind(openThree) { textContent = it.openThree }
         threeWay.body.append(
             ExampleBox.NAME { add(Col.NAME { add(openThree, threeWayDialog, threeLog.root) }) },
         )
         body.append(threeWay.root)
 
         val cancelSection = SectionBlock.NAME { show() }
-        texts.bind(cancelSection.heading) { it.cancelHeading }
-        texts.bind(cancelSection.hint) { it.cancelHint }
+        confirmDialogTexts.bind(cancelSection.heading) { textContent = it.cancelHeading }
+        confirmDialogTexts.bind(cancelSection.hint) { textContent = it.cancelHint }
         val deleteDialog = VaadinTagName.confirmDialog()
-        texts.bind(deleteDialog, { it.deleteReportHeader }) { deleteDialog.header = it }
-        texts.bind(deleteDialog, { it.deleteReportMessage }) { deleteDialog.message = it }
-        texts.bind(deleteDialog, { it.delete }) { deleteDialog.confirmText = it }
-        texts.bind(deleteDialog, { it.cancelButton }) { deleteDialog.cancelText = it }
-        texts.bind(deleteDialog, { it.rejectButton }) { deleteDialog.rejectText = it }
+        confirmDialogTexts.bind(deleteDialog) { deleteDialog.header = it.deleteReportHeader }
+        confirmDialogTexts.bind(deleteDialog) { deleteDialog.message = it.deleteReportMessage }
+        confirmDialogTexts.bind(deleteDialog) { deleteDialog.confirmText = it.delete }
+        confirmDialogTexts.bind(deleteDialog) { deleteDialog.cancelText = it.cancelButton }
+        confirmDialogTexts.bind(deleteDialog) { deleteDialog.rejectText = it.rejectButton }
         deleteDialog.confirmTheme = "error primary"
         deleteDialog.cancelButtonVisible = true
         deleteDialog.listen(ConfirmDialogEvents.confirm) {
@@ -140,64 +136,64 @@ internal class ConfirmDialogPage : DemoPage() {
         val deleteReport = VaadinTagName.button().addTheme(ButtonVariants.error).apply {
             clickEvent.addHandler { deleteDialog.opened = true }
         }
-        texts.bind(deleteReport) { it.deleteReport }
+        confirmDialogTexts.bind(deleteReport) { textContent = it.deleteReport }
         cancelSection.body.append(
             ExampleBox.NAME { add(Col.NAME { add(Row.NAME { add(deleteReport, deleteStatus.root) }, deleteDialog) }) },
         )
         body.append(cancelSection.root)
 
         val confirmOnlySection = SectionBlock.NAME { show() }
-        texts.bind(confirmOnlySection.heading) { it.confirmOnlyHeading }
-        texts.bind(confirmOnlySection.hint) { it.confirmOnlyHint }
+        confirmDialogTexts.bind(confirmOnlySection.heading) { textContent = it.confirmOnlyHeading }
+        confirmDialogTexts.bind(confirmOnlySection.hint) { textContent = it.confirmOnlyHint }
         val exportDialog = VaadinTagName.confirmDialog()
-        texts.bind(exportDialog, { it.exportHeader }) { exportDialog.header = it }
-        texts.bind(exportDialog, { it.ok }) { exportDialog.confirmText = it }
-        texts.bind(exportDialog, { it.cancelButton }) { exportDialog.cancelText = it }
-        texts.bind(exportDialog, { it.rejectButton }) { exportDialog.rejectText = it }
+        confirmDialogTexts.bind(exportDialog) { exportDialog.header = it.exportHeader }
+        confirmDialogTexts.bind(exportDialog) { exportDialog.confirmText = it.ok }
+        confirmDialogTexts.bind(exportDialog) { exportDialog.cancelText = it.cancelButton }
+        confirmDialogTexts.bind(exportDialog) { exportDialog.rejectText = it.rejectButton }
         exportDialog.cancelButtonVisible = false
         exportDialog.listen(ConfirmDialogEvents.confirm) {
             lastExportStatus = { copy -> copy.acknowledged }
             showExportStatus()
         }
-        val exportMessage = paragraph()
-        texts.bind(exportMessage) { it.exportMessage }
+        val exportMessage = HtmlTagName.p()
+        confirmDialogTexts.bind(exportMessage) { textContent = it.exportMessage }
         exportDialog.append(exportMessage)
         val exportReport = VaadinTagName.button().addTheme(ButtonVariants.tertiary).apply {
             clickEvent.addHandler { exportDialog.opened = true }
         }
-        texts.bind(exportReport) { it.exportReport }
+        confirmDialogTexts.bind(exportReport) { textContent = it.exportReport }
         confirmOnlySection.body.append(
             ExampleBox.NAME { add(Col.NAME { add(Row.NAME { add(exportReport, exportStatus.root) }, exportDialog) }) },
         )
         body.append(confirmOnlySection.root)
 
-        applyTranslation(Langs.EN)
+        confirmDialogTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: ConfirmDialogTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         showStatus()
         showDeleteStatus()
         showExportStatus()
-        threeLog.replay(texts.current)
+        threeLog.replay(confirmDialogTexts.current)
     }
 
     private fun showStatus() {
-        val copy = texts.current
+        val copy = confirmDialogTexts.current
         status.set(copy.statusPrefix, lastStatus?.invoke(copy) ?: "")
     }
 
     private fun showDeleteStatus() {
-        val copy = texts.current
+        val copy = confirmDialogTexts.current
         deleteStatus.set(copy.statusPrefix, lastDeleteStatus?.invoke(copy) ?: "")
     }
 
     private fun showExportStatus() {
-        val copy = texts.current
+        val copy = confirmDialogTexts.current
         exportStatus.set(copy.statusPrefix, lastExportStatus?.invoke(copy) ?: "")
     }
 
@@ -222,6 +218,7 @@ internal class ConfirmDialogPage : DemoPage() {
 
         private val english: ConfirmDialogTexts =
             ConfirmDialogTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "Confirm / cancel fire confirm and cancel respectively, followed by closed.",
                 statusPrefix = "Status: ",
@@ -263,6 +260,7 @@ internal class ConfirmDialogPage : DemoPage() {
             )
         private val chinese: ConfirmDialogTexts =
             ConfirmDialogTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "确认 / 取消会分别触发 confirm 与 cancel，之后触发 closed。",
                 statusPrefix = "状态：",
@@ -299,9 +297,9 @@ internal class ConfirmDialogPage : DemoPage() {
                 exportReport = "导出报告",
                 acknowledged = "已确认",
             )
-        private val confirmDialogTexts: Translations<ConfirmDialogTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val confirmDialogTexts: Translations<ConfirmDialogTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

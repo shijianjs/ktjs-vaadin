@@ -1,9 +1,12 @@
 package demo.pages.overlays
 
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Localized
 
 /** Every string this page shows, in one language. */
 internal class ConfirmDialogTexts(
+    override val i18nLang: Lang,
     val basicHeading: String,
     val basicHint: String,
     val statusPrefix: String,
@@ -39,4 +42,4 @@ internal class ConfirmDialogTexts(
     val exportMessage: String,
     val exportReport: String,
     val acknowledged: String,
-)
+) : Localized

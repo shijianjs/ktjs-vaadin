@@ -3,16 +3,12 @@ package demo.pages.overlays
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
-import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import demo.CatalogEntry
 import demo.Catalog
@@ -32,9 +28,9 @@ import web.dom.clickEvent
 import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 import io.github.shijianjs.ktjs.vaadin.dialog.DialogVariants
+import web.html.HtmlTagName
 
 internal class DialogPage : DemoPage() {
-    private val texts = Binder(dialogTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -62,18 +58,18 @@ internal class DialogPage : DemoPage() {
         frame.mount(this)
 
         fun button(copy: (DialogTexts) -> String): ButtonElement =
-            VaadinTagName.button().also { node -> texts.bind(node, copy) { node.textContent = it } }
+            VaadinTagName.button().also { node -> dialogTexts.bind(node) { node.textContent = copy(it) } }
 
         fun paragraphOf(copy: (DialogTexts) -> String) =
-            paragraph().also { node -> texts.bind(node, copy) { node.textContent = it } }
+            HtmlTagName.p().also { node -> dialogTexts.bind(node) { node.textContent = copy(it) } }
 
         fun title(dialogNode: DialogElement, copy: (DialogTexts) -> String) {
-            texts.bind(dialogNode, copy) { dialogNode.headerTitle = it }
+            dialogTexts.bind(dialogNode) { dialogNode.headerTitle = copy(it) }
         }
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        dialogTexts.bind(basic.heading) { textContent = it.basicHeading }
+        dialogTexts.bind(basic.hint) { textContent = it.basicHint }
         dialog.dataset["test"] = "dialog-basic"
         val content =
             Col.NAME { add(paragraphOf { it.basicContent }, paragraphOf { it.basicEscape }) }
@@ -87,10 +83,10 @@ internal class DialogPage : DemoPage() {
         var openedByUser = false
         dialog.listen(DialogEvents.openedChanged) {
             if (openedByUser) log.add("open=${dialog.opened}") { token ->
-                texts.current.openedLine(token.endsWith("true"))
+                dialogTexts.current.openedLine(token.endsWith("true"))
             }
         }
-        dialog.listen(DialogEvents.closed) { log.add("close") { _ -> texts.current.closedLine } }
+        dialog.listen(DialogEvents.closed) { log.add("close") { _ -> dialogTexts.current.closedLine } }
 
         val openButton = button { it.openDialog }
         openButton.clickEvent.addHandler {
@@ -102,8 +98,8 @@ internal class DialogPage : DemoPage() {
         body.append(basic.root)
 
         val formSection = SectionBlock.NAME { show() }
-        texts.bind(formSection.heading) { it.formHeading }
-        texts.bind(formSection.hint) { it.formHint }
+        dialogTexts.bind(formSection.heading) { textContent = it.formHeading }
+        dialogTexts.bind(formSection.hint) { textContent = it.formHint }
         val employeeForm =
             VaadinTagName.formLayout {
                 autoResponsive = true
@@ -111,9 +107,9 @@ internal class DialogPage : DemoPage() {
                 expandFields = true
             }
         val first = VaadinTagName.textField()
-        texts.bind(first, { it.firstName }) { first.label = it }
+        dialogTexts.bind(first) { first.label = it.firstName }
         val last = VaadinTagName.textField()
-        texts.bind(last, { it.lastName }) { last.label = it }
+        dialogTexts.bind(last) { last.label = it.lastName }
         employeeForm.append(first, last)
         val cancelButton = button { it.cancel }
         cancelButton.clickEvent.addHandler { formDialog.opened = false }
@@ -128,8 +124,8 @@ internal class DialogPage : DemoPage() {
         body.append(formSection.root)
 
         val options = SectionBlock.NAME { show() }
-        texts.bind(options.heading) { it.optionsHeading }
-        texts.bind(options.hint) { it.optionsHint }
+        dialogTexts.bind(options.heading) { textContent = it.optionsHeading }
+        dialogTexts.bind(options.hint) { textContent = it.optionsHint }
         title(configured) { it.notClosableTitle }
         configured.width = "28rem"
         configured.noCloseOnEsc = true
@@ -159,8 +155,8 @@ internal class DialogPage : DemoPage() {
         body.append(options.root)
 
         val draggableSection = SectionBlock.NAME { show() }
-        texts.bind(draggableSection.heading) { it.draggableHeading }
-        texts.bind(draggableSection.hint) { it.draggableHint }
+        dialogTexts.bind(draggableSection.heading) { textContent = it.draggableHeading }
+        dialogTexts.bind(draggableSection.hint) { textContent = it.draggableHint }
         title(noteDialog) { it.addNoteTitle }
         noteDialog.modeless = true
         noteDialog.draggable = true
@@ -171,9 +167,9 @@ internal class DialogPage : DemoPage() {
                 expandFields = true
             }
         val noteTitle = VaadinTagName.textField()
-        texts.bind(noteTitle, { it.noteTitle }) { noteTitle.label = it }
+        dialogTexts.bind(noteTitle) { noteTitle.label = it.noteTitle }
         val noteArea = VaadinTagName.textArea()
-        texts.bind(noteArea, { it.noteDescription }) { noteArea.label = it }
+        dialogTexts.bind(noteArea) { noteArea.label = it.noteDescription }
         noteForm.append(noteTitle, noteArea)
         val noteCancel = button { it.cancel }
         noteCancel.clickEvent.addHandler { noteDialog.opened = false }
@@ -187,8 +183,8 @@ internal class DialogPage : DemoPage() {
         body.append(draggableSection.root)
 
         val headerSection = SectionBlock.NAME { show() }
-        texts.bind(headerSection.heading) { it.headerHeading }
-        texts.bind(headerSection.hint) { it.headerHint }
+        dialogTexts.bind(headerSection.heading) { textContent = it.headerHeading }
+        dialogTexts.bind(headerSection.hint) { textContent = it.headerHint }
         val user = people(1).first()
         title(userDialog) { it.userDetails }
         val headerClose = VaadinTagName.button { textContent = "" }.addTheme(ButtonVariants.tertiary, ButtonVariants.icon).apply {
@@ -203,12 +199,12 @@ internal class DialogPage : DemoPage() {
                 expandFields = true
             }
         val nameField = VaadinTagName.textField { value = user.displayName; readonly = true }
-        texts.bind(nameField, { it.name }) { nameField.label = it }
+        dialogTexts.bind(nameField) { nameField.label = it.name }
         val emailField = VaadinTagName.emailField { value = user.email; readonly = true }
-        texts.bind(emailField, { it.email }) { emailField.label = it }
+        dialogTexts.bind(emailField) { emailField.label = it.email }
         val addressField = VaadinTagName.textField { readonly = true }
-        texts.bind(addressField, { it.address }) { addressField.label = it }
-        texts.bind(addressField, { it.addressValue }) { addressField.value = it }
+        dialogTexts.bind(addressField) { addressField.label = it.address }
+        dialogTexts.bind(addressField) { addressField.value = it.addressValue }
         detailForm.append(nameField, emailField, addressField)
         userDialog.renderer = { root, _ -> root.append(detailForm) }
         val openUser = button { it.openUserDetails }
@@ -217,11 +213,9 @@ internal class DialogPage : DemoPage() {
         body.append(headerSection.root)
 
         val footerSection = SectionBlock.NAME { show() }
-        texts.bind(footerSection.heading) { it.footerHeading }
-        texts.bind(footerSection.hint) { it.footerHint }
-        texts.bind(deleteDialog, { copy -> copy.deleteTitle(user.displayName) }) {
-            deleteDialog.headerTitle = it
-        }
+        dialogTexts.bind(footerSection.heading) { textContent = it.footerHeading }
+        dialogTexts.bind(footerSection.hint) { textContent = it.footerHint }
+        dialogTexts.bind(deleteDialog) { deleteDialog.headerTitle = it.deleteTitle(user.displayName) }
         val deleteText = paragraphOf { it.deleteQuestion }
         val deleteButton = button { it.delete }.addTheme(ButtonVariants.primary, ButtonVariants.error)
         deleteButton.inlineStyle.marginInlineEnd = Auto.auto
@@ -236,12 +230,12 @@ internal class DialogPage : DemoPage() {
         body.append(footerSection.root)
 
         val noPaddingSection = SectionBlock.NAME { show() }
-        texts.bind(noPaddingSection.heading) { it.noPaddingHeading }
-        texts.bind(noPaddingSection.hint) { it.noPaddingHint }
+        dialogTexts.bind(noPaddingSection.heading) { textContent = it.noPaddingHeading }
+        dialogTexts.bind(noPaddingSection.hint) { textContent = it.noPaddingHint }
         title(filterDialog) { it.filterTitle }
         filterDialog.addTheme(DialogVariants.noPadding)
         val filterGrid = personGrid(withSelection = true)
-        filterGrid.bindHeaders(texts, { it.firstName }, { it.lastName }, { it.email }, { it.professionHeader })
+        filterGrid.bindHeaders(dialogTexts, { it.firstName }, { it.lastName }, { it.email }, { it.professionHeader })
         filterDialog.renderer = { root, _ -> root.append(filterGrid.grid) }
         val filterButton = button { it.filter }.addTheme(ButtonVariants.primary)
         filterButton.clickEvent.addHandler { filterDialog.opened = false }
@@ -252,29 +246,29 @@ internal class DialogPage : DemoPage() {
         body.append(noPaddingSection.root)
 
         val resizableSection = SectionBlock.NAME { show() }
-        texts.bind(resizableSection.heading) { it.resizableHeading }
-        texts.bind(resizableSection.hint) { it.resizableHint }
+        dialogTexts.bind(resizableSection.heading) { textContent = it.resizableHeading }
+        dialogTexts.bind(resizableSection.hint) { textContent = it.resizableHint }
         title(employeeDialog) { it.employeeList }
         employeeDialog.resizable = true
         employeeDialog.draggable = true
         employeeDialog.width = "40rem"
         val employeeGrid = personGrid(people(8))
-        employeeGrid.bindHeaders(texts, { it.firstName }, { it.lastName }, { it.email }, { it.professionHeader })
+        employeeGrid.bindHeaders(dialogTexts, { it.firstName }, { it.lastName }, { it.email }, { it.professionHeader })
         employeeDialog.renderer = { root, _ -> root.append(employeeGrid.grid) }
         val openEmployee = button { it.openResizable }
         openEmployee.clickEvent.addHandler { employeeDialog.opened = true }
         resizableSection.body.append(ExampleBox.NAME { add(Row.NAME { add(openEmployee, employeeDialog) }) })
         body.append(resizableSection.root)
 
-        applyTranslation(Langs.EN)
+        dialogTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: DialogTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         log.replay("close")
     }
 
@@ -300,6 +294,7 @@ internal class DialogPage : DemoPage() {
 
         private val english: DialogTexts =
             DialogTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "renderer injects the content into the overlay; footerRenderer holds the action buttons.",
                 basicContent = "The dialog content comes from renderer: append nodes to root inside " +
@@ -365,6 +360,7 @@ internal class DialogPage : DemoPage() {
             )
         private val chinese: DialogTexts =
             DialogTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "内容通过 renderer 注入浮层；footerRenderer 放操作按钮。",
                 basicContent = "对话框内容由 renderer 提供：renderer(root, dialog) 里向 root 追加节点。",
@@ -423,9 +419,9 @@ internal class DialogPage : DemoPage() {
                 openResizable = "打开可调整对话框",
                 professionHeader = "职务",
             )
-        private val dialogTexts: Translations<DialogTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val dialogTexts: Translations<DialogTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

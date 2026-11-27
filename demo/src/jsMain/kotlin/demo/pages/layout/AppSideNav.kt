@@ -1,10 +1,7 @@
 package demo.pages.layout
 
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
@@ -25,7 +22,6 @@ import web.html.HtmlTagName
  * drawer.
  */
 internal class AppSideNav : CustomElementAdapter() {
-    private val texts = Binder(appSideNavTexts)
 
     private val nav: SideNavElement =
         VaadinTagName.sideNav().apply {
@@ -43,24 +39,19 @@ internal class AppSideNav : CustomElementAdapter() {
 
     init {
         attachShadowRoot().append(nav)
-        applyTranslation(Langs.EN)
     }
 
     private fun item(iconName: String, copy: (AppSideNavTexts) -> String): SideNavItemElement =
         VaadinTagName.sideNavItem().apply {
             val label = HtmlTagName.span()
-            texts.bind(label, copy) { label.textContent = it }
+            appSideNavTexts.bind(label) { label.textContent = copy(it) }
             append(VaadinTagName.icon { icon = iconName }.apply { slot = "prefix" }, label)
         }
-
-    /** Writes the destinations in [lang]. */
-    fun applyTranslation(lang: Lang) {
-        texts.apply(lang)
-    }
 
     companion object : AppSideNavDefaultReference(name = "demo-app-side-nav") {
         private val english: AppSideNavTexts =
             AppSideNavTexts(
+                i18nLang = Langs.EN,
                 dashboard = "Dashboard",
                 orders = "Orders",
                 customers = "Customers",
@@ -71,6 +62,7 @@ internal class AppSideNav : CustomElementAdapter() {
             )
         private val chinese: AppSideNavTexts =
             AppSideNavTexts(
+                i18nLang = Langs.ZH_HANS,
                 dashboard = "仪表盘",
                 orders = "订单",
                 customers = "客户",
@@ -79,9 +71,9 @@ internal class AppSideNav : CustomElementAdapter() {
                 tasks = "任务",
                 analytics = "分析",
             )
-        private val appSideNavTexts: Translations<AppSideNavTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val appSideNavTexts: Translations<AppSideNavTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

@@ -3,11 +3,8 @@ package demo.pages.overlays
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import web.cssom.AlignItems
 import web.cssom.px
@@ -15,8 +12,6 @@ import web.cssom.rem
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
-import io.github.shijianjs.ktjs.demo.page.Blocks.anchor as kitAnchor
-import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import demo.CatalogEntry
 import demo.Catalog
@@ -45,7 +40,6 @@ import io.github.shijianjs.ktjs.vaadin.notification.NotificationVariant
 import io.github.shijianjs.ktjs.vaadin.theme.name
 
 internal class NotificationPage : DemoPage() {
-    private val texts = Binder(notificationTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -133,13 +127,13 @@ internal class NotificationPage : DemoPage() {
         frame.mount(this)
 
         val positions = SectionBlock.NAME { show() }
-        texts.bind(positions.heading) { it.positionsHeading }
-        texts.bind(positions.hint) { it.positionsHint }
+        notificationTexts.bind(positions.heading) { textContent = it.positionsHeading }
+        notificationTexts.bind(positions.hint) { textContent = it.positionsHint }
         val topEndButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
-        texts.bind(topEndButton) { it.topEnd }
+        notificationTexts.bind(topEndButton) { textContent = it.topEnd }
         topEndButton.clickEvent.addHandler {
             Notification.show(
-                texts.current.topEndMessage,
+                notificationTexts.current.topEndMessage,
                 unsafeJso<NotificationShowOptions> {
                     position = "top-end"
                     duration = 3000.0
@@ -147,10 +141,10 @@ internal class NotificationPage : DemoPage() {
             )
         }
         val topCenterButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
-        texts.bind(topCenterButton) { it.topCenter }
+        notificationTexts.bind(topCenterButton) { textContent = it.topCenter }
         topCenterButton.clickEvent.addHandler {
             Notification.show(
-                texts.current.topCenterMessage,
+                notificationTexts.current.topCenterMessage,
                 unsafeJso<NotificationShowOptions> {
                     position = "top-center"
                     duration = 3000.0
@@ -158,16 +152,16 @@ internal class NotificationPage : DemoPage() {
             )
         }
         val bottomCenterButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
-        texts.bind(bottomCenterButton) { it.bottomCenterDefault }
+        notificationTexts.bind(bottomCenterButton) { textContent = it.bottomCenterDefault }
         bottomCenterButton.clickEvent.addHandler {
-            Notification.show(texts.current.bottomCenterMessage)
+            Notification.show(notificationTexts.current.bottomCenterMessage)
         }
         positions.body.append(ExampleBox.NAME { add(Row.NAME { add(topEndButton, topCenterButton, bottomCenterButton) }) })
         body.append(positions.root)
 
         val allPositions = SectionBlock.NAME { show() }
-        texts.bind(allPositions.heading) { it.allPositionsHeading }
-        texts.bind(allPositions.hint) { it.allPositionsHint }
+        notificationTexts.bind(allPositions.heading) { textContent = it.allPositionsHeading }
+        notificationTexts.bind(allPositions.hint) { textContent = it.allPositionsHint }
         val positionNames =
             listOf(
                 "top-stretch",
@@ -197,8 +191,8 @@ internal class NotificationPage : DemoPage() {
         body.append(allPositions.root)
 
         val themes = SectionBlock.NAME { show() }
-        texts.bind(themes.heading) { it.themesHeading }
-        texts.bind(themes.hint) { it.themesHint }
+        notificationTexts.bind(themes.heading) { textContent = it.themesHeading }
+        notificationTexts.bind(themes.hint) { textContent = it.themesHint }
 
         // The buttons are collected into one row below.
         val themeRow = Row.NAME { }
@@ -207,7 +201,7 @@ internal class NotificationPage : DemoPage() {
             val button = VaadinTagName.button { textContent = theme.name }.addTheme(theme)
             button.clickEvent.addHandler {
                 Notification.show(
-                    message(texts.current),
+                    message(notificationTexts.current),
                     unsafeJso<NotificationShowOptions> {
                         this.theme = theme.name
                         position = "bottom-end"
@@ -224,27 +218,27 @@ internal class NotificationPage : DemoPage() {
         body.append(themes.root)
 
         val persistent = SectionBlock.NAME { show() }
-        texts.bind(persistent.heading) { it.persistentHeading }
-        texts.bind(persistent.hint) { it.persistentHint }
+        notificationTexts.bind(persistent.heading) { textContent = it.persistentHeading }
+        notificationTexts.bind(persistent.hint) { textContent = it.persistentHint }
         persistentNote.duration = 0.0
         persistentNote.position = "middle"
         row(persistentBar) { copy, bar ->
-            bar.append(paragraph().apply { textContent = copy.persistentText })
+            bar.append(HtmlTagName.p().apply { textContent = copy.persistentText })
             actionButton(bar, copy.close, slotEnd = false) { persistentNote.opened = false }
         }
         persistentNote.renderer = { root, _ -> root.append(persistentBar) }
         val showPersistent = VaadinTagName.button()
-        texts.bind(showPersistent) { it.showPersistent }
+        notificationTexts.bind(showPersistent) { textContent = it.showPersistent }
         showPersistent.clickEvent.addHandler { persistentNote.opened = true }
         val hidePersistent = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
-        texts.bind(hidePersistent) { it.close }
+        notificationTexts.bind(hidePersistent) { textContent = it.close }
         hidePersistent.clickEvent.addHandler { persistentNote.opened = false }
         persistent.body.append(ExampleBox.NAME { add(Row.NAME { add(showPersistent, hidePersistent, persistentNote) }) })
         body.append(persistent.root)
 
         val rich = SectionBlock.NAME { show() }
-        texts.bind(rich.heading) { it.richHeading }
-        texts.bind(rich.hint) { it.richHint }
+        notificationTexts.bind(rich.heading) { textContent = it.richHeading }
+        notificationTexts.bind(rich.hint) { textContent = it.richHint }
         successNote.duration = 0.0
         successNote.position = "middle"
         successNote.addTheme(NotificationVariants.success)
@@ -271,19 +265,19 @@ internal class NotificationPage : DemoPage() {
         mentionNote.position = "middle"
         row(mentionBar) { copy, bar ->
             bar.append(VaadinTagName.avatar { name = "Jason Bailey" })
-            bar.append(HtmlTagName.span { textContent = copy.mentioned }.apply { append(kitAnchor(copy.projectQ4, "#")) })
+            bar.append(HtmlTagName.span { textContent = copy.mentioned }.apply { append(HtmlTagName.a { textContent = copy.projectQ4; href = "#" }) })
             closeButton(bar, copy) { mentionNote.opened = false }
         }
         mentionNote.renderer = { root, _ -> root.append(mentionBar) }
 
         val showRich = VaadinTagName.button().addTheme(ButtonVariants.success)
-        texts.bind(showRich) { it.showRich }
+        notificationTexts.bind(showRich) { textContent = it.showRich }
         showRich.clickEvent.addHandler { successNote.opened = true }
         val showFailed = VaadinTagName.button().addTheme(ButtonVariants.error)
-        texts.bind(showFailed) { it.errorShort }
+        notificationTexts.bind(showFailed) { textContent = it.errorShort }
         showFailed.clickEvent.addHandler { failedNote.opened = true }
         val showMention = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
-        texts.bind(showMention) { it.mentionShort }
+        notificationTexts.bind(showMention) { textContent = it.mentionShort }
         showMention.clickEvent.addHandler { mentionNote.opened = true }
         rich.body.append(
             ExampleBox.NAME { add(Col.NAME { add(Row.NAME { add(showRich, showFailed, showMention) }, successNote, failedNote, mentionNote) }) },
@@ -291,14 +285,14 @@ internal class NotificationPage : DemoPage() {
         body.append(rich.root)
 
         val actions = SectionBlock.NAME { show() }
-        texts.bind(actions.heading) { it.actionsHeading }
-        texts.bind(actions.hint) { it.actionsHint }
+        notificationTexts.bind(actions.heading) { textContent = it.actionsHeading }
+        notificationTexts.bind(actions.hint) { textContent = it.actionsHint }
         undoNote.duration = 10000.0
         undoNote.position = "middle"
         row(undoBar) { copy, bar ->
             bar.append(HtmlTagName.span { textContent = copy.deletedTasks })
             actionButton(bar, copy.undo) {
-                actionLog.add("undo") { _ -> texts.current.undoLine }
+                actionLog.add("undo") { _ -> notificationTexts.current.undoLine }
                 undoNote.opened = false
             }
             closeButton(bar, copy) { undoNote.opened = false }
@@ -309,7 +303,7 @@ internal class NotificationPage : DemoPage() {
         linkNote.position = "middle"
         row(linkBar) { copy, bar ->
             bar.append(
-                HtmlTagName.span { textContent = copy.mentioned }.apply { append(kitAnchor(copy.projectQ4, "#")) },
+                HtmlTagName.span { textContent = copy.mentioned }.apply { append(HtmlTagName.a { textContent = copy.projectQ4; href = "#" }) },
             )
             closeButton(bar, copy) { linkNote.opened = false }
         }
@@ -321,7 +315,7 @@ internal class NotificationPage : DemoPage() {
         row(retryBar) { copy, bar ->
             bar.append(HtmlTagName.span { textContent = copy.reportFailed })
             actionButton(bar, copy.retry) {
-                actionLog.add("retry") { _ -> texts.current.retryLine }
+                actionLog.add("retry") { _ -> notificationTexts.current.retryLine }
                 retryNote.opened = false
             }
             closeButton(bar, copy) { retryNote.opened = false }
@@ -329,13 +323,13 @@ internal class NotificationPage : DemoPage() {
         retryNote.renderer = { root, _ -> root.append(retryBar) }
 
         val showUndo = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
-        texts.bind(showUndo) { it.undoNotification }
+        notificationTexts.bind(showUndo) { textContent = it.undoNotification }
         showUndo.clickEvent.addHandler { undoNote.opened = true }
         val showLink = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
-        texts.bind(showLink) { it.linkNotification }
+        notificationTexts.bind(showLink) { textContent = it.linkNotification }
         showLink.clickEvent.addHandler { linkNote.opened = true }
         val showRetry = VaadinTagName.button().addTheme(ButtonVariants.error)
-        texts.bind(showRetry) { it.retryNotification }
+        notificationTexts.bind(showRetry) { textContent = it.retryNotification }
         showRetry.clickEvent.addHandler { retryNote.opened = true }
         actions.body.append(
             ExampleBox.NAME { add(Col.NAME { add(Row.NAME { add(showUndo, showLink, showRetry) }, undoNote, linkNote, retryNote, actionLog.root) }) },
@@ -343,8 +337,8 @@ internal class NotificationPage : DemoPage() {
         body.append(actions.root)
 
         val keyboard = SectionBlock.NAME { show() }
-        texts.bind(keyboard.heading) { it.keyboardHeading }
-        texts.bind(keyboard.hint) { it.keyboardHint }
+        notificationTexts.bind(keyboard.heading) { textContent = it.keyboardHeading }
+        notificationTexts.bind(keyboard.hint) { textContent = it.keyboardHint }
         keyboardNote.duration = 10000.0
         keyboardNote.position = "middle"
         row(keyboardBar) { copy, bar ->
@@ -361,16 +355,16 @@ internal class NotificationPage : DemoPage() {
             }
         }
         val showKeyboard = VaadinTagName.button()
-        texts.bind(showKeyboard) { it.showNotification }
+        notificationTexts.bind(showKeyboard) { textContent = it.showNotification }
         showKeyboard.clickEvent.addHandler { keyboardNote.opened = true }
         keyboard.body.append(ExampleBox.NAME { add(Col.NAME { add(showKeyboard, keyboardNote) }) })
         body.append(keyboard.root)
 
         val lengths = SectionBlock.NAME { show() }
-        texts.bind(lengths.heading) { it.lengthsHeading }
-        texts.bind(lengths.hint) { it.lengthsHint }
-        texts.bind(recommendedCaption, { it.recommendedCaption }) { recommendedCaption.textContent = it }
-        texts.bind(discouragedCaption, { it.discouragedCaption }) { discouragedCaption.textContent = it }
+        notificationTexts.bind(lengths.heading) { textContent = it.lengthsHeading }
+        notificationTexts.bind(lengths.hint) { textContent = it.lengthsHint }
+        notificationTexts.bind(recommendedCaption) { recommendedCaption.textContent = it.recommendedCaption }
+        notificationTexts.bind(discouragedCaption) { discouragedCaption.textContent = it.discouragedCaption }
         goodNote.duration = 0.0
         goodNote.position = "middle"
         row(goodBar) { copy, bar ->
@@ -391,10 +385,10 @@ internal class NotificationPage : DemoPage() {
         badNote.renderer = { root, _ -> root.append(badBar) }
 
         val showGood = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
-        texts.bind(showGood) { it.showRecommended }
+        notificationTexts.bind(showGood) { textContent = it.showRecommended }
         showGood.clickEvent.addHandler { goodNote.opened = true }
         val showBad = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
-        texts.bind(showBad) { it.showDiscouraged }
+        notificationTexts.bind(showBad) { textContent = it.showDiscouraged }
         showBad.clickEvent.addHandler { badNote.opened = true }
         lengths.body.append(
             ExampleBox.NAME { add(Col.NAME { add(recommendedCaption, showGood, goodNote) }) },
@@ -402,7 +396,7 @@ internal class NotificationPage : DemoPage() {
         )
         body.append(lengths.root)
 
-        applyTranslation(Langs.EN)
+        notificationTexts.bind(this) { showCopy(it) }
     }
 
     /**
@@ -420,13 +414,13 @@ internal class NotificationPage : DemoPage() {
         return bar
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: NotificationTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
-        bars.forEach { (bar, fill) -> fill(texts.current) }
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
+        bars.forEach { (bar, fill) -> fill(notificationTexts.current) }
         actionLog.replay("undo")
     }
 
@@ -454,6 +448,7 @@ internal class NotificationPage : DemoPage() {
 
         private val english: NotificationTexts =
             NotificationTexts(
+                i18nLang = Langs.EN,
                 positionsHeading = "Position and duration",
                 positionsHint = "Notification.show shows a one-off message; options can set position, duration " +
                     "and theme.",
@@ -522,6 +517,7 @@ internal class NotificationPage : DemoPage() {
             )
         private val chinese: NotificationTexts =
             NotificationTexts(
+                i18nLang = Langs.ZH_HANS,
                 positionsHeading = "位置与时长",
                 positionsHint = "Notification.show 是一次性提示；options 可以指定 position、duration 与 theme。",
                 topEnd = "右上角",
@@ -580,9 +576,9 @@ internal class NotificationPage : DemoPage() {
                 showRecommended = "显示推荐示例",
                 showDiscouraged = "显示不推荐示例",
             )
-        private val notificationTexts: Translations<NotificationTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val notificationTexts: Translations<NotificationTexts> = Translations(
+            english,
+            chinese,
         )
         /**
          * `<vaadin-demo-close-icon>`: the cross button the notification examples put into their `end` slot.

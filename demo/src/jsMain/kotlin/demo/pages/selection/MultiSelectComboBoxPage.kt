@@ -3,11 +3,8 @@ package demo.pages.selection
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -30,7 +27,6 @@ import io.github.shijianjs.ktjs.vaadin.multiselectcombobox.MultiSelectComboBoxEl
 import io.github.shijianjs.ktjs.vaadin.multiselectcombobox.MultiSelectComboBoxEvents
 
 internal class MultiSelectComboBoxPage : DemoPage() {
-    private val texts = Binder(multiSelectComboBoxTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -46,12 +42,12 @@ internal class MultiSelectComboBoxPage : DemoPage() {
         val countries = jsArray<JsAny>(COUNTRIES_JSON)
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        multiSelectComboBoxTexts.bind(basic.heading) { textContent = it.basicHeading }
+        multiSelectComboBoxTexts.bind(basic.hint) { textContent = it.basicHint }
         multi.itemLabelPath = "name"
         multi.itemIdPath = "id"
         multi.items = countries
-        texts.bind(multi, { it.countries }) { multi.label = it }
+        multiSelectComboBoxTexts.bind(multi) { multi.label = it.countries }
         multi.dataset["test"] = "multi-select-combo-box"
         multi.style.width = "300px"
         multi.listen(MultiSelectComboBoxEvents.selectedItemsChanged) { showSelection() }
@@ -59,8 +55,8 @@ internal class MultiSelectComboBoxPage : DemoPage() {
         body.append(basic.root)
 
         val selection = SectionBlock.NAME { show() }
-        texts.bind(selection.heading) { it.presetHeading }
-        texts.bind(selection.hint) { it.presetHint }
+        multiSelectComboBoxTexts.bind(selection.heading) { textContent = it.presetHeading }
+        multiSelectComboBoxTexts.bind(selection.hint) { textContent = it.presetHint }
         val preset =
             VaadinTagName.multiSelectComboBox {
                 itemLabelPath = "name"
@@ -68,23 +64,23 @@ internal class MultiSelectComboBoxPage : DemoPage() {
                 items = countries
                 selectedItems = countries.copyOfRange(0, 4)
             }
-        texts.bind(preset, { it.countries }) { preset.label = it }
+        multiSelectComboBoxTexts.bind(preset) { preset.label = it.countries }
         preset.style.width = "300px"
         selection.body.append(ExampleBox.NAME { add(preset) })
         body.append(selection.root)
 
         val selectionChange = SectionBlock.NAME { show() }
-        texts.bind(selectionChange.heading) { it.changeHeading }
-        texts.bind(selectionChange.hint) { it.changeHint }
+        multiSelectComboBoxTexts.bind(selectionChange.heading) { textContent = it.changeHeading }
+        multiSelectComboBoxTexts.bind(selectionChange.hint) { textContent = it.changeHint }
         val summary = VaadinTagName.textArea { readonly = true }
-        texts.bind(summary, { it.selectedCountries }) { summary.label = it }
+        multiSelectComboBoxTexts.bind(summary) { summary.label = it.selectedCountries }
         val changing =
             VaadinTagName.multiSelectComboBox {
                 itemLabelPath = "name"
                 itemIdPath = "id"
                 items = countries
             }
-        texts.bind(changing, { it.countries }) { changing.label = it }
+        multiSelectComboBoxTexts.bind(changing) { changing.label = it.countries }
         changing.listen(MultiSelectComboBoxEvents.selectedItemsChanged) {
             summary.value = itemNames(changing.selectedItems)
         }
@@ -92,8 +88,8 @@ internal class MultiSelectComboBoxPage : DemoPage() {
         body.append(selectionChange.root)
 
         val readonly = SectionBlock.NAME { show() }
-        texts.bind(readonly.heading) { it.readonlyHeading }
-        texts.bind(readonly.hint) { it.readonlyHint }
+        multiSelectComboBoxTexts.bind(readonly.heading) { textContent = it.readonlyHeading }
+        multiSelectComboBoxTexts.bind(readonly.hint) { textContent = it.readonlyHint }
         val readonlyBox =
             VaadinTagName.multiSelectComboBox {
                 itemLabelPath = "name"
@@ -102,14 +98,14 @@ internal class MultiSelectComboBoxPage : DemoPage() {
                 selectedItems = countries.copyOfRange(0, 4)
                 this.readonly = true
             }
-        texts.bind(readonlyBox, { it.countries }) { readonlyBox.label = it }
+        multiSelectComboBoxTexts.bind(readonlyBox) { readonlyBox.label = it.countries }
         readonlyBox.style.width = "300px"
         readonly.body.append(ExampleBox.NAME { add(readonlyBox) })
         body.append(readonly.root)
 
         val autoExpand = SectionBlock.NAME { show() }
-        texts.bind(autoExpand.heading) { it.expandHeading }
-        texts.bind(autoExpand.hint) { it.expandHint }
+        multiSelectComboBoxTexts.bind(autoExpand.heading) { textContent = it.expandHeading }
+        multiSelectComboBoxTexts.bind(autoExpand.hint) { textContent = it.expandHint }
         val expanding =
             VaadinTagName.multiSelectComboBox {
                 itemLabelPath = "name"
@@ -119,13 +115,13 @@ internal class MultiSelectComboBoxPage : DemoPage() {
                 autoExpandHorizontally = true
                 autoExpandVertically = true
             }
-        texts.bind(expanding, { it.countries }) { expanding.label = it }
+        multiSelectComboBoxTexts.bind(expanding) { expanding.label = it.countries }
         autoExpand.body.append(ExampleBox.NAME { add(expanding) })
         body.append(autoExpand.root)
 
         val selectedOnTop = SectionBlock.NAME { show() }
-        texts.bind(selectedOnTop.heading) { it.onTopHeading }
-        texts.bind(selectedOnTop.hint) { it.onTopHint }
+        multiSelectComboBoxTexts.bind(selectedOnTop.heading) { textContent = it.onTopHeading }
+        multiSelectComboBoxTexts.bind(selectedOnTop.hint) { textContent = it.onTopHint }
         val onTop =
             VaadinTagName.multiSelectComboBox {
                 itemLabelPath = "name"
@@ -134,13 +130,13 @@ internal class MultiSelectComboBoxPage : DemoPage() {
                 selectedItems = countries.copyOfRange(4, 6)
                 selectedItemsOnTop = true
             }
-        texts.bind(onTop, { it.countries }) { onTop.label = it }
+        multiSelectComboBoxTexts.bind(onTop) { onTop.label = it.countries }
         selectedOnTop.body.append(ExampleBox.NAME { add(onTop) })
         body.append(selectedOnTop.root)
 
         val collapseChipsSection = SectionBlock.NAME { show() }
-        texts.bind(collapseChipsSection.heading) { it.collapseHeading }
-        texts.bind(collapseChipsSection.hint) { it.collapseHint }
+        multiSelectComboBoxTexts.bind(collapseChipsSection.heading) { textContent = it.collapseHeading }
+        multiSelectComboBoxTexts.bind(collapseChipsSection.hint) { textContent = it.collapseHint }
         val collapsing =
             VaadinTagName.multiSelectComboBox {
                 itemLabelPath = "name"
@@ -149,18 +145,18 @@ internal class MultiSelectComboBoxPage : DemoPage() {
                 selectedItems = countries.copyOfRange(0, 3)
                 collapseChips = true
             }
-        texts.bind(collapsing, { it.countries }) { collapsing.label = it }
+        multiSelectComboBoxTexts.bind(collapsing) { collapsing.label = it.countries }
         collapsing.style.width = "250px"
         val collapseToggle = VaadinTagName.checkbox()
-        texts.bind(collapseToggle, { it.collapseChips }) { collapseToggle.label = it }
+        multiSelectComboBoxTexts.bind(collapseToggle) { collapseToggle.label = it.collapseChips }
         collapseToggle.checked = true
         collapseToggle.listen(CheckboxEvents.checkedChanged) { collapsing.collapseChips = collapseToggle.checked }
         collapseChipsSection.body.append(ExampleBox.NAME { add(Col.NAME { add(collapsing, collapseToggle) }) })
         body.append(collapseChipsSection.root)
 
         val classNames = SectionBlock.NAME { show() }
-        texts.bind(classNames.heading) { it.classNamesHeading }
-        texts.bind(classNames.hint) { it.classNamesHint }
+        multiSelectComboBoxTexts.bind(classNames.heading) { textContent = it.classNamesHeading }
+        multiSelectComboBoxTexts.bind(classNames.hint) { textContent = it.classNamesHint }
         val fruits = jsArray<JsAny>(FRUITS_JSON)
         val fruit =
             VaadinTagName.multiSelectComboBox {
@@ -168,14 +164,14 @@ internal class MultiSelectComboBoxPage : DemoPage() {
                 selectedItems = fruits.copyOfRange(0, 2)
                 itemClassNameGenerator = { item -> fruitClass(item.unsafeCast<String>()) }
             }
-        texts.bind(fruit, { it.fruit }) { fruit.label = it }
+        multiSelectComboBoxTexts.bind(fruit) { fruit.label = it.fruit }
         fruit.style.width = "300px"
         classNames.body.append(ExampleBox.NAME { add(fruit) })
         body.append(classNames.root)
 
         val i18nSection = SectionBlock.NAME { show() }
-        texts.bind(i18nSection.heading) { it.i18nHeading }
-        texts.bind(i18nSection.hint) { it.i18nHint }
+        multiSelectComboBoxTexts.bind(i18nSection.heading) { textContent = it.i18nHeading }
+        multiSelectComboBoxTexts.bind(i18nSection.hint) { textContent = it.i18nHint }
         val localized =
             VaadinTagName.multiSelectComboBox {
                 label = "Länder"
@@ -199,21 +195,21 @@ internal class MultiSelectComboBoxPage : DemoPage() {
         i18nSection.body.append(ExampleBox.NAME { add(localized) })
         body.append(i18nSection.root)
 
-        applyTranslation(Langs.EN)
+        multiSelectComboBoxTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: MultiSelectComboBoxTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         showSelection()
     }
 
     /** The readout follows the chips: the count alone while empty, the count plus the names after. */
     private fun showSelection() {
-        val copy = texts.current
+        val copy = multiSelectComboBoxTexts.current
         val count = multi.selectedItems.size
         if (count == 0) {
             readout.set(copy.selectedCount(0))
@@ -244,6 +240,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
 
         private val english: MultiSelectComboBoxTexts =
             MultiSelectComboBoxTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "item-id-path compares object identity; selectedItems holds the selected objects.",
                 countries = "Countries",
@@ -275,6 +272,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
             )
         private val chinese: MultiSelectComboBoxTexts =
             MultiSelectComboBoxTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "item-id-path 用来比较对象身份；selectedItems 是选中对象的数组。",
                 countries = "国家",
@@ -300,9 +298,9 @@ internal class MultiSelectComboBoxPage : DemoPage() {
                 i18nHeading = "国际化",
                 i18nHint = "i18n 覆盖清除、选中、取消与计数的提示文案；示例沿用官方文档的德语字符串。",
             )
-        private val multiSelectComboBoxTexts: Translations<MultiSelectComboBoxTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val multiSelectComboBoxTexts: Translations<MultiSelectComboBoxTexts> = Translations(
+            english,
+            chinese,
         )
         /** Reads the `name` field of the selected country objects. */
         private fun itemNames(items: Array<JsAny>): String =

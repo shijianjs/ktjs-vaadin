@@ -3,11 +3,8 @@ package demo.pages.layout
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import web.aria.AriaCurrent
 import web.aria.`false`
@@ -20,7 +17,6 @@ import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
-import io.github.shijianjs.ktjs.demo.page.Blocks.heading
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import demo.CatalogEntry
 import demo.Catalog
@@ -51,7 +47,6 @@ import io.github.shijianjs.ktjs.vaadin.avatar.AvatarVariants
 import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 
 internal class MasterDetailLayoutPage : DemoPage() {
-    private val texts = Binder(masterDetailLayoutTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -67,23 +62,23 @@ internal class MasterDetailLayoutPage : DemoPage() {
         val crew = people(6)
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        masterDetailLayoutTexts.bind(basic.heading) { textContent = it.basicHeading }
+        masterDetailLayoutTexts.bind(basic.hint) { textContent = it.basicHint }
         val layout = VaadinTagName.masterDetailLayout {
             masterSize = "15rem"
             inlineStyle.height = 24.rem
         }
         layout.dataset["test"] = "master-detail-layout"
 
-        val detailName = heading(3).apply { textContent = crew.first().displayName }
+        val detailName = HtmlTagName.h3().apply { textContent = crew.first().displayName }
         val firstName = VaadinTagName.textField()
-        texts.bind(firstName, { it.firstName }) { firstName.label = it }
+        masterDetailLayoutTexts.bind(firstName) { firstName.label = it.firstName }
         val lastName = VaadinTagName.textField()
-        texts.bind(lastName, { it.lastName }) { lastName.label = it }
+        masterDetailLayoutTexts.bind(lastName) { lastName.label = it.lastName }
         val emailField = VaadinTagName.emailField()
-        texts.bind(emailField, { it.email }) { emailField.label = it }
+        masterDetailLayoutTexts.bind(emailField) { emailField.label = it.email }
         val phoneField = VaadinTagName.textField()
-        texts.bind(phoneField, { it.phone }) { phoneField.label = it }
+        masterDetailLayoutTexts.bind(phoneField) { phoneField.label = it.phone }
         val detailForm = VaadinTagName.formLayout { autoResponsive = true }
         detailForm.append(firstName, lastName, emailField, phoneField)
         val detail = HtmlTagName.div().apply {
@@ -134,8 +129,8 @@ internal class MasterDetailLayoutPage : DemoPage() {
         body.append(basic.root)
 
         val sizes = SectionBlock.NAME { show() }
-        texts.bind(sizes.heading) { it.sizesHeading }
-        texts.bind(sizes.hint) { it.sizesHint }
+        masterDetailLayoutTexts.bind(sizes.heading) { textContent = it.sizesHeading }
+        masterDetailLayoutTexts.bind(sizes.hint) { textContent = it.sizesHint }
         val sized = VaadinTagName.masterDetailLayout {
             masterSize = "12rem"
             detailSize = "16rem"
@@ -143,12 +138,12 @@ internal class MasterDetailLayoutPage : DemoPage() {
         }
         sized.dataset["test"] = "master-detail-sizes"
         val sizedMaster = HtmlTagName.div()
-        texts.bind(sizedMaster) { it.master12 }
+        masterDetailLayoutTexts.bind(sizedMaster) { textContent = it.master12 }
         val sizedDetail = HtmlTagName.div().apply {
             slot = "detail"
             inlineStyle.padding = `var`(LumoCustomProperties.SPACE_M)
         }
-        texts.bind(sizedDetail) { it.detail16 }
+        masterDetailLayoutTexts.bind(sizedDetail) { textContent = it.detail16 }
         sized.append(sizedMaster, sizedDetail)
         val expandMasterSwitch = VaadinTagName.switch { label = "expandMaster" }
         val expandDetailSwitch = VaadinTagName.switch { label = "expandDetail" }
@@ -168,20 +163,20 @@ internal class MasterDetailLayoutPage : DemoPage() {
         body.append(sizes.root)
 
         val orientationSection = SectionBlock.NAME { show() }
-        texts.bind(orientationSection.heading) { it.orientationHeading }
-        texts.bind(orientationSection.hint) { it.orientationHint }
+        masterDetailLayoutTexts.bind(orientationSection.heading) { textContent = it.orientationHeading }
+        masterDetailLayoutTexts.bind(orientationSection.hint) { textContent = it.orientationHint }
         val oriented = VaadinTagName.masterDetailLayout {
             masterSize = "10rem"
             detailSize = "8rem"
             inlineStyle.height = 16.rem
         }
         val orientedMaster = HtmlTagName.div()
-        texts.bind(orientedMaster) { it.master }
+        masterDetailLayoutTexts.bind(orientedMaster) { textContent = it.master }
         val orientedDetail = HtmlTagName.div().apply {
             slot = "detail"
             inlineStyle.padding = `var`(LumoCustomProperties.SPACE_M)
         }
-        texts.bind(orientedDetail) { it.detail }
+        masterDetailLayoutTexts.bind(orientedDetail) { textContent = it.detail }
         oriented.append(orientedMaster, orientedDetail)
         val orientationReadout = Readout("orientation = horizontal")
         val orientationButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary).apply {
@@ -196,13 +191,13 @@ internal class MasterDetailLayoutPage : DemoPage() {
                 oriented.recalculateLayout()
             }
         }
-        texts.bind(orientationButton) { it.toggleOrientation }
+        masterDetailLayoutTexts.bind(orientationButton) { textContent = it.toggleOrientation }
         orientationSection.body.append(ExampleBox.NAME { add(Col.NAME { add(oriented, Row.NAME { add(orientationButton, orientationReadout.root) }) }) })
         body.append(orientationSection.root)
 
         val overlaySection = SectionBlock.NAME { show() }
-        texts.bind(overlaySection.heading) { it.overlayHeading }
-        texts.bind(overlaySection.hint) { it.overlayHint }
+        masterDetailLayoutTexts.bind(overlaySection.heading) { textContent = it.overlayHeading }
+        masterDetailLayoutTexts.bind(overlaySection.hint) { textContent = it.overlayHint }
         val overlayLayout = VaadinTagName.masterDetailLayout {
             masterSize = "14rem"
             detailSize = "12rem"
@@ -210,12 +205,12 @@ internal class MasterDetailLayoutPage : DemoPage() {
         }
         overlayLayout.dataset["test"] = "master-detail-overlay"
         val overlayMaster = HtmlTagName.div()
-        texts.bind(overlayMaster) { it.master }
+        masterDetailLayoutTexts.bind(overlayMaster) { textContent = it.master }
         val overlayDetail = HtmlTagName.div().apply {
             slot = "detail"
             inlineStyle.padding = `var`(LumoCustomProperties.SPACE_M)
         }
-        texts.bind(overlayDetail) { it.detail }
+        masterDetailLayoutTexts.bind(overlayDetail) { textContent = it.detail }
         overlayLayout.append(overlayMaster, overlayDetail)
         val forceOverlaySwitch = VaadinTagName.switch { label = "forceOverlay" }
         val fullOverlaySwitch = VaadinTagName.switch { label = "overlaySize = 100%" }
@@ -253,13 +248,13 @@ internal class MasterDetailLayoutPage : DemoPage() {
         }
         val overlayCard =
             ExampleBox.NAME { add(Col.NAME { add(overlayLayout, Row.NAME { add(forceOverlaySwitch, fullOverlaySwitch, containmentSelect) }) }) }
-        texts.bind(overlayCard.caption) { it.overlayCaption }
+        masterDetailLayoutTexts.bind(overlayCard) { setCaption(it.overlayCaption) }
         overlaySection.body.append(overlayCard)
         body.append(overlaySection.root)
 
         val placeholderSection = SectionBlock.NAME { show() }
-        texts.bind(placeholderSection.heading) { it.placeholderHeading }
-        texts.bind(placeholderSection.hint) { it.placeholderHint }
+        masterDetailLayoutTexts.bind(placeholderSection.heading) { textContent = it.placeholderHeading }
+        masterDetailLayoutTexts.bind(placeholderSection.hint) { textContent = it.placeholderHint }
         val placeholderLayout = VaadinTagName.masterDetailLayout {
             masterSize = "14rem"
             inlineStyle.height = 12.rem
@@ -269,9 +264,9 @@ internal class MasterDetailLayoutPage : DemoPage() {
             slot = "detail"
             inlineStyle.padding = `var`(LumoCustomProperties.SPACE_M)
         }
-        texts.bind(placeholderDetail) { it.adaDetails }
+        masterDetailLayoutTexts.bind(placeholderDetail) { textContent = it.adaDetails }
         detailToggle.addTheme(ButtonVariants.tertiary)
-        texts.bind(detailToggle) { detailToggleCopy(it) }
+        masterDetailLayoutTexts.bind(detailToggle) { textContent = detailToggleCopy(it) }
         detailToggle.clickEvent.addHandler {
             detailShown = !detailShown
             detailToggleCopy = if (detailShown) { { copy -> copy.hideDetail } } else { { copy -> copy.showDetail } }
@@ -282,32 +277,32 @@ internal class MasterDetailLayoutPage : DemoPage() {
         val members = HtmlTagName.div { className = MASTER_LIST }
         repeat(3) { index ->
             val row = HtmlTagName.div { className = MASTER_LIST_ITEM }
-            texts.bind(row, { copy -> copy.member(index) }) { row.textContent = it }
+            masterDetailLayoutTexts.bind(row) { row.textContent = it.member(index) }
             members.append(row)
         }
         val placeholder = HtmlTagName.div().apply {
             slot = "detail-placeholder"
             inlineStyle.padding = `var`(LumoCustomProperties.SPACE_M)
         }
-        texts.bind(placeholder) { it.selectMember }
+        masterDetailLayoutTexts.bind(placeholder) { textContent = it.selectMember }
         placeholderLayout.append(members, placeholder)
         placeholderSection.body.append(ExampleBox.NAME { add(Col.NAME { add(placeholderLayout, detailToggle) }) })
         body.append(placeholderSection.root)
 
         val nestingSection = SectionBlock.NAME { show() }
-        texts.bind(nestingSection.heading) { it.nestingHeading }
-        texts.bind(nestingSection.hint) { it.nestingHint }
+        masterDetailLayoutTexts.bind(nestingSection.heading) { textContent = it.nestingHeading }
+        masterDetailLayoutTexts.bind(nestingSection.hint) { textContent = it.nestingHint }
         val inner = VaadinTagName.masterDetailLayout {
             masterSize = "8rem"
             inlineStyle.height = 100.pct
         }
         val innerMaster = HtmlTagName.div()
-        texts.bind(innerMaster) { it.innerMaster }
+        masterDetailLayoutTexts.bind(innerMaster) { textContent = it.innerMaster }
         val innerDetail = HtmlTagName.div().apply {
             slot = "detail"
             inlineStyle.padding = `var`(LumoCustomProperties.SPACE_S)
         }
-        texts.bind(innerDetail) { it.innerDetail }
+        masterDetailLayoutTexts.bind(innerDetail) { textContent = it.innerDetail }
         inner.append(innerMaster, innerDetail)
         val outer = VaadinTagName.masterDetailLayout {
             masterSize = "10rem"
@@ -315,7 +310,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
             inlineStyle.height = 16.rem
         }
         val outerMaster = HtmlTagName.div()
-        texts.bind(outerMaster) { it.outerMaster }
+        masterDetailLayoutTexts.bind(outerMaster) { textContent = it.outerMaster }
         outer.append(
             outerMaster,
             HtmlTagName.div().apply { slot = "detail"; append(inner) },
@@ -323,21 +318,21 @@ internal class MasterDetailLayoutPage : DemoPage() {
         nestingSection.body.append(ExampleBox.NAME { add(outer) })
         body.append(nestingSection.root)
 
-        applyTranslation(Langs.EN)
+        masterDetailLayoutTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: MasterDetailLayoutTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         showToggleCopy()
     }
 
     /** Rewrites the toggle's label from the state and the language it is currently in. */
     private fun showToggleCopy() {
-        detailToggle.textContent = detailToggleCopy(texts.current)
+        detailToggle.textContent = detailToggleCopy(masterDetailLayoutTexts.current)
     }
 
     companion object : MasterDetailLayoutPageDefaultReference() {
@@ -362,6 +357,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
 
         private val english: MasterDetailLayoutTexts =
             MasterDetailLayoutTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "The master goes into the default slot and the detail into slot=\"detail\". " +
                     "Selecting a person updates the form on the right, and the detail turns into an overlay " +
@@ -402,6 +398,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
             )
         private val chinese: MasterDetailLayoutTexts =
             MasterDetailLayoutTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "主区放在默认插槽，详情放进 slot=\"detail\"。点击左侧人物会更新右侧表单；空间不足时详情自动变成浮层。",
                 firstName = "名",
@@ -438,9 +435,9 @@ internal class MasterDetailLayoutPage : DemoPage() {
         private val MASTER_LIST: ClassName = ClassName("master-list")
         private val MASTER_LIST_ITEM: ClassName = ClassName("master-list__item")
         private val MASTER_LIST_NAME: ClassName = ClassName("master-list__name")
-        private val masterDetailLayoutTexts: Translations<MasterDetailLayoutTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val masterDetailLayoutTexts: Translations<MasterDetailLayoutTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

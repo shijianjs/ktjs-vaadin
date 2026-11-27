@@ -3,11 +3,8 @@ package demo.pages.fields
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import web.cssom.Margin
@@ -38,7 +35,6 @@ import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldVariants
 
 internal class PasswordFieldPage : DemoPage() {
-    private val texts = Binder(passwordFieldTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -68,16 +64,16 @@ internal class PasswordFieldPage : DemoPage() {
         registerVaadinIcons()
 
         fun field(copy: (PasswordFieldTexts) -> String): PasswordFieldElement =
-            VaadinTagName.passwordField().also { node -> texts.bind(node, copy) { node.label = it } }
+            VaadinTagName.passwordField().also { node -> passwordFieldTexts.bind(node) { node.label = copy(it) } }
 
         // --- Basic usage (password-field-basic.ts) --------------------------------------------------
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        passwordFieldTexts.bind(basic.heading) { textContent = it.basicHeading }
+        passwordFieldTexts.bind(basic.hint) { textContent = it.basicHint }
         val docsField = field { it.password }
         docsField.value = "Ex@mplePassw0rd"
-        texts.bind(passwordField, { it.password }) { passwordField.label = it }
-        texts.bind(passwordField, { it.atLeastEight }) { passwordField.helperText = it }
+        passwordFieldTexts.bind(passwordField) { passwordField.label = it.password }
+        passwordFieldTexts.bind(passwordField) { passwordField.helperText = it.atLeastEight }
         passwordField.clearButtonVisible = false
         passwordField.dataset["test"] = "password-field"
         passwordField.listen(PasswordFieldEvents.input) { showVisibility() }
@@ -92,8 +88,8 @@ internal class PasswordFieldPage : DemoPage() {
 
         // --- Reveal button (password-field-reveal-button-hidden.ts) --------------------------------
         val reveal = SectionBlock.NAME { show() }
-        texts.bind(reveal.heading) { it.revealHeading }
-        texts.bind(reveal.hint) { it.revealHint }
+        passwordFieldTexts.bind(reveal.heading) { textContent = it.revealHeading }
+        passwordFieldTexts.bind(reveal.hint) { textContent = it.revealHint }
         val shown = field { it.revealShown }
         shown.value = "Ex@mplePassw0rd"
         val hidden = field { it.revealHidden }
@@ -104,25 +100,25 @@ internal class PasswordFieldPage : DemoPage() {
 
         // --- Basic features (password-field-basic-features.ts) --------------------------------------
         val features = SectionBlock.NAME { show() }
-        texts.bind(features.heading) { it.featuresHeading }
-        texts.bind(features.hint) { it.featuresHint }
+        passwordFieldTexts.bind(features.heading) { textContent = it.featuresHeading }
+        passwordFieldTexts.bind(features.hint) { textContent = it.featuresHint }
         val featureField = VaadinTagName.passwordField()
-        texts.bind(featureField, { it.label }) { featureField.label = it }
-        texts.bind(featureField, { it.helperText }) { featureField.helperText = it }
-        texts.bind(featureField, { it.placeholder }) { featureField.placeholder = it }
+        passwordFieldTexts.bind(featureField) { featureField.label = it.label }
+        passwordFieldTexts.bind(featureField) { featureField.helperText = it.helperText }
+        passwordFieldTexts.bind(featureField) { featureField.placeholder = it.placeholder }
         featureField.clearButtonVisible = true
         val tooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
-        texts.bind(tooltip, { it.tooltipText }) { tooltip.text = it }
+        passwordFieldTexts.bind(tooltip) { tooltip.text = it.tooltipText }
         featureField.append(tooltip, VaadinTagName.icon { icon = "vaadin:lock" }.apply { slot = "prefix" })
         features.body.append(ExampleBox.NAME { add(featureField) })
         body.append(features.root)
 
         // --- Validation (password-field-validation.ts) ----------------------------------------------
         val validation = SectionBlock.NAME { show() }
-        texts.bind(validation.heading) { it.validationHeading }
-        texts.bind(validation.hint) { it.validationHint }
-        texts.bind(password, { it.password }) { password.label = it }
-        texts.bind(password, { it.validationHelper }) { password.helperText = it }
+        passwordFieldTexts.bind(validation.heading) { textContent = it.validationHeading }
+        passwordFieldTexts.bind(validation.hint) { textContent = it.validationHint }
+        passwordFieldTexts.bind(password) { password.label = it.password }
+        passwordFieldTexts.bind(password) { password.helperText = it.validationHelper }
         password.required = true
         password.minlength = 6.0
         password.maxlength = 12.0
@@ -144,8 +140,8 @@ internal class PasswordFieldPage : DemoPage() {
 
         // --- Read-only and disabled (password-field-readonly-and-disabled.ts) -----------------------
         val states = SectionBlock.NAME { show() }
-        texts.bind(states.heading) { it.statesHeading }
-        texts.bind(states.hint) { it.statesHint }
+        passwordFieldTexts.bind(states.heading) { textContent = it.statesHeading }
+        passwordFieldTexts.bind(states.hint) { textContent = it.statesHint }
         val readonlyField = field { it.readonly }
         readonlyField.value = "Ex@mplePassw0rd"
         readonlyField.readonly = true
@@ -155,10 +151,10 @@ internal class PasswordFieldPage : DemoPage() {
 
         // --- Style variants (password-field-styles.ts) ----------------------------------------------
         val styles = SectionBlock.NAME { show() }
-        texts.bind(styles.heading) { it.stylesHeading }
-        texts.bind(styles.hint) { it.stylesHint }
+        passwordFieldTexts.bind(styles.heading) { textContent = it.stylesHeading }
+        passwordFieldTexts.bind(styles.hint) { textContent = it.stylesHint }
         val styledField = field { it.label }
-        texts.bind(styledField, { it.helperText }) { styledField.helperText = it }
+        passwordFieldTexts.bind(styledField) { styledField.helperText = it.helperText }
         styledField.value = "Ex@mplePassw0rd"
         styledField.addTheme(TextFieldVariants.alignRight, TextFieldVariants.small, TextFieldVariants.helperAbove)
         styles.body.append(ExampleBox.NAME { add(styledField) })
@@ -166,22 +162,22 @@ internal class PasswordFieldPage : DemoPage() {
 
         // --- Best practices (password-field-helper.ts, password-field-advanced-helper.ts) -----------
         val practices = SectionBlock.NAME { show() }
-        texts.bind(practices.heading) { it.practicesHeading }
-        texts.bind(practices.hint) { it.practicesHint }
-        texts.bind(requirements, { it.password }) { requirements.label = it }
-        texts.bind(requirements, { it.requirementsHelper }) { requirements.helperText = it }
+        passwordFieldTexts.bind(practices.heading) { textContent = it.practicesHeading }
+        passwordFieldTexts.bind(practices.hint) { textContent = it.practicesHint }
+        passwordFieldTexts.bind(requirements) { requirements.label = it.password }
+        passwordFieldTexts.bind(requirements) { requirements.helperText = it.requirementsHelper }
         requirements.pattern = PASSWORD_HELPER_PATTERN
-        texts.bind(requirements, { it.invalidPassword }) { requirements.errorMessage = it }
-        texts.bind(advanced, { it.password }) { advanced.label = it }
+        passwordFieldTexts.bind(requirements) { requirements.errorMessage = it.invalidPassword }
+        passwordFieldTexts.bind(advanced) { advanced.label = it.password }
         advanced.pattern = PASSWORD_HELPER_PATTERN
-        texts.bind(advanced, { it.invalidPassword }) { advanced.errorMessage = it }
+        passwordFieldTexts.bind(advanced) { advanced.errorMessage = it.invalidPassword }
         advanced.inlineStyle.width = 14.em
         strengthCheck.slot = "suffix"
         strengthCheck.toggleAttribute("hidden", true)
         val helperSlot = HtmlTagName.div()
         helperSlot.slot = "helper"
         val strengthPrefix = HtmlTagName.span()
-        texts.bind(strengthPrefix, { it.strengthPrefix }) { strengthPrefix.textContent = it }
+        passwordFieldTexts.bind(strengthPrefix) { strengthPrefix.textContent = it.strengthPrefix }
         helperSlot.append(strengthPrefix, strengthText)
         advanced.append(strengthCheck, helperSlot)
         advanced.listen(PasswordFieldEvents.valueChanged) { showStrength() }
@@ -201,7 +197,7 @@ internal class PasswordFieldPage : DemoPage() {
             ) { modeField.value }
         body.append(modes!!.root)
 
-        applyTranslation(Langs.EN)
+        passwordFieldTexts.bind(this) { showCopy(it) }
     }
 
     /** A paragraph above an example, used where the caption is copy rather than a CSS snippet. */
@@ -210,15 +206,15 @@ internal class PasswordFieldPage : DemoPage() {
             inlineStyle.margin = Margin(0.px, 0.px, 0.75.rem)
             inlineStyle.fontSize = 0.8125.rem
             inlineStyle.color = `var`(LumoCustomProperties.SECONDARY_TEXT_COLOR)
-            texts.bind(this, copy) { textContent = it }
+            passwordFieldTexts.bind(this) { textContent = copy(it) }
         }
 
     private fun showVisibility() {
-        readout.set(texts.current.visible(passwordField.passwordVisible, passwordField.value.length))
+        readout.set(passwordFieldTexts.current.visible(passwordField.passwordVisible, passwordField.value.length))
     }
 
     private fun showValidation() {
-        val copy = texts.current
+        val copy = passwordFieldTexts.current
         val message =
             when (lastCheck) {
                 "required" -> copy.required
@@ -235,7 +231,7 @@ internal class PasswordFieldPage : DemoPage() {
     }
 
     private fun showStrength() {
-        val copy = texts.current
+        val copy = passwordFieldTexts.current
         val length = advanced.value.length
         val strong = length > 9
         val moderate = length in 6..9
@@ -254,16 +250,16 @@ internal class PasswordFieldPage : DemoPage() {
         strengthCheck.toggleAttribute("hidden", !strong)
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: PasswordFieldTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         showVisibility()
         showValidation()
         showStrength()
-        modes?.show(lang)
+        modes?.show(copy.i18nLang)
     }
 
     companion object : PasswordFieldPageDefaultReference() {
@@ -287,6 +283,7 @@ internal class PasswordFieldPage : DemoPage() {
 
         private val english: PasswordFieldTexts =
             PasswordFieldTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "The value is masked by default and the eye button temporarily reveals it; the " +
                     "read-only passwordVisible property reflects the current state.",
@@ -343,6 +340,7 @@ internal class PasswordFieldPage : DemoPage() {
             )
         private val chinese: PasswordFieldTexts =
             PasswordFieldTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "密码默认以掩码显示，眼睛按钮可以临时切换为明文；passwordVisible 只读反映当前状态。",
                 password = "密码",
@@ -394,9 +392,9 @@ internal class PasswordFieldPage : DemoPage() {
         private const val PASSWORD_HELPER_PATTERN = "^(?=.*[0-9])(?=.*[a-zA-Z]).{8}.*$"
         /** Pattern of `password-field-validation.ts`: letters A-Z and digits only. */
         private const val PASSWORD_LETTERS_AND_DIGITS = "^[A-Za-z0-9]+$"
-        private val passwordFieldTexts: Translations<PasswordFieldTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val passwordFieldTexts: Translations<PasswordFieldTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

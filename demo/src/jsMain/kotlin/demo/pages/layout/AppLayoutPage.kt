@@ -3,18 +3,14 @@ package demo.pages.layout
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.element.setCustomProperty
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
-import io.github.shijianjs.ktjs.demo.page.Blocks.heading
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import demo.CatalogEntry
 import demo.Catalog
@@ -58,6 +54,7 @@ import io.github.shijianjs.ktjs.vaadin.grid.GridVariants
 
 private val english: AppLayoutTexts =
     AppLayoutTexts(
+        i18nLang = Langs.EN,
         basicHeading = "Basic usage",
         basicHint = "An application consists of a content area, a navbar and a drawer; the drawer is a " +
             "fixed column on wide screens and a toggleable overlay on narrow ones.",
@@ -100,6 +97,7 @@ private val english: AppLayoutTexts =
 
 private val chinese: AppLayoutTexts =
     AppLayoutTexts(
+        i18nLang = Langs.ZH_HANS,
         basicHeading = "基本用法",
         basicHint = "应用由内容区、导航栏与抽屉组成：抽屉在宽屏上是固定栏，窄屏时变成由抽屉开关控制的浮层。",
         myApp = "我的应用",
@@ -133,13 +131,12 @@ private val chinese: AppLayoutTexts =
         orderList = "订单列表",
     )
 
-private val appLayoutTexts: Translations<AppLayoutTexts> = texts(
-    Langs.EN to english,
-    Langs.ZH_HANS to chinese,
+private val appLayoutTexts: Translations<AppLayoutTexts> = Translations(
+    english,
+    chinese,
 )
 
 internal class AppLayoutPage : DemoPage() {
-    private val texts = Binder(appLayoutTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -153,26 +150,26 @@ internal class AppLayoutPage : DemoPage() {
         fun drawer(): AppDrawer = AppDrawer.NAME().also { drawers += it }
 
         fun content(copy: (AppLayoutTexts) -> String): AppContent =
-            AppContent.NAME().also { node -> texts.bind(node, copy) { node.show(it) } }
+            AppContent.NAME().also { node -> appLayoutTexts.bind(node) { node.show(copy(it)) } }
 
         fun link(icon: String? = null, copy: (AppLayoutTexts) -> String): NavLink =
-            NavLink.NAME().also { node -> texts.bind(node, copy) { node.show(it, icon) } }
+            NavLink.NAME().also { node -> appLayoutTexts.bind(node) { node.show(copy(it), icon) } }
 
         fun navTitle(copy: (AppLayoutTexts) -> String): HTMLElement {
-            val node = heading(3)
-            texts.bind(node, copy) { node.textContent = it }
+            val node = HtmlTagName.h3()
+            appLayoutTexts.bind(node) { node.textContent = copy(it) }
             node.slot = "navbar"
             node.inlineStyle.margin = Margin(0.px, 0.px)
             return node
         }
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        appLayoutTexts.bind(basic.heading) { textContent = it.basicHeading }
+        appLayoutTexts.bind(basic.hint) { textContent = it.basicHint }
         val layout = boxedAppLayout(22.rem)
         layout.dataset["test"] = "app-layout"
         val navbar = AppNavbar.NAME()
-        texts.bind(navbar.captionNode) { it.myApp }
+        appLayoutTexts.bind(navbar.captionNode) { textContent = it.myApp }
         layout.append(navbar, drawer(), content { it.contentText })
         val readout = Readout("drawerOpened = false")
         layout.listen(AppLayoutEvents.drawerOpenedChanged) {
@@ -182,8 +179,8 @@ internal class AppLayoutPage : DemoPage() {
         body.append(basic.root)
 
         val navbarSection = SectionBlock.NAME { show() }
-        texts.bind(navbarSection.heading) { it.navbarHeading }
-        texts.bind(navbarSection.hint) { it.navbarHint }
+        appLayoutTexts.bind(navbarSection.heading) { textContent = it.navbarHeading }
+        appLayoutTexts.bind(navbarSection.hint) { textContent = it.navbarHint }
         val navbarLayout = boxedAppLayout(12.rem)
         navbarLayout.dataset["test"] = "app-layout-navbar"
         val navLinks = VaadinTagName.horizontalLayout().apply {
@@ -204,12 +201,12 @@ internal class AppLayoutPage : DemoPage() {
         body.append(navbarSection.root)
 
         val placement = SectionBlock.NAME { show() }
-        texts.bind(placement.heading) { it.placementHeading }
-        texts.bind(placement.hint) { it.placementHint }
+        appLayoutTexts.bind(placement.heading) { textContent = it.placementHeading }
+        appLayoutTexts.bind(placement.hint) { textContent = it.placementHint }
         val sideLayout = boxedAppLayout(20.rem) { primarySection = AppLayoutPrimarySections.drawer }
         sideLayout.dataset["test"] = "app-layout-placement"
         val sideNavbar = AppNavbar.NAME()
-        texts.bind(sideNavbar.captionNode) { it.dashboard }
+        appLayoutTexts.bind(sideNavbar.captionNode) { textContent = it.dashboard }
         sideLayout.append(sideNavbar, drawer(), content { it.dashboardContent })
         val placementReadout = Readout("primarySection = drawer")
         val placementButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary).apply {
@@ -224,13 +221,13 @@ internal class AppLayoutPage : DemoPage() {
                 placementReadout.set("primarySection = ${next.unsafeCast<String>()}")
             }
         }
-        texts.bind(placementButton) { it.togglePrimary }
+        appLayoutTexts.bind(placementButton) { textContent = it.togglePrimary }
         placement.body.append(ExampleBox.NAME { add(Col.NAME { add(sideLayout, Row.NAME { add(placementButton, placementReadout.root) }) }) })
         body.append(placement.root)
 
         val scrolling = SectionBlock.NAME { show() }
-        texts.bind(scrolling.heading) { it.scrollingHeading }
-        texts.bind(scrolling.hint) { it.scrollingHint }
+        appLayoutTexts.bind(scrolling.heading) { textContent = it.scrollingHeading }
+        appLayoutTexts.bind(scrolling.hint) { textContent = it.scrollingHint }
         val autoFrame = HtmlTagName.div().apply {
             inlineStyle.border = Border(1.px, LineStyle.solid, `var`(LumoCustomProperties.CONTRAST_20PCT))
             inlineStyle.borderRadius = `var`(LumoCustomProperties.BORDER_RADIUS_L)
@@ -260,15 +257,15 @@ internal class AppLayoutPage : DemoPage() {
         )
         fullFrame.append(fullLayout)
         val autoCard = ExampleBox.NAME { add(autoFrame) }
-        texts.bind(autoCard.caption) { it.autoHeight }
+        appLayoutTexts.bind(autoCard) { setCaption(it.autoHeight) }
         val fullCard = ExampleBox.NAME { add(fullFrame) }
-        texts.bind(fullCard.caption) { it.fixedHeight }
+        appLayoutTexts.bind(fullCard) { setCaption(it.fixedHeight) }
         scrolling.body.append(autoCard, fullCard)
         body.append(scrolling.root)
 
         val bottomNavbar = SectionBlock.NAME { show() }
-        texts.bind(bottomNavbar.heading) { it.bottomHeading }
-        texts.bind(bottomNavbar.hint) { it.bottomHint }
+        appLayoutTexts.bind(bottomNavbar.heading) { textContent = it.bottomHeading }
+        appLayoutTexts.bind(bottomNavbar.hint) { textContent = it.bottomHint }
         val bottomLayout = boxedAppLayout(18.rem)
         bottomLayout.dataset["test"] = "app-layout-bottom"
         bottomLayout.setCustomProperty(AppLayoutCustomProperties.TOUCH_OPTIMIZED, "true")
@@ -292,20 +289,20 @@ internal class AppLayoutPage : DemoPage() {
         body.append(bottomNavbar.root)
 
         val secondary = SectionBlock.NAME { show() }
-        texts.bind(secondary.heading) { it.secondaryHeading }
-        texts.bind(secondary.hint) { it.secondaryHint }
+        appLayoutTexts.bind(secondary.heading) { textContent = it.secondaryHeading }
+        appLayoutTexts.bind(secondary.hint) { textContent = it.secondaryHint }
         val secondaryLayout = boxedAppLayout(22.rem) { primarySection = AppLayoutPrimarySections.drawer }
         secondaryLayout.dataset["test"] = "app-layout-secondary"
-        val drawerTitle = heading(3)
-        texts.bind(drawerTitle) { it.myApp }
+        val drawerTitle = HtmlTagName.h3()
+        appLayoutTexts.bind(drawerTitle) { textContent = it.myApp }
         drawerTitle.slot = "drawer"
         drawerTitle.inlineStyle.margin = `var`(LumoCustomProperties.SPACE_M)
         val secondaryNavbar = VaadinTagName.verticalLayout().apply {
             slot = "navbar"
             inlineStyle.padding = Padding(`var`(LumoCustomProperties.SPACE_S), `var`(LumoCustomProperties.SPACE_M))
         }
-        val orderHeading = heading(4)
-        texts.bind(orderHeading) { it.orders }
+        val orderHeading = HtmlTagName.h4()
+        appLayoutTexts.bind(orderHeading) { textContent = it.orders }
         orderHeading.inlineStyle.margin = Margin(0.px, 0.px)
         secondaryNavbar.append(
             VaadinTagName.horizontalLayout().apply {
@@ -336,16 +333,15 @@ internal class AppLayoutPage : DemoPage() {
         secondary.body.append(ExampleBox.NAME { add(secondaryLayout) })
         body.append(secondary.root)
 
-        applyTranslation(Langs.EN)
+        appLayoutTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: AppLayoutTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
-        drawers.forEach { it.applyTranslation(lang) }
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
     }
 
     companion object : AppLayoutPageDefaultReference() {        val ENTRY: CatalogEntry =
@@ -366,7 +362,6 @@ internal class AppLayoutPage : DemoPage() {
                     ),
                 kitPage = { AppLayoutPage.NAME() },
             )
-
 
 }
 

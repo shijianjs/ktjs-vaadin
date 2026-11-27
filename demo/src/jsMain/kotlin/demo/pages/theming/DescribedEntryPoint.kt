@@ -1,9 +1,9 @@
 package demo.pages.theming
 
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.demo.i18n.Binder
 import io.github.shijianjs.ktjs.demo.page.Row
 import demo.ui.SMALL
 import io.github.shijianjs.ktjs.dom.css.dsl.className
@@ -14,8 +14,8 @@ internal class DescribedEntryPoint : CustomElementAdapter() {
     private var built = false
 
     /** Registers [field] with [binder] and builds the row once. */
-    fun show(name: String, binder: Binder<ThemingTexts>, field: (ThemingTexts) -> String) {
-        binder.bind(description, field)
+    fun show(name: String, texts: Translations<ThemingTexts>, field: (ThemingTexts) -> String) {
+        texts.bind(description) { textContent = field(it) }
         if (built) return
         built = true
         append(Row.NAME { add(HtmlTagName.p { className = SMALL; textContent = name }, description) })

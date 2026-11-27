@@ -1,9 +1,12 @@
 package demo.pages.display
 
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Localized
 
 /** Every string this page shows, in one language. */
 internal class AvatarTexts(
+    override val i18nLang: Lang,
     val basicHeading: String,
     val basicHint: String,
     val namingHeading: String,
@@ -17,4 +20,4 @@ internal class AvatarTexts(
     val coloursHint: String,
     /** The name of the [index]th avatar in the colour row. */
     val user: (Int) -> String,
-)
+) : Localized

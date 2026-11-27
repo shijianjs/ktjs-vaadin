@@ -1,16 +1,13 @@
 package demo.pages.layout
 
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.demo.page.bullets
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.demo.page.Blocks.bulletList
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import demo.CatalogEntry
 import demo.Catalog
@@ -31,9 +28,9 @@ import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLLIElement
 import web.html.HTMLElement
+import web.html.HtmlTagName
 
 internal class BreadcrumbsPage : DemoPage() {
-    private val texts = Binder(breadcrumbsTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -65,15 +62,15 @@ internal class BreadcrumbsPage : DemoPage() {
     private val localised: BreadcrumbsElement = VaadinTagName.breadcrumbs()
 
     /** The four accessibility statements: a bullet list built empty, then bound item by item. */
-    private val a11yList: HTMLElement = bulletList(List(4) { "" })
+    private val a11yList: HTMLElement = HtmlTagName.ul { bullets(List(4) { "" }) }
 
     init {
         frame.mount(this)
         registerVaadinIcons()
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        breadcrumbsTexts.bind(basic.heading) { textContent = it.basicHeading }
+        breadcrumbsTexts.bind(basic.hint) { textContent = it.basicHint }
         val crumbs = VaadinTagName.breadcrumbs()
         crumbs.dataset["test"] = "breadcrumbs"
         crumbs.append(*basicTrail.toTypedArray())
@@ -81,8 +78,8 @@ internal class BreadcrumbsPage : DemoPage() {
         body.append(basic.root)
 
         val items = SectionBlock.NAME { show() }
-        texts.bind(items.heading) { it.itemsHeading }
-        texts.bind(items.hint) { it.itemsHint }
+        breadcrumbsTexts.bind(items.heading) { textContent = it.itemsHeading }
+        breadcrumbsTexts.bind(items.hint) { textContent = it.itemsHint }
         val iconCrumbs = VaadinTagName.breadcrumbs()
         iconCrumbs.dataset["test"] = "breadcrumbs-icons"
         iconCrumbs.append(*iconTrail.toTypedArray())
@@ -90,8 +87,8 @@ internal class BreadcrumbsPage : DemoPage() {
         body.append(items.root)
 
         val overflow = SectionBlock.NAME { show() }
-        texts.bind(overflow.heading) { it.overflowHeading }
-        texts.bind(overflow.hint) { it.overflowHint }
+        breadcrumbsTexts.bind(overflow.heading) { textContent = it.overflowHeading }
+        breadcrumbsTexts.bind(overflow.hint) { textContent = it.overflowHint }
         val many = VaadinTagName.breadcrumbs()
         many.dataset["test"] = "breadcrumbs-overflow"
         many.inlineStyle.width = 300.px
@@ -100,8 +97,8 @@ internal class BreadcrumbsPage : DemoPage() {
         body.append(overflow.root)
 
         val i18nSection = SectionBlock.NAME { show() }
-        texts.bind(i18nSection.heading) { it.i18nHeading }
-        texts.bind(i18nSection.hint) { it.i18nHint }
+        breadcrumbsTexts.bind(i18nSection.heading) { textContent = it.i18nHeading }
+        breadcrumbsTexts.bind(i18nSection.hint) { textContent = it.i18nHint }
         localised.dataset["test"] = "breadcrumbs-i18n"
         localised.inlineStyle.width = 16.rem
         localised.append(*localisedTrail.toTypedArray())
@@ -109,8 +106,8 @@ internal class BreadcrumbsPage : DemoPage() {
         body.append(i18nSection.root)
 
         val accessibility = SectionBlock.NAME { show() }
-        texts.bind(accessibility.heading) { it.a11yHeading }
-        texts.bind(accessibility.hint) { it.a11yHint }
+        breadcrumbsTexts.bind(accessibility.heading) { textContent = it.a11yHeading }
+        breadcrumbsTexts.bind(accessibility.hint) { textContent = it.a11yHint }
         val statements = listOf<(BreadcrumbsTexts) -> String>(
             { it.a11yNavigation },
             { it.a11yCurrent },
@@ -118,21 +115,20 @@ internal class BreadcrumbsPage : DemoPage() {
             { it.a11yOverflow },
         )
         statements.forEachIndexed { index, field ->
-            texts.bind(a11yList.children[index] as HTMLLIElement) { copy -> field(copy) }
+            breadcrumbsTexts.bind(a11yList.children[index] as HTMLLIElement) { textContent = field(it) }
         }
         accessibility.body.append(ExampleBox.NAME { add(a11yList) })
         body.append(accessibility.root)
 
-        applyTranslation(Langs.EN)
+        breadcrumbsTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: BreadcrumbsTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
-        val copy = texts.current
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         bindTrail(basicTrail, copy.home, copy.components, copy.breadcrumbs)
         bindTrail(iconTrail, copy.home, copy.orders, copy.orderDetails)
         // The last item is the product name, which reads the same in both languages.
@@ -172,6 +168,7 @@ internal class BreadcrumbsPage : DemoPage() {
             )
 
         private val english: BreadcrumbsTexts = BreadcrumbsTexts(
+            i18nLang = Langs.EN,
             basicHeading = "Basic usage",
             basicHint = "Breadcrumbs lead from the top-level location to the current page: items with a path render as " +
                 "links, and the last item has no path, represents the current page and is not clickable. The links here " +
@@ -205,6 +202,7 @@ internal class BreadcrumbsPage : DemoPage() {
             a11yOverflow = "The overflow button carries a localizable aria-label (i18n.moreItems).",
         )
         private val chinese: BreadcrumbsTexts = BreadcrumbsTexts(
+            i18nLang = Langs.ZH_HANS,
             basicHeading = "基本用法",
             basicHint = "面包屑从顶层位置逐级指向当前页面：带 path 的项渲染成链接，最后一项不带 path，代表当前页且不可点击。" +
                 "示例里的链接不会真的跳转，点击只写进事件日志。（Flow 的 ROUTER / MANUAL 模式是 Java 侧 API，" +
@@ -234,9 +232,9 @@ internal class BreadcrumbsPage : DemoPage() {
         )
         /** The product every long trail ends on; a name, so it needs no translation. */
         private const val MODEL_X1 = "Model X1"
-        private val breadcrumbsTexts: Translations<BreadcrumbsTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val breadcrumbsTexts: Translations<BreadcrumbsTexts> = Translations(
+            english,
+            chinese,
         )
         /** A breadcrumbs item; the ones with a path navigate nowhere and report their path to [onPath]. */
         private fun crumb(

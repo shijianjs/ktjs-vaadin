@@ -3,11 +3,8 @@ package demo.pages.pickers
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
@@ -48,7 +45,6 @@ import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 import io.github.shijianjs.ktjs.vaadin.datepicker.DatePickerVariants
 
 internal class DatePickerPage : DemoPage() {
-    private val texts = Binder(datePickerTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -124,7 +120,7 @@ internal class DatePickerPage : DemoPage() {
         }
 
     private fun showReadouts() {
-        val copy = texts.current
+        val copy = datePickerTexts.current
         basicReadout.set("value = ", (basicValue ?: "2026-10-25").ifEmpty { copy.empty })
         validatedError.set(copy.errorPrefix, message(copy, validatedMessage))
         weekdayError.set(copy.errorPrefix, message(copy, weekdayMessage))
@@ -157,12 +153,12 @@ internal class DatePickerPage : DemoPage() {
 
         // --- 1. Basic usage (date-picker-basic.ts) -------------------------------------------------
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        datePickerTexts.bind(basic.heading) { textContent = it.basicHeading }
+        datePickerTexts.bind(basic.hint) { textContent = it.basicHint }
         val basicLog = EventLog(6)
         val basicPicker = VaadinTagName.datePicker()
-        texts.bind(basicPicker, { it.startDate }) { basicPicker.label = it }
-        texts.bind(basicPicker, { it.basicHelper }) { basicPicker.helperText = it }
+        datePickerTexts.bind(basicPicker) { basicPicker.label = it.startDate }
+        datePickerTexts.bind(basicPicker) { basicPicker.helperText = it.basicHelper }
         basicPicker.value = "2026-10-25"
         basicPicker.clearButtonVisible = true
         basicPicker.dataset["test"] = "date-picker-basic"
@@ -173,7 +169,7 @@ internal class DatePickerPage : DemoPage() {
         }
         basicPicker.listen(DatePickerEvents.unparsableChange) { basicLog.add("unparsable-change") }
         val eventCaption = HtmlTagName.p()
-        texts.bind(eventCaption, { it.eventStream }) { eventCaption.textContent = it }
+        datePickerTexts.bind(eventCaption) { eventCaption.textContent = it.eventStream }
         basic.body.append(
             ExampleBox.NAME { add(Col.NAME { add(basicPicker, basicReadout.root) }) },
             ExampleBox.NAME { add(Col.NAME { add(eventCaption, basicLog.root) }) },
@@ -182,15 +178,15 @@ internal class DatePickerPage : DemoPage() {
 
         // --- 2. Validation (date-picker-validation.ts) ---------------------------------------------
         val validation = SectionBlock.NAME { show() }
-        texts.bind(validation.heading) { it.validationHeading }
-        texts.bind(validation.hint) { it.validationHint }
+        datePickerTexts.bind(validation.heading) { textContent = it.validationHeading }
+        datePickerTexts.bind(validation.hint) { textContent = it.validationHint }
         val closedDates = listOf(formatISODate(addDays(todayDate, 3)), formatISODate(addDays(todayDate, 4)))
         fun officeClosed(iso: String): Boolean {
             val date = parseDate(iso) ?: return false
             return isWeekend(date) || iso == closedDates[0] || iso == closedDates[1]
         }
-        texts.bind(validatedPicker, { it.appointmentDate }) { validatedPicker.label = it }
-        texts.bind(validatedPicker, { it.businessDayHelper }) { validatedPicker.helperText = it }
+        datePickerTexts.bind(validatedPicker) { validatedPicker.label = it.appointmentDate }
+        datePickerTexts.bind(validatedPicker) { validatedPicker.helperText = it.businessDayHelper }
         validatedPicker.required = true
         validatedPicker.min = formatISODate(todayDate)
         validatedPicker.max = formatISODate(addDays(todayDate, 60))
@@ -207,11 +203,11 @@ internal class DatePickerPage : DemoPage() {
                     else -> DateMessage.NONE
                 }
             validatedMessage = which
-            validatedPicker.errorMessage = message(texts.current, which).takeIf { which != DateMessage.NONE } ?: ""
+            validatedPicker.errorMessage = message(datePickerTexts.current, which).takeIf { which != DateMessage.NONE } ?: ""
             showReadouts()
         }
         val validateDate = VaadinTagName.button()
-        texts.bind(validateDate) { it.validate }
+        datePickerTexts.bind(validateDate) { textContent = it.validate }
         validateDate.clickEvent.addHandler { validatedPicker.validate() }
         validation.body.append(
             ExampleBox.NAME { add(Col.NAME { add(validatedPicker, Row.NAME { add(validateDate, validatedError.root) }) }) },
@@ -220,10 +216,10 @@ internal class DatePickerPage : DemoPage() {
 
         // --- 3. Custom validation (date-picker-custom-validation.ts) --------------------------------
         val weekday = SectionBlock.NAME { show() }
-        texts.bind(weekday.heading) { it.customHeading }
-        texts.bind(weekday.hint) { it.customHint }
-        texts.bind(weekdayPicker, { it.meetingDate }) { weekdayPicker.label = it }
-        texts.bind(weekdayPicker, { it.weekdaysOnly }) { weekdayPicker.helperText = it }
+        datePickerTexts.bind(weekday.heading) { textContent = it.customHeading }
+        datePickerTexts.bind(weekday.hint) { textContent = it.customHint }
+        datePickerTexts.bind(weekdayPicker) { weekdayPicker.label = it.meetingDate }
+        datePickerTexts.bind(weekdayPicker) { weekdayPicker.helperText = it.weekdaysOnly }
         weekdayPicker.listen(DatePickerEvents.validated) {
             val date = parseDate(weekdayPicker.value)
             val which =
@@ -234,13 +230,13 @@ internal class DatePickerPage : DemoPage() {
                     else -> DateMessage.NONE
                 }
             weekdayMessage = which
-            weekdayPicker.errorMessage = message(texts.current, which).takeIf { which != DateMessage.NONE } ?: ""
+            weekdayPicker.errorMessage = message(datePickerTexts.current, which).takeIf { which != DateMessage.NONE } ?: ""
             // The component only renders errorMessage while `invalid` is set, like Binder does.
             weekdayPicker.invalid = weekdayPicker.errorMessage.isNotEmpty()
             showReadouts()
         }
         val validateWeekday = VaadinTagName.button()
-        texts.bind(validateWeekday) { it.validate }
+        datePickerTexts.bind(validateWeekday) { textContent = it.validate }
         validateWeekday.clickEvent.addHandler { weekdayPicker.validate() }
         weekday.body.append(
             ExampleBox.NAME { add(Col.NAME { add(weekdayPicker, Row.NAME { add(validateWeekday, weekdayError.root) }) }) },
@@ -249,8 +245,8 @@ internal class DatePickerPage : DemoPage() {
 
         // --- 4. Date metadata (date-picker-date-metadata.ts) ----------------------------------------
         val metadata = SectionBlock.NAME { show() }
-        texts.bind(metadata.heading) { it.metadataHeading }
-        texts.bind(metadata.hint) { it.metadataHint }
+        datePickerTexts.bind(metadata.heading) { textContent = it.metadataHeading }
+        datePickerTexts.bind(metadata.hint) { textContent = it.metadataHint }
         val metadataProvider: DatePickerDateMetadataProvider = { range ->
             val start = parseDate(range.start)
             val end = parseDate(range.end)
@@ -285,8 +281,8 @@ internal class DatePickerPage : DemoPage() {
                 DatePickerDateMetadataArrayOrPromise(entries.toTypedArray())
             }
         }
-        texts.bind(metadataPicker, { it.appointmentDate }) { metadataPicker.label = it }
-        texts.bind(metadataPicker, { it.almostFullHelper }) { metadataPicker.helperText = it }
+        datePickerTexts.bind(metadataPicker) { metadataPicker.label = it.appointmentDate }
+        datePickerTexts.bind(metadataPicker) { metadataPicker.helperText = it.almostFullHelper }
         metadataPicker.dateMetadataProvider = metadataProvider
         metadataPicker.listen(DatePickerEvents.valueChanged) {
             metadataValue = metadataPicker.value
@@ -297,10 +293,10 @@ internal class DatePickerPage : DemoPage() {
 
         // --- 5. Week numbers (date-picker-week-numbers.ts) ------------------------------------------
         val weekNumbers = SectionBlock.NAME { show() }
-        texts.bind(weekNumbers.heading) { it.weekNumbersHeading }
-        texts.bind(weekNumbers.hint) { it.weekNumbersHint }
+        datePickerTexts.bind(weekNumbers.heading) { textContent = it.weekNumbersHeading }
+        datePickerTexts.bind(weekNumbers.hint) { textContent = it.weekNumbersHint }
         val weekPicker = VaadinTagName.datePicker()
-        texts.bind(weekPicker, { it.vacationStart }) { weekPicker.label = it }
+        datePickerTexts.bind(weekPicker) { weekPicker.label = it.vacationStart }
         weekPicker.showWeekNumbers = true
         weekPicker.i18n = unsafeJso<DatePickerI18n> { firstDayOfWeek = 1.0 }
         weekNumbers.body.append(ExampleBox.NAME { add(weekPicker) })
@@ -308,21 +304,21 @@ internal class DatePickerPage : DemoPage() {
 
         // --- 6. Initial position (date-picker-initial-position.ts) ----------------------------------
         val initial = SectionBlock.NAME { show() }
-        texts.bind(initial.heading) { it.initialHeading }
-        texts.bind(initial.hint) { it.initialHint }
+        datePickerTexts.bind(initial.heading) { textContent = it.initialHeading }
+        datePickerTexts.bind(initial.hint) { textContent = it.initialHint }
         val initialIso = formatISODate(lastDayOfYear(todayDate))
         val initialPicker = VaadinTagName.datePicker()
-        texts.bind(initialPicker, { it.q4Deadline }) { initialPicker.label = it }
+        datePickerTexts.bind(initialPicker) { initialPicker.label = it.q4Deadline }
         initialPicker.initialPosition = initialIso
         initial.body.append(ExampleBox.NAME { add(Col.NAME { add(initialPicker, Readout("initialPosition = $initialIso").root) }) })
         body.append(initial.root)
 
         // --- 7. Auto open (date-picker-auto-open.ts) ------------------------------------------------
         val autoOpen = SectionBlock.NAME { show() }
-        texts.bind(autoOpen.heading) { it.autoOpenHeading }
-        texts.bind(autoOpen.hint) { it.autoOpenHint }
+        datePickerTexts.bind(autoOpen.heading) { textContent = it.autoOpenHeading }
+        datePickerTexts.bind(autoOpen.hint) { textContent = it.autoOpenHint }
         val autoPicker = VaadinTagName.datePicker()
-        texts.bind(autoPicker, { it.startDate }) { autoPicker.label = it }
+        datePickerTexts.bind(autoPicker) { autoPicker.label = it.startDate }
         autoPicker.autoOpenDisabled = true
         autoPicker.value = "2026-01-15"
         autoPicker.dataset["test"] = "date-picker-manual"
@@ -331,10 +327,10 @@ internal class DatePickerPage : DemoPage() {
             autoOpened.set("opened = ${autoPicker.opened}")
         }
         val openButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
-        texts.bind(openButton) { it.open }
+        datePickerTexts.bind(openButton) { textContent = it.open }
         openButton.clickEvent.addHandler { autoPicker.open() }
         val closeButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
-        texts.bind(closeButton) { it.close }
+        datePickerTexts.bind(closeButton) { textContent = it.close }
         closeButton.clickEvent.addHandler { autoPicker.close() }
         autoOpen.body.append(
             ExampleBox.NAME { add(Col.NAME { add(autoPicker, Row.NAME { add(openButton, closeButton, autoOpened.root) }) }) },
@@ -343,8 +339,8 @@ internal class DatePickerPage : DemoPage() {
 
         // --- 8. Internationalization (date-picker-internationalization.ts) --------------------------
         val localization = SectionBlock.NAME { show() }
-        texts.bind(localization.heading) { it.localizationHeading }
-        texts.bind(localization.hint) { it.localizationHint }
+        datePickerTexts.bind(localization.heading) { textContent = it.localizationHeading }
+        datePickerTexts.bind(localization.hint) { textContent = it.localizationHint }
         val germanPicker =
             VaadinTagName.datePicker {
                 label = "Sitzungsdatum"
@@ -373,21 +369,21 @@ internal class DatePickerPage : DemoPage() {
                     }
             }
         val germanCaption = HtmlTagName.p()
-        texts.bind(germanCaption, { it.germanCaption }) { germanCaption.textContent = it }
+        datePickerTexts.bind(germanCaption) { germanCaption.textContent = it.germanCaption }
         localization.body.append(ExampleBox.NAME { add(Col.NAME { add(germanCaption, germanPicker) }) })
         body.append(localization.root)
 
         // --- 9. Basic features (date-picker-basic-features.ts) --------------------------------------
         val basics = SectionBlock.NAME { show() }
-        texts.bind(basics.heading) { it.basicsHeading }
-        texts.bind(basics.hint) { it.basicsHint }
+        datePickerTexts.bind(basics.heading) { textContent = it.basicsHeading }
+        datePickerTexts.bind(basics.hint) { textContent = it.basicsHint }
         val featuredPicker = VaadinTagName.datePicker()
-        texts.bind(featuredPicker, { it.label }) { featuredPicker.label = it }
-        texts.bind(featuredPicker, { it.helperText }) { featuredPicker.helperText = it }
-        texts.bind(featuredPicker, { it.placeholder }) { featuredPicker.placeholder = it }
+        datePickerTexts.bind(featuredPicker) { featuredPicker.label = it.label }
+        datePickerTexts.bind(featuredPicker) { featuredPicker.helperText = it.helperText }
+        datePickerTexts.bind(featuredPicker) { featuredPicker.placeholder = it.placeholder }
         featuredPicker.clearButtonVisible = true
         val tooltip = VaadinTagName.tooltip { slot = "tooltip" }
-        texts.bind(tooltip, { it.tooltipText }) { tooltip.text = it }
+        datePickerTexts.bind(tooltip) { tooltip.text = it.tooltipText }
         featuredPicker.append(tooltip)
         featuredPicker.append(VaadinTagName.icon { icon = "vaadin:vaadin-h" }.apply { slot = "prefix" })
         basics.body.append(ExampleBox.NAME { add(featuredPicker) })
@@ -395,24 +391,24 @@ internal class DatePickerPage : DemoPage() {
 
         // --- 10. Read-only and disabled (date-picker-readonly-and-disabled.ts) ----------------------
         val states = SectionBlock.NAME { show() }
-        texts.bind(states.heading) { it.statesHeading }
-        texts.bind(states.hint) { it.statesHint }
+        datePickerTexts.bind(states.heading) { textContent = it.statesHeading }
+        datePickerTexts.bind(states.hint) { textContent = it.statesHint }
         val readOnlyPicker = VaadinTagName.datePicker()
-        texts.bind(readOnlyPicker, { it.readOnly }) { readOnlyPicker.label = it }
+        datePickerTexts.bind(readOnlyPicker) { readOnlyPicker.label = it.readOnly }
         readOnlyPicker.value = "2020-06-12"
         readOnlyPicker.readonly = true
         val disabledPicker = VaadinTagName.datePicker()
-        texts.bind(disabledPicker, { it.disabled }) { disabledPicker.label = it }
+        datePickerTexts.bind(disabledPicker) { disabledPicker.label = it.disabled }
         disabledPicker.disabled = true
         states.body.append(ExampleBox.NAME { add(Row.NAME { add(readOnlyPicker, disabledPicker) }) })
         body.append(states.root)
 
         // --- 11. Date range (date-picker-date-range.ts) ---------------------------------------------
         val range = SectionBlock.NAME { show() }
-        texts.bind(range.heading) { it.rangeHeading }
-        texts.bind(range.hint) { it.rangeHint }
-        texts.bind(departurePicker, { it.departure }) { departurePicker.label = it }
-        texts.bind(returnPicker, { it.returnDate }) { returnPicker.label = it }
+        datePickerTexts.bind(range.heading) { textContent = it.rangeHeading }
+        datePickerTexts.bind(range.hint) { textContent = it.rangeHint }
+        datePickerTexts.bind(departurePicker) { departurePicker.label = it.departure }
+        datePickerTexts.bind(returnPicker) { returnPicker.label = it.returnDate }
         departureValue = departurePicker.value
         returnValue = returnPicker.value
         fun syncRange() {
@@ -429,16 +425,16 @@ internal class DatePickerPage : DemoPage() {
 
         // --- 12. Individual input fields (date-picker-individual-input-fields.ts) -------------------
         val individual = SectionBlock.NAME { show() }
-        texts.bind(individual.heading) { it.individualHeading }
-        texts.bind(individual.hint) { it.individualHint }
-        texts.bind(yearCombo, { it.year }) { yearCombo.label = it }
+        datePickerTexts.bind(individual.heading) { textContent = it.individualHeading }
+        datePickerTexts.bind(individual.hint) { textContent = it.individualHint }
+        datePickerTexts.bind(yearCombo) { yearCombo.label = it.year }
         yearCombo.items = numberItems((currentYear - 99..currentYear).toList())
         yearCombo.inlineStyle.width = 7.em
-        texts.bind(monthCombo, { it.month }) { monthCombo.label = it }
+        datePickerTexts.bind(monthCombo) { monthCombo.label = it.month }
         monthCombo.items = jsArray<JsAny>(monthLabels.joinToString(",", "[", "]") { "\"$it\"" })
         monthCombo.disabled = true
         monthCombo.inlineStyle.width = 10.em
-        texts.bind(dayCombo, { it.day }) { dayCombo.label = it }
+        datePickerTexts.bind(dayCombo) { dayCombo.label = it.day }
         dayCombo.items = numberItems(emptyList())
         dayCombo.disabled = true
         dayCombo.inlineStyle.width = 6.em
@@ -473,22 +469,22 @@ internal class DatePickerPage : DemoPage() {
 
         // --- 13. Show the date format (date-picker-date-format-indicator.ts) -------------------------
         val formatHint = SectionBlock.NAME { show() }
-        texts.bind(formatHint.heading) { it.formatHeading }
-        texts.bind(formatHint.hint) { it.formatHint }
+        datePickerTexts.bind(formatHint.heading) { textContent = it.formatHeading }
+        datePickerTexts.bind(formatHint.hint) { textContent = it.formatHint }
         val formatPicker = VaadinTagName.datePicker()
-        texts.bind(formatPicker, { it.startDate }) { formatPicker.label = it }
-        texts.bind(formatPicker, { it.formatHelper }) { formatPicker.helperText = it }
+        datePickerTexts.bind(formatPicker) { formatPicker.label = it.startDate }
+        datePickerTexts.bind(formatPicker) { formatPicker.helperText = it.formatHelper }
         formatPicker.placeholder = "DD/MM/YYYY"
         formatHint.body.append(ExampleBox.NAME { add(formatPicker) })
         body.append(formatHint.root)
 
         // --- 14. Styles (date-picker-styles.ts) -----------------------------------------------------
         val styles = SectionBlock.NAME { show() }
-        texts.bind(styles.heading) { it.stylesHeading }
-        texts.bind(styles.hint) { it.stylesHint }
+        datePickerTexts.bind(styles.heading) { textContent = it.stylesHeading }
+        datePickerTexts.bind(styles.hint) { textContent = it.stylesHint }
         val styledPicker = VaadinTagName.datePicker()
-        texts.bind(styledPicker, { it.label }) { styledPicker.label = it }
-        texts.bind(styledPicker, { it.helperText }) { styledPicker.helperText = it }
+        datePickerTexts.bind(styledPicker) { styledPicker.label = it.label }
+        datePickerTexts.bind(styledPicker) { styledPicker.helperText = it.helperText }
         styledPicker.value = "2020-06-12"
         styledPicker.addTheme(DatePickerVariants.alignRight, DatePickerVariants.small, DatePickerVariants.helperAbove)
         styles.body.append(ExampleBox.NAME { add(styledPicker) })
@@ -496,10 +492,10 @@ internal class DatePickerPage : DemoPage() {
 
         // --- 15. Custom format functions (date-formats.adoc, custom-functions.ts) -------------------
         val customFunctions = SectionBlock.NAME { show() }
-        texts.bind(customFunctions.heading) { it.customFunctionsHeading }
-        texts.bind(customFunctions.hint) { it.customFunctionsHint }
-        texts.bind(customFunctionsPicker, { it.selectDate }) { customFunctionsPicker.label = it }
-        texts.bind(customFunctionsPicker, { it.isoHelper }) { customFunctionsPicker.helperText = it }
+        datePickerTexts.bind(customFunctions.heading) { textContent = it.customFunctionsHeading }
+        datePickerTexts.bind(customFunctions.hint) { textContent = it.customFunctionsHint }
+        datePickerTexts.bind(customFunctionsPicker) { customFunctionsPicker.label = it.selectDate }
+        datePickerTexts.bind(customFunctionsPicker) { customFunctionsPicker.helperText = it.isoHelper }
         customFunctionsPicker.value = formatISODate(todayDate)
         customFunctionsPicker.i18n =
             unsafeJso<DatePickerI18n> {
@@ -516,11 +512,11 @@ internal class DatePickerPage : DemoPage() {
 
         // --- 16. Custom parse formats (date-formats.adoc, custom-format.ts, Flow only) -------------
         val customFormats = SectionBlock.NAME { show() }
-        texts.bind(customFormats.heading) { it.customFormatsHeading }
-        texts.bind(customFormats.hint) { it.customFormatsHint }
+        datePickerTexts.bind(customFormats.heading) { textContent = it.customFormatsHeading }
+        datePickerTexts.bind(customFormats.hint) { textContent = it.customFormatsHint }
         val customFormatsPicker = VaadinTagName.datePicker()
-        texts.bind(customFormatsPicker, { it.selectDate }) { customFormatsPicker.label = it }
-        texts.bind(customFormatsPicker, { it.flexibleHelper }) { customFormatsPicker.helperText = it }
+        datePickerTexts.bind(customFormatsPicker) { customFormatsPicker.label = it.selectDate }
+        datePickerTexts.bind(customFormatsPicker) { customFormatsPicker.helperText = it.flexibleHelper }
         customFormatsPicker.value = formatISODate(todayDate)
         customFormatsPicker.i18n =
             unsafeJso<DatePickerI18n> {
@@ -532,11 +528,11 @@ internal class DatePickerPage : DemoPage() {
 
         // --- 17. Locale (date-formats.adoc, locale.ts, Flow only) -----------------------------------
         val locale = SectionBlock.NAME { show() }
-        texts.bind(locale.heading) { it.localeHeading }
-        texts.bind(locale.hint) { it.localeHint }
+        datePickerTexts.bind(locale.heading) { textContent = it.localeHeading }
+        datePickerTexts.bind(locale.hint) { textContent = it.localeHint }
         val localePicker = VaadinTagName.datePicker()
-        texts.bind(localePicker, { it.selectDate }) { localePicker.label = it }
-        texts.bind(localePicker, { it.finnishHelper }) { localePicker.helperText = it }
+        datePickerTexts.bind(localePicker) { localePicker.label = it.selectDate }
+        datePickerTexts.bind(localePicker) { localePicker.helperText = it.finnishHelper }
         localePicker.value = formatISODate(todayDate)
         localePicker.i18n =
             unsafeJso<DatePickerI18n> {
@@ -552,21 +548,21 @@ internal class DatePickerPage : DemoPage() {
         locale.body.append(ExampleBox.NAME { add(localePicker) })
         body.append(locale.root)
 
-        applyTranslation(Langs.EN)
+        datePickerTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: DatePickerTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         showReadouts()
         validatedPicker.errorMessage =
-            message(texts.current, validatedMessage).takeIf { validatedMessage != DateMessage.NONE } ?: ""
+            message(datePickerTexts.current, validatedMessage).takeIf { validatedMessage != DateMessage.NONE } ?: ""
         if (weekdayPicker.invalid) {
             weekdayPicker.errorMessage =
-                message(texts.current, weekdayMessage).takeIf { weekdayMessage != DateMessage.NONE } ?: ""
+                message(datePickerTexts.current, weekdayMessage).takeIf { weekdayMessage != DateMessage.NONE } ?: ""
         }
     }
 
@@ -596,6 +592,7 @@ internal class DatePickerPage : DemoPage() {
 
         private val english: DatePickerTexts =
             DatePickerTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "value is a YYYY-MM-DD string; the clear button empties it and an unparsable date fires " +
                     "unparsable-change.",
@@ -696,6 +693,7 @@ internal class DatePickerPage : DemoPage() {
             )
         private val chinese: DatePickerTexts =
             DatePickerTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "value 是 YYYY-MM-DD 字符串；清空按钮把值置为空，输入非法日期触发 unparsable-change。",
                 startDate = "开始日期",
@@ -782,9 +780,9 @@ internal class DatePickerPage : DemoPage() {
                     "芬兰语月份、星期与 d.M.yyyy 格式复现同样的效果。",
                 finnishHelper = "日期选择器使用芬兰语格式",
             )
-        private val datePickerTexts: Translations<DatePickerTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val datePickerTexts: Translations<DatePickerTexts> = Translations(
+            english,
+            chinese,
         )
         private fun lastDayOfYear(date: Date): Date = createDate(date.getFullYear().toDouble(), 11.0, 31.0)
         /** Formats date parts as ISO 8601, the display format of the web component by default. */

@@ -4,18 +4,13 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.Catalog
 import demo.ui.REPO_SOURCE_ROOT
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.demo.page.Blocks.anchor as kitAnchor
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
 import web.html.HTMLAnchorElement
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleCaption
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import demo.CatalogEntry
 import demo.Groups
@@ -45,8 +40,6 @@ import io.github.shijianjs.ktjs.vaadin.theme.name
 
 internal class ButtonPage : DemoPage() {
     private val meta: PageMeta = ENTRY.meta
-
-    private val texts = Binder(buttonTexts)
 
     // --- one element per example that owns state ---------------------------------------------------
 
@@ -102,21 +95,19 @@ internal class ButtonPage : DemoPage() {
 
     private val dialogCreateButton = VaadinTagName.button().addTheme(ButtonVariants.primary).apply { slot = "end" }
 
-    private val variantCaption = texts.bind(exampleCaption(), { it.variantsHintCaption })
-
     private val links = mutableListOf<HTMLAnchorElement>()
 
     init {
         registerVaadinIcons()
-        val docs = kitAnchor("", meta.docsUrlFor(Langs.EN))
-        val source = kitAnchor("", "$REPO_SOURCE_ROOT/${meta.sourcePath}")
-        val api = kitAnchor("", Catalog.componentApiUrl(ENTRY.id))
+        val docs = HtmlTagName.a { textContent = ""; href = meta.docsUrlFor(Langs.EN) }
+        val source = HtmlTagName.a { textContent = ""; href = "$REPO_SOURCE_ROOT/${meta.sourcePath}" }
+        val api = HtmlTagName.a { textContent = ""; href = Catalog.componentApiUrl(ENTRY.id) }
         links += docs
         links += source
         links += api
-        addLink(texts.bind(docs, { it.docsLink }))
-        addLink(texts.bind(source, { it.sourceLink }))
-        addLink(texts.bind(api, { it.apiLink }))
+        addLink(buttonTexts.bind(docs) { textContent = it.docsLink })
+        addLink(buttonTexts.bind(source) { textContent = it.sourceLink })
+        addLink(buttonTexts.bind(api) { textContent = it.apiLink })
 
         body.append(
             basicSection(),
@@ -133,21 +124,21 @@ internal class ButtonPage : DemoPage() {
             longSection(),
         )
 
-        applyTranslation(Langs.EN)
+        buttonTexts.bind(this) { showCopy(it) }
     }
 
     private fun basicSection(): HTMLElement {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.basicTitle })
-        texts.bind(section.hint, { it.basicHint })
+        buttonTexts.bind(section.heading) { textContent = it.basicTitle }
+        buttonTexts.bind(section.hint) { textContent = it.basicHint }
         section.body.append(ExampleBox.NAME { add(clickCounter) })
         return section.root
     }
 
     private fun iconsSection(): HTMLElement {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.iconsTitle })
-        texts.bind(section.hint, { it.iconsHint })
+        buttonTexts.bind(section.heading) { textContent = it.iconsTitle }
+        buttonTexts.bind(section.hint) { textContent = it.iconsHint }
         if (addItemButton.childElementCount == 0) {
             addItemButton.append(VaadinTagName.icon { icon = "vaadin:plus" })
             closeButton.append(VaadinTagName.icon { icon = "vaadin:close" })
@@ -162,9 +153,9 @@ internal class ButtonPage : DemoPage() {
 
     private fun imagesSection(): HTMLElement {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.imagesTitle })
-        texts.bind(section.hint, { it.imagesHint })
-        texts.bind(logo, { it.vaadinLogo }) { text -> logo.alt = text }
+        buttonTexts.bind(section.heading) { textContent = it.imagesTitle }
+        buttonTexts.bind(section.hint) { textContent = it.imagesHint }
+        buttonTexts.bind(logo) { alt = it.vaadinLogo }
         logoButton.append(logo)
         section.body.append(ExampleBox.NAME { add(logoButton) })
         return section.root
@@ -172,8 +163,8 @@ internal class ButtonPage : DemoPage() {
 
     private fun disabledSection(): HTMLElement {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.disabledTitle })
-        texts.bind(section.hint, { it.disabledHint })
+        buttonTexts.bind(section.heading) { textContent = it.disabledTitle }
+        buttonTexts.bind(section.hint) { textContent = it.disabledHint }
         // The three disabled variants carry the variant names themselves — those are the values, not copy.
         val disabledVariants = Row.NAME { add(VaadinTagName.button { textContent = "primary" }.addTheme(ButtonVariants.primary).apply { disabled = true }, VaadinTagName.button { textContent = "secondary" }.apply { disabled = true }, VaadinTagName.button { textContent = "tertiary" }.addTheme(ButtonVariants.tertiary).apply { disabled = true }) }
         section.body.append(ExampleBox.NAME { add(Col.NAME { add(disabledVariants, enabledToggle) }) })
@@ -182,16 +173,16 @@ internal class ButtonPage : DemoPage() {
 
     private fun focusSection(): HTMLElement {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.focusTitle })
-        texts.bind(section.hint, { it.focusHint })
+        buttonTexts.bind(section.heading) { textContent = it.focusTitle }
+        buttonTexts.bind(section.hint) { textContent = it.focusHint }
         section.body.append(ExampleBox.NAME { add(Row.NAME { add(focusButton, plainFocusButton) }) })
         return section.root
     }
 
     private fun formsSection(): HTMLElement {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.formsTitle })
-        texts.bind(section.hint, { it.formsHint })
+        buttonTexts.bind(section.heading) { textContent = it.formsTitle }
+        buttonTexts.bind(section.hint) { textContent = it.formsHint }
         val form = VaadinTagName.formLayout().apply {
             responsiveSteps =
                 arrayOf(
@@ -204,24 +195,24 @@ internal class ButtonPage : DemoPage() {
         }
         form.append(firstNameField, lastNameField, emailField)
         section.body.append(
-            ExampleBox.NAME { show(texts.current.formActions); add(Col.NAME { add(form, Row.NAME { add(createAccountButton, cancelButton) }) }) },
-            ExampleBox.NAME { show(texts.current.dialogFooter); add(Row.NAME { add(dialogDeleteButton, dialogCancelButton, dialogCreateButton) }) },
+            ExampleBox.NAME { show(buttonTexts.current.formActions); add(Col.NAME { add(form, Row.NAME { add(createAccountButton, cancelButton) }) }) },
+            ExampleBox.NAME { show(buttonTexts.current.dialogFooter); add(Row.NAME { add(dialogDeleteButton, dialogCancelButton, dialogCreateButton) }) },
         )
         return section.root
     }
 
     private fun labelsSection(): HTMLElement {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.labelsTitle })
-        texts.bind(section.hint, { it.labelsHint })
+        buttonTexts.bind(section.heading) { textContent = it.labelsTitle }
+        buttonTexts.bind(section.hint) { textContent = it.labelsHint }
         section.body.append(ExampleBox.NAME { add(Col.NAME { add(primaryEmailRow, secondaryEmailRow) }) })
         return section.root
     }
 
     private fun sizesSection(): HTMLElement {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.sizesTitle })
-        texts.bind(section.hint, { it.sizesHint })
+        buttonTexts.bind(section.heading) { textContent = it.sizesTitle }
+        buttonTexts.bind(section.hint) { textContent = it.sizesHint }
         section.body.append(
             ExampleBox.NAME { add(Row.NAME { add(VaadinTagName.button { textContent = "Large" }.addTheme(ButtonVariants.large), VaadinTagName.button { textContent = "Normal" }, VaadinTagName.button { textContent = "Small" }.addTheme(ButtonVariants.small)) }) },
         )
@@ -230,20 +221,24 @@ internal class ButtonPage : DemoPage() {
 
     private fun stylesSection(): HTMLElement {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.stylesTitle })
-        texts.bind(section.hint, { it.stylesHint })
+        buttonTexts.bind(section.heading) { textContent = it.stylesTitle }
+        buttonTexts.bind(section.hint) { textContent = it.stylesHint }
         val variants = Row.NAME { add(VaadinTagName.button { textContent = "Primary" }.addTheme(ButtonVariants.primary), VaadinTagName.button { textContent = "Secondary" }, VaadinTagName.button { textContent = "Tertiary" }.addTheme(ButtonVariants.tertiary), VaadinTagName.button { textContent = "Tertiary inline" }.addTheme(ButtonVariants.tertiaryInline), VaadinTagName.button { textContent = "Contrast" }.addTheme(ButtonVariants.contrast)) }
         section.body.append(
             ExampleBox.NAME { add(variants) },
-            ExampleBox.NAME { add(variantCaption, variantLog) },
+            ExampleBox.NAME {
+                show()
+                buttonTexts.bind(caption) { textContent = it.variantsHintCaption }
+                add(variantLog)
+            },
         )
         return section.root
     }
 
     private fun coloursSection(): HTMLElement {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.coloursTitle })
-        texts.bind(section.hint, { it.coloursHint })
+        buttonTexts.bind(section.heading) { textContent = it.coloursTitle }
+        buttonTexts.bind(section.hint) { textContent = it.coloursHint }
         // The variant names are the captions here; they are the same word in both languages.
         for (variant in listOf(ButtonVariants.success, ButtonVariants.warning, ButtonVariants.error)) {
             section.body.append(
@@ -255,26 +250,25 @@ internal class ButtonPage : DemoPage() {
 
     private fun toolbarSection(): HTMLElement {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.toolbarTitle })
-        texts.bind(section.hint, { it.toolbarHint })
+        buttonTexts.bind(section.heading) { textContent = it.toolbarTitle }
+        buttonTexts.bind(section.hint) { textContent = it.toolbarHint }
         section.body.append(ExampleBox.NAME { add(gridToolbar) })
         return section.root
     }
 
     private fun longSection(): HTMLElement {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.longTitle })
-        texts.bind(section.hint, { it.longHint })
+        buttonTexts.bind(section.heading) { textContent = it.longTitle }
+        buttonTexts.bind(section.hint) { textContent = it.longHint }
         section.body.append(ExampleBox.NAME { add(longAction) })
         return section.root
     }
 
-    override fun applyTranslation(lang: Lang) {
-        texts.apply(lang)
-        val copy = texts.current
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        links.first().href = meta.docsUrlFor(lang)
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: ButtonTexts) {
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+        links.first().href = meta.docsUrlFor(copy.i18nLang)
 
         clickCounter.buttonLabel = copy.saveChanges
         clickCounter.clicksLabel = copy.clicksPrefix
@@ -351,6 +345,7 @@ internal class ButtonPage : DemoPage() {
             )
 
         private val buttonEnglish: ButtonTexts = ButtonTexts(
+            i18nLang = Langs.EN,
             docsLink = "Vaadin documentation",
             sourceLink = "Kotlin source",
             apiLink = "Kotlin API reference",
@@ -430,6 +425,7 @@ internal class ButtonPage : DemoPage() {
             perform = "Perform action",
         )
         private val buttonChinese: ButtonTexts = ButtonTexts(
+            i18nLang = Langs.ZH_HANS,
             docsLink = "Vaadin 官方文档",
             sourceLink = "查看 Kotlin 源码",
             apiLink = "Kotlin API 文档",
@@ -502,9 +498,9 @@ internal class ButtonPage : DemoPage() {
             longHint = "操作进行中禁用按钮，避免重复提交；进度条只在本地模拟，没有后端请求。",
             perform = "执行操作",
         )
-        private val buttonTexts: Translations<ButtonTexts> = texts(
-            Langs.EN to buttonEnglish,
-            Langs.ZH_HANS to buttonChinese,
+        private val buttonTexts: Translations<ButtonTexts> = Translations(
+            buttonEnglish,
+            buttonChinese,
         )
     }
 }

@@ -1,10 +1,7 @@
 package demo.pages.layout
 
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
@@ -31,7 +28,6 @@ import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 import io.github.shijianjs.ktjs.vaadin.splitlayout.SplitLayoutVariants
 
 internal class SplitLayoutPage : DemoPage() {
-    private val texts = Binder(splitLayoutTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -42,8 +38,8 @@ internal class SplitLayoutPage : DemoPage() {
         frame.mount(this)
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        splitLayoutTexts.bind(basic.heading) { textContent = it.basicHeading }
+        splitLayoutTexts.bind(basic.hint) { textContent = it.basicHint }
         val horizontal = VaadinTagName.splitLayout()
         horizontal.inlineStyle.maxHeight = 17.rem
         horizontal.append(SplitMaster.NAME(), SplitDetail.NAME())
@@ -51,8 +47,8 @@ internal class SplitLayoutPage : DemoPage() {
         body.append(basic.root)
 
         val position = SectionBlock.NAME { show() }
-        texts.bind(position.heading) { it.positionHeading }
-        texts.bind(position.hint) { it.positionHint }
+        splitLayoutTexts.bind(position.heading) { textContent = it.positionHeading }
+        splitLayoutTexts.bind(position.hint) { textContent = it.positionHint }
         val positioned = VaadinTagName.splitLayout()
         positioned.inlineStyle.maxHeight = 17.rem
         positioned.append(
@@ -63,8 +59,8 @@ internal class SplitLayoutPage : DemoPage() {
         body.append(position.root)
 
         val minMax = SectionBlock.NAME { show() }
-        texts.bind(minMax.heading) { it.minMaxHeading }
-        texts.bind(minMax.hint) { it.minMaxHint }
+        splitLayoutTexts.bind(minMax.heading) { textContent = it.minMaxHeading }
+        splitLayoutTexts.bind(minMax.hint) { textContent = it.minMaxHint }
         val bounded = VaadinTagName.splitLayout()
         bounded.inlineStyle.maxHeight = 17.rem
         bounded.append(
@@ -78,8 +74,8 @@ internal class SplitLayoutPage : DemoPage() {
         body.append(minMax.root)
 
         val orientation = SectionBlock.NAME { show() }
-        texts.bind(orientation.heading) { it.orientationHeading }
-        texts.bind(orientation.hint) { it.orientationHint }
+        splitLayoutTexts.bind(orientation.heading) { textContent = it.orientationHeading }
+        splitLayoutTexts.bind(orientation.hint) { textContent = it.orientationHint }
         val vertical = VaadinTagName.splitLayout { this.orientation = SplitLayoutOrientations.vertical }
         vertical.inlineStyle.maxHeight = 22.rem
         vertical.append(SplitMaster.NAME(), SplitDetail.NAME())
@@ -87,8 +83,8 @@ internal class SplitLayoutPage : DemoPage() {
         body.append(orientation.root)
 
         val themes = SectionBlock.NAME { show() }
-        texts.bind(themes.heading) { it.themesHeading }
-        texts.bind(themes.hint) { it.themesHint }
+        splitLayoutTexts.bind(themes.heading) { textContent = it.themesHeading }
+        splitLayoutTexts.bind(themes.hint) { textContent = it.themesHint }
         val minimal = VaadinTagName.splitLayout().apply {
             addTheme(SplitLayoutVariants.minimal)
             inlineStyle.maxHeight = 17.rem
@@ -103,8 +99,8 @@ internal class SplitLayoutPage : DemoPage() {
         body.append(themes.root)
 
         val toggle = SectionBlock.NAME { show() }
-        texts.bind(toggle.heading) { it.toggleHeading }
-        texts.bind(toggle.hint) { it.toggleHint }
+        splitLayoutTexts.bind(toggle.heading) { textContent = it.toggleHeading }
+        splitLayoutTexts.bind(toggle.hint) { textContent = it.toggleHint }
         val layout = VaadinTagName.splitLayout()
         layout.dataset["test"] = "split-collapse"
         layout.inlineStyle.maxHeight = 17.rem
@@ -136,17 +132,17 @@ internal class SplitLayoutPage : DemoPage() {
         toggle.body.append(ExampleBox.NAME { add(layout) })
         body.append(toggle.root)
 
-        applyTranslation(Langs.EN)
+        splitLayoutTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: SplitLayoutTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         // The button carries an icon, its copy is the accessible name: an attribute, not text content.
-        collapseButton.ariaLabel = texts.current.toggleAria
+        collapseButton.ariaLabel = splitLayoutTexts.current.toggleAria
     }
 
     companion object : SplitLayoutPageDefaultReference() {
@@ -170,6 +166,7 @@ internal class SplitLayoutPage : DemoPage() {
             )
 
         private val english: SplitLayoutTexts = SplitLayoutTexts(
+            i18nLang = Langs.EN,
             basicHeading = "Basic usage",
             basicHint = "A draggable divider sits between the two children; they share the space evenly unless a width " +
                 "is set.",
@@ -187,6 +184,7 @@ internal class SplitLayoutPage : DemoPage() {
             toggleAria = "Expand/collapse sidebar",
         )
         private val chinese: SplitLayoutTexts = SplitLayoutTexts(
+            i18nLang = Langs.ZH_HANS,
             basicHeading = "基本用法",
             basicHint = "两个子元素之间有一条可拖动的分隔条；不指定宽度时两者平分。",
             positionHeading = "分隔条位置",
@@ -201,9 +199,9 @@ internal class SplitLayoutPage : DemoPage() {
             toggleHint = "把按钮放进侧栏，点击时只改侧栏与详情区的宽度，模拟侧栏的展开与折叠。",
             toggleAria = "展开或折叠侧栏",
         )
-        private val splitLayoutTexts: Translations<SplitLayoutTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val splitLayoutTexts: Translations<SplitLayoutTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

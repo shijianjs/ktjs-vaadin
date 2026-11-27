@@ -1,18 +1,14 @@
 package demo.pages.selection
 
 import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.demo.page.Blocks.anchor as kitAnchor
 import demo.CatalogEntry
 import demo.Catalog
 import demo.Groups
 import demo.bi
 import demo.ui.PageMeta
 import demo.ui.REPO_SOURCE_ROOT
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
@@ -23,6 +19,7 @@ import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLAnchorElement
+import web.html.HtmlTagName
 
 /**
  * The same page on kit blocks.
@@ -33,13 +30,11 @@ import web.html.HTMLAnchorElement
 internal class ItemPage : DemoPage() {
     private val meta: PageMeta = ENTRY.meta
 
-    private val texts = Binder(itemTexts)
-
     private val readout = Readout.NAME { show("selected = true") }
 
     private val itemOne = VaadinTagName.item { value = "one" }.apply {
         dataset["test"] = "item-one"
-        texts.bind(this) { it.itemLabel }
+        itemTexts.bind(this) { textContent = it.itemLabel }
     }
 
     private val itemTwo = VaadinTagName.item()
@@ -51,30 +46,30 @@ internal class ItemPage : DemoPage() {
     private val links = mutableListOf<HTMLAnchorElement>()
 
     init {
-        val docs = kitAnchor("", meta.docsUrlFor(Langs.EN))
-        val source = kitAnchor("", "$REPO_SOURCE_ROOT/${meta.sourcePath}")
-        val api = kitAnchor("", Catalog.componentApiUrl(ENTRY.id))
+        val docs = HtmlTagName.a { textContent = ""; href = meta.docsUrlFor(Langs.EN) }
+        val source = HtmlTagName.a { textContent = ""; href = "$REPO_SOURCE_ROOT/${meta.sourcePath}" }
+        val api = HtmlTagName.a { textContent = ""; href = Catalog.componentApiUrl(ENTRY.id) }
         links += docs
         links += source
         links += api
-        addLink(texts.bind(docs, { it.docsLink }))
-        addLink(texts.bind(source, { it.sourceLink }))
-        addLink(texts.bind(api, { it.apiLink }))
+        addLink(itemTexts.bind(docs) { textContent = it.docsLink })
+        addLink(itemTexts.bind(source) { textContent = it.sourceLink })
+        addLink(itemTexts.bind(api) { textContent = it.apiLink })
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading, { it.basicTitle })
-        texts.bind(basic.hint, { it.basicHint })
-        texts.bind(itemTwo, { it.itemSlot })
-        texts.bind(itemThree, { it.itemDisabled })
+        itemTexts.bind(basic.heading) { textContent = it.basicTitle }
+        itemTexts.bind(basic.hint) { textContent = it.basicHint }
+        itemTexts.bind(itemTwo) { textContent = it.itemSlot }
+        itemTexts.bind(itemThree) { textContent = it.itemDisabled }
         basic.body.append(ExampleBox.NAME { add(Row.NAME { add(itemOne, itemTwo, itemThree) }) })
         body.append(basic.root)
 
         val selection = SectionBlock.NAME { show() }
-        texts.bind(selection.heading, { it.selectedTitle })
-        texts.bind(selection.hint, { it.selectedHint })
-        texts.bind(selectedItem, { it.selectedItem })
+        itemTexts.bind(selection.heading) { textContent = it.selectedTitle }
+        itemTexts.bind(selection.hint) { textContent = it.selectedHint }
+        itemTexts.bind(selectedItem) { textContent = it.selectedItem }
         val toggle = VaadinTagName.button()
-        texts.bind(toggle, { it.toggle })
+        itemTexts.bind(toggle) { textContent = it.toggle }
         toggle.clickEvent.addHandler {
             selectedItem.selected = !selectedItem.selected
             readout.set("selected = ${selectedItem.selected}")
@@ -85,15 +80,15 @@ internal class ItemPage : DemoPage() {
         )
         body.append(selection.root)
 
-        applyTranslation(Langs.EN)
+        itemTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
-        texts.apply(lang)
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: ItemTexts) {
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
         // The docs URL itself follows the language (`/latest/zh/` vs `/latest/`).
-        links.first().href = meta.docsUrlFor(lang)
+        links.first().href = meta.docsUrlFor(copy.i18nLang)
     }
 
     companion object : ItemPageDefaultReference() {
@@ -121,6 +116,7 @@ internal class ItemPage : DemoPage() {
             )
 
         private val itemEnglish: ItemTexts = ItemTexts(
+            i18nLang = Langs.EN,
             docsLink = "Vaadin documentation",
             sourceLink = "Kotlin source",
             apiLink = "Kotlin API reference",
@@ -136,6 +132,7 @@ internal class ItemPage : DemoPage() {
             toggle = "Toggle selected",
         )
         private val itemChinese: ItemTexts = ItemTexts(
+            i18nLang = Langs.ZH_HANS,
             docsLink = "Vaadin 官方文档",
             sourceLink = "查看 Kotlin 源码",
             apiLink = "Kotlin API 文档",
@@ -149,9 +146,9 @@ internal class ItemPage : DemoPage() {
             selectedItem = "被选中的条目",
             toggle = "切换 selected",
         )
-        private val itemTexts: Translations<ItemTexts> = texts(
-            Langs.EN to itemEnglish,
-            Langs.ZH_HANS to itemChinese,
+        private val itemTexts: Translations<ItemTexts> = Translations(
+            itemEnglish,
+            itemChinese,
         )
     }
 }

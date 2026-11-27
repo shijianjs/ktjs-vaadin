@@ -4,7 +4,6 @@ import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
 import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.demo.page.Blocks.heading
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import web.cssom.AlignItems
@@ -13,6 +12,7 @@ import web.cssom.WhiteSpace
 import web.cssom.`var`
 import web.cssom.px
 import web.html.HTMLElement
+import web.html.HtmlTagName
 
 /**
  * `<vaadin-demo-app-navbar>`: the navbar of the app layout examples — drawer toggle plus the
@@ -22,7 +22,7 @@ import web.html.HTMLElement
 internal class AppNavbar : CustomElementAdapter() {
     private val toggle = VaadinTagName.drawerToggle().apply { inlineStyle.color = `var`(LumoCustomProperties.BODY_TEXT_COLOR) }
 
-    private val caption = heading(3).apply {
+    private val caption = HtmlTagName.h3().apply {
         inlineStyle.margin = Margin(0.px, 0.px)
         inlineStyle.whiteSpace = WhiteSpace.nowrap
     }

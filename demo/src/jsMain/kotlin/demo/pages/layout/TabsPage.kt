@@ -2,11 +2,8 @@ package demo.pages.layout
 
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import web.cssom.Margin
@@ -41,7 +38,6 @@ import io.github.shijianjs.ktjs.vaadin.tabs.TabsVariants
 import io.github.shijianjs.ktjs.vaadin.theme.name
 
 internal class TabsPage : DemoPage() {
-    private val texts = Binder(tabsTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -58,7 +54,7 @@ internal class TabsPage : DemoPage() {
         registerVaadinIcons()
 
         fun tab(copy: (TabsTexts) -> String): TabElement =
-            VaadinTagName.tab().also { node -> texts.bind(node, copy) { node.textContent = it } }
+            VaadinTagName.tab().also { node -> tabsTexts.bind(node) { node.textContent = copy(it) } }
 
         fun tabsOf(
             vararg copy: (TabsTexts) -> String,
@@ -72,20 +68,20 @@ internal class TabsPage : DemoPage() {
         ): TabsElement = tabsOf(*copy, configure = configure)
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        tabsTexts.bind(basic.heading) { textContent = it.basicHeading }
+        tabsTexts.bind(basic.hint) { textContent = it.basicHint }
         val tabs = tabsOf({ it.details }, { it.payment }, { it.shipping })
         tabs.dataset["test"] = "tabs"
         log.placeholder("")
         tabs.listen(TabsEvents.selectedChanged) {
-            log.add(texts.current.selectedChanged(tabs.selected.toInt()))
+            log.add(tabsTexts.current.selectedChanged(tabs.selected.toInt()))
         }
         basic.body.append(ExampleBox.NAME { add(Col.NAME { add(tabs, log.root) }) })
         body.append(basic.root)
 
         val states = SectionBlock.NAME { show() }
-        texts.bind(states.heading) { it.statesHeading }
-        texts.bind(states.hint) { it.statesHint }
+        tabsTexts.bind(states.heading) { textContent = it.statesHeading }
+        tabsTexts.bind(states.hint) { textContent = it.statesHint }
         val stateTabs = tabsOf({ it.selected }, { it.unselected })
         stateTabs.dataset["test"] = "tabs-states"
         stateTabs.append(tab { it.disabled }.also { it.disabled = true })
@@ -93,8 +89,8 @@ internal class TabsPage : DemoPage() {
         body.append(states.root)
 
         val orientationSection = SectionBlock.NAME { show() }
-        texts.bind(orientationSection.heading) { it.orientationHeading }
-        texts.bind(orientationSection.hint) { it.orientationHint }
+        tabsTexts.bind(orientationSection.heading) { textContent = it.orientationHeading }
+        tabsTexts.bind(orientationSection.hint) { textContent = it.orientationHint }
         val horizontalTabs =
             tabsOf({ it.analytics }, { it.customers }, { it.dashboards }, { it.documents }, { it.orders }).apply {
                 dataset["test"] = "tabs-horizontal"
@@ -139,13 +135,13 @@ internal class TabsPage : DemoPage() {
         body.append(orientationSection.root)
 
         val icons = SectionBlock.NAME { show() }
-        texts.bind(icons.heading) { it.iconsHeading }
-        texts.bind(icons.hint) { it.iconsHint }
+        tabsTexts.bind(icons.heading) { textContent = it.iconsHeading }
+        tabsTexts.bind(icons.hint) { textContent = it.iconsHint }
         fun iconTab(icon: String, copy: (TabsTexts) -> String, onTop: Boolean): TabElement =
             VaadinTagName.tab().apply {
                 if (onTop) addTheme(TabVariants.iconOnTop)
                 val span = HtmlTagName.span()
-                texts.bind(span, copy) { span.textContent = it }
+                tabsTexts.bind(span) { span.textContent = copy(it) }
                 append(VaadinTagName.icon { this.icon = icon }, span)
             }
         val iconEntries: List<Pair<String, (TabsTexts) -> String>> =
@@ -170,7 +166,7 @@ internal class TabsPage : DemoPage() {
             ({ copy: TabsTexts -> copy.cancelled }) to 5.0,
         ).forEach { (copy, count) ->
             val span = HtmlTagName.span()
-            texts.bind(span, copy) { span.textContent = it }
+            tabsTexts.bind(span) { span.textContent = copy(it) }
             badgeTabs.append(
                 VaadinTagName.tab {
                     append(span, VaadinTagName.badge { number = count }.addTheme(BadgeVariants.filled))
@@ -185,8 +181,8 @@ internal class TabsPage : DemoPage() {
         body.append(icons.root)
 
         val themes = SectionBlock.NAME { show() }
-        texts.bind(themes.heading) { it.themesHeading }
-        texts.bind(themes.hint) { it.themesHint }
+        tabsTexts.bind(themes.heading) { textContent = it.themesHeading }
+        tabsTexts.bind(themes.hint) { textContent = it.themesHint }
         listOf(TabsVariants.centered, TabsVariants.equalWidthTabs, TabsVariants.minimal, TabsVariants.small)
             .forEach { variant ->
             themes.body.append(
@@ -199,8 +195,8 @@ internal class TabsPage : DemoPage() {
         body.append(themes.root)
 
         val focus = SectionBlock.NAME { show() }
-        texts.bind(focus.heading) { it.focusHeading }
-        texts.bind(focus.hint) { it.focusHint }
+        tabsTexts.bind(focus.heading) { textContent = it.focusHeading }
+        tabsTexts.bind(focus.hint) { textContent = it.focusHint }
         val focusTabs = tabsOf({ it.details }, { it.payment }, { it.shipping })
         focusTabs.dataset["test"] = "tabs-focus-ring"
         focusTabs.firstElementChild?.setAttribute("focus-ring", "")
@@ -208,8 +204,8 @@ internal class TabsPage : DemoPage() {
         body.append(focus.root)
 
         val switching = SectionBlock.NAME { show() }
-        texts.bind(switching.heading) { it.switchingHeading }
-        texts.bind(switching.hint) { it.switchingHint }
+        tabsTexts.bind(switching.heading) { textContent = it.switchingHeading }
+        tabsTexts.bind(switching.hint) { textContent = it.switchingHint }
         contentTabs.dataset["test"] = "tabs-content"
         contentPages += "dashboard" to { copy: TabsTexts -> copy.dashboard }
         contentPages += "payment" to { copy: TabsTexts -> copy.payment }
@@ -219,7 +215,7 @@ internal class TabsPage : DemoPage() {
         switching.body.append(ExampleBox.NAME { add(Col.NAME { add(contentTabs, content) }) })
         body.append(switching.root)
 
-        applyTranslation(Langs.EN)
+        tabsTexts.bind(this) { showCopy(it) }
     }
 
     /** A paragraph above an example, used where the caption is copy rather than a CSS snippet. */
@@ -228,20 +224,20 @@ internal class TabsPage : DemoPage() {
             inlineStyle.margin = Margin(0.px, 0.px, 0.75.rem)
             inlineStyle.fontSize = 0.8125.rem
             inlineStyle.color = `var`(LumoCustomProperties.SECONDARY_TEXT_COLOR)
-            texts.bind(this, copy) { textContent = it }
+            tabsTexts.bind(this) { textContent = copy(it) }
         }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: TabsTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         showContent()
     }
 
     private fun showContent() {
-        val copy = texts.current
+        val copy = tabsTexts.current
         val index = contentTabs.selected.toInt()
         val name = contentPages.getOrNull(index)?.let { it.second(copy) }
         content.textContent = if (name == null) copy.dashboardContent else copy.contentFor(name)
@@ -269,6 +265,7 @@ internal class TabsPage : DemoPage() {
 
         private val english: TabsTexts =
             TabsTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "Tabs group content into sections the user can switch between in place, without " +
                     "loading another page. selected holds the active index and selected-changed fires on every " +
@@ -327,6 +324,7 @@ internal class TabsPage : DemoPage() {
             )
         private val chinese: TabsTexts =
             TabsTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "标签页把内容分组到几个可切换的小节里，适合在同一块界面里就地切换、而不必加载新页面。" +
                     "selected 是当前下标，切换时触发 selected-changed。",
@@ -380,9 +378,9 @@ internal class TabsPage : DemoPage() {
                 contentFor = { "这是「$it」的内容。" },
             )
         private val TABS_CONTENT_TEXT: ClassName = ClassName("tabs-content__text")
-        private val tabsTexts: Translations<TabsTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val tabsTexts: Translations<TabsTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

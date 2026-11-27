@@ -7,7 +7,6 @@ import io.github.shijianjs.ktjs.vaadin.emailfield.EmailFieldElement
 import io.github.shijianjs.ktjs.vaadin.select.SelectItemData
 import web.html.HTMLElement
 
-
 internal fun playgroundCheckbox(value: String, label: String) = VaadinTagName.checkbox { this.value = value; this.label = label }
 
 internal fun selectOptions(vararg entries: String): Array<SelectItemData> =
@@ -18,7 +17,6 @@ internal fun selectOptions(vararg entries: String): Array<SelectItemData> =
                 value = index.toString()
             }
         }.toTypedArray()
-
 
 internal fun emailField(label: String): EmailFieldElement = VaadinTagName.emailField { this.label = label }
 

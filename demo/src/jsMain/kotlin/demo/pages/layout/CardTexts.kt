@@ -1,12 +1,13 @@
 package demo.pages.layout
 
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Localized
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 
 /** Every string the card page and its card elements show, in one language. */
 internal class CardTexts(
+    override val i18nLang: Lang,
     val contentHeading: String,
     val contentHint: String,
     val titlesHeading: String,
@@ -40,10 +41,11 @@ internal class CardTexts(
     val themeLabel: String,
     val mediaSlot: String,
     val contentSlot: String,
-)
+) : Localized
 
 private val english: CardTexts =
     CardTexts(
+        i18nLang = Langs.EN,
         contentHeading = "Content",
         contentHint = "Nodes in the default slot form the card content; any DOM fragment is allowed.",
         titlesHeading = "Title and subtitle",
@@ -90,6 +92,7 @@ private val english: CardTexts =
 
 private val chinese: CardTexts =
     CardTexts(
+        i18nLang = Langs.ZH_HANS,
         contentHeading = "内容",
         contentHint = "默认插槽里的节点组成卡片正文，可以是任意 DOM 片段。",
         titlesHeading = "标题与副标题",
@@ -130,10 +133,11 @@ private val chinese: CardTexts =
         contentSlot = "内容",
     )
 
-private val cardTranslations: Translations<CardTexts> = texts(
-    Langs.EN to english,
-    Langs.ZH_HANS to chinese,
+/**
+ * The text table of the card page; every card element shares this one table, so a card binds its own
+ * copy and a language switch never walks a list of cards.
+ */
+internal val cardTranslations: Translations<CardTexts> = Translations(
+    english,
+    chinese,
 )
-
-/** The text table of the card page; every card element shares this one table. */
-internal val cardTexts: Binder<CardTexts> = Binder(cardTranslations)

@@ -2,9 +2,12 @@ package demo.pages.layout
 
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.css.dsl.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Localized
 
 /** Every string this page shows, in one language. */
 internal class SideNavTexts(
+    override val i18nLang: Lang,
     val basicHeading: String,
     val basicHint: String,
     val dashboard: String,
@@ -45,4 +48,4 @@ internal class SideNavTexts(
     val toggleLine: String,
     val enterLine: String,
     val collapsed: (Boolean) -> String,
-)
+) : Localized

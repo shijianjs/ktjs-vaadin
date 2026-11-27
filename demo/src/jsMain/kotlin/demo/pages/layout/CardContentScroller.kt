@@ -1,7 +1,5 @@
 package demo.pages.layout
 
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
@@ -20,7 +18,7 @@ import io.github.shijianjs.ktjs.vaadin.scroller.ScrollerVariants
  * The scroller is capped at a height the card example fixes, so the overflow indicators have something
  * to scroll: that cap belongs to this element, not to the page.
  */
-internal class CardContentScroller : CustomElementAdapter(), CardTranslatable {
+internal class CardContentScroller : CustomElementAdapter() {
     private val text = HtmlTagName.div()
 
     private val scroller: ScrollerElement =
@@ -31,13 +29,8 @@ internal class CardContentScroller : CustomElementAdapter(), CardTranslatable {
         }
 
     init {
-        cardTexts.bind(text, { "${it.longText} ${it.samiText}" }) { text.textContent = it }
+        cardTranslations.bind(text) { text.textContent = "${it.longText} ${it.samiText}" }
         attachShadowRoot().append(scroller)
-        cardTexts.apply(Langs.EN)
-    }
-
-    override fun applyTranslation(lang: Lang) {
-        cardTexts.apply(lang)
     }
 
     companion object : CardContentScrollerDefaultReference(name = "demo-card-content-scroller")

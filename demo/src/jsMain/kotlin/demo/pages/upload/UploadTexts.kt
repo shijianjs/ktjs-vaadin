@@ -1,9 +1,12 @@
 package demo.pages.upload
 
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Localized
 
 /** Every string this page shows, in one language. */
 internal class UploadTexts(
+    override val i18nLang: Lang,
     val basicHeading: String,
     val basicHint: String,
     val uploadFailed: String,
@@ -82,4 +85,4 @@ internal class UploadTexts(
     val uploadDisabled: String,
     val disabledManagerCaption: String,
     val queued: String,
-)
+) : Localized

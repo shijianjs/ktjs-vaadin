@@ -1,10 +1,7 @@
 package demo.pages.layout
 
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.DemoPage
@@ -30,7 +27,6 @@ import io.github.shijianjs.ktjs.vaadin.theme.ThemeVariant
 import io.github.shijianjs.ktjs.vaadin.tabsheet.TabSheetVariants
 
 internal class TabSheetPage : DemoPage() {
-    private val texts = Binder(tabSheetTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -53,8 +49,8 @@ internal class TabSheetPage : DemoPage() {
         lazyParts.sheet.dataset["test"] = "tab-sheet-lazy"
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        tabSheetTexts.bind(basic.heading) { textContent = it.basicHeading }
+        tabSheetTexts.bind(basic.hint) { textContent = it.basicHint }
         val selected = Readout("selected = 0")
         basicParts.sheet.listen(TabSheetEvents.selectedChanged) {
             selected.set("selected = ${basicParts.sheet.selected}")
@@ -63,8 +59,8 @@ internal class TabSheetPage : DemoPage() {
         body.append(basic.root)
 
         val lazy = SectionBlock.NAME { show() }
-        texts.bind(lazy.heading) { it.lazyHeading }
-        texts.bind(lazy.hint) { it.lazyHint }
+        tabSheetTexts.bind(lazy.heading) { textContent = it.lazyHeading }
+        tabSheetTexts.bind(lazy.hint) { textContent = it.lazyHint }
         val visited = mutableSetOf(0)
         val visitedReadout = Readout("visited = [0]")
         lazyParts.sheet.listen(TabSheetEvents.selectedChanged) {
@@ -79,8 +75,8 @@ internal class TabSheetPage : DemoPage() {
         body.append(lazy.root)
 
         val prefixSuffix = SectionBlock.NAME { show() }
-        texts.bind(prefixSuffix.heading) { it.prefixHeading }
-        texts.bind(prefixSuffix.hint) { it.prefixHint }
+        tabSheetTexts.bind(prefixSuffix.heading) { textContent = it.prefixHeading }
+        tabSheetTexts.bind(prefixSuffix.hint) { textContent = it.prefixHint }
         closeAll.slot = "prefix"
         adornedParts.sheet.append(closeAll)
         addTab.slot = "suffix"
@@ -91,30 +87,29 @@ internal class TabSheetPage : DemoPage() {
         body.append(prefixSuffix.root)
 
         val bordered = SectionBlock.NAME { show() }
-        texts.bind(bordered.heading) { it.themeHeading }
-        texts.bind(bordered.hint) { it.themeHint }
+        tabSheetTexts.bind(bordered.heading) { textContent = it.themeHeading }
+        tabSheetTexts.bind(bordered.hint) { textContent = it.themeHint }
         bordered.body.append(ExampleBox.NAME { add(borderedParts.sheet) })
         body.append(bordered.root)
 
         listOf(basicParts, lazyParts, adornedParts, borderedParts).forEach { parts ->
             parts.tabs.forEachIndexed { index, tab ->
-                texts.bind(tab) { copy -> copy.tabLabels[index] }
+                tabSheetTexts.bind(tab) { textContent = it.tabLabels[index] }
             }
             parts.panels.forEachIndexed { index, panel ->
-                texts.bind(panel) { copy -> copy.panelContents[index] }
+                tabSheetTexts.bind(panel) { textContent = it.panelContents[index] }
             }
         }
 
-        applyTranslation(Langs.EN)
+        tabSheetTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: TabSheetTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
-        val copy = texts.current
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         closeAll.textContent = copy.closeAll
         addTab.ariaLabel = copy.addTab
     }
@@ -140,6 +135,7 @@ internal class TabSheetPage : DemoPage() {
             )
 
         private val english: TabSheetTexts = TabSheetTexts(
+            i18nLang = Langs.EN,
             basicHeading = "Basic usage",
             basicHint = "A Tab Sheet binds tabs to content panels: vaadin-tabs goes into slot=\"tabs\" and each panel points " +
                 "at a tab id through its tab attribute; the component handles the switch. When the selected tab has no " +
@@ -162,6 +158,7 @@ internal class TabSheetPage : DemoPage() {
             addTab = "Add tab",
         )
         private val chinese: TabSheetTexts = TabSheetTexts(
+            i18nLang = Langs.ZH_HANS,
             basicHeading = "基本用法",
             basicHint = "Tab Sheet 把标签与内容面板绑在一起：vaadin-tabs 放进 slot=\"tabs\"，每个面板用 tab 属性指向" +
                 "对应 tab 的 id，切换由组件完成。选中的 tab 找不到面板时组件进入 loading 状态。",
@@ -177,9 +174,9 @@ internal class TabSheetPage : DemoPage() {
             closeAll = "全部关闭",
             addTab = "新增标签",
         )
-        private val tabSheetTexts: Translations<TabSheetTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val tabSheetTexts: Translations<TabSheetTexts> = Translations(
+            english,
+            chinese,
         )
         /**
          * A three-tab Tab Sheet with one panel per tab; [key] keeps the tab ids unique per example.

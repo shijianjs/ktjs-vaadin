@@ -1,9 +1,12 @@
 package demo.pages.display
 
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Localized
 
 /** Every string this page shows, in one language. */
 internal class BadgeTexts(
+    override val i18nLang: Lang,
     val labelHeading: String,
     val labelHint: String,
     val pending: String,
@@ -61,4 +64,4 @@ internal class BadgeTexts(
     val liveHeading: String,
     val liveHint: String,
     val addOne: String,
-)
+) : Localized

@@ -3,11 +3,8 @@ package demo.pages.overlays
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import web.cssom.Border
 import web.cssom.None
@@ -19,7 +16,6 @@ import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
-import io.github.shijianjs.ktjs.demo.page.Blocks.heading
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import demo.CatalogEntry
 import demo.Catalog
@@ -42,7 +38,6 @@ import web.cssom.ClassName
 import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 
 internal class TooltipPage : DemoPage() {
-    private val texts = Binder(tooltipTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -50,25 +45,25 @@ internal class TooltipPage : DemoPage() {
         frame.mount(this)
 
         val slotted = SectionBlock.NAME { show() }
-        texts.bind(slotted.heading) { it.slottedHeading }
-        texts.bind(slotted.hint) { it.slottedHint }
+        tooltipTexts.bind(slotted.heading) { textContent = it.slottedHeading }
+        tooltipTexts.bind(slotted.hint) { textContent = it.slottedHint }
         val buttonWithTooltip = VaadinTagName.button()
-        texts.bind(buttonWithTooltip) { it.hoverMe }
+        tooltipTexts.bind(buttonWithTooltip) { textContent = it.hoverMe }
         val buttonTooltip = VaadinTagName.tooltip()
-        texts.bind(buttonTooltip, { it.buttonHint }) { buttonTooltip.text = it }
+        tooltipTexts.bind(buttonTooltip) { buttonTooltip.text = it.buttonHint }
         buttonTooltip.slot = "tooltip"
         buttonWithTooltip.append(buttonTooltip)
         val fieldWithTooltip = VaadinTagName.textField()
-        texts.bind(fieldWithTooltip, { it.fieldLabel }) { fieldWithTooltip.label = it }
-        texts.bind(fieldWithTooltip, { it.fieldPlaceholder }) { fieldWithTooltip.placeholder = it }
+        tooltipTexts.bind(fieldWithTooltip) { fieldWithTooltip.label = it.fieldLabel }
+        tooltipTexts.bind(fieldWithTooltip) { fieldWithTooltip.placeholder = it.fieldPlaceholder }
         val fieldTooltip = VaadinTagName.tooltip()
-        texts.bind(fieldTooltip, { it.fieldHint }) { fieldTooltip.text = it }
+        tooltipTexts.bind(fieldTooltip) { fieldTooltip.text = it.fieldHint }
         fieldTooltip.slot = "tooltip"
         fieldWithTooltip.append(fieldTooltip)
         val searchField = VaadinTagName.textField()
-        texts.bind(searchField, { it.search }) { searchField.placeholder = it }
+        tooltipTexts.bind(searchField) { searchField.placeholder = it.search }
         val searchTooltip = VaadinTagName.tooltip()
-        texts.bind(searchTooltip, { it.exactPhrase }) { searchTooltip.text = it }
+        tooltipTexts.bind(searchTooltip) { searchTooltip.text = it.exactPhrase }
         searchTooltip.slot = "tooltip"
         searchField.append(
             VaadinTagName.icon { icon = "lumo:search" }.also { it.slot = "prefix" },
@@ -78,32 +73,32 @@ internal class TooltipPage : DemoPage() {
         body.append(slotted.root)
 
         val linked = SectionBlock.NAME { show() }
-        texts.bind(linked.heading) { it.linkedHeading }
-        texts.bind(linked.hint) { it.linkedHint }
+        tooltipTexts.bind(linked.heading) { textContent = it.linkedHeading }
+        tooltipTexts.bind(linked.hint) { textContent = it.linkedHint }
         val target = HtmlTagName.div { className = EXAMPLE }
-        texts.bind(target) { it.blockText }
+        tooltipTexts.bind(target) { textContent = it.blockText }
         target.id = ElementId("tooltip-target")
         target.inlineStyle.padding = `var`(LumoCustomProperties.SPACE_M)
         val tooltip = VaadinTagName.tooltip()
-        texts.bind(tooltip, { it.linkedHintText }) { tooltip.text = it }
+        tooltipTexts.bind(tooltip) { tooltip.text = it.linkedHintText }
         tooltip.`for` = "tooltip-target"
-        val headingTarget = heading(3)
-        texts.bind(headingTarget) { it.headingText }
+        val headingTarget = HtmlTagName.h3()
+        tooltipTexts.bind(headingTarget) { textContent = it.headingText }
         headingTarget.id = ElementId("tooltip-heading")
         val headingTooltip = VaadinTagName.tooltip()
-        texts.bind(headingTooltip, { it.headingHintText }) { headingTooltip.text = it }
+        tooltipTexts.bind(headingTooltip) { headingTooltip.text = it.headingHintText }
         headingTooltip.`for` = "tooltip-heading"
         headingTooltip.position = "top-start"
         linked.body.append(ExampleBox.NAME { add(Col.NAME { add(target, headingTarget) }, tooltip, headingTooltip) })
         body.append(linked.root)
 
         val manualSection = SectionBlock.NAME { show() }
-        texts.bind(manualSection.heading) { it.manualHeading }
-        texts.bind(manualSection.hint) { it.manualHint }
+        tooltipTexts.bind(manualSection.heading) { textContent = it.manualHeading }
+        tooltipTexts.bind(manualSection.hint) { textContent = it.manualHint }
         val manualField = VaadinTagName.textField()
-        texts.bind(manualField, { it.search }) { manualField.placeholder = it }
+        tooltipTexts.bind(manualField) { manualField.placeholder = it.search }
         val manualTooltip = VaadinTagName.tooltip { manual = true }
-        texts.bind(manualTooltip, { it.exactPhrase }) { manualTooltip.text = it }
+        tooltipTexts.bind(manualTooltip) { manualTooltip.text = it.exactPhrase }
         manualTooltip.slot = "tooltip"
         val infoButton = VaadinTagName.button { textContent = "" }.addTheme(ButtonVariants.tertiary).apply {
             inlineStyle.padding = Padding(0.px, 0.px)
@@ -118,41 +113,41 @@ internal class TooltipPage : DemoPage() {
         body.append(manualSection.root)
 
         val delays = SectionBlock.NAME { show() }
-        texts.bind(delays.heading) { it.markdownHeading }
-        texts.bind(delays.hint) { it.markdownHint }
+        tooltipTexts.bind(delays.heading) { textContent = it.markdownHeading }
+        tooltipTexts.bind(delays.hint) { textContent = it.markdownHint }
         val mdTarget = VaadinTagName.button()
-        texts.bind(mdTarget) { it.markdownButton }
+        tooltipTexts.bind(mdTarget) { textContent = it.markdownButton }
         mdTarget.id = ElementId("tooltip-markdown")
         val mdTooltip =
             VaadinTagName.tooltip {
                 markdown = true
                 hoverDelay = 0.0
             }
-        texts.bind(mdTooltip, { it.markdownText }) { mdTooltip.text = it }
+        tooltipTexts.bind(mdTooltip) { mdTooltip.text = it.markdownText }
         mdTooltip.`for` = "tooltip-markdown"
         val slowTarget = VaadinTagName.button()
-        texts.bind(slowTarget) { it.slowButton }
+        tooltipTexts.bind(slowTarget) { textContent = it.slowButton }
         slowTarget.id = ElementId("tooltip-slow")
         val slowTooltip =
             VaadinTagName.tooltip {
                 hoverDelay = 1000.0
                 hideDelay = 500.0
             }
-        texts.bind(slowTooltip, { it.slowText }) { slowTooltip.text = it }
+        tooltipTexts.bind(slowTooltip) { slowTooltip.text = it.slowText }
         slowTooltip.`for` = "tooltip-slow"
         delays.body.append(ExampleBox.NAME { add(Row.NAME { add(mdTarget, mdTooltip, slowTarget, slowTooltip) }) })
         body.append(delays.root)
 
         val generated = SectionBlock.NAME { show() }
-        texts.bind(generated.heading) { it.generatedHeading }
-        texts.bind(generated.hint) { it.generatedHint }
+        tooltipTexts.bind(generated.heading) { textContent = it.generatedHeading }
+        tooltipTexts.bind(generated.hint) { textContent = it.generatedHint }
         val generatedTargets = mutableListOf<HTMLElement>()
         val chart = VaadinTagName.button { }.addTheme(ButtonVariants.tertiary)
-        texts.bind(chart) { it.chart }
+        tooltipTexts.bind(chart) { textContent = it.chart }
         val table = VaadinTagName.button { }.addTheme(ButtonVariants.tertiary)
-        texts.bind(table) { it.table }
+        tooltipTexts.bind(table) { textContent = it.table }
         val map = VaadinTagName.button { }.addTheme(ButtonVariants.tertiary)
-        texts.bind(map) { it.map }
+        tooltipTexts.bind(map) { textContent = it.map }
         listOf(chart, table, map).forEachIndexed { index, element ->
             element.id = ElementId("tooltip-generated-$index")
             generatedTargets += element
@@ -164,14 +159,14 @@ internal class TooltipPage : DemoPage() {
             jsObject("""{"index": 0}""").unsafeCast<Record<JsString, JsAny>>()
         generatedTooltip.generator = { context ->
             val index: Int = js("(context) => context.index | 0")(context)
-            texts.current.generatedHintFor(index)
+            tooltipTexts.current.generatedHintFor(index)
         }
         generated.body.append(ExampleBox.NAME { add(Row.NAME { add(*generatedTargets.toTypedArray(), generatedTooltip) }) })
         body.append(generated.root)
 
         val positions = SectionBlock.NAME { show() }
-        texts.bind(positions.heading) { it.positionsHeading }
-        texts.bind(positions.hint) { it.positionsHint }
+        tooltipTexts.bind(positions.heading) { textContent = it.positionsHeading }
+        tooltipTexts.bind(positions.hint) { textContent = it.positionsHint }
         val positionedButtons = mutableListOf<HTMLElement>()
         listOf("top", "bottom", "start", "end").forEachIndexed { index, position ->
             val element = IconButton.NAME { show(position, "lumo:info-circle") }.apply { addTheme(ButtonVariants.tertiary) }
@@ -185,15 +180,14 @@ internal class TooltipPage : DemoPage() {
         positions.body.append(ExampleBox.NAME { add(Row.NAME { add(*positionedButtons.toTypedArray()) }) })
         body.append(positions.root)
 
-        applyTranslation(Langs.EN)
+        tooltipTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: TooltipTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
     }
 
     companion object : TooltipPageDefaultReference() {
@@ -218,6 +212,7 @@ internal class TooltipPage : DemoPage() {
 
         private val english: TooltipTexts =
             TooltipTexts(
+                i18nLang = Langs.EN,
                 slottedHeading = "Inside a slot",
                 slottedHint = "Add the tooltip as a child with slot=\"tooltip\"; the component shows it on " +
                     "hover / focus.",
@@ -257,6 +252,7 @@ internal class TooltipPage : DemoPage() {
             )
         private val chinese: TooltipTexts =
             TooltipTexts(
+                i18nLang = Langs.ZH_HANS,
                 slottedHeading = "放进插槽",
                 slottedHint = "把 tooltip 作为子元素并设置 slot=\"tooltip\"，组件会在悬停 / 聚焦时显示它。",
                 hoverMe = "悬停我",
@@ -290,9 +286,9 @@ internal class TooltipPage : DemoPage() {
                 positionsHint = "position 决定浮层相对触发元素的位置，这里演示四个常用值。",
             )
         private val EXAMPLE: ClassName = ClassName("example")
-        private val tooltipTexts: Translations<TooltipTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val tooltipTexts: Translations<TooltipTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

@@ -1,8 +1,6 @@
 package demo.pages.layout
 
 import demo.ui.listen
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
@@ -29,7 +27,7 @@ import io.github.shijianjs.ktjs.vaadin.card.CardVariant
  * boxes rewrite the card's theme list. Nothing is rebuilt, so a language switch keeps every node where
  * the reader left it.
  */
-internal class CardPlayground : CustomElementAdapter(), CardTranslatable {
+internal class CardPlayground : CustomElementAdapter() {
     private val preview: HTMLElement = HtmlTagName.div()
 
     private val playground: CardElement = VaadinTagName.card().apply {
@@ -64,20 +62,12 @@ internal class CardPlayground : CustomElementAdapter(), CardTranslatable {
         }
         preview.append(playground)
 
-        cardTexts.bind(titleNode, { it.lapland }) { titleNode.textContent = it }
-        cardTexts.bind(subtitleNode, { it.exoticNorth }) { subtitleNode.textContent = it }
-        cardTexts.bind(suffixBadge, { it.arctic }) { suffixBadge.textContent = it }
-        cardTexts.bind(footerButton, { it.bookVacation }) { footerButton.textContent = it }
+        cardTranslations.bind(titleNode) { titleNode.textContent = it.lapland }
+        cardTranslations.bind(subtitleNode) { subtitleNode.textContent = it.exoticNorth }
+        cardTranslations.bind(suffixBadge) { suffixBadge.textContent = it.arctic }
+        cardTranslations.bind(footerButton) { footerButton.textContent = it.bookVacation }
 
         attachShadowRoot().append(preview, controls())
-        applyTranslation(Langs.EN)
-    }
-
-    override fun applyTranslation(lang: Lang) {
-        cardTexts.apply(lang)
-        mediaNodes.filterIsInstance<CardTranslatable>().forEach { it.applyTranslation(lang) }
-        contentNodes.filterIsInstance<CardTranslatable>().forEach { it.applyTranslation(lang) }
-        header.applyTranslation(lang)
     }
 
     override fun connectedCallback() {
@@ -106,11 +96,11 @@ internal class CardPlayground : CustomElementAdapter(), CardTranslatable {
         playground.append(*nodes.values.toTypedArray())
 
         val slotGroup = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
-        cardTexts.bind(slotGroup, { it.slotsLabel }) { slotGroup.label = it }
+        cardTranslations.bind(slotGroup) { slotGroup.label = it.slotsLabel }
         val mediaSlotBox = playgroundCheckbox("media", "")
-        cardTexts.bind(mediaSlotBox, { it.mediaSlot }) { mediaSlotBox.label = it }
+        cardTranslations.bind(mediaSlotBox) { mediaSlotBox.label = it.mediaSlot }
         val contentSlotBox = playgroundCheckbox("content", "")
-        cardTexts.bind(contentSlotBox, { it.contentSlot }) { contentSlotBox.label = it }
+        cardTranslations.bind(contentSlotBox) { contentSlotBox.label = it.contentSlot }
         slotGroup.append(
             mediaSlotBox,
             playgroundCheckbox("header-prefix", "Header Prefix"),
@@ -127,16 +117,16 @@ internal class CardPlayground : CustomElementAdapter(), CardTranslatable {
                 items = selectOptions("Image", "Icon", "Avatar")
                 value = "0"
             }
-        cardTexts.bind(mediaSelect, { it.mediaLabel }) { mediaSelect.label = it }
+        cardTranslations.bind(mediaSelect) { mediaSelect.label = it.mediaLabel }
         val contentSelect =
             VaadinTagName.select {
                 items = selectOptions("Text", "Scroller", "Image & Text")
                 value = "0"
             }
-        cardTexts.bind(contentSelect, { it.contentLabel }) { contentSelect.label = it }
+        cardTranslations.bind(contentSelect) { contentSelect.label = it.contentLabel }
 
         val themeGroup = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
-        cardTexts.bind(themeGroup, { it.themeLabel }) { themeGroup.label = it }
+        cardTranslations.bind(themeGroup) { themeGroup.label = it.themeLabel }
         themeGroup.append(
             playgroundCheckbox("outlined", "Outlined"),
             playgroundCheckbox("elevated", "Elevated"),

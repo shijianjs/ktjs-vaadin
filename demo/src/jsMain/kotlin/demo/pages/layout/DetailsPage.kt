@@ -1,10 +1,8 @@
 package demo.pages.layout
 
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.demo.page.bullets
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.DemoPage
@@ -13,8 +11,6 @@ import web.cssom.AlignItems
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
-import io.github.shijianjs.ktjs.demo.page.Blocks.anchor as kitAnchor
-import io.github.shijianjs.ktjs.demo.page.Blocks.bulletList
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import demo.CatalogEntry
 import demo.Catalog
@@ -54,7 +50,6 @@ internal fun countryComboBox(label: String): ComboBoxElement =
     }
 
 internal class DetailsPage : DemoPage() {
-    private val texts = Binder(detailsTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -93,8 +88,8 @@ internal class DetailsPage : DemoPage() {
         registerVaadinIcons()
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        detailsTexts.bind(basic.heading) { textContent = it.basicHeading }
+        detailsTexts.bind(basic.hint) { textContent = it.basicHint }
         basicDetails.opened = true
         basicDetails.dataset["test"] = "details"
         basicDetails.append(
@@ -104,8 +99,8 @@ internal class DetailsPage : DemoPage() {
         body.append(basic.root)
 
         val contentSection = SectionBlock.NAME { show() }
-        texts.bind(contentSection.heading) { it.contentHeading }
-        texts.bind(contentSection.hint) { it.contentHint }
+        detailsTexts.bind(contentSection.heading) { textContent = it.contentHeading }
+        detailsTexts.bind(contentSection.hint) { textContent = it.contentHint }
 
         contentSection.body.append(
             ExampleBox.NAME { add(Col.NAME { add(analytics.details, customers.details, finances.details) }) },
@@ -113,8 +108,8 @@ internal class DetailsPage : DemoPage() {
         body.append(contentSection.root)
 
         val summarySection = SectionBlock.NAME { show() }
-        texts.bind(summarySection.heading) { it.summaryHeading }
-        texts.bind(summarySection.hint) { it.summaryHint }
+        detailsTexts.bind(summarySection.heading) { textContent = it.summaryHeading }
+        detailsTexts.bind(summarySection.hint) { textContent = it.summaryHint }
         customDetails.dataset["test"] = "details-custom-summary"
         val summaryNode = VaadinTagName.detailsSummary()
         summaryNode.slot = "summary"
@@ -148,37 +143,36 @@ internal class DetailsPage : DemoPage() {
         body.append(summarySection.root)
 
         val disabledSection = SectionBlock.NAME { show() }
-        texts.bind(disabledSection.heading) { it.disabledHeading }
-        texts.bind(disabledSection.hint) { it.disabledHint }
+        detailsTexts.bind(disabledSection.heading) { textContent = it.disabledHeading }
+        detailsTexts.bind(disabledSection.hint) { textContent = it.disabledHint }
         disabledDetails.disabled = true
-        disabledDetails.append(bulletList(MEMBERS))
+        disabledDetails.append(HtmlTagName.ul { bullets(MEMBERS) })
         disabledSection.body.append(ExampleBox.NAME { add(disabledDetails) })
         body.append(disabledSection.root)
 
         val themes = SectionBlock.NAME { show() }
-        texts.bind(themes.heading) { it.themesHeading }
-        texts.bind(themes.hint) { it.themesHint }
+        detailsTexts.bind(themes.heading) { textContent = it.themesHeading }
+        detailsTexts.bind(themes.hint) { textContent = it.themesHint }
         val themeNames = listOf(DetailsVariants.filled, DetailsVariants.reverse, DetailsVariants.small)
         themedDetails.forEachIndexed { index, details ->
             details.opened = true
             details.addTheme(themeNames[index])
-            details.append(bulletList(MEMBERS))
+            details.append(HtmlTagName.ul { bullets(MEMBERS) })
         }
         themes.body.append(ExampleBox.NAME { show("filled"); add(themedDetails[0]) })
         themes.body.append(ExampleBox.NAME { show("reverse"); add(themedDetails[1]) })
         themes.body.append(ExampleBox.NAME { show("small"); add(themedDetails[2]) })
         body.append(themes.root)
 
-        applyTranslation(Langs.EN)
+        detailsTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: DetailsTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
-        val copy = texts.current
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         basicDetails.summary = copy.contactInformation
         summaryHeading.textContent = copy.contactInformation
         errorsSuffix.textContent = copy.errorsSuffix
@@ -219,6 +213,7 @@ internal class DetailsPage : DemoPage() {
             )
 
         private val english: DetailsTexts = DetailsTexts(
+            i18nLang = Langs.EN,
             basicHeading = "Basic usage",
             basicHint = "summary is the header text and the children are the expanded content; opened is read/write and " +
                 "starts as false.",
@@ -246,6 +241,7 @@ internal class DetailsPage : DemoPage() {
             themesHint = "filled, reverse and small are theme variants of details and can be combined with an opened block.",
         )
         private val chinese: DetailsTexts = DetailsTexts(
+            i18nLang = Langs.ZH_HANS,
             basicHeading = "基本用法",
             basicHint = "summary 是标题文本，子节点是展开区内容；opened 可读写，默认关闭。",
             contactInformation = "联系方式",
@@ -270,9 +266,9 @@ internal class DetailsPage : DemoPage() {
             themesHeading = "主题变体",
             themesHint = "filled、reverse、small 是 details 上的主题变体，可叠加在展开的区块上。",
         )
-        private val detailsTexts: Translations<DetailsTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val detailsTexts: Translations<DetailsTexts> = Translations(
+            english,
+            chinese,
         )
         /** The eight fixture members shown inside the themed blocks; names, so they need no translation. */
         private val MEMBERS = listOf(
@@ -286,7 +282,7 @@ internal class DetailsPage : DemoPage() {
             "Zoe Wilson",
         )
         private fun linkGroup(itemCount: Int): LinkGroup {
-            val anchors = List(itemCount) { kitAnchor("", "#/details") }
+            val anchors = List(itemCount) { HtmlTagName.a { textContent = ""; href = "#/details" } }
             val details = VaadinTagName.details { opened = true }
             details.append(Col.NAME { add(*anchors.toTypedArray()) })
             return LinkGroup(details, anchors)

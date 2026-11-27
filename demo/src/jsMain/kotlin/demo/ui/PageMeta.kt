@@ -1,8 +1,8 @@
 package demo.ui
 
 import demo.Bilingual
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Langs
 
 /**
  * Links and identity of one component page. Filled in by the page that implements it.

@@ -149,7 +149,6 @@ internal class GridHeader : CustomElementAdapter() {
     companion object : GridHeaderDefaultReference()
 }
 
-
 internal fun sortPeople(list: List<Person>, path: String?, direction: GridSorterDirection?): List<Person> {
     if (path == null || direction == null) return list
     val comparator =
@@ -169,6 +168,5 @@ internal fun sortPeople(list: List<Person>, path: String?, direction: GridSorter
  * renderer. The cell is an element so a renderer hands back one node with its own shadow rather than
  * a `div` rebuilt per row.
  */
-
 
 // endregion

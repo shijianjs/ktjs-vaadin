@@ -3,11 +3,8 @@ package demo.pages.fields
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
@@ -41,7 +38,6 @@ import io.github.shijianjs.ktjs.vaadin.select.SelectVariants
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldVariants
 
 internal class CustomFieldPage : DemoPage() {
-    private val texts = Binder(customFieldTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -67,44 +63,42 @@ internal class CustomFieldPage : DemoPage() {
 
         // --- Basic: enrollment period ---------------------------------------------------------------
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        customFieldTexts.bind(basic.heading) { textContent = it.basicHeading }
+        customFieldTexts.bind(basic.hint) { textContent = it.basicHint }
         period.required = true
         period.formatValue = { values -> joinWithTab(values) }
         period.parseValue = { text -> splitByTab(text) }
-        texts.bind(period, { it.periodLabel }) { period.label = it }
-        texts.bind(period, { it.periodHelper }) { period.helperText = it }
+        customFieldTexts.bind(period) { period.label = it.periodLabel }
+        customFieldTexts.bind(period) { period.helperText = it.periodHelper }
         period.dataset["test"] = "custom-field"
         val startDate = VaadinTagName.datePicker()
-        texts.bind(startDate, { it.startDate }) { text ->
-            startDate.accessibleName = text
-            startDate.placeholder = text
-        }
+        customFieldTexts.bind(startDate) { copy ->
+            startDate.accessibleName = copy.startDate
+            startDate.placeholder = copy.startDate }
         val endDate = VaadinTagName.datePicker()
-        texts.bind(endDate, { it.endDate }) { text ->
-            endDate.accessibleName = text
-            endDate.placeholder = text
-        }
+        customFieldTexts.bind(endDate) { copy ->
+            endDate.accessibleName = copy.endDate
+            endDate.placeholder = copy.endDate }
         period.append(startDate, HtmlTagName.span { textContent = "–" }, endDate)
         period.listen(CustomFieldEvents.valueChanged) { checkPeriod() }
         val periodValidate = VaadinTagName.button()
-        texts.bind(periodValidate) { it.validate }
+        customFieldTexts.bind(periodValidate) { textContent = it.validate }
         periodValidate.clickEvent.addHandler { checkPeriod() }
         basic.body.append(ExampleBox.NAME { add(Col.NAME { add(period, Row.NAME { add(periodValidate, periodReadout.root) }) }) })
         body.append(basic.root)
 
         // --- Formatting the combined value ----------------------------------------------------------
         val formatting = SectionBlock.NAME { show() }
-        texts.bind(formatting.heading) { it.formatHeading }
-        texts.bind(formatting.hint) { it.formatHint }
+        customFieldTexts.bind(formatting.heading) { textContent = it.formatHeading }
+        customFieldTexts.bind(formatting.hint) { textContent = it.formatHint }
         val firstName = VaadinTagName.textField { placeholder = "Ada" }
-        texts.bind(firstName, { it.firstName }) { firstName.label = it }
+        customFieldTexts.bind(firstName) { firstName.label = it.firstName }
         val lastName = VaadinTagName.textField { placeholder = "Lovelace" }
-        texts.bind(lastName, { it.lastName }) { lastName.label = it }
+        customFieldTexts.bind(lastName) { lastName.label = it.lastName }
         fullName.formatValue = { values -> joinInputs(values) }
         fullName.parseValue = { text -> splitInputs(text) }
-        texts.bind(fullName, { it.fullName }) { fullName.label = it }
-        texts.bind(fullName, { it.fullNameHelper }) { fullName.helperText = it }
+        customFieldTexts.bind(fullName) { fullName.label = it.fullName }
+        customFieldTexts.bind(fullName) { fullName.helperText = it.fullNameHelper }
         fullName.dataset["test"] = "custom-field-format"
         fullName.append(firstName, lastName)
         fullName.listen(CustomFieldEvents.valueChanged) { showName() }
@@ -113,16 +107,16 @@ internal class CustomFieldPage : DemoPage() {
 
         // --- Native input fields --------------------------------------------------------------------
         val native = SectionBlock.NAME { show() }
-        texts.bind(native.heading) { it.nativeHeading }
-        texts.bind(native.hint) { it.nativeHint }
-        texts.bind(payment, { it.payment }) { payment.label = it }
+        customFieldTexts.bind(native.heading) { textContent = it.nativeHeading }
+        customFieldTexts.bind(native.hint) { textContent = it.nativeHint }
+        customFieldTexts.bind(payment) { payment.label = it.payment }
         payment.dataset["test"] = "custom-field-native"
         val cardholder = nativeInput("""[\p{L} \-]+""")
-        texts.bind(cardholder, { it.cardholder }) { text -> cardholder.nativeText(text) }
+        customFieldTexts.bind(cardholder) { cardholder.nativeText(it.cardholder) }
         val cardNumber = nativeInput("""[\d ]{12,23}""")
-        texts.bind(cardNumber, { it.cardNumber }) { text -> cardNumber.nativeText(text) }
+        customFieldTexts.bind(cardNumber) { cardNumber.nativeText(it.cardNumber) }
         val securityCode = nativeInput("""[0-9]{3,4}""")
-        texts.bind(securityCode, { it.securityCode }) { text -> securityCode.nativeText(text) }
+        customFieldTexts.bind(securityCode) { securityCode.nativeText(it.securityCode) }
         payment.append(Row.NAME { add(cardholder, cardNumber, securityCode) })
         payment.listen(CustomFieldEvents.change) { showPayment() }
         native.body.append(ExampleBox.NAME { add(Col.NAME { add(payment, paymentReadout.root) }) })
@@ -130,14 +124,14 @@ internal class CustomFieldPage : DemoPage() {
 
         // --- Styles ---------------------------------------------------------------------------------
         val styles = SectionBlock.NAME { show() }
-        texts.bind(styles.heading) { it.stylesHeading }
-        texts.bind(styles.hint) { it.stylesHint }
+        customFieldTexts.bind(styles.heading) { textContent = it.stylesHeading }
+        customFieldTexts.bind(styles.hint) { textContent = it.stylesHint }
         val price = VaadinTagName.customField().addTheme(CustomFieldVariants.small, CustomFieldVariants.helperAbove)
-        texts.bind(price, { it.price }) { price.label = it }
-        texts.bind(price, { it.priceHelper }) { price.helperText = it }
+        customFieldTexts.bind(price) { price.label = it.price }
+        customFieldTexts.bind(price) { price.helperText = it.priceHelper }
         price.dataset["test"] = "custom-field-styles"
         val amount = VaadinTagName.textField().addTheme(TextFieldVariants.small)
-        texts.bind(amount, { it.amount }) { amount.accessibleName = it }
+        customFieldTexts.bind(amount) { amount.accessibleName = it.amount }
         val currency =
             VaadinTagName.select {
                 items =
@@ -152,21 +146,21 @@ internal class CustomFieldPage : DemoPage() {
                     )
                 value = "usd"
             }.addTheme(SelectVariants.small)
-        texts.bind(currency, { it.currency }) { currency.accessibleName = it }
+        customFieldTexts.bind(currency) { currency.accessibleName = it.currency }
         currency.inlineStyle.width = 6.em
         price.append(Row.NAME { add(amount, currency) })
         styles.body.append(ExampleBox.NAME { add(price) })
         body.append(styles.root)
 
-        applyTranslation(Langs.EN)
+        customFieldTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: CustomFieldTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         checkPeriod()
         showName()
         showPayment()
@@ -191,7 +185,7 @@ internal class CustomFieldPage : DemoPage() {
                 }
             }
         periodError = error
-        val copy = texts.current
+        val copy = customFieldTexts.current
         period.errorMessage = error?.invoke(copy) ?: ""
         period.invalid = error != null
         periodReadout.set(
@@ -201,13 +195,13 @@ internal class CustomFieldPage : DemoPage() {
     }
 
     private fun showName() {
-        val copy = texts.current
+        val copy = customFieldTexts.current
         nameReadout.set(copy.valuePrefix, (fullName.value ?: "").ifEmpty { copy.empty })
         inputCount.set("inputs = ${fullName.inputs?.size ?: 0}")
     }
 
     private fun showPayment() {
-        val copy = texts.current
+        val copy = customFieldTexts.current
         paymentReadout.set(copy.paymentPrefix, (payment.value ?: "").replace("\t", " · ").ifEmpty { copy.empty })
     }
 
@@ -233,6 +227,7 @@ internal class CustomFieldPage : DemoPage() {
 
         private val english: CustomFieldTexts =
             CustomFieldTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "custom-field collects the slotted inputs in order; formatValue joins the array of " +
                     "input values into the field value and parseValue splits it back. The enrollment period " +
@@ -277,6 +272,7 @@ internal class CustomFieldPage : DemoPage() {
             )
         private val chinese: CustomFieldTexts =
             CustomFieldTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "custom-field 按顺序收集插槽里的输入组件，formatValue 把它们的值数组拼成一个字段值，" +
                     "parseValue 再拆回去。下面的报名周期由两个 DatePicker 组成，页面复现文档里 Binder 的两条校验器：" +
@@ -314,9 +310,9 @@ internal class CustomFieldPage : DemoPage() {
                 amount = "金额",
                 currency = "币种",
             )
-        private val customFieldTexts: Translations<CustomFieldTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val customFieldTexts: Translations<CustomFieldTexts> = Translations(
+            english,
+            chinese,
         )
         private const val DAY_MILLIS: Double = 86_400_000.0
         /** Epoch milliseconds of an ISO `yyyy-MM-dd` string; `NaN` when the text is not a date. */

@@ -3,11 +3,8 @@ package demo.pages.selection
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -29,7 +26,6 @@ import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.checkboxgroup.CheckboxGroupVariants
 
 internal class CheckboxGroupPage : DemoPage() {
-    private val texts = Binder(checkboxGroupTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -44,11 +40,11 @@ internal class CheckboxGroupPage : DemoPage() {
         frame.mount(this)
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        checkboxGroupTexts.bind(basic.heading) { textContent = it.basicHeading }
+        checkboxGroupTexts.bind(basic.hint) { textContent = it.basicHint }
         val group = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
-        texts.bind(group, { it.groupLabel }) { group.label = it }
-        texts.bind(group, { it.groupHelper }) { group.helperText = it }
+        checkboxGroupTexts.bind(group) { group.label = it.groupLabel }
+        checkboxGroupTexts.bind(group) { group.helperText = it.groupHelper }
         group.dataset["test"] = "checkbox-group"
         group.append(
             VaadinTagName.checkbox {
@@ -72,11 +68,11 @@ internal class CheckboxGroupPage : DemoPage() {
         body.append(basic.root)
 
         val preset = SectionBlock.NAME { show() }
-        texts.bind(preset.heading) { it.presetHeading }
-        texts.bind(preset.hint) { it.presetHint }
+        checkboxGroupTexts.bind(preset.heading) { textContent = it.presetHeading }
+        checkboxGroupTexts.bind(preset.hint) { textContent = it.presetHint }
         skills.required = true
-        texts.bind(skills, { it.skillsLabel }) { skills.label = it }
-        texts.bind(skills, { it.skillsError }) { skills.errorMessage = it }
+        checkboxGroupTexts.bind(skills) { skills.label = it.skillsLabel }
+        checkboxGroupTexts.bind(skills) { skills.errorMessage = it.skillsError }
         skills.value = arrayOf("css", "html")
         skills.append(
             VaadinTagName.checkbox {
@@ -93,7 +89,7 @@ internal class CheckboxGroupPage : DemoPage() {
             },
         )
         val validateButton = VaadinTagName.button()
-        texts.bind(validateButton) { it.validate }
+        checkboxGroupTexts.bind(validateButton) { textContent = it.validate }
         validateButton.also {
             clickEvent.addHandler {
                 val ok = skills.validate()
@@ -110,65 +106,65 @@ internal class CheckboxGroupPage : DemoPage() {
         body.append(preset.root)
 
         val features = SectionBlock.NAME { show() }
-        texts.bind(features.heading) { it.featuresHeading }
-        texts.bind(features.hint) { it.featuresHint }
+        checkboxGroupTexts.bind(features.heading) { textContent = it.featuresHeading }
+        checkboxGroupTexts.bind(features.hint) { textContent = it.featuresHint }
         val plain = VaadinTagName.checkboxGroup()
-        texts.bind(plain, { it.label }) { plain.label = it }
-        texts.bind(plain, { it.helper }) { plain.helperText = it }
+        checkboxGroupTexts.bind(plain) { plain.label = it.label }
+        checkboxGroupTexts.bind(plain) { plain.helperText = it.helper }
         val languages = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
-        texts.bind(languages, { it.label }) { languages.label = it }
-        texts.bind(languages, { it.helper }) { languages.helperText = it }
+        checkboxGroupTexts.bind(languages) { languages.label = it.label }
+        checkboxGroupTexts.bind(languages) { languages.helperText = it.helper }
         val tooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
-        texts.bind(tooltip, { it.tooltipText }) { tooltip.text = it }
+        checkboxGroupTexts.bind(tooltip) { tooltip.text = it.tooltipText }
         val item1 = VaadinTagName.checkbox { value = "1" }
-        texts.bind(item1) { it.item1 }
+        checkboxGroupTexts.bind(item1) { textContent = it.item1 }
         val item2 = VaadinTagName.checkbox { value = "2" }
-        texts.bind(item2) { it.item2 }
+        checkboxGroupTexts.bind(item2) { textContent = it.item2 }
         val item3 = VaadinTagName.checkbox { value = "3" }
-        texts.bind(item3) { it.item3 }
+        checkboxGroupTexts.bind(item3) { textContent = it.item3 }
         languages.append(tooltip, item1, item2, item3)
         features.body.append(ExampleBox.NAME { add(Col.NAME { add(plain, languages) }) })
         body.append(features.root)
 
         val states = SectionBlock.NAME { show() }
-        texts.bind(states.heading) { it.statesHeading }
+        checkboxGroupTexts.bind(states.heading) { textContent = it.statesHeading }
         val readonlyGroup = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
-        texts.bind(readonlyGroup, { it.readonly }) { readonlyGroup.label = it }
+        checkboxGroupTexts.bind(readonlyGroup) { readonlyGroup.label = it.readonly }
         readonlyGroup.readonly = true
         readonlyGroup.value = arrayOf("a")
         val optionA = VaadinTagName.checkbox { value = "a" }
-        texts.bind(optionA) { it.optionA }
+        checkboxGroupTexts.bind(optionA) { textContent = it.optionA }
         val optionB = VaadinTagName.checkbox { value = "b" }
-        texts.bind(optionB) { it.optionB }
+        checkboxGroupTexts.bind(optionB) { textContent = it.optionB }
         readonlyGroup.append(optionA, optionB)
         val disabledGroup = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
-        texts.bind(disabledGroup, { it.disabled }) { disabledGroup.label = it }
+        checkboxGroupTexts.bind(disabledGroup) { disabledGroup.label = it.disabled }
         disabledGroup.disabled = true
         val engineering = VaadinTagName.checkbox { value = "engineering" }
-        texts.bind(engineering) { it.engineering }
+        checkboxGroupTexts.bind(engineering) { textContent = it.engineering }
         val humanResources = VaadinTagName.checkbox { value = "hr" }
-        texts.bind(humanResources) { it.humanResources }
+        checkboxGroupTexts.bind(humanResources) { textContent = it.humanResources }
         val marketing = VaadinTagName.checkbox { value = "marketing" }
-        texts.bind(marketing) { it.marketing }
+        checkboxGroupTexts.bind(marketing) { textContent = it.marketing }
         disabledGroup.append(engineering, humanResources, marketing)
         states.body.append(ExampleBox.NAME { add(Row.NAME { add(readonlyGroup, disabledGroup) }) })
         body.append(states.root)
 
-        applyTranslation(Langs.EN)
+        checkboxGroupTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: CheckboxGroupTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         showResult()
     }
 
     /** Writes the shared result readout from whatever the last event asked it to say. */
     private fun showResult() {
-        val copy = texts.current
+        val copy = checkboxGroupTexts.current
         lastResult?.invoke(copy)?.let { (prefix, value) -> result.set(prefix, value) }
     }
 
@@ -199,6 +195,7 @@ internal class CheckboxGroupPage : DemoPage() {
 
         private val english: CheckboxGroupTexts =
             CheckboxGroupTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "The value of a checkbox-group is an array; the items are told apart by their value " +
                     "property.",
@@ -233,6 +230,7 @@ internal class CheckboxGroupPage : DemoPage() {
             )
         private val chinese: CheckboxGroupTexts =
             CheckboxGroupTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "checkbox-group 的 value 是数组，子项通过 value 属性区分。",
                 groupLabel = "使用的语言",
@@ -263,9 +261,9 @@ internal class CheckboxGroupPage : DemoPage() {
                 humanResources = "人力资源",
                 marketing = "市场",
             )
-        private val checkboxGroupTexts: Translations<CheckboxGroupTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val checkboxGroupTexts: Translations<CheckboxGroupTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

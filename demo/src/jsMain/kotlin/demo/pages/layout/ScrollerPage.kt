@@ -1,17 +1,13 @@
 package demo.pages.layout
 
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
-import io.github.shijianjs.ktjs.demo.page.Blocks.heading
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import demo.CatalogEntry
 import demo.Catalog
@@ -38,7 +34,6 @@ import io.github.shijianjs.ktjs.vaadin.horizontallayout.HorizontalLayoutVariants
 import io.github.shijianjs.ktjs.vaadin.scroller.ScrollerVariants
 
 internal class ScrollerPage : DemoPage() {
-    private val texts = Binder(scrollerTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -49,7 +44,7 @@ internal class ScrollerPage : DemoPage() {
 
     private val illustration: HTMLImageElement = HtmlTagName.img()
 
-    private val phoneHeading: HTMLHeadingElement = heading(3)
+    private val phoneHeading: HTMLHeadingElement = HtmlTagName.h3()
 
     /** The event description, carried by the card's scroller: markdown source, so it is a property. */
     private val eventMarkdown = VaadinTagName.markdown()
@@ -64,8 +59,8 @@ internal class ScrollerPage : DemoPage() {
         frame.mount(this)
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        scrollerTexts.bind(basic.heading) { textContent = it.basicHeading }
+        scrollerTexts.bind(basic.hint) { textContent = it.basicHint }
         val scroller = VaadinTagName.scroller().addTheme(ScrollerVariants.overflowIndicators)
         scroller.dataset["test"] = "scroller"
         scroller.inlineStyle.maxHeight = 18.rem
@@ -77,8 +72,8 @@ internal class ScrollerPage : DemoPage() {
         body.append(basic.root)
 
         val both = SectionBlock.NAME { show() }
-        texts.bind(both.heading) { it.bothHeading }
-        texts.bind(both.hint) { it.bothHint }
+        scrollerTexts.bind(both.heading) { textContent = it.bothHeading }
+        scrollerTexts.bind(both.hint) { textContent = it.bothHint }
         val bothScroller = VaadinTagName.scroller()
         bothScroller.dataset["test"] = "scroller-both"
         bothScroller.inlineStyle.height = 18.rem
@@ -92,8 +87,8 @@ internal class ScrollerPage : DemoPage() {
         body.append(both.root)
 
         val mobile = SectionBlock.NAME { show() }
-        texts.bind(mobile.heading) { it.mobileHeading }
-        texts.bind(mobile.hint) { it.mobileHint }
+        scrollerTexts.bind(mobile.heading) { textContent = it.mobileHeading }
+        scrollerTexts.bind(mobile.hint) { textContent = it.mobileHint }
         val phone = HtmlTagName.div().apply {
             inlineStyle.border = Border(1.px, LineStyle.solid, `var`(LumoCustomProperties.CONTRAST_20PCT))
             inlineStyle.borderRadius = `var`(LumoCustomProperties.BORDER_RADIUS_L)
@@ -115,16 +110,15 @@ internal class ScrollerPage : DemoPage() {
         mobile.body.append(ExampleBox.NAME { add(phone) })
         body.append(mobile.root)
 
-        applyTranslation(Langs.EN)
+        scrollerTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: ScrollerTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
-        val copy = texts.current
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         // These four are the components' own properties: a card title, an image alt, a heading and the
         // label inside an action element. None of them is `textContent` of a node this page owns.
         eventCard.cardTitle = copy.cardTitle
@@ -155,6 +149,7 @@ internal class ScrollerPage : DemoPage() {
             )
 
         private val english: ScrollerTexts = ScrollerTexts(
+            i18nLang = Langs.EN,
             basicHeading = "Basic usage",
             basicHint = "A scrollbar appears when the content exceeds the fixed height; overflow-indicators fades the " +
                 "top and bottom edges.",
@@ -205,6 +200,7 @@ internal class ScrollerPage : DemoPage() {
             actions = listOf("Audit", "Report", "Dashboard", "Invoice"),
         )
         private val chinese: ScrollerTexts = ScrollerTexts(
+            i18nLang = Langs.ZH_HANS,
             basicHeading = "基本用法",
             basicHint = "内容超出固定高度时出现滚动条；overflow-indicators 在顶部与底部显示渐隐指示。",
             eventContent =
@@ -251,9 +247,9 @@ internal class ScrollerPage : DemoPage() {
             createNew = "新建…",
             actions = listOf("审计", "报表", "仪表盘", "发票"),
         )
-        private val scrollerTexts: Translations<ScrollerTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val scrollerTexts: Translations<ScrollerTexts> = Translations(
+            english,
+            chinese,
         )
         /**
          * `<vaadin-demo-scroller-action>`: the tall icon-prefixed button of the horizontal mobile scroller

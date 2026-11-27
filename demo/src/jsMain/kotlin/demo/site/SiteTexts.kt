@@ -1,11 +1,10 @@
 package demo.site
 
 import demo.Catalog
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.SiteTexts
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 
 /** The name shown in the navbar, the document title and the drawer's home entry. */
 private const val SITE_TITLE: String = "ktjs-vaadin"
@@ -20,6 +19,7 @@ private const val SITE_TITLE: String = "ktjs-vaadin"
 private fun siteTextsFor(lang: Lang): SiteTexts {
     val en = lang == Langs.EN
     return SiteTexts(
+        i18nLang = lang,
         siteTitle = SITE_TITLE,
         langLabel = if (en) "English" else "中文",
         languageLabel = if (en) "Language" else "语言",
@@ -43,8 +43,8 @@ private fun siteTextsFor(lang: Lang): SiteTexts {
  * initialisation would pull all sixty entries (and their companions) into the module's startup order.
  */
 val siteTexts: Translations<SiteTexts> by lazy {
-    texts(
-        Langs.EN to siteTextsFor(Langs.EN),
-        Langs.ZH_HANS to siteTextsFor(Langs.ZH_HANS),
+    Translations(
+        siteTextsFor(Langs.EN),
+        siteTextsFor(Langs.ZH_HANS),
     )
 }

@@ -1,10 +1,7 @@
 package demo.pages.data
 
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Col
@@ -33,7 +30,6 @@ import io.github.shijianjs.ktjs.vaadin.notification.NotificationShowOptions
 // ---------------------------------------------------------------------------------------------
 
 internal class MessageInputPage : DemoPage() {
-    private val texts = Binder(messageInputTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -52,14 +48,14 @@ internal class MessageInputPage : DemoPage() {
         frame.mount(this)
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        messageInputTexts.bind(basic.heading) { textContent = it.basicHeading }
+        messageInputTexts.bind(basic.hint) { textContent = it.basicHint }
 
         val input = VaadinTagName.messageInput()
         input.dataset["test"] = "message-input"
         input.listen(MessageInputEvents.submit) {
             val text = input.value
-            val copy = texts.current
+            val copy = messageInputTexts.current
             sent = text.isNotEmpty()
             if (sent) readout.set(copy.sentPrefix, text) else readout.set(copy.notSentYet)
             log.add("submit · $text")
@@ -73,15 +69,15 @@ internal class MessageInputPage : DemoPage() {
         body.append(basic.root)
 
         val combined = SectionBlock.NAME { show() }
-        texts.bind(combined.heading) { it.combinedHeading }
-        texts.bind(combined.hint) { it.combinedHint }
+        messageInputTexts.bind(combined.heading) { textContent = it.combinedHeading }
+        messageInputTexts.bind(combined.hint) { textContent = it.combinedHint }
 
         liveList.items = arrayOf(seed(english))
         val liveInput = VaadinTagName.messageInput()
         liveInput.listen(MessageInputEvents.submit) {
             val text = liveInput.value
             if (text.isNotEmpty()) {
-                val copy = texts.current
+                val copy = messageInputTexts.current
                 liveList.items =
                     appendMessage(
                         liveList.items,
@@ -101,14 +97,14 @@ internal class MessageInputPage : DemoPage() {
         body.append(combined.root)
 
         val disabled = SectionBlock.NAME { show() }
-        texts.bind(disabled.heading) { it.disabledHeading }
-        texts.bind(disabled.hint) { it.disabledHint }
+        messageInputTexts.bind(disabled.heading) { textContent = it.disabledHeading }
+        messageInputTexts.bind(disabled.hint) { textContent = it.disabledHint }
         val disabledInput = VaadinTagName.messageInput()
         disabledInput.disabled = true
         disabled.body.append(ExampleBox.NAME { add(disabledInput) })
         body.append(disabled.root)
 
-        applyTranslation(Langs.EN)
+        messageInputTexts.bind(this) { showCopy(it) }
     }
 
     /** The one message the live list starts with; rewritten while nothing has been submitted. */
@@ -120,13 +116,12 @@ internal class MessageInputPage : DemoPage() {
             userAbbr = "SY",
         )
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: MessageInputTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
-        val copy = texts.current
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         if (!sent) readout.set(copy.notSentYet)
         log.placeholder(copy.noEvents)
         liveLog.placeholder(copy.noEvents)
@@ -154,6 +149,7 @@ internal class MessageInputPage : DemoPage() {
             )
 
         private val english: MessageInputTexts = MessageInputTexts(
+            i18nLang = Langs.EN,
             basicHeading = "Basic usage",
             basicHint = "Enter or the send button fires submit; value is not cleared automatically and the caller " +
                 "decides. The docs show the received value in a Notification.",
@@ -171,6 +167,7 @@ internal class MessageInputPage : DemoPage() {
             noEvents = "No events yet",
         )
         private val chinese: MessageInputTexts = MessageInputTexts(
+            i18nLang = Langs.ZH_HANS,
             basicHeading = "基本用法",
             basicHint = "回车或点击发送触发 submit；value 不会自动清空，由调用方决定。文档示例把收到的内容用 " +
                 "Notification 弹出来。",
@@ -187,9 +184,9 @@ internal class MessageInputPage : DemoPage() {
             disabledHint = "disabled 同时锁住文本域和发送按钮。",
             noEvents = "尚未触发事件",
         )
-        private val messageInputTexts: Translations<MessageInputTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val messageInputTexts: Translations<MessageInputTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

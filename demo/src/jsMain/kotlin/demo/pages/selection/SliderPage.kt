@@ -3,11 +3,8 @@ package demo.pages.selection
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -27,7 +24,6 @@ import io.github.shijianjs.ktjs.vaadin.slider.SliderEvents
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 
 internal class SliderPage : DemoPage() {
-    private val texts = Binder(sliderTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -74,9 +70,9 @@ internal class SliderPage : DemoPage() {
         frame.mount(this)
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
-        texts.bind(slider, { it.volume }) { slider.label = it }
+        sliderTexts.bind(basic.heading) { textContent = it.basicHeading }
+        sliderTexts.bind(basic.hint) { textContent = it.basicHint }
+        sliderTexts.bind(slider) { slider.label = it.volume }
         slider.dataset["test"] = "slider-basic"
         slider.listen(SliderEvents.input) {
             basicLine = { copy, value -> copy.valuePrefix to value }
@@ -90,17 +86,17 @@ internal class SliderPage : DemoPage() {
         body.append(basic.root)
 
         val features = SectionBlock.NAME { show() }
-        texts.bind(features.heading) { it.helperHeading }
-        texts.bind(features.hint) { it.helperHint }
+        sliderTexts.bind(features.heading) { textContent = it.helperHeading }
+        sliderTexts.bind(features.hint) { textContent = it.helperHint }
         val helperSlider = VaadinTagName.slider()
-        texts.bind(helperSlider, { it.label }) { helperSlider.label = it }
-        texts.bind(helperSlider, { it.helperText }) { helperSlider.helperText = it }
+        sliderTexts.bind(helperSlider) { helperSlider.label = it.label }
+        sliderTexts.bind(helperSlider) { helperSlider.helperText = it.helperText }
         features.body.append(ExampleBox.NAME { add(helperSlider) })
         body.append(features.root)
 
         val minMax = SectionBlock.NAME { show() }
-        texts.bind(minMax.heading) { it.minMaxHeading }
-        texts.bind(minMax.hint) { it.minMaxHint }
+        sliderTexts.bind(minMax.heading) { textContent = it.minMaxHeading }
+        sliderTexts.bind(minMax.hint) { textContent = it.minMaxHint }
         val temperature =
             VaadinTagName.slider {
                 min = 0.0
@@ -108,13 +104,13 @@ internal class SliderPage : DemoPage() {
                 value = 50.0
                 minMaxVisible = true
             }
-        texts.bind(temperature, { it.temperature }) { temperature.label = it }
+        sliderTexts.bind(temperature) { temperature.label = it.temperature }
         minMax.body.append(ExampleBox.NAME { add(temperature) })
         body.append(minMax.root)
 
         val alwaysVisible = SectionBlock.NAME { show() }
-        texts.bind(alwaysVisible.heading) { it.visibleHeading }
-        texts.bind(alwaysVisible.hint) { it.visibleHint }
+        sliderTexts.bind(alwaysVisible.heading) { textContent = it.visibleHeading }
+        sliderTexts.bind(alwaysVisible.hint) { textContent = it.visibleHint }
         val brightness =
             VaadinTagName.slider {
                 min = 0.0
@@ -122,48 +118,48 @@ internal class SliderPage : DemoPage() {
                 value = 75.0
                 valueAlwaysVisible = true
             }
-        texts.bind(brightness, { it.brightness }) { brightness.label = it }
+        sliderTexts.bind(brightness) { brightness.label = it.brightness }
         alwaysVisible.body.append(ExampleBox.NAME { add(brightness) })
         body.append(alwaysVisible.root)
 
         val stepSection = SectionBlock.NAME { show() }
-        texts.bind(stepSection.heading) { it.stepHeading }
-        texts.bind(stepSection.hint) { it.stepHint }
-        texts.bind(stepped, { it.volume }) { stepped.label = it }
+        sliderTexts.bind(stepSection.heading) { textContent = it.stepHeading }
+        sliderTexts.bind(stepSection.hint) { textContent = it.stepHint }
+        sliderTexts.bind(stepped) { stepped.label = it.volume }
         stepped.listen(SliderEvents.valueChanged) { showStep() }
         stepSection.body.append(ExampleBox.NAME { add(Col.NAME { add(stepped, stepReadout.root) }) })
         body.append(stepSection.root)
 
         val range = SectionBlock.NAME { show() }
-        texts.bind(range.heading) { it.rangeHeading }
-        texts.bind(range.hint) { it.rangeHint }
-        texts.bind(rangeSlider, { it.priceRange }) { rangeSlider.label = it }
-        texts.bind(rangeSlider, { it.minPrice }) { rangeSlider.accessibleNameStart = it }
-        texts.bind(rangeSlider, { it.maxPrice }) { rangeSlider.accessibleNameEnd = it }
+        sliderTexts.bind(range.heading) { textContent = it.rangeHeading }
+        sliderTexts.bind(range.hint) { textContent = it.rangeHint }
+        sliderTexts.bind(rangeSlider) { rangeSlider.label = it.priceRange }
+        sliderTexts.bind(rangeSlider) { rangeSlider.accessibleNameStart = it.minPrice }
+        sliderTexts.bind(rangeSlider) { rangeSlider.accessibleNameEnd = it.maxPrice }
         rangeSlider.listen(RangeSliderEvents.valueChanged) { showRange() }
         range.body.append(ExampleBox.NAME { add(Col.NAME { add(rangeSlider, rangeReadout.root) }) })
         body.append(range.root)
 
         val rangeValidation = SectionBlock.NAME { show() }
-        texts.bind(rangeValidation.heading) { it.rangeValidationHeading }
-        texts.bind(rangeValidation.hint) { it.rangeValidationHint }
-        texts.bind(priceRange, { it.priceRangeLabel }) { priceRange.label = it }
+        sliderTexts.bind(rangeValidation.heading) { textContent = it.rangeValidationHeading }
+        sliderTexts.bind(rangeValidation.hint) { textContent = it.rangeValidationHint }
+        sliderTexts.bind(priceRange) { priceRange.label = it.priceRangeLabel }
         priceRange.listen(RangeSliderEvents.change) {
             val start = priceRange.value[0]
             val end = priceRange.value[1]
             priceInvalid = end - start < 200.0
             priceRange.invalid = priceInvalid
-            priceRange.errorMessage = if (priceInvalid) texts.current.priceError else ""
+            priceRange.errorMessage = if (priceInvalid) sliderTexts.current.priceError else ""
         }
         rangeValidation.body.append(ExampleBox.NAME { add(priceRange) })
         body.append(rangeValidation.root)
 
         val valueModes = SectionBlock.NAME { show() }
-        texts.bind(valueModes.heading) { it.modesHeading }
-        texts.bind(valueModes.hint) { it.modesHint }
-        texts.bind(modeSlider, { it.rating }) { modeSlider.label = it }
+        sliderTexts.bind(valueModes.heading) { textContent = it.modesHeading }
+        sliderTexts.bind(valueModes.hint) { textContent = it.modesHint }
+        sliderTexts.bind(modeSlider) { modeSlider.label = it.rating }
         modeSlider.listen(SliderEvents.input) {
-            liveValue.set(texts.current.livePrefix, modeSlider.value.toString())
+            liveValue.set(sliderTexts.current.livePrefix, modeSlider.value.toString())
         }
         modeSlider.listen(SliderEvents.change) {
             committedText = modeSlider.value.toString()
@@ -174,42 +170,41 @@ internal class SliderPage : DemoPage() {
         body.append(valueModes.root)
 
         val states = SectionBlock.NAME { show() }
-        texts.bind(states.heading) { it.statesHeading }
+        sliderTexts.bind(states.heading) { textContent = it.statesHeading }
         val readonlySlider =
             VaadinTagName.slider {
                 value = 60.0
                 readonly = true
             }
-        texts.bind(readonlySlider, { it.readonly }) { readonlySlider.label = it }
+        sliderTexts.bind(readonlySlider) { readonlySlider.label = it.readonly }
         val disabledSlider =
             VaadinTagName.slider {
                 value = 60.0
                 disabled = true
             }
-        texts.bind(disabledSlider, { it.disabled }) { disabledSlider.label = it }
+        sliderTexts.bind(disabledSlider) { disabledSlider.label = it.disabled }
         states.body.append(ExampleBox.NAME { add(Row.NAME { add(readonlySlider, disabledSlider) }) })
         body.append(states.root)
 
-        applyTranslation(Langs.EN)
+        sliderTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: SliderTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         showBasic()
         showStep()
         showRange()
         showModes()
-        val copy = texts.current
         priceRange.errorMessage = if (priceInvalid) copy.priceError else ""
     }
 
     private fun showBasic() {
         val line = basicLine ?: return
-        val (prefix, value) = line(texts.current, slider.value.toString())
+        val (prefix, value) = line(sliderTexts.current, slider.value.toString())
         readout.set(prefix, value)
     }
 
@@ -218,11 +213,11 @@ internal class SliderPage : DemoPage() {
     }
 
     private fun showRange() {
-        rangeReadout.set(texts.current.rangePrefix, joinValues(rangeSlider.value))
+        rangeReadout.set(sliderTexts.current.rangePrefix, joinValues(rangeSlider.value))
     }
 
     private fun showModes() {
-        val copy = texts.current
+        val copy = sliderTexts.current
         liveValue.set(copy.livePrefix, modeSlider.value.toString())
         val committed = committedText
         if (committed == null) {
@@ -253,6 +248,7 @@ internal class SliderPage : DemoPage() {
 
         private val english: SliderTexts =
             SliderTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "Dragging fires input and releasing fires change; value is a Double.",
                 volume = "Volume",
@@ -293,6 +289,7 @@ internal class SliderPage : DemoPage() {
             )
         private val chinese: SliderTexts =
             SliderTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "拖动时触发 input，松开后触发 change；value 是 Double。",
                 volume = "音量",
@@ -331,9 +328,9 @@ internal class SliderPage : DemoPage() {
                 readonly = "只读",
                 disabled = "禁用",
             )
-        private val sliderTexts: Translations<SliderTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val sliderTexts: Translations<SliderTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

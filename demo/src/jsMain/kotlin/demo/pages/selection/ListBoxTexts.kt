@@ -2,9 +2,12 @@ package demo.pages.selection
 
 import io.github.shijianjs.ktjs.dom.element.invoke
 import demo.pages.fixtures.people
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Localized
 
 /** Every string this page shows, in one language. */
 internal class ListBoxTexts(
+    override val i18nLang: Lang,
     val dividersHeading: String,
     val dividersHint: String,
     val assignee: String,
@@ -35,4 +38,4 @@ internal class ListBoxTexts(
     val disabledItemTwo: String,
     /** The professions of the fixture people, in the order [people] assigns them. */
     val professions: List<String>,
-)
+) : Localized

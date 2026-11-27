@@ -1,10 +1,8 @@
 package demo.pages.display
 
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.demo.page.ink
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
@@ -17,7 +15,6 @@ import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.element.setCustomProperty
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
-import io.github.shijianjs.ktjs.demo.page.Blocks.codeText
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import demo.CatalogEntry
 import demo.Catalog
@@ -49,7 +46,6 @@ import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 // ---------------------------------------------------------------------------------------------
 
 internal class IconSetsPage : DemoPage() {
-    private val texts = Binder(iconSetsTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -71,8 +67,8 @@ internal class IconSetsPage : DemoPage() {
 
         // --- Vaadin icons (icons/vaadin-icons.ts) --------------------------------------------------
         val vaadinSet = SectionBlock.NAME { show() }
-        texts.bind(vaadinSet.heading) { it.vaadinHeading }
-        texts.bind(vaadinSet.hint) { it.vaadinHint }
+        iconSetsTexts.bind(vaadinSet.heading) { textContent = it.vaadinHeading }
+        iconSetsTexts.bind(vaadinSet.hint) { textContent = it.vaadinHint }
         vaadinButton.addTheme(ButtonVariants.icon)
         vaadinButton.append(VaadinTagName.icon { icon = "vaadin:bell" })
         vaadinSet.body.append(
@@ -82,8 +78,8 @@ internal class IconSetsPage : DemoPage() {
 
         // --- Lumo icons (icons/lumo-icons.ts) ----------------------------------------------------
         val lumoSet = SectionBlock.NAME { show() }
-        texts.bind(lumoSet.heading) { it.lumoHeading }
-        texts.bind(lumoSet.hint) { it.lumoHint }
+        iconSetsTexts.bind(lumoSet.heading) { textContent = it.lumoHeading }
+        iconSetsTexts.bind(lumoSet.hint) { textContent = it.lumoHint }
         lumoButton.addTheme(ButtonVariants.icon)
         lumoButton.append(VaadinTagName.icon { icon = "lumo:bell" })
         lumoSet.body.append(
@@ -93,8 +89,8 @@ internal class IconSetsPage : DemoPage() {
 
         // --- Mixing both sets (wrapper extra) ----------------------------------------------------
         val mixing = SectionBlock.NAME { show() }
-        texts.bind(mixing.heading) { it.mixingHeading }
-        texts.bind(mixing.hint) { it.mixingHint }
+        iconSetsTexts.bind(mixing.heading) { textContent = it.mixingHeading }
+        iconSetsTexts.bind(mixing.hint) { textContent = it.mixingHint }
         mixing.body.append(
             ExampleBox.NAME { add(Row.NAME { add(VaadinTagName.icon { icon = "lumo:checkmark" }, VaadinTagName.icon { icon = "vaadin:check" }, VaadinTagName.icon { icon = "lumo:bell" }, VaadinTagName.icon { icon = "vaadin:bell" }) }) },
         )
@@ -102,32 +98,32 @@ internal class IconSetsPage : DemoPage() {
 
         // --- Accessibility (icons/icons-accessibility.ts) ---------------------------------------
         val accessibility = SectionBlock.NAME { show() }
-        texts.bind(accessibility.heading) { it.a11yHeading }
-        texts.bind(accessibility.hint) { it.a11yHint }
+        iconSetsTexts.bind(accessibility.heading) { textContent = it.a11yHeading }
+        iconSetsTexts.bind(accessibility.hint) { textContent = it.a11yHint }
         closeButton.addTheme(ButtonVariants.icon)
         closeButton.append(VaadinTagName.icon { icon = "vaadin:close" })
         favourite.icon = "vaadin:star"
         favourite.role = AriaRole.img
         favouriteNote.className = MUTED_SMALL
-        texts.bind(favouriteNote) { it.favoriteNote }
+        iconSetsTexts.bind(favouriteNote) { textContent = it.favoriteNote }
         // The kit draws the caption as the card's first child; an empty caption is bound afterwards.
         val noteCard = ExampleBox.NAME { add(favouriteNote) }
         val noteCaption = noteCard.caption
-        texts.bind(noteCaption) { it.favoriteCaption }
+        iconSetsTexts.bind(noteCaption) { textContent = it.favoriteCaption }
         accessibility.body.append(ExampleBox.NAME { add(Row.NAME { add(closeButton, favourite) }) }, noteCard)
         body.append(accessibility.root)
 
         // --- Standalone SVG (icons/svg-standalone.ts) --------------------------------------------
         val standalone = SectionBlock.NAME { show() }
-        texts.bind(standalone.heading) { it.standaloneHeading }
-        texts.bind(standalone.hint) { it.standaloneHint }
+        iconSetsTexts.bind(standalone.heading) { textContent = it.standaloneHeading }
+        iconSetsTexts.bind(standalone.hint) { textContent = it.standaloneHint }
         standalone.body.append(ExampleBox.NAME { add(VaadinTagName.icon { src = Images.codeBranchIcon }) })
         body.append(standalone.root)
 
         // --- SVG sprites (icons/svg-sprites.ts) -------------------------------------------------
         val sprites = SectionBlock.NAME { show() }
-        texts.bind(sprites.heading) { it.spritesHeading }
-        texts.bind(sprites.hint) { it.spritesHint }
+        iconSetsTexts.bind(sprites.heading) { textContent = it.spritesHeading }
+        iconSetsTexts.bind(sprites.hint) { textContent = it.spritesHint }
         sprites.body.append(
             ExampleBox.NAME { add(Row.NAME { add(VaadinTagName.icon {
                         src = Images.solidSprite
@@ -141,8 +137,8 @@ internal class IconSetsPage : DemoPage() {
 
         // --- Padding (icons/icons-padding.ts) ---------------------------------------------------
         val padding = SectionBlock.NAME { show() }
-        texts.bind(padding.heading) { it.paddingHeading }
-        texts.bind(padding.hint) { it.paddingHint }
+        iconSetsTexts.bind(padding.heading) { textContent = it.paddingHeading }
+        iconSetsTexts.bind(padding.hint) { textContent = it.paddingHint }
         fun paddedIcon(visualSize: Length?): HTMLElement =
             VaadinTagName.icon { src = Images.codeBranchIcon }.apply {
                 setCustomProperty(IconCustomProperties.SIZE, 3.rem)
@@ -155,8 +151,8 @@ internal class IconSetsPage : DemoPage() {
 
         // --- Icon set generator (icons/iconset-generator.ts, icons/iconset-helpers.ts) -----------
         val generator = SectionBlock.NAME { show() }
-        texts.bind(generator.heading) { it.generatorHeading }
-        texts.bind(generator.hint) { it.generatorHint }
+        iconSetsTexts.bind(generator.heading) { textContent = it.generatorHeading }
+        iconSetsTexts.bind(generator.hint) { textContent = it.generatorHint }
         val iconset = VaadinTagName.iconset()
         val iconsetSvg = document.createElementNS(SVG_NAMESPACE, SvgTagName.svg)
         val defs = document.createElementNS(SVG_NAMESPACE, SvgTagName.defs)
@@ -175,21 +171,20 @@ internal class IconSetsPage : DemoPage() {
         iconset.size = 24.0
         // Setting the name last registers the set: the element collects every `[id]` child at that point.
         iconset.name = "demo"
-        val generatorCard = ExampleBox.NAME { add(Col.NAME { add(codeText("<vaadin-iconset name=\"demo\" size=\"24\">…</vaadin-iconset>"), Row.NAME { add(VaadinTagName.icon { icon = "demo:heart" }.apply { style.color = "crimson" }, VaadinTagName.icon { icon = "demo:star" }.apply { style.color = "goldenrod" }, iconset) }) }) }
-        texts.bind(generatorCard.caption) { it.generatorCaption }
+        val generatorCard = ExampleBox.NAME { add(Col.NAME { add(HtmlTagName.code { ink(); textContent = "<vaadin-iconset name=\"demo\" size=\"24\">…</vaadin-iconset>" }, Row.NAME { add(VaadinTagName.icon { icon = "demo:heart" }.apply { style.color = "crimson" }, VaadinTagName.icon { icon = "demo:star" }.apply { style.color = "goldenrod" }, iconset) }) }) }
+        iconSetsTexts.bind(generatorCard) { setCaption(it.generatorCaption) }
         generator.body.append(generatorCard)
         body.append(generator.root)
 
-        applyTranslation(Langs.EN)
+        iconSetsTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: IconSetsTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
-        val copy = texts.current
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         vaadinButton.ariaLabel = copy.notifications
         lumoButton.ariaLabel = copy.notifications
         closeButton.ariaLabel = copy.closeDialog
@@ -212,6 +207,7 @@ internal class IconSetsPage : DemoPage() {
             )
 
         private val english: IconSetsTexts = IconSetsTexts(
+            i18nLang = Langs.EN,
             vaadinHeading = "Vaadin icons",
             vaadinHint = "registerVaadinIcons() registers @vaadin/icons, more than six hundred icons used with the " +
                 "vaadin: prefix.",
@@ -245,6 +241,7 @@ internal class IconSetsPage : DemoPage() {
             generatorCaption = "The generated file is equivalent to the structure below",
         )
         private val chinese: IconSetsTexts = IconSetsTexts(
+            i18nLang = Langs.ZH_HANS,
             vaadinHeading = "Vaadin 图标集",
             vaadinHint = "registerVaadinIcons() 注册 @vaadin/icons，共六百多个图标，用 vaadin: 前缀引用。",
             notifications = "通知",
@@ -274,9 +271,9 @@ internal class IconSetsPage : DemoPage() {
                 "开头，size 声明正方形画布尺寸。",
             generatorCaption = "生成的文件等价于下面的结构",
         )
-        private val iconSetsTexts: Translations<IconSetsTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val iconSetsTexts: Translations<IconSetsTexts> = Translations(
+            english,
+            chinese,
         )
         /** Builds one `<g id="name">` entry of an iconset from a single path, filled with `currentColor`. */
         private fun svgIconGroup(id: String, path: String): SVGGElement {

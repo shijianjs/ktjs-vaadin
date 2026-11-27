@@ -1,11 +1,8 @@
 package demo.pages.layout
 
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
@@ -35,7 +32,6 @@ import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.horizontallayout.HorizontalLayoutVariants
 
 internal class HorizontalLayoutPage : DemoPage() {
-    private val texts = Binder(horizontalLayoutTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -45,7 +41,7 @@ internal class HorizontalLayoutPage : DemoPage() {
         fun item(number: Int, height: Length? = null): HTMLElement =
             Box.NAME { show("") }.also { node ->
                 if (height != null) node.inlineStyle.height = height
-                texts.bind(node) { it.item(number) }
+                horizontalLayoutTexts.bind(node) { textContent = it.item(number) }
             }
 
         fun label(copy: (HorizontalLayoutTexts) -> String): HTMLElement =
@@ -53,12 +49,12 @@ internal class HorizontalLayoutPage : DemoPage() {
                 inlineStyle.margin = Margin(0.px, 0.px, 0.75.rem)
                 inlineStyle.fontSize = 0.8125.rem
                 inlineStyle.color = `var`(LumoCustomProperties.SECONDARY_TEXT_COLOR)
-                texts.bind(this, copy) { textContent = it }
+                horizontalLayoutTexts.bind(this) { textContent = copy(it) }
             }
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        horizontalLayoutTexts.bind(basic.heading) { textContent = it.basicHeading }
+        horizontalLayoutTexts.bind(basic.hint) { textContent = it.basicHint }
         basic.body.append(
             ExampleBox.NAME { show("theme=\"spacing padding\""); add(VaadinTagName.horizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
@@ -68,8 +64,8 @@ internal class HorizontalLayoutPage : DemoPage() {
         body.append(basic.root)
 
         val verticalAlignment = SectionBlock.NAME { show() }
-        texts.bind(verticalAlignment.heading) { it.verticalHeading }
-        texts.bind(verticalAlignment.hint) { it.verticalHint }
+        horizontalLayoutTexts.bind(verticalAlignment.heading) { textContent = it.verticalHeading }
+        horizontalLayoutTexts.bind(verticalAlignment.hint) { textContent = it.verticalHint }
         verticalAlignment.body.append(
             ExampleBox.NAME { show("align-items: center"); add(VaadinTagName.horizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
@@ -87,8 +83,8 @@ internal class HorizontalLayoutPage : DemoPage() {
         body.append(verticalAlignment.root)
 
         val individual = SectionBlock.NAME { show() }
-        texts.bind(individual.heading) { it.individualHeading }
-        texts.bind(individual.hint) { it.individualHint }
+        horizontalLayoutTexts.bind(individual.heading) { textContent = it.individualHeading }
+        horizontalLayoutTexts.bind(individual.hint) { textContent = it.individualHint }
         individual.body.append(
             ExampleBox.NAME { add(VaadinTagName.horizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
@@ -104,16 +100,16 @@ internal class HorizontalLayoutPage : DemoPage() {
         body.append(individual.root)
 
         val horizontalAlignment = SectionBlock.NAME { show() }
-        texts.bind(horizontalAlignment.heading) { it.horizontalHeading }
-        texts.bind(horizontalAlignment.hint) { it.horizontalHint }
-        val startBox = Box.NAME { show("") }.also { texts.bind(it, { it.start }) { copy -> it.textContent = copy } }
+        horizontalLayoutTexts.bind(horizontalAlignment.heading) { textContent = it.horizontalHeading }
+        horizontalLayoutTexts.bind(horizontalAlignment.hint) { textContent = it.horizontalHint }
+        val startBox = Box.NAME { show("") }.also { horizontalLayoutTexts.bind(it) { textContent = it.start } }
         val middleBox = Box.NAME { show("") }.also { node ->
             node.slot = "middle"
-            texts.bind(node, { it.middle }) { copy -> node.textContent = copy }
+            horizontalLayoutTexts.bind(node) { textContent = it.middle }
         }
         val endBox = Box.NAME { show("") }.also { node ->
             node.slot = "end"
-            texts.bind(node, { it.end }) { copy -> node.textContent = copy }
+            horizontalLayoutTexts.bind(node) { textContent = it.middle }
         }
         horizontalAlignment.body.append(
             ExampleBox.NAME { show("slot=\"middle\" / slot=\"end\""); add(VaadinTagName.horizontalLayout().apply {
@@ -129,8 +125,8 @@ internal class HorizontalLayoutPage : DemoPage() {
         body.append(horizontalAlignment.root)
 
         val spacing = SectionBlock.NAME { show() }
-        texts.bind(spacing.heading) { it.spacingHeading }
-        texts.bind(spacing.hint) { it.spacingHint }
+        horizontalLayoutTexts.bind(spacing.heading) { textContent = it.spacingHeading }
+        horizontalLayoutTexts.bind(spacing.hint) { textContent = it.spacingHint }
         spacing.body.append(
             ExampleBox.NAME { add(label { it.withoutSpacing }, VaadinTagName.horizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.padding)
@@ -144,8 +140,8 @@ internal class HorizontalLayoutPage : DemoPage() {
         body.append(spacing.root)
 
         val padding = SectionBlock.NAME { show() }
-        texts.bind(padding.heading) { it.paddingHeading }
-        texts.bind(padding.hint) { it.paddingHint }
+        horizontalLayoutTexts.bind(padding.heading) { textContent = it.paddingHeading }
+        horizontalLayoutTexts.bind(padding.hint) { textContent = it.paddingHint }
         padding.body.append(
             ExampleBox.NAME { add(label { it.withoutPadding }, VaadinTagName.horizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing)
@@ -159,8 +155,8 @@ internal class HorizontalLayoutPage : DemoPage() {
         body.append(padding.root)
 
         val margin = SectionBlock.NAME { show() }
-        texts.bind(margin.heading) { it.marginHeading }
-        texts.bind(margin.hint) { it.marginHint }
+        horizontalLayoutTexts.bind(margin.heading) { textContent = it.marginHeading }
+        horizontalLayoutTexts.bind(margin.hint) { textContent = it.marginHint }
         margin.body.append(
             ExampleBox.NAME { add(label { it.withoutMargin }, HtmlTagName.div().apply {
                     inlineStyle.border = Border(1.px, LineStyle.dashed, `var`(LumoCustomProperties.CONTRAST_30PCT))
@@ -184,8 +180,8 @@ internal class HorizontalLayoutPage : DemoPage() {
         body.append(margin.root)
 
         val wrapping = SectionBlock.NAME { show() }
-        texts.bind(wrapping.heading) { it.wrappingHeading }
-        texts.bind(wrapping.hint) { it.wrappingHint }
+        horizontalLayoutTexts.bind(wrapping.heading) { textContent = it.wrappingHeading }
+        horizontalLayoutTexts.bind(wrapping.hint) { textContent = it.wrappingHint }
         wrapping.body.append(
             ExampleBox.NAME { add(label { it.withoutWrap }, VaadinTagName.horizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.margin, HorizontalLayoutVariants.padding)
@@ -201,15 +197,15 @@ internal class HorizontalLayoutPage : DemoPage() {
         body.append(wrapping.root)
 
         val wrappingSlots = SectionBlock.NAME { show() }
-        texts.bind(wrappingSlots.heading) { it.wrappingSlotsHeading }
-        texts.bind(wrappingSlots.hint) { it.wrappingSlotsHint }
+        horizontalLayoutTexts.bind(wrappingSlots.heading) { textContent = it.wrappingSlotsHeading }
+        horizontalLayoutTexts.bind(wrappingSlots.hint) { textContent = it.wrappingSlotsHint }
         fun group(slot: String?, copy: (HorizontalLayoutTexts) -> String, count: Int): HTMLElement =
             VaadinTagName.horizontalLayout().apply {
                 if (slot != null) this.slot = slot
                 addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                 repeat(count) {
                     val node = Box.NAME { show("") }
-                    texts.bind(node, copy) { text -> node.textContent = text }
+                    horizontalLayoutTexts.bind(node) { node.textContent = copy(it) }
                     append(node)
                 }
             }
@@ -226,8 +222,8 @@ internal class HorizontalLayoutPage : DemoPage() {
         body.append(wrappingSlots.root)
 
         val expanding = SectionBlock.NAME { show() }
-        texts.bind(expanding.heading) { it.expandingHeading }
-        texts.bind(expanding.hint) { it.expandingHint }
+        horizontalLayoutTexts.bind(expanding.heading) { textContent = it.expandingHeading }
+        horizontalLayoutTexts.bind(expanding.hint) { textContent = it.expandingHint }
         expanding.body.append(
             ExampleBox.NAME { show("flex-grow: 1"); add(VaadinTagName.horizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.padding, HorizontalLayoutVariants.spacing)
@@ -240,15 +236,14 @@ internal class HorizontalLayoutPage : DemoPage() {
         )
         body.append(expanding.root)
 
-        applyTranslation(Langs.EN)
+        horizontalLayoutTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: HorizontalLayoutTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
     }
 
     companion object : HorizontalLayoutPageDefaultReference() {
@@ -273,6 +268,7 @@ internal class HorizontalLayoutPage : DemoPage() {
 
         private val english: HorizontalLayoutTexts =
             HorizontalLayoutTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "spacing and padding are the most common theme variants and can be combined.",
                 verticalHeading = "Vertical alignment",
@@ -313,6 +309,7 @@ internal class HorizontalLayoutPage : DemoPage() {
             )
         private val chinese: HorizontalLayoutTexts =
             HorizontalLayoutTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "spacing 和 padding 是最常用的两个主题，可以叠加使用。",
                 verticalHeading = "纵向对齐",
@@ -347,9 +344,9 @@ internal class HorizontalLayoutPage : DemoPage() {
                 withoutWrap = "没有 wrap",
                 withWrap = "有 wrap",
             )
-        private val horizontalLayoutTexts: Translations<HorizontalLayoutTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val horizontalLayoutTexts: Translations<HorizontalLayoutTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

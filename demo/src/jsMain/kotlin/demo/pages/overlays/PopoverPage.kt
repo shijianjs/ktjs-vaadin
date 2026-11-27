@@ -3,11 +3,8 @@ package demo.pages.overlays
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import web.aria.AriaRole
 import web.aria.menu
@@ -19,9 +16,6 @@ import web.cssom.rem
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
-import io.github.shijianjs.ktjs.demo.page.Blocks.anchor as kitAnchor
-import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
-import io.github.shijianjs.ktjs.demo.page.Blocks.heading
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import demo.CatalogEntry
 import demo.Catalog
@@ -63,7 +57,6 @@ import io.github.shijianjs.ktjs.vaadin.popover.PopoverVariants
 import io.github.shijianjs.ktjs.vaadin.tabsheet.TabSheetVariants
 
 internal class PopoverPage : DemoPage() {
-    private val texts = Binder(popoverTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -140,36 +133,36 @@ internal class PopoverPage : DemoPage() {
         frame.mount(this)
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        popoverTexts.bind(basic.heading) { textContent = it.basicHeading }
+        popoverTexts.bind(basic.hint) { textContent = it.basicHint }
         val trigger = VaadinTagName.button().addTheme(ButtonVariants.primary)
-        texts.bind(trigger) { it.clickToOpen }
+        popoverTexts.bind(trigger) { textContent = it.clickToOpen }
         trigger.id = ElementId("popover-trigger")
         trigger.dataset["test"] = "popover-trigger"
         basicPopover.`for` = "popover-trigger"
         val overlayHeading = HtmlTagName.h3()
-        texts.bind(overlayHeading, { it.overlayContent }) { overlayHeading.textContent = it }
-        val overlayText = paragraph()
-        texts.bind(overlayText, { it.anyDom }) { overlayText.textContent = it }
+        popoverTexts.bind(overlayHeading) { overlayHeading.textContent = it.overlayContent }
+        val overlayText = HtmlTagName.p()
+        popoverTexts.bind(overlayText) { overlayText.textContent = it.anyDom }
         basicPopover.append(Col.NAME { add(overlayHeading, overlayText) })
         basicPopover.listen(PopoverEvents.openedChanged) {
-            log.add(basicPopover.opened) { opened -> texts.current.openedLine(opened) }
+            log.add(basicPopover.opened) { opened -> popoverTexts.current.openedLine(opened) }
         }
         basic.body.append(ExampleBox.NAME { add(Col.NAME { add(Row.NAME { add(trigger, basicPopover) }, log.root) }) })
         body.append(basic.root)
 
         val positioning = SectionBlock.NAME { show() }
-        texts.bind(positioning.heading) { it.positionHeading }
-        texts.bind(positioning.hint) { it.positionHint }
+        popoverTexts.bind(positioning.heading) { textContent = it.positionHeading }
+        popoverTexts.bind(positioning.hint) { textContent = it.positionHint }
         val positionTarget = VaadinTagName.button().addTheme(ButtonVariants.primary)
-        texts.bind(positionTarget) { it.open }
+        popoverTexts.bind(positionTarget) { textContent = it.open }
         positionTarget.id = ElementId("popover-position-target")
-        texts.bind(positionSelect, { it.position }) { positionSelect.label = it }
+        popoverTexts.bind(positionSelect) { positionSelect.label = it.position }
         positionSelect.value = "bottom"
         positionPopover.`for` = "popover-position-target"
         positionPopover.position = "bottom"
-        val positionContent = paragraph()
-        texts.bind(positionContent, { it.popoverContent }) { positionContent.textContent = it }
+        val positionContent = HtmlTagName.p()
+        popoverTexts.bind(positionContent) { positionContent.textContent = it.popoverContent }
         positionPopover.append(positionContent)
         positionSelect.listen(SelectEvents.change) {
             positionPopover.position = positionSelect.value
@@ -180,72 +173,72 @@ internal class PopoverPage : DemoPage() {
         body.append(positioning.root)
 
         val arrow = SectionBlock.NAME { show() }
-        texts.bind(arrow.heading) { it.arrowHeading }
-        texts.bind(arrow.hint) { it.arrowHint }
+        popoverTexts.bind(arrow.heading) { textContent = it.arrowHeading }
+        popoverTexts.bind(arrow.hint) { textContent = it.arrowHint }
         val bell = newIconButton("lumo:bell")
-        texts.bind(bell, { it.notifications }) { bell.ariaLabel = it }
+        popoverTexts.bind(bell) { bell.ariaLabel = it.notifications }
         bell.id = ElementId("popover-arrow-trigger")
         arrowPopover.`for` = "popover-arrow-trigger"
-        texts.bind(arrowMessage, { it.noNotifications }) { arrowMessage.textContent = it }
+        popoverTexts.bind(arrowMessage) { arrowMessage.textContent = it.noNotifications }
         arrowPopover.append(arrowMessage)
         arrow.body.append(ExampleBox.NAME { add(Row.NAME { add(bell, arrowPopover) }) })
         body.append(arrow.root)
 
         val modal = SectionBlock.NAME { show() }
-        texts.bind(modal.heading) { it.modalHeading }
-        texts.bind(modal.hint) { it.modalHint }
-        texts.bind(discountButton) { it.discount }
+        popoverTexts.bind(modal.heading) { textContent = it.modalHeading }
+        popoverTexts.bind(modal.hint) { textContent = it.modalHint }
+        popoverTexts.bind(discountButton) { textContent = it.discount }
         discountButton.id = ElementId("popover-modal-trigger")
         modalPopover.`for` = "popover-modal-trigger"
         modalPopover.modal = true
         modalPopover.withBackdrop = true
-        texts.bind(discountField, { it.discountCode }) { discountField.label = it }
-        texts.bind(applyButton) { it.apply }
+        popoverTexts.bind(discountField) { discountField.label = it.discountCode }
+        popoverTexts.bind(applyButton) { textContent = it.apply }
         applyButton.clickEvent.addHandler { modalPopover.opened = false }
         modalPopover.append(Col.NAME { add(discountField, applyButton) })
-        texts.bind(openModalButton) { it.openModal }
+        popoverTexts.bind(openModalButton) { textContent = it.openModal }
         openModalButton.clickEvent.addHandler { modalPopover.opened = true }
         modal.body.append(ExampleBox.NAME { add(Col.NAME { add(Row.NAME { add(discountButton, modalPopover) }, openModalButton) }) })
         body.append(modal.root)
 
         val interactive = SectionBlock.NAME { show() }
-        texts.bind(interactive.heading) { it.interactiveHeading }
-        texts.bind(interactive.hint) { it.interactiveHint }
+        popoverTexts.bind(interactive.heading) { textContent = it.interactiveHeading }
+        popoverTexts.bind(interactive.hint) { textContent = it.interactiveHint }
         cvvField.id = ElementId("popover-cvv-field")
         cvvField.inlineStyle.width = 6.rem
         cvvPopover.`for` = "popover-cvv-field"
         cvvPopover.trigger = arrayOf(PopoverTriggers.hover, PopoverTriggers.focus)
         cvvPopover.position = "top"
         val cvvTitle = HtmlTagName.h3().apply { inlineStyle.fontSize = 1.rem }
-        texts.bind(cvvTitle, { it.cvvHeading }) { cvvTitle.textContent = it }
-        val cvvText = paragraph().apply { inlineStyle.maxWidth = 20.rem }
-        texts.bind(cvvText, { it.cvvText }) { cvvText.textContent = it }
-        val cvvAnchor = kitAnchor("", "https://www.cvvnumber.com/cvv.html")
-        texts.bind(cvvAnchor, { it.cvvLink }) { cvvAnchor.textContent = it }
+        popoverTexts.bind(cvvTitle) { cvvTitle.textContent = it.cvvHeading }
+        val cvvText = HtmlTagName.p().apply { inlineStyle.maxWidth = 20.rem }
+        popoverTexts.bind(cvvText) { cvvText.textContent = it.cvvText }
+        val cvvAnchor = HtmlTagName.a { textContent = ""; href = "https://www.cvvnumber.com/cvv.html" }
+        popoverTexts.bind(cvvAnchor) { cvvAnchor.textContent = it.cvvLink }
         cvvPopover.append(cvvTitle, cvvText, cvvAnchor)
         interactive.body.append(ExampleBox.NAME { add(cvvField) })
         interactive.body.append(cvvPopover)
         body.append(interactive.root)
 
         val rangeField = SectionBlock.NAME { show() }
-        texts.bind(rangeField.heading) { it.rangeHeading }
-        texts.bind(rangeField.hint) { it.rangeHint }
-        texts.bind(rangeInput, { it.searchRange }) { rangeInput.label = it }
+        popoverTexts.bind(rangeField.heading) { textContent = it.rangeHeading }
+        popoverTexts.bind(rangeField.hint) { textContent = it.rangeHint }
+        popoverTexts.bind(rangeInput) { rangeInput.label = it.searchRange }
         rangeInput.id = ElementId("popover-range-field")
         rangeInput.inlineStyle.width = 340.px
         rangeInput.append(VaadinTagName.icon { icon = "lumo:dropdown" }.also { it.slot = "suffix" })
-        texts.bind(presets, { it.commonRanges }) { presets.label = it }
-        texts.bind(presets, { it.selectPreset }) { presets.placeholder = it }
+        popoverTexts.bind(presets) { presets.label = it.commonRanges }
+        popoverTexts.bind(presets) { presets.placeholder = it.selectPreset }
         presets.inlineStyle.width = 100.pct
-        texts.bind(fromPicker, { it.from }) { fromPicker.label = it }
+        popoverTexts.bind(fromPicker) { fromPicker.label = it.from }
         fromPicker.inlineStyle.width = 150.px
-        texts.bind(toPicker, { it.to }) { toPicker.label = it }
+        popoverTexts.bind(toPicker) { toPicker.label = it.to }
         toPicker.inlineStyle.width = 150.px
         rangePopover.`for` = "popover-range-field"
         rangePopover.modal = true
         rangePopover.position = "bottom-start"
         rangePopover.width = "340px"
-        texts.bind(rangePopover, { it.rangeAria }) { rangePopover.ariaLabel = it }
+        popoverTexts.bind(rangePopover) { rangePopover.ariaLabel = it.rangeAria }
         rangePopover.append(
             Col.NAME { add(presets, Row.NAME { add(fromPicker, HtmlTagName.div { textContent = "−" }, toPicker) }) },
         )
@@ -280,19 +273,19 @@ internal class PopoverPage : DemoPage() {
         body.append(rangeField.root)
 
         val panel = SectionBlock.NAME { show() }
-        texts.bind(panel.heading) { it.panelHeading }
-        texts.bind(panel.hint) { it.panelHint }
+        popoverTexts.bind(panel.heading) { textContent = it.panelHeading }
+        popoverTexts.bind(panel.hint) { textContent = it.panelHint }
         val notificationBell = newIconButton("lumo:bell")
-        texts.bind(notificationBell, { it.notifications }) { notificationBell.ariaLabel = it }
+        popoverTexts.bind(notificationBell) { notificationBell.ariaLabel = it.notifications }
         notificationBell.id = ElementId("popover-notifications-trigger")
         val notificationsPopover = VaadinTagName.popover { addTheme(PopoverVariants.arrow, PopoverVariants.noPadding) }
         notificationsPopover.`for` = "popover-notifications-trigger"
         notificationsPopover.modal = true
         notificationsPopover.width = "300px"
         notificationsPopover.position = "bottom"
-        texts.bind(markAllRead) { it.markAllRead }
+        popoverTexts.bind(markAllRead) { textContent = it.markAllRead }
         markAllRead.clickEvent.addHandler { unreadList.items = emptyArray() }
-        texts.bind(panelHeadingNode, { it.notifications }) { panelHeadingNode.textContent = it }
+        popoverTexts.bind(panelHeadingNode) { panelHeadingNode.textContent = it.notifications }
         val panelHeader =
             VaadinTagName.horizontalLayout().apply {
                 inlineStyle.alignItems = AlignItems.center
@@ -304,8 +297,8 @@ internal class PopoverPage : DemoPage() {
                     )
                 append(panelHeadingNode, markAllRead.also { it.slot = "end" })
             }
-        texts.bind(unreadTab, { it.unread }) { unreadTab.textContent = it }
-        texts.bind(allTab, { it.all }) { allTab.textContent = it }
+        popoverTexts.bind(unreadTab) { unreadTab.textContent = it.unread }
+        popoverTexts.bind(allTab) { allTab.textContent = it.all }
         val tabs = VaadinTagName.tabs { append(unreadTab, allTab) }
         tabs.slot = "tabs"
         val tabSheet = VaadinTagName.tabsheet { addTheme(TabSheetVariants.tabsSmall, TabSheetVariants.noPadding, TabSheetVariants.noBorder) }
@@ -317,8 +310,8 @@ internal class PopoverPage : DemoPage() {
         body.append(panel.root)
 
         val userMenuSection = SectionBlock.NAME { show() }
-        texts.bind(userMenuSection.heading) { it.userMenuHeading }
-        texts.bind(userMenuSection.hint) { it.userMenuHint }
+        popoverTexts.bind(userMenuSection.heading) { textContent = it.userMenuHeading }
+        popoverTexts.bind(userMenuSection.hint) { textContent = it.userMenuHint }
         val user = people(1).first()
         avatarButton.inlineStyle.padding = Padding(0.px, 0.px)
         avatarButton.inlineStyle.borderRadius = 50.pct
@@ -331,7 +324,7 @@ internal class PopoverPage : DemoPage() {
         userPopover.modal = true
         userPopover.position = "bottom-end"
         userPopover.role = AriaRole.menu
-        texts.bind(userPopover, { it.userMenu }) { userPopover.ariaLabel = it }
+        popoverTexts.bind(userPopover) { userPopover.ariaLabel = it.userMenu }
         val nickName = "@${user.firstName}${user.lastName}".lowercase()
         val userCard =
             HtmlTagName.div().apply {
@@ -350,13 +343,13 @@ internal class PopoverPage : DemoPage() {
         // Menu rows: the anchor fills the popover width and has no underline, so the whole row is the
         // target. The popover itself is a `no-padding` one; the padding lives here.
         fun menuLink(copy: (PopoverTexts) -> String) {
-            val anchor = kitAnchor("", "#").apply {
+            val anchor = HtmlTagName.a { textContent = ""; href = "#" }.apply {
                 role = AriaRole.menuitem
                 inlineStyle.display = Display.block
                 inlineStyle.padding = Padding(4.px, 16.px)
                 inlineStyle.textDecoration = None.none
             }
-            texts.bind(anchor, copy) { anchor.textContent = it }
+            popoverTexts.bind(anchor) { anchor.textContent = copy(it) }
             menuLinks.append(anchor)
         }
         menuLink { it.userProfile }
@@ -367,8 +360,8 @@ internal class PopoverPage : DemoPage() {
         body.append(userMenuSection.root)
 
         val columns = SectionBlock.NAME { show() }
-        texts.bind(columns.heading) { it.columnsHeading }
-        texts.bind(columns.hint) { it.columnsHint }
+        popoverTexts.bind(columns.heading) { textContent = it.columnsHeading }
+        popoverTexts.bind(columns.hint) { textContent = it.columnsHint }
         val grid = VaadinTagName.grid()
         grid.items = personItems(people(5))
         grid.allRowsVisible = true
@@ -382,11 +375,11 @@ internal class PopoverPage : DemoPage() {
         val columnElements = mutableListOf<Pair<String, GridColumnElement>>()
         columnDefs.forEach { (path, copy) ->
             val column = VaadinTagName.gridColumn { this.path = path }
-            texts.bind(column, copy) { column.header = it }
+            popoverTexts.bind(column) { column.header = copy(it) }
             columnElements += path to column
             grid.append(column)
         }
-        texts.bind(columnsButton, { it.showHideColumns }) { columnsButton.ariaLabel = it }
+        popoverTexts.bind(columnsButton) { columnsButton.ariaLabel = it.showHideColumns }
         columnsButton.append(VaadinTagName.icon { icon = "vaadin:grid-h" })
         columnsButton.id = ElementId("popover-columns-trigger")
         columnsPopover.`for` = "popover-columns-trigger"
@@ -396,19 +389,19 @@ internal class PopoverPage : DemoPage() {
         columnGroup.value = jsArray<String>("""["firstName", "lastName", "email", "profession"]""")
         columnDefs.forEach { (path, copy) ->
             val node = VaadinTagName.checkbox { value = path; checked = true }
-            texts.bind(node, copy) { node.textContent = it }
+            popoverTexts.bind(node) { node.textContent = copy(it) }
             columnGroup.append(node)
         }
         columnGroup.listen(CheckboxGroupEvents.valueChanged) {
             val visible = columnGroup.value.toList()
             columnElements.forEach { (path, column) -> column.hiddenProperty = path !in visible }
         }
-        texts.bind(configureColumns, { it.configureColumns }) { configureColumns.textContent = it }
-        texts.bind(showAllButton) { it.showAll }
+        popoverTexts.bind(configureColumns) { configureColumns.textContent = it.configureColumns }
+        popoverTexts.bind(showAllButton) { textContent = it.showAll }
         showAllButton.clickEvent.addHandler {
             columnGroup.value = jsArray<String>("""["firstName", "lastName", "email", "profession"]""")
         }
-        texts.bind(resetButton) { it.reset }
+        popoverTexts.bind(resetButton) { textContent = it.reset }
         resetButton.clickEvent.addHandler {
             columnGroup.value = jsArray<String>("""["firstName", "lastName", "email", "profession"]""")
         }
@@ -422,7 +415,7 @@ internal class PopoverPage : DemoPage() {
         columns.body.append(ExampleBox.NAME { add(Col.NAME { add(Col.NAME { add(columnsButton, columnsPopover) }, grid) }) })
         body.append(columns.root)
 
-        applyTranslation(Langs.EN)
+        popoverTexts.bind(this) { showCopy(it) }
     }
 
     private fun newIconButton(icon: String): io.github.shijianjs.ktjs.vaadin.button.ButtonElement =
@@ -430,12 +423,12 @@ internal class PopoverPage : DemoPage() {
             node.append(VaadinTagName.icon { this.icon = icon })
         }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: PopoverTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         positionSelect.items =
             selectItems(
                 """
@@ -456,7 +449,6 @@ internal class PopoverPage : DemoPage() {
                 """.trimIndent(),
             )
         positionSelect.value = positionPopover.position
-        val copy = texts.current
         presets.items =
             selectData(
                 copy.today to "today",
@@ -498,6 +490,7 @@ internal class PopoverPage : DemoPage() {
 
         private val english: PopoverTexts =
             PopoverTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "popover points at the trigger's id through for; it opens on click and closes on an " +
                     "outside click.",
@@ -577,6 +570,7 @@ internal class PopoverPage : DemoPage() {
             )
         private val chinese: PopoverTexts =
             PopoverTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "popover 通过 for 指向触发元素的 id；默认点击触发、点击外部关闭。",
                 clickToOpen = "点击查看",
@@ -654,9 +648,9 @@ internal class PopoverPage : DemoPage() {
             pairs
                 .map { (label, value) -> unsafeJso<SelectItemData> { this.label = label; this.value = value } }
                 .toTypedArray()
-        private val popoverTexts: Translations<PopoverTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val popoverTexts: Translations<PopoverTexts> = Translations(
+            english,
+            chinese,
         )
         private fun notificationMessages(count: Int, copy: PopoverTexts): Array<MessageListItem> {
             val list = people(count)

@@ -1,7 +1,5 @@
 package demo.pages.data
 
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
@@ -55,7 +53,7 @@ internal fun detailItems(event: Event, key: String): Array<JsAny> =
  * The fields are created once and their labels are bound to the page's text table, so a language switch
  * renames them in place; only the values come from the item, through [show].
  */
-internal class PersonDetails : CustomElementAdapter(), GridTranslatable {
+internal class PersonDetails : CustomElementAdapter() {
     private val fields = HtmlTagName.div().apply {
         inlineStyle.apply {
             display = Display.flex
@@ -72,15 +70,14 @@ internal class PersonDetails : CustomElementAdapter(), GridTranslatable {
     private val stateField: TextFieldElement = readOnlyField()
 
     init {
-        gridTexts.bind(emailField, { it.fieldEmailAddress }) { emailField.label = it }
-        gridTexts.bind(phoneField, { it.fieldPhone }) { phoneField.label = it }
-        gridTexts.bind(streetField, { it.fieldStreet }) { streetField.label = it }
-        gridTexts.bind(zipField, { it.fieldZip }) { zipField.label = it }
-        gridTexts.bind(cityField, { it.fieldCity }) { cityField.label = it }
-        gridTexts.bind(stateField, { it.fieldState }) { stateField.label = it }
+        gridTranslations.bind(emailField) { emailField.label = it.fieldEmailAddress }
+        gridTranslations.bind(phoneField) { phoneField.label = it.fieldPhone }
+        gridTranslations.bind(streetField) { streetField.label = it.fieldStreet }
+        gridTranslations.bind(zipField) { zipField.label = it.fieldZip }
+        gridTranslations.bind(cityField) { cityField.label = it.fieldCity }
+        gridTranslations.bind(stateField) { stateField.label = it.fieldState }
         fields.append(emailField, phoneField, streetField, zipField, cityField, stateField)
         attachShadowRoot().append(fields)
-        gridTexts.apply(Langs.EN)
     }
 
     /** Fills the six fields from the grid's item. */
@@ -93,16 +90,11 @@ internal class PersonDetails : CustomElementAdapter(), GridTranslatable {
         stateField.value = itemPathText(item, "address.state")
     }
 
-    override fun applyTranslation(lang: Lang) {
-        gridTexts.apply(lang)
-    }
-
     companion object : PersonDetailsDefaultReference() {
         /** A read-only field the details panel fills from the item. */
         private fun readOnlyField(): TextFieldElement = VaadinTagName.textField { readonly = true }
     }
 }
-
 
 internal fun menuItems(vararg labels: String): Array<ContextMenuItemData> =
     labels.map { unsafeJso<ContextMenuItemData> { text = it } }.toTypedArray()
@@ -115,7 +107,7 @@ internal fun dragGrid(items: MutableList<Person>, onDragStart: (Int) -> Unit): G
     val nameColumn = VaadinTagName.gridColumn {
         renderer = { root, _, model -> root.textContent = "${itemText(model.item, "firstName")} ${itemText(model.item, "lastName")}" }
     }
-    gridTexts.bind(nameColumn, { it.columnFullName }) { nameColumn.header = it }
+    gridTranslations.bind(nameColumn) { nameColumn.header = it.columnFullName }
     grid.append(nameColumn, VaadinTagName.gridColumn { path = "profession" })
     grid.listen(GridEvents.gridDragstart) { event ->
         grid.dropMode = GridDropModes.onGrid
@@ -132,7 +124,7 @@ internal fun themedGrid(variant: GridVariant): GridElement {
     val nameColumn = VaadinTagName.gridColumn {
         path = "firstName"
     }
-    gridTexts.bind(nameColumn, { it.columnFirstShort }) { nameColumn.header = it }
+    gridTranslations.bind(nameColumn) { nameColumn.header = it.columnFirstShort }
     grid.append(nameColumn, VaadinTagName.gridColumn { path = "lastName" }, VaadinTagName.gridColumn { path = "email" })
     return grid
 }

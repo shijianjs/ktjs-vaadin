@@ -1,10 +1,7 @@
 package demo.pages.data
 
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
@@ -34,7 +31,6 @@ import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 import io.github.shijianjs.ktjs.vaadin.verticallayout.VerticalLayoutVariants
 
 internal class VirtualListPage : DemoPage() {
-    private val texts = Binder(virtualListTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -56,14 +52,14 @@ internal class VirtualListPage : DemoPage() {
         frame.mount(this)
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        virtualListTexts.bind(basic.heading) { textContent = it.basicHeading }
+        virtualListTexts.bind(basic.hint) { textContent = it.basicHint }
         list.dataset["test"] = "virtual-list"
         list.items = jsArray<JsAny>((0 until people.size).joinToString(",", "[", "]"))
         list.renderer = { container, _, model ->
             val index = model.index.toInt()
             val person = people[index]
-            val copy = texts.current
+            val copy = virtualListTexts.current
 
             val details =
                 VaadinTagName.details {
@@ -111,11 +107,11 @@ internal class VirtualListPage : DemoPage() {
         body.append(basic.root)
 
         val jump = SectionBlock.NAME { show() }
-        texts.bind(jump.heading) { it.jumpHeading }
-        texts.bind(jump.hint) { it.jumpHint }
+        virtualListTexts.bind(jump.heading) { textContent = it.jumpHeading }
+        virtualListTexts.bind(jump.hint) { textContent = it.jumpHint }
         jumpList.items = jsArray<JsAny>((1..500).joinToString(",", "[", "]"))
         jumpList.renderer = { container, _, model ->
-            val copy = texts.current
+            val copy = virtualListTexts.current
             val row = HtmlTagName.span {
                 textContent = copy.row(model.index.toInt() + 1)
             }
@@ -135,7 +131,7 @@ internal class VirtualListPage : DemoPage() {
         )
         body.append(jump.root)
 
-        applyTranslation(Langs.EN)
+        virtualListTexts.bind(this) { showCopy(it) }
     }
 
     /**
@@ -175,13 +171,13 @@ internal class VirtualListPage : DemoPage() {
         return List(200) { index -> base[index % base.size] }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: VirtualListTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
-        people = rows(texts.current)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
+        people = rows(virtualListTexts.current)
         list.requestContentUpdate()
         jumpList.requestContentUpdate()
     }
@@ -207,6 +203,7 @@ internal class VirtualListPage : DemoPage() {
             )
 
         private val english: VirtualListTexts = VirtualListTexts(
+            i18nLang = Langs.EN,
             basicHeading = "Basic usage",
             basicHint = "The renderer is called only for visible rows and container nodes are reused while scrolling. " +
                 "Each row is a person card, and an expanded contact block stays open across scrolling.",
@@ -222,6 +219,7 @@ internal class VirtualListPage : DemoPage() {
             row = { index -> "Row $index" },
         )
         private val chinese: VirtualListTexts = VirtualListTexts(
+            i18nLang = Langs.ZH_HANS,
             basicHeading = "基本用法",
             basicHint = "renderer 只对可见行调用，滚动时复用容器节点；每一行是一张人员卡片，展开联系方式后" +
                 "滚动离开再回来仍保持展开。",
@@ -236,9 +234,9 @@ internal class VirtualListPage : DemoPage() {
             goTo300 = "跳到第 300 行",
             row = { index -> "行 $index" },
         )
-        private val virtualListTexts: Translations<VirtualListTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val virtualListTexts: Translations<VirtualListTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

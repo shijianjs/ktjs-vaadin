@@ -8,11 +8,8 @@ import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import demo.Catalog
 import demo.ui.REPO_SOURCE_ROOT
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
@@ -58,8 +55,6 @@ import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldVariants
 internal class ThemingPage : DemoPage() {
     private val meta: PageMeta = ENTRY.meta
 
-    private val texts = Binder(themingTexts)
-
     private val readout = Readout("")
 
     private val log = EventLog(4)
@@ -99,9 +94,9 @@ internal class ThemingPage : DemoPage() {
         links += docs
         links += source
         links += api
-        addLink(texts.bind(docs, { it.docsLink }))
-        addLink(texts.bind(source, { it.sourceLink }))
-        addLink(texts.bind(api, { it.apiLink }))
+        addLink(themingTexts.bind(docs) { textContent = it.docsLink })
+        addLink(themingTexts.bind(source) { textContent = it.sourceLink })
+        addLink(themingTexts.bind(api) { textContent = it.apiLink })
 
         buildSwitch()
         buildTokens()
@@ -113,16 +108,16 @@ internal class ThemingPage : DemoPage() {
         buildBuiltInCopy()
         buildInternals()
 
-        applyTranslation(Langs.EN)
+        themingTexts.bind(this) { showCopy(it) }
     }
 
     private fun buildSwitch() {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.switchTitle })
-        texts.bind(section.hint, { it.switchHint })
-        texts.bind(lightButton, { it.light })
-        texts.bind(darkButton, { it.dark })
-        texts.bind(toggleButton, { it.toggle })
+        themingTexts.bind(section.heading) { textContent = it.switchTitle }
+        themingTexts.bind(section.hint) { textContent = it.switchHint }
+        themingTexts.bind(lightButton) { textContent = it.light }
+        themingTexts.bind(darkButton) { textContent = it.dark }
+        themingTexts.bind(toggleButton) { textContent = it.toggle }
         lightButton.clickEvent.addHandler {
             Theme.apply(PageTheme.LIGHT)
             sync()
@@ -146,8 +141,8 @@ internal class ThemingPage : DemoPage() {
 
     private fun buildTokens() {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.tokensTitle })
-        texts.bind(section.hint, { it.tokensHint })
+        themingTexts.bind(section.heading) { textContent = it.tokensTitle }
+        themingTexts.bind(section.hint) { textContent = it.tokensHint }
         val swatches =
             listOf(
                 "--lumo-primary-color" to { copy: ThemingTexts -> copy.primary },
@@ -158,7 +153,7 @@ internal class ThemingPage : DemoPage() {
             )
         val nodes = swatches.map { (variable, field) ->
             val label = HtmlTagName.p { className = MUTED_SMALL }
-            texts.bind(label, field)
+            themingTexts.bind(label) { textContent = field(it) }
             Col.NAME {
                 add(SwatchChip.NAME { show(variable) }, label, HtmlTagName.code { textContent = variable; ink() })
             }
@@ -170,9 +165,9 @@ internal class ThemingPage : DemoPage() {
 
     private fun buildEntryPoints() {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.entryTitle })
-        texts.bind(section.hint, { it.entryHint })
-        texts.bind(entryNote, { it.entryNote })
+        themingTexts.bind(section.heading) { textContent = it.entryTitle }
+        themingTexts.bind(section.hint) { textContent = it.entryHint }
+        themingTexts.bind(entryNote) { textContent = it.entryNote }
         val entryPoints = Col.NAME {
             add(
                 EntryPoint.NAME { show("LumoThemes.CSS", LumoThemes.CSS) },
@@ -188,17 +183,17 @@ internal class ThemingPage : DemoPage() {
 
     private fun buildVariants() {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.variantsTitle })
-        texts.bind(section.hint, { it.variantsHint })
-        texts.bind(compactField, { it.smallLabel }) { text -> compactField.label = text }
-        texts.bind(compactField, { it.smallPlaceholder }) { text -> compactField.placeholder = text }
+        themingTexts.bind(section.heading) { textContent = it.variantsTitle }
+        themingTexts.bind(section.hint) { textContent = it.variantsHint }
+        themingTexts.bind(compactField) { compactField.label = it.smallLabel }
+        themingTexts.bind(compactField) { compactField.placeholder = it.smallPlaceholder }
         compactField.addTheme(TextFieldVariants.small)
         helperField.label = "helper-above-field"
-        texts.bind(helperField, { it.helperText }) { text -> helperField.helperText = text }
+        themingTexts.bind(helperField) { helperField.helperText = it.helperText }
         helperField.addTheme(TextFieldVariants.helperAbove)
-        texts.bind(elevatedCard, { it.cardTitle }) { text -> elevatedCard.cardTitle = text }
+        themingTexts.bind(elevatedCard) { elevatedCard.cardTitle = it.cardTitle }
         elevatedCard.addTheme(CardVariants.elevated)
-        texts.bind(cardText, { it.cardText })
+        themingTexts.bind(cardText) { textContent = it.cardText }
         elevatedCard.append(cardText)
         val fields = Row.NAME { add(compactField, helperField) }
         section.body.append(
@@ -210,9 +205,9 @@ internal class ThemingPage : DemoPage() {
 
     private fun buildProperties() {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.propertiesTitle })
-        texts.bind(section.hint, { it.propertiesHint })
-        texts.bind(styledButton, { it.styledButton })
+        themingTexts.bind(section.heading) { textContent = it.propertiesTitle }
+        themingTexts.bind(section.hint) { textContent = it.propertiesHint }
+        themingTexts.bind(styledButton) { textContent = it.styledButton }
         styledButton.setCustomProperty(ButtonCustomProperties.BACKGROUND, `var`(LumoCustomProperties.PRIMARY_COLOR))
         styledButton.setCustomProperty(ButtonCustomProperties.TEXT_COLOR, `var`(LumoCustomProperties.BASE_COLOR))
         styledButton.setCustomProperty(ButtonCustomProperties.BORDER_RADIUS, `var`(LumoCustomProperties.BORDER_RADIUS_L))
@@ -230,9 +225,9 @@ internal class ThemingPage : DemoPage() {
 
     private fun buildParts() {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.partsTitle })
-        texts.bind(section.hint, { it.partsHint })
-        texts.bind(partButton, { it.partButton })
+        themingTexts.bind(section.heading) { textContent = it.partsTitle }
+        themingTexts.bind(section.hint) { textContent = it.partsHint }
+        themingTexts.bind(partButton) { textContent = it.partButton }
         val parts = Col.NAME {
             add(
                 partButton,
@@ -248,9 +243,9 @@ internal class ThemingPage : DemoPage() {
 
     private fun buildUtilities() {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.utilitiesTitle })
-        texts.bind(section.hint, { it.utilitiesHint })
-        texts.bind(utilityText, { it.utilitiesText })
+        themingTexts.bind(section.heading) { textContent = it.utilitiesTitle }
+        themingTexts.bind(section.hint) { textContent = it.utilitiesHint }
+        themingTexts.bind(utilityText) { textContent = it.utilitiesText }
         utilityBox.append(VaadinTagName.icon { icon = "lumo:info" }, utilityText)
         val utilities = Col.NAME {
             add(
@@ -267,43 +262,43 @@ internal class ThemingPage : DemoPage() {
 
     private fun buildBuiltInCopy() {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.i18nTitle })
-        texts.bind(section.hint, { it.i18nHint })
+        themingTexts.bind(section.heading) { textContent = it.i18nTitle }
+        themingTexts.bind(section.hint) { textContent = it.i18nHint }
         val note = HtmlTagName.p { className = MUTED_SMALL }
-        texts.bind(note, { it.i18nText })
+        themingTexts.bind(note) { textContent = it.i18nText }
         section.body.append(ExampleBox.NAME { add(note) })
         body.append(section.root)
     }
 
     private fun buildInternals() {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.internalsTitle })
-        texts.bind(section.hint, { it.internalsHint })
+        themingTexts.bind(section.heading) { textContent = it.internalsTitle }
+        themingTexts.bind(section.hint) { textContent = it.internalsHint }
         val intro = HtmlTagName.p { className = SMALL }
-        texts.bind(intro, { it.internalsIntro })
+        themingTexts.bind(intro) { textContent = it.internalsIntro }
         val internals = Col.NAME {
             add(
                 intro,
-                DescribedEntryPoint.NAME { show("io.github.shijianjs.ktjs.vaadin.componentbase.ElementMixin", texts, { it.elementMixin }) },
-                DescribedEntryPoint.NAME { show("io.github.shijianjs.ktjs.vaadin.fieldbase.InputControlMixin", texts, { it.inputControl }) },
+                DescribedEntryPoint.NAME { show("io.github.shijianjs.ktjs.vaadin.componentbase.ElementMixin", themingTexts, { it.elementMixin }) },
+                DescribedEntryPoint.NAME { show("io.github.shijianjs.ktjs.vaadin.fieldbase.InputControlMixin", themingTexts, { it.inputControl }) },
                 EntryPoint.NAME { show("io.github.shijianjs.ktjs.vaadin.themablemixin.CssResult", "registerStyles / LumoStyles") },
-                DescribedEntryPoint.NAME { show("io.github.shijianjs.ktjs.vaadin.VaadinTagName", texts, { it.tagNames }) },
+                DescribedEntryPoint.NAME { show("io.github.shijianjs.ktjs.vaadin.VaadinTagName", themingTexts, { it.tagNames }) },
             )
         }
         section.body.append(ExampleBox.NAME { add(internals) })
         body.append(section.root)
     }
 
-    override fun applyTranslation(lang: Lang) {
-        texts.apply(lang)
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        links.first().href = meta.docsUrlFor(lang)
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: ThemingTexts) {
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+        links.first().href = meta.docsUrlFor(copy.i18nLang)
         sync()
     }
 
     private fun sync() {
-        val copy = texts.current
+        val copy = themingTexts.current
         readout.set(copy.now + if (Theme.isDark) copy.nowDark else copy.nowLight)
     }
 
@@ -328,6 +323,7 @@ internal class ThemingPage : DemoPage() {
             )
 
         private val themingEnglish: ThemingTexts = ThemingTexts(
+            i18nLang = Langs.EN,
             docsLink = "Vaadin documentation",
             sourceLink = "Kotlin source",
             apiLink = "Kotlin API reference",
@@ -392,6 +388,7 @@ internal class ThemingPage : DemoPage() {
             tagNames = "Tag name constants used inside createXxx",
         )
         private val themingChinese: ThemingTexts = ThemingTexts(
+            i18nLang = Langs.ZH_HANS,
             docsLink = "Vaadin 官方文档",
             sourceLink = "查看 Kotlin 源码",
             apiLink = "Kotlin API 文档",
@@ -473,9 +470,9 @@ internal class ThemingPage : DemoPage() {
          * the page's binder.
          */
 
-        private val themingTexts: Translations<ThemingTexts> = texts(
-            Langs.EN to themingEnglish,
-            Langs.ZH_HANS to themingChinese,
+        private val themingTexts: Translations<ThemingTexts> = Translations(
+            themingEnglish,
+            themingChinese,
         )
     }
 }

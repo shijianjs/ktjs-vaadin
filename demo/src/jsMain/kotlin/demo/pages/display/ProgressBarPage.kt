@@ -1,10 +1,7 @@
 package demo.pages.display
 
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
@@ -41,7 +38,6 @@ import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 // ---------------------------------------------------------------------------------------------
 
 internal class ProgressBarPage : DemoPage() {
-    private val texts = Binder(progressBarTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -58,16 +54,16 @@ internal class ProgressBarPage : DemoPage() {
 
         // --- Basic usage (progressbar/progress-bar-basic.ts) --------------------------------------
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        progressBarTexts.bind(basic.heading) { textContent = it.basicHeading }
+        progressBarTexts.bind(basic.hint) { textContent = it.basicHint }
         val half = VaadinTagName.progressBar { value = 0.5 }
         basic.body.append(ExampleBox.NAME { add(half) })
         body.append(basic.root)
 
         // --- Determinate (progressbar/progress-bar-determinate.ts) --------------------------------
         val determinate = SectionBlock.NAME { show() }
-        texts.bind(determinate.heading) { it.determinateHeading }
-        texts.bind(determinate.hint) { it.determinateHint }
+        progressBarTexts.bind(determinate.heading) { textContent = it.determinateHeading }
+        progressBarTexts.bind(determinate.hint) { textContent = it.determinateHint }
         val progress =
             VaadinTagName.progressBar {
                 min = 0.0
@@ -92,8 +88,8 @@ internal class ProgressBarPage : DemoPage() {
 
         // --- Indeterminate (progressbar/progress-bar-indeterminate.ts) ---------------------------
         val indeterminateSection = SectionBlock.NAME { show() }
-        texts.bind(indeterminateSection.heading) { it.indeterminateHeading }
-        texts.bind(indeterminateSection.hint) { it.indeterminateHint }
+        progressBarTexts.bind(indeterminateSection.heading) { textContent = it.indeterminateHeading }
+        progressBarTexts.bind(indeterminateSection.hint) { textContent = it.indeterminateHint }
         val indeterminateBar = VaadinTagName.progressBar { indeterminate = true }
         val toggle = VaadinTagName.switch { label = "indeterminate" }
         toggle.checked = true
@@ -103,8 +99,8 @@ internal class ProgressBarPage : DemoPage() {
 
         // --- Bounds and initial value (progressbar/progress-bar-custom-range.ts) -----------------
         val range = SectionBlock.NAME { show() }
-        texts.bind(range.heading) { it.rangeHeading }
-        texts.bind(range.hint) { it.rangeHint }
+        progressBarTexts.bind(range.heading) { textContent = it.rangeHeading }
+        progressBarTexts.bind(range.hint) { textContent = it.rangeHint }
         range.body.append(
             ExampleBox.NAME { add(VaadinTagName.progressBar {
                     min = 0.0
@@ -116,10 +112,10 @@ internal class ProgressBarPage : DemoPage() {
 
         // --- Provide a label (progressbar/progress-bar-label.ts) --------------------------------
         val labelSection = SectionBlock.NAME { show() }
-        texts.bind(labelSection.heading) { it.labelHeading }
-        texts.bind(labelSection.hint) { it.labelHint }
+        progressBarTexts.bind(labelSection.heading) { textContent = it.labelHeading }
+        progressBarTexts.bind(labelSection.hint) { textContent = it.labelHint }
         val labelId = "progress-bar-label"
-        texts.bind(barLabel) { it.processing }
+        progressBarTexts.bind(barLabel) { textContent = it.processing }
         barLabel.id = ElementId(labelId)
         val labelled = VaadinTagName.progressBar { value = 0.5 }
         labelled.setAttribute("aria-labelledby", labelId)
@@ -131,32 +127,32 @@ internal class ProgressBarPage : DemoPage() {
 
         // --- Estimate completion time (progressbar/progress-bar-completion-time.ts) --------------
         val completion = SectionBlock.NAME { show() }
-        texts.bind(completion.heading) { it.completionHeading }
-        texts.bind(completion.hint) { it.completionHint }
+        progressBarTexts.bind(completion.heading) { textContent = it.completionHeading }
+        progressBarTexts.bind(completion.hint) { textContent = it.completionHint }
         val titleId = "progress-bar-title"
         val hintId = "progress-bar-hint"
-        texts.bind(titleLabel) { it.generating }
+        progressBarTexts.bind(titleLabel) { textContent = it.generating }
         titleLabel.id = ElementId(titleId)
         val waiting = VaadinTagName.progressBar { indeterminate = true }
         waiting.setAttribute("aria-labelledby", titleId)
         waiting.setAttribute("aria-describedby", hintId)
         waiting.inlineStyle.margin = Margin(`var`(LumoCustomProperties.SPACE_S), 0.px)
         slowHint.className = MUTED_SMALL
-        texts.bind(slowHint) { it.slowHint }
+        progressBarTexts.bind(slowHint) { textContent = it.slowHint }
         slowHint.id = ElementId(hintId)
         completion.body.append(ExampleBox.NAME { add(Col.NAME { add(titleLabel, waiting, slowHint) }) })
         body.append(completion.root)
 
-        applyTranslation(Langs.EN)
+        progressBarTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: ProgressBarTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
-        reset.textContent = texts.current.reset
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
+        reset.textContent = progressBarTexts.current.reset
     }
 
     companion object : ProgressBarPageDefaultReference() {
@@ -175,6 +171,7 @@ internal class ProgressBarPage : DemoPage() {
             )
 
         private val english: ProgressBarTexts = ProgressBarTexts(
+            i18nLang = Langs.EN,
             basicHeading = "Basic usage",
             basicHint = "The default range is 0–1 and value is the current progress; the bar below sits at 50%.",
             determinateHeading = "Determinate",
@@ -198,6 +195,7 @@ internal class ProgressBarPage : DemoPage() {
             slowHint = "Process can take upwards of 10 minutes",
         )
         private val chinese: ProgressBarTexts = ProgressBarTexts(
+            i18nLang = Langs.ZH_HANS,
             basicHeading = "基本用法",
             basicHint = "默认范围是 0–1，value 是当前进度；下面的进度条停在 50%。",
             determinateHeading = "确定进度",
@@ -216,9 +214,9 @@ internal class ProgressBarPage : DemoPage() {
             generating = "正在生成报表…",
             slowHint = "处理可能需要十分钟以上",
         )
-        private val progressBarTexts: Translations<ProgressBarTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val progressBarTexts: Translations<ProgressBarTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

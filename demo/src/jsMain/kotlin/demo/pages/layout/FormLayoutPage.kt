@@ -1,11 +1,8 @@
 package demo.pages.layout
 
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -31,7 +28,6 @@ import web.html.HTMLParagraphElement
 import web.html.HtmlTagName
 
 internal class FormLayoutPage : DemoPage() {
-    private val texts = Binder(formLayoutTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -39,25 +35,25 @@ internal class FormLayoutPage : DemoPage() {
         frame.mount(this)
 
         fun field(copy: (FormLayoutTexts) -> String): TextFieldElement =
-            VaadinTagName.textField().also { node -> texts.bind(node, copy) { node.label = it } }
+            VaadinTagName.textField().also { node -> formLayoutTexts.bind(node) { node.label = copy(it) } }
 
         fun mail(copy: (FormLayoutTexts) -> String): EmailFieldElement =
-            VaadinTagName.emailField().also { node -> texts.bind(node, copy) { node.label = it } }
+            VaadinTagName.emailField().also { node -> formLayoutTexts.bind(node) { node.label = copy(it) } }
 
         fun secret(copy: (FormLayoutTexts) -> String): PasswordFieldElement =
-            VaadinTagName.passwordField().also { node -> texts.bind(node, copy) { node.label = it } }
+            VaadinTagName.passwordField().also { node -> formLayoutTexts.bind(node) { node.label = copy(it) } }
 
         fun item(copy: (FormLayoutTexts) -> String, field: HTMLElement): HTMLElement {
             val formItem = VaadinTagName.formItem()
             val labelNode = HtmlTagName.label().apply { slot = "label" }
-            texts.bind(labelNode, copy) { labelNode.textContent = it }
+            formLayoutTexts.bind(labelNode) { labelNode.textContent = copy(it) }
             formItem.append(labelNode, field)
             return formItem
         }
 
         val autoSection = SectionBlock.NAME { show() }
-        texts.bind(autoSection.heading) { it.autoHeading }
-        texts.bind(autoSection.hint) { it.autoHint }
+        formLayoutTexts.bind(autoSection.heading) { textContent = it.autoHeading }
+        formLayoutTexts.bind(autoSection.hint) { textContent = it.autoHint }
         val basicForm = VaadinTagName.formLayout { autoResponsive = true }
         basicForm.dataset["test"] = "form-layout"
         basicForm.append(
@@ -69,8 +65,8 @@ internal class FormLayoutPage : DemoPage() {
         body.append(autoSection.root)
 
         val labelsSection = SectionBlock.NAME { show() }
-        texts.bind(labelsSection.heading) { it.labelsHeading }
-        texts.bind(labelsSection.hint) { it.labelsHint }
+        formLayoutTexts.bind(labelsSection.heading) { textContent = it.labelsHeading }
+        formLayoutTexts.bind(labelsSection.hint) { textContent = it.labelsHint }
         val asideForm = VaadinTagName.formLayout {
             autoResponsive = true
             labelsAside = true
@@ -85,8 +81,8 @@ internal class FormLayoutPage : DemoPage() {
         body.append(labelsSection.root)
 
         val columnsSection = SectionBlock.NAME { show() }
-        texts.bind(columnsSection.heading) { it.columnsHeading }
-        texts.bind(columnsSection.hint) { it.columnsHint }
+        formLayoutTexts.bind(columnsSection.heading) { textContent = it.columnsHeading }
+        formLayoutTexts.bind(columnsSection.hint) { textContent = it.columnsHint }
         val expandColumnsForm = VaadinTagName.formLayout {
             autoResponsive = true
             columnWidth = "8em"
@@ -115,8 +111,8 @@ internal class FormLayoutPage : DemoPage() {
         body.append(columnsSection.root)
 
         val colspan = SectionBlock.NAME { show() }
-        texts.bind(colspan.heading) { it.colspanHeading }
-        texts.bind(colspan.hint) { it.colspanHint }
+        formLayoutTexts.bind(colspan.heading) { textContent = it.colspanHeading }
+        formLayoutTexts.bind(colspan.hint) { textContent = it.colspanHint }
         val spanForm = VaadinTagName.formLayout {
             autoResponsive = true
             columnWidth = "8em"
@@ -135,8 +131,8 @@ internal class FormLayoutPage : DemoPage() {
         body.append(colspan.root)
 
         val stepsSection = SectionBlock.NAME { show() }
-        texts.bind(stepsSection.heading) { it.stepsHeading }
-        texts.bind(stepsSection.hint) { it.stepsHint }
+        formLayoutTexts.bind(stepsSection.heading) { textContent = it.stepsHeading }
+        formLayoutTexts.bind(stepsSection.hint) { textContent = it.stepsHint }
         val stepsForm = VaadinTagName.formLayout()
         stepsForm.responsiveSteps =
             arrayOf(
@@ -168,22 +164,21 @@ internal class FormLayoutPage : DemoPage() {
             item({ it.emailAddress }, VaadinTagName.emailField()),
         )
         val asideCard = ExampleBox.NAME { add(FormFrame.NAME { show(stepsAsideForm) }) }
-        texts.bind(asideCard.caption) { it.asideCaption }
+        formLayoutTexts.bind(asideCard) { setCaption(it.asideCaption) }
         stepsSection.body.append(
             ExampleBox.NAME { show("responsiveSteps"); add(FormFrame.NAME { show(stepsForm) }) },
             asideCard,
         )
         body.append(stepsSection.root)
 
-        applyTranslation(Langs.EN)
+        formLayoutTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: FormLayoutTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
     }
 
     companion object : FormLayoutPageDefaultReference() {
@@ -208,6 +203,7 @@ internal class FormLayoutPage : DemoPage() {
 
         private val english: FormLayoutTexts =
             FormLayoutTexts(
+                i18nLang = Langs.EN,
                 autoHeading = "Auto-responsive mode",
                 autoHint = "autoResponsive creates columns from the available width, each as wide as " +
                     "columnWidth (12em by default). Every field starts a new row unless fields are grouped " +
@@ -237,6 +233,7 @@ internal class FormLayoutPage : DemoPage() {
             )
         private val chinese: FormLayoutTexts =
             FormLayoutTexts(
+                i18nLang = Langs.ZH_HANS,
                 autoHeading = "自动响应式模式",
                 autoHint = "autoResponsive 按可用宽度自动创建列，列宽由 columnWidth 指定（默认 12em）。每个字段默认独占一行，" +
                     "用 form-row 可以把字段并到同一行。",
@@ -260,9 +257,9 @@ internal class FormLayoutPage : DemoPage() {
                 stepsHint = "不用 autoResponsive 时用 responsiveSteps 描述断点与列数；首项通常从 0 开始。",
                 asideCaption = "form-item 默认把标签放在左侧",
             )
-        private val formLayoutTexts: Translations<FormLayoutTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val formLayoutTexts: Translations<FormLayoutTexts> = Translations(
+            english,
+            chinese,
         )
         /** A `<vaadin-form-row>` grouping fields into one row of an auto-responsive form layout. */
         private fun formRow(vararg fields: HTMLElement): HTMLElement {

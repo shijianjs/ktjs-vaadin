@@ -1,10 +1,7 @@
 package demo.pages.selection
 
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
@@ -28,7 +25,6 @@ import web.dom.clickEvent
 import web.events.addHandler
 
 internal class SwitchPage : DemoPage() {
-    private val texts = Binder(switchTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -57,8 +53,8 @@ internal class SwitchPage : DemoPage() {
         frame.mount(this)
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        switchTexts.bind(basic.heading) { textContent = it.basicHeading }
+        switchTexts.bind(basic.hint) { textContent = it.basicHint }
         notifications.checked = true
         notifications.dataset["test"] = "switch-basic"
         notifications.listen(SwitchEvents.checkedChanged) { renderState() }
@@ -66,16 +62,16 @@ internal class SwitchPage : DemoPage() {
         body.append(basic.root)
 
         val features = SectionBlock.NAME { show() }
-        texts.bind(features.heading) { it.featuresHeading }
-        texts.bind(features.hint) { it.featuresHint }
+        switchTexts.bind(features.heading) { textContent = it.featuresHeading }
+        switchTexts.bind(features.hint) { textContent = it.featuresHint }
         autosaveTooltip.slot = "tooltip"
         autosave.append(autosaveTooltip)
         features.body.append(ExampleBox.NAME { add(autosave) })
         body.append(features.root)
 
         val validation = SectionBlock.NAME { show() }
-        texts.bind(validation.heading) { it.validationHeading }
-        texts.bind(validation.hint) { it.validationHint }
+        switchTexts.bind(validation.heading) { textContent = it.validationHeading }
+        switchTexts.bind(validation.hint) { textContent = it.validationHint }
         twoFactor.required = true
         twoFactor.checked = true
         validateButton.clickEvent.addHandler {
@@ -86,35 +82,34 @@ internal class SwitchPage : DemoPage() {
         body.append(validation.root)
 
         val states = SectionBlock.NAME { show() }
-        texts.bind(states.heading) { it.statesHeading }
-        texts.bind(states.hint) { it.statesHint }
+        switchTexts.bind(states.heading) { textContent = it.statesHeading }
+        switchTexts.bind(states.hint) { textContent = it.statesHint }
         auditLog.readonly = true
         auditLog.checked = true
         dailyDigest.disabled = true
         states.body.append(ExampleBox.NAME { add(Col.NAME { add(auditLog, dailyDigest) }) })
         body.append(states.root)
 
-        applyTranslation(Langs.EN)
+        switchTexts.bind(this) { showCopy(it) }
     }
 
     private fun renderState() {
-        val copy = texts.current
+        val copy = switchTexts.current
         readout.set(copy.statePrefix, if (notifications.checked) copy.on else copy.off)
     }
 
     private fun renderResult() {
-        val copy = texts.current
+        val copy = switchTexts.current
         val outcome = lastValidation ?: return result.set(copy.notValidated)
         result.set(copy.validationPrefix, if (outcome) copy.passed else copy.failed)
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: SwitchTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
-        val copy = texts.current
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         notifications.label = copy.notifications
         autosave.label = copy.autosave
         autosave.helperText = copy.autosaveHelper
@@ -150,6 +145,7 @@ internal class SwitchPage : DemoPage() {
             )
 
         private val english: SwitchTexts = SwitchTexts(
+            i18nLang = Langs.EN,
             basicHeading = "Basic usage",
             basicHint = "switch and checkbox share the same state model, read and written through checked.",
             notifications = "Receive release notifications",
@@ -178,6 +174,7 @@ internal class SwitchPage : DemoPage() {
             dailyDigest = "Daily digest",
         )
         private val chinese: SwitchTexts = SwitchTexts(
+            i18nLang = Langs.ZH_HANS,
             basicHeading = "基本用法",
             basicHint = "switch 与 checkbox 共享状态模型，用 checked 读写。",
             notifications = "接收发布通知",
@@ -204,9 +201,9 @@ internal class SwitchPage : DemoPage() {
             auditLogHelper = "商业版套餐已包含",
             dailyDigest = "每日摘要",
         )
-        private val switchTexts: Translations<SwitchTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val switchTexts: Translations<SwitchTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

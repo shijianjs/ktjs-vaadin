@@ -1,14 +1,10 @@
 package demo.pages.display
 
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleCaption
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.avatar.AvatarElement
@@ -24,7 +20,6 @@ import demo.ui.PageMeta
 import io.github.shijianjs.ktjs.vaadin.avatar.AvatarVariants
 
 internal class AvatarPage : DemoPage() {
-    private val texts = Binder(avatarTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -32,7 +27,7 @@ internal class AvatarPage : DemoPage() {
     private val colourAvatars: List<AvatarElement> =
         (0..6).map { index ->
             VaadinTagName.avatar {
-                name = english.user(index)
+                name = avatarTexts.current.user(index)
                 abbr = "U$index"
                 colorIndex = index.toDouble()
             }
@@ -43,8 +38,8 @@ internal class AvatarPage : DemoPage() {
 
         // --- Basic usage (avatar/avatar-basic.ts) ---------------------------------------------------
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        avatarTexts.bind(basic.heading) { textContent = it.basicHeading }
+        avatarTexts.bind(basic.hint) { textContent = it.basicHint }
         val anonymous = VaadinTagName.avatar()
         anonymous.dataset["test"] = "avatar-anonymous"
         basic.body.append(
@@ -57,25 +52,35 @@ internal class AvatarPage : DemoPage() {
 
         // --- Name and abbreviation (avatar/avatar-name.ts, avatar/avatar-abbreviation.ts) -----------
         val naming = SectionBlock.NAME { show() }
-        texts.bind(naming.heading) { it.namingHeading }
-        texts.bind(naming.hint) { it.namingHint }
-        val namingCaption = texts.bind(exampleCaption(), { it.namingCaption })
+        avatarTexts.bind(naming.heading) { textContent = it.namingHeading }
+        avatarTexts.bind(naming.hint) { textContent = it.namingHint }
         naming.body.append(
-            ExampleBox.NAME { add(namingCaption, Row.NAME { add(VaadinTagName.avatar {
-                        name = "Augusta Ada King"
-                        withTooltip = true
-                    }, VaadinTagName.avatar {
-                        name = "Augusta Ada King"
-                        abbr = "AK"
-                        withTooltip = true
-                    }) }) },
+            ExampleBox.NAME {
+                show()
+                avatarTexts.bind(caption) { textContent = it.namingCaption }
+                add(
+                    Row.NAME {
+                        add(
+                            VaadinTagName.avatar {
+                                name = "Augusta Ada King"
+                                withTooltip = true
+                            },
+                            VaadinTagName.avatar {
+                                name = "Augusta Ada King"
+                                abbr = "AK"
+                                withTooltip = true
+                            },
+                        )
+                    },
+                )
+            },
         )
         body.append(naming.root)
 
         // --- Image (avatar/avatar-image.ts) ---------------------------------------------------------
         val image = SectionBlock.NAME { show() }
-        texts.bind(image.heading) { it.imageHeading }
-        texts.bind(image.hint) { it.imageHint }
+        avatarTexts.bind(image.heading) { textContent = it.imageHeading }
+        avatarTexts.bind(image.hint) { textContent = it.imageHint }
         image.body.append(
             ExampleBox.NAME { add(Row.NAME { add(VaadinTagName.avatar {
                         name = "Ada Lovelace"
@@ -89,8 +94,8 @@ internal class AvatarPage : DemoPage() {
 
         // --- Sizes (avatar/avatar-sizes.ts) ---------------------------------------------------------
         val sizes = SectionBlock.NAME { show() }
-        texts.bind(sizes.heading) { it.sizesHeading }
-        texts.bind(sizes.hint) { it.sizesHint }
+        avatarTexts.bind(sizes.heading) { textContent = it.sizesHeading }
+        avatarTexts.bind(sizes.hint) { textContent = it.sizesHint }
         sizes.body.append(
             ExampleBox.NAME { add(Row.NAME { add(VaadinTagName.avatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.xlarge), VaadinTagName.avatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.large), VaadinTagName.avatar { name = "Ada Lovelace" }, VaadinTagName.avatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.small), VaadinTagName.avatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.xsmall)) }) },
         )
@@ -98,21 +103,20 @@ internal class AvatarPage : DemoPage() {
 
         // --- Background colour (wrapper extra, see avatar-group-bg-color.ts) ------------------------
         val colours = SectionBlock.NAME { show() }
-        texts.bind(colours.heading) { it.coloursHeading }
-        texts.bind(colours.hint) { it.coloursHint }
+        avatarTexts.bind(colours.heading) { textContent = it.coloursHeading }
+        avatarTexts.bind(colours.hint) { textContent = it.coloursHint }
         colours.body.append(ExampleBox.NAME { add(Row.NAME { add(*colourAvatars.toTypedArray()) }) })
         body.append(colours.root)
 
-        applyTranslation(Langs.EN)
+        avatarTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: AvatarTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
-        val copy = texts.current
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         colourAvatars.forEachIndexed { index, avatar -> avatar.name = copy.user(index) }
     }
 
@@ -132,6 +136,7 @@ internal class AvatarPage : DemoPage() {
             )
 
         private val english: AvatarTexts = AvatarTexts(
+            i18nLang = Langs.EN,
             basicHeading = "Basic usage",
             basicHint = "Shows the image when img is set, otherwise the abbreviation; name is the accessible name and " +
                 "the tooltip text. The official example loads a person with getPeople(); the demo uses fixed local " +
@@ -151,6 +156,7 @@ internal class AvatarPage : DemoPage() {
             user = { index -> "User $index" },
         )
         private val chinese: AvatarTexts = AvatarTexts(
+            i18nLang = Langs.ZH_HANS,
             basicHeading = "基本用法",
             basicHint = "有 img 时显示图片，否则显示缩写；name 用作无障碍名称与提示文本。官方示例从后端的 " +
                 "getPeople() 取人像，演示站使用固定的本地人物，照片与文档示例相同。",
@@ -166,9 +172,9 @@ internal class AvatarPage : DemoPage() {
             coloursHint = "colorIndex 选择 Lumo 的用户色板，共 7 个颜色；avatar-group 的例子用同样的属性。",
             user = { index -> "用户 $index" },
         )
-        private val avatarTexts: Translations<AvatarTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val avatarTexts: Translations<AvatarTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

@@ -1,9 +1,9 @@
 package demo.pages.theming
 
+import io.github.shijianjs.ktjs.demo.page.ink
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.demo.page.Blocks.codeText
 import io.github.shijianjs.ktjs.demo.page.Row
 import demo.ui.SMALL
 import io.github.shijianjs.ktjs.dom.css.dsl.className
@@ -38,7 +38,7 @@ internal class EntryPoint : CustomElementAdapter() {
         if (built) return
         built = true
         append(
-            Row.NAME { add(HtmlTagName.p { className = SMALL; textContent = name }, codeText(value)) },
+            Row.NAME { add(HtmlTagName.p { className = SMALL; textContent = name }, HtmlTagName.code { ink(); textContent = value }) },
         )
     }
 

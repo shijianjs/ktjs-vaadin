@@ -1,9 +1,12 @@
 package demo.pages.selection
 
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Localized
 
 /** Every string this page shows, in one language. */
 internal class SliderTexts(
+    override val i18nLang: Lang,
     val basicHeading: String,
     val basicHint: String,
     val volume: String,
@@ -39,4 +42,4 @@ internal class SliderTexts(
     val statesHeading: String,
     val readonly: String,
     val disabled: String,
-)
+) : Localized

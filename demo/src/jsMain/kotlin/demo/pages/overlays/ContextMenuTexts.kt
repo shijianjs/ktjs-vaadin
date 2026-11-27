@@ -2,9 +2,12 @@ package demo.pages.overlays
 
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.css.dsl.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Localized
 
 /** Every string this page shows, in one language. */
 internal class ContextMenuTexts(
+    override val i18nLang: Lang,
     val rightClickHeading: String,
     val rightClickHint: String,
     val surface: String,
@@ -61,4 +64,4 @@ internal class ContextMenuTexts(
     val lastNameHeader: String,
     val emailHeader: String,
     val professionHeader: String,
-)
+) : Localized

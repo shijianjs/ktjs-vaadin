@@ -3,11 +3,8 @@ package demo.pages.fields
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -34,7 +31,6 @@ import demo.ui.MUTED_SMALL
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldVariants
 
 internal class NumberFieldPage : DemoPage() {
-    private val texts = Binder(numberFieldTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -88,23 +84,23 @@ internal class NumberFieldPage : DemoPage() {
         frame.mount(this)
 
         fun number(copy: (NumberFieldTexts) -> String): NumberFieldElement =
-            VaadinTagName.numberField().also { node -> texts.bind(node, copy) { node.label = it } }
+            VaadinTagName.numberField().also { node -> numberFieldTexts.bind(node) { node.label = copy(it) } }
 
         fun integer(copy: (NumberFieldTexts) -> String): IntegerFieldElement =
-            VaadinTagName.integerField().also { node -> texts.bind(node, copy) { node.label = it } }
+            VaadinTagName.integerField().also { node -> numberFieldTexts.bind(node) { node.label = copy(it) } }
 
         fun labelNode(copy: (NumberFieldTexts) -> String): HTMLElement =
             HtmlTagName.label().apply {
                 slot = "label"
-                texts.bind(this, copy) { textContent = it }
+                numberFieldTexts.bind(this) { textContent = copy(it) }
             }
 
         // --- Basic ----------------------------------------------------------------------------------
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        numberFieldTexts.bind(basic.heading) { textContent = it.basicHeading }
+        numberFieldTexts.bind(basic.hint) { textContent = it.basicHint }
         balance.value = "200"
-        texts.bind(balance, { it.balance }) { balance.label = it }
+        numberFieldTexts.bind(balance) { balance.label = it.balance }
         balance.dataset["test"] = "number-field-basic"
         balance.append(HtmlTagName.span { textContent = "$" }.apply { slot = "prefix" })
         val balanceEur = number { it.balance }
@@ -122,8 +118,8 @@ internal class NumberFieldPage : DemoPage() {
 
         // --- Step buttons ---------------------------------------------------------------------------
         val stepButtons = SectionBlock.NAME { show() }
-        texts.bind(stepButtons.heading) { it.stepHeading }
-        texts.bind(stepButtons.hint) { it.stepHint }
+        numberFieldTexts.bind(stepButtons.heading) { textContent = it.stepHeading }
+        numberFieldTexts.bind(stepButtons.hint) { textContent = it.stepHint }
         listOf(adults, childrenField, infants).forEach { field ->
             field.listen(IntegerFieldEvents.valueChanged) { showGuests() }
         }
@@ -132,9 +128,9 @@ internal class NumberFieldPage : DemoPage() {
         val childrenItem = VaadinTagName.formItem()
         val childrenLabel = HtmlTagName.label().apply { slot = "label" }
         val childrenTitle = HtmlTagName.span()
-        texts.bind(childrenTitle, { it.children }) { childrenTitle.textContent = it }
+        numberFieldTexts.bind(childrenTitle) { childrenTitle.textContent = it.children }
         val childrenAge = HtmlTagName.span()
-        texts.bind(childrenAge, { it.childrenAge }) { childrenAge.textContent = it }
+        numberFieldTexts.bind(childrenAge) { childrenAge.textContent = it.childrenAge }
         childrenLabel.append(
             HtmlTagName.div({ className = SMALL }).also { it.append(childrenTitle) },
             HtmlTagName.div({ className = MUTED_SMALL }).also { it.append(childrenAge) },
@@ -153,10 +149,10 @@ internal class NumberFieldPage : DemoPage() {
 
         // --- Validation -----------------------------------------------------------------------------
         val validation = SectionBlock.NAME { show() }
-        texts.bind(validation.heading) { it.validationHeading }
-        texts.bind(validation.hint) { it.validationHint }
-        texts.bind(quantity, { it.quantity }) { quantity.label = it }
-        texts.bind(quantity, { it.quantityHelper }) { quantity.helperText = it }
+        numberFieldTexts.bind(validation.heading) { textContent = it.validationHeading }
+        numberFieldTexts.bind(validation.hint) { textContent = it.validationHint }
+        numberFieldTexts.bind(quantity) { quantity.label = it.quantity }
+        numberFieldTexts.bind(quantity) { quantity.helperText = it.quantityHelper }
         quantity.required = true
         quantity.dataset["test"] = "number-field-validation"
         quantity.listen(IntegerFieldEvents.validated) {
@@ -177,9 +173,9 @@ internal class NumberFieldPage : DemoPage() {
 
         // --- Step -----------------------------------------------------------------------------------
         val fractional = SectionBlock.NAME { show() }
-        texts.bind(fractional.heading) { it.stepUnitHeading }
-        texts.bind(fractional.hint) { it.stepUnitHint }
-        texts.bind(duration, { it.duration }) { duration.label = it }
+        numberFieldTexts.bind(fractional.heading) { textContent = it.stepUnitHeading }
+        numberFieldTexts.bind(fractional.hint) { textContent = it.stepUnitHint }
+        numberFieldTexts.bind(duration) { duration.label = it.duration }
         duration.dataset["test"] = "number-field-step"
         duration.listen(NumberFieldEvents.validated) {
             val validity = validityOf(duration)
@@ -197,8 +193,8 @@ internal class NumberFieldPage : DemoPage() {
 
         // --- Number type variants -------------------------------------------------------------------
         val variants = SectionBlock.NAME { show() }
-        texts.bind(variants.heading) { it.variantsHeading }
-        texts.bind(variants.hint) { it.variantsHint }
+        numberFieldTexts.bind(variants.heading) { textContent = it.variantsHeading }
+        numberFieldTexts.bind(variants.hint) { textContent = it.variantsHint }
         val variantLayout =
             VaadinTagName.formLayout {
                 autoResponsive = true
@@ -213,15 +209,15 @@ internal class NumberFieldPage : DemoPage() {
 
         // --- Basic features -------------------------------------------------------------------------
         val features = SectionBlock.NAME { show() }
-        texts.bind(features.heading) { it.featuresHeading }
-        texts.bind(features.hint) { it.featuresHint }
+        numberFieldTexts.bind(features.heading) { textContent = it.featuresHeading }
+        numberFieldTexts.bind(features.hint) { textContent = it.featuresHint }
         val featured = number { it.amount }
-        texts.bind(featured, { it.helperText }) { featured.helperText = it }
-        texts.bind(featured, { it.placeholder }) { featured.placeholder = it }
+        numberFieldTexts.bind(featured) { featured.helperText = it.helperText }
+        numberFieldTexts.bind(featured) { featured.placeholder = it.placeholder }
         featured.clearButtonVisible = true
         featured.dataset["test"] = "number-field-features"
         val featuredTooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
-        texts.bind(featuredTooltip, { it.tooltipText }) { featuredTooltip.text = it }
+        numberFieldTexts.bind(featuredTooltip) { featuredTooltip.text = it.tooltipText }
         featured.append(
             featuredTooltip,
             HtmlTagName.span { textContent = "$" }.apply { slot = "prefix" },
@@ -232,8 +228,8 @@ internal class NumberFieldPage : DemoPage() {
 
         // --- Read-only and disabled -----------------------------------------------------------------
         val states = SectionBlock.NAME { show() }
-        texts.bind(states.heading) { it.statesHeading }
-        texts.bind(states.hint) { it.statesHint }
+        numberFieldTexts.bind(states.heading) { textContent = it.statesHeading }
+        numberFieldTexts.bind(states.hint) { textContent = it.statesHint }
         val readonlyField = number { it.readonly }
         readonlyField.value = "200"
         readonlyField.readonly = true
@@ -250,14 +246,14 @@ internal class NumberFieldPage : DemoPage() {
 
         // --- Custom range validation ----------------------------------------------------------------
         val range = SectionBlock.NAME { show() }
-        texts.bind(range.heading) { it.rangeHeading }
-        texts.bind(range.hint) { it.rangeHint }
-        texts.bind(price, { it.unitPrice }) { price.label = it }
-        texts.bind(price, { it.unitPriceError }) { price.errorMessage = it }
+        numberFieldTexts.bind(range.heading) { textContent = it.rangeHeading }
+        numberFieldTexts.bind(range.hint) { textContent = it.rangeHint }
+        numberFieldTexts.bind(price) { price.label = it.unitPrice }
+        numberFieldTexts.bind(price) { price.errorMessage = it.unitPriceError }
         price.stepButtonsVisible = true
         price.dataset["test"] = "number-field-range"
         val validateButton = VaadinTagName.button()
-        texts.bind(validateButton) { it.validate }
+        numberFieldTexts.bind(validateButton) { textContent = it.validate }
         validateButton.clickEvent.addHandler {
             val parsed = price.value.toDoubleOrNull()
             priceValid = parsed != null && parsed >= 0.0 && parsed <= 100.0
@@ -269,10 +265,10 @@ internal class NumberFieldPage : DemoPage() {
 
         // --- Value change modes ---------------------------------------------------------------------
         val modes = SectionBlock.NAME { show() }
-        texts.bind(modes.heading) { it.modesHeading }
-        texts.bind(modes.hint) { it.modesHint }
-        texts.bind(onChange, { it.onChange }) { onChange.label = it }
-        texts.bind(onInput, { it.eager }) { onInput.label = it }
+        numberFieldTexts.bind(modes.heading) { textContent = it.modesHeading }
+        numberFieldTexts.bind(modes.hint) { textContent = it.modesHint }
+        numberFieldTexts.bind(onChange) { onChange.label = it.onChange }
+        numberFieldTexts.bind(onInput) { onInput.label = it.eager }
         onChange.listen(NumberFieldEvents.change) {
             lastChange = onChange.value
             showModes()
@@ -288,31 +284,31 @@ internal class NumberFieldPage : DemoPage() {
 
         // --- Styles ---------------------------------------------------------------------------------
         val styles = SectionBlock.NAME { show() }
-        texts.bind(styles.heading) { it.stylesHeading }
-        texts.bind(styles.hint) { it.stylesHint }
+        numberFieldTexts.bind(styles.heading) { textContent = it.stylesHeading }
+        numberFieldTexts.bind(styles.hint) { textContent = it.stylesHint }
         val styled = number { it.label }
-        texts.bind(styled, { it.helperText }) { styled.helperText = it }
+        numberFieldTexts.bind(styled) { styled.helperText = it.helperText }
         styled.value = "123.45"
         styled.addTheme(TextFieldVariants.alignRight, TextFieldVariants.small, TextFieldVariants.helperAbove)
         styles.body.append(ExampleBox.NAME { add(styled) })
         body.append(styles.root)
 
-        applyTranslation(Langs.EN)
+        numberFieldTexts.bind(this) { showCopy(it) }
     }
 
     private fun showBalance() {
-        balanceReadout.set(texts.current.valuePrefix, balance.value.ifEmpty { texts.current.empty })
+        balanceReadout.set(numberFieldTexts.current.valuePrefix, balance.value.ifEmpty { numberFieldTexts.current.empty })
     }
 
     private fun showGuests() {
         guestsReadout.set(
-            texts.current.guestsPrefix,
+            numberFieldTexts.current.guestsPrefix,
             listOf(adults.value, childrenField.value, infants.value).joinToString(" + "),
         )
     }
 
     private fun showValidation() {
-        val copy = texts.current
+        val copy = numberFieldTexts.current
         val message =
             when (validationKind) {
                 "badInput" -> copy.badFormat
@@ -329,7 +325,7 @@ internal class NumberFieldPage : DemoPage() {
     }
 
     private fun showStep() {
-        val copy = texts.current
+        val copy = numberFieldTexts.current
         val message =
             when (stepKind) {
                 "badInput" -> copy.badFormat
@@ -344,7 +340,7 @@ internal class NumberFieldPage : DemoPage() {
     }
 
     private fun showPrice() {
-        val copy = texts.current
+        val copy = numberFieldTexts.current
         val valid = priceValid
         priceResult.set(
             if (valid == null) copy.notValidated
@@ -353,17 +349,17 @@ internal class NumberFieldPage : DemoPage() {
     }
 
     private fun showModes() {
-        val copy = texts.current
+        val copy = numberFieldTexts.current
         changeReadout.set(copy.changePrefix, lastChange ?: copy.notFired)
         inputReadout.set(copy.inputPrefix, lastInput ?: copy.notFired)
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: NumberFieldTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         showBalance()
         showGuests()
         showValidation()
@@ -394,6 +390,7 @@ internal class NumberFieldPage : DemoPage() {
 
         private val english: NumberFieldTexts =
             NumberFieldTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "value is always a string; the prefix / suffix slots hold fixed content such as " +
                     "currency signs, and unparsable input fires unparsable-change instead of updating value.",
@@ -465,6 +462,7 @@ internal class NumberFieldPage : DemoPage() {
             )
         private val chinese: NumberFieldTexts =
             NumberFieldTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "value 始终是字符串；前缀 / 后缀插槽放货币符号这类固定内容，数字解析失败时触发 " +
                     "unparsable-change 而不是更新 value。",
@@ -530,9 +528,9 @@ internal class NumberFieldPage : DemoPage() {
                     "文字移到字段上方。",
                 label = "标签",
             )
-        private val numberFieldTexts: Translations<NumberFieldTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val numberFieldTexts: Translations<NumberFieldTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

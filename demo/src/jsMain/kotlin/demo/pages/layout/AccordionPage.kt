@@ -2,16 +2,12 @@ package demo.pages.layout
 
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
-import io.github.shijianjs.ktjs.demo.page.Blocks.anchor as kitAnchor
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import demo.CatalogEntry
 import demo.Catalog
@@ -35,7 +31,6 @@ import io.github.shijianjs.ktjs.vaadin.details.DetailsVariants
 import io.github.shijianjs.ktjs.vaadin.theme.ThemeVariant
 
 internal class AccordionPage : DemoPage() {
-    private val texts = Binder(accordionTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -44,8 +39,8 @@ internal class AccordionPage : DemoPage() {
         registerVaadinIcons()
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        accordionTexts.bind(basic.heading) { textContent = it.basicHeading }
+        accordionTexts.bind(basic.hint) { textContent = it.basicHint }
         val accordion = infoAccordion()
         accordion.headingLevel = 3.0
         accordion.dataset["test"] = "accordion"
@@ -53,8 +48,8 @@ internal class AccordionPage : DemoPage() {
         body.append(basic.root)
 
         val summarySection = SectionBlock.NAME { show() }
-        texts.bind(summarySection.heading) { it.summaryHeading }
-        texts.bind(summarySection.hint) { it.summaryHint }
+        accordionTexts.bind(summarySection.heading) { textContent = it.summaryHeading }
+        accordionTexts.bind(summarySection.hint) { textContent = it.summaryHint }
         val wizard = VaadinTagName.accordion { opened = 0.0 }
         wizard.dataset["test"] = "accordion-wizard"
         val customerIcon = CompletionIcon.NAME()
@@ -72,24 +67,24 @@ internal class AccordionPage : DemoPage() {
             val headingNode = VaadinTagName.accordionHeading()
             headingNode.slot = "summary"
             val titleNode = HtmlTagName.span()
-            texts.bind(titleNode, copy) { titleNode.textContent = it }
+            accordionTexts.bind(titleNode) { titleNode.textContent = copy(it) }
             headingNode.append(VaadinTagName.horizontalLayout { addTheme(HorizontalLayoutVariants.spacing) }.apply { append(titleNode, icon) })
             val button: ButtonElement = VaadinTagName.button { }.addTheme(ButtonVariants.primary)
-            texts.bind(button, action) { button.textContent = it }
+            accordionTexts.bind(button) { button.textContent = action(it) }
             button.clickEvent.addHandler { onAction() }
             panel.append(headingNode, VaadinTagName.verticalLayout { addTheme(VerticalLayoutVariants.spacing) }.apply { append(form, button) })
             return panel
         }
 
         fun field(label: (AccordionTexts) -> String): TextFieldElement = VaadinTagName.textField().also { field ->
-            texts.bind(field, label) { field.label = it }
+            accordionTexts.bind(field) { field.label = label(it) }
         }
 
         val customerForm =
             WizardLayout.NAME { add(field { it.firstName },
                 field { it.lastName },
                 emailField("").apply { setAttribute("colspan", "2") }.also { email ->
-                    texts.bind(email, { it.emailAddress }) { email.label = it }
+                    accordionTexts.bind(email) { email.label = it.emailAddress }
                 },
                 field { it.phoneNumber }.apply { setAttribute("colspan", "2") },) }
         val billingForm =
@@ -119,20 +114,20 @@ internal class AccordionPage : DemoPage() {
         body.append(summarySection.root)
 
         val contentSection = SectionBlock.NAME { show() }
-        texts.bind(contentSection.heading) { it.contentHeading }
-        texts.bind(contentSection.hint) { it.contentHint }
+        accordionTexts.bind(contentSection.heading) { textContent = it.contentHeading }
+        accordionTexts.bind(contentSection.hint) { textContent = it.contentHint }
         contentSection.body.append(ExampleBox.NAME { add(linksAccordion()) })
         body.append(contentSection.root)
 
         val disabledSection = SectionBlock.NAME { show() }
-        texts.bind(disabledSection.heading) { it.disabledHeading }
-        texts.bind(disabledSection.hint) { it.disabledHint }
+        accordionTexts.bind(disabledSection.heading) { textContent = it.disabledHeading }
+        accordionTexts.bind(disabledSection.hint) { textContent = it.disabledHint }
         disabledSection.body.append(ExampleBox.NAME { add(infoAccordion(disabledIndexes = intArrayOf(1, 2))) })
         body.append(disabledSection.root)
 
         val themes = SectionBlock.NAME { show() }
-        texts.bind(themes.heading) { it.themesHeading }
-        texts.bind(themes.hint) { it.themesHint }
+        accordionTexts.bind(themes.heading) { textContent = it.themesHeading }
+        accordionTexts.bind(themes.hint) { textContent = it.themesHint }
         themes.body.append(
             ExampleBox.NAME { show("filled"); add(infoAccordion(theme = DetailsVariants.filled)) },
             ExampleBox.NAME { show("no-padding"); add(infoAccordion(theme = DetailsVariants.noPadding)) },
@@ -141,15 +136,14 @@ internal class AccordionPage : DemoPage() {
         )
         body.append(themes.root)
 
-        applyTranslation(Langs.EN)
+        accordionTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: AccordionTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
     }
 
     /** Three information panels with the content of the upstream basic example. */
@@ -162,7 +156,7 @@ internal class AccordionPage : DemoPage() {
                     1 -> { copy: AccordionTexts -> copy.billingAddressSummary }
                     else -> { copy: AccordionTexts -> copy.paymentSummary }
                 }
-                texts.bind(panel, summary) { panel.summary = it }
+                accordionTexts.bind(panel) { panel.summary = summary(it) }
                 if (theme != null) panel.addTheme(theme)
                 panel.disabled = index in disabledIndexes
                 val lines = Col.NAME { }
@@ -173,7 +167,7 @@ internal class AccordionPage : DemoPage() {
                 }.forEach { line -> lines.append(HtmlTagName.span { textContent = line }) }
                 if (index == 2) {
                     val expires = HtmlTagName.span()
-                    texts.bind(expires) { it.expiresAt }
+                    accordionTexts.bind(expires) { textContent = it.expiresAt }
                     lines.append(expires)
                 }
                 panel.append(lines)
@@ -206,11 +200,11 @@ internal class AccordionPage : DemoPage() {
                 )
             for ((summary, links) in entries) {
                 val panel = VaadinTagName.accordionPanel()
-                texts.bind(panel, summary) { panel.summary = it }
+                accordionTexts.bind(panel) { panel.summary = summary(it) }
                 val column = Col.NAME { }
                 links.forEach { link ->
-                    val anchor = kitAnchor("", "#/accordion")
-                    texts.bind(anchor, link) { anchor.textContent = it }
+                    val anchor = HtmlTagName.a { textContent = ""; href = "#/accordion" }
+                    accordionTexts.bind(anchor) { anchor.textContent = link(it) }
                     column.append(anchor)
                 }
                 panel.append(column)
@@ -240,6 +234,7 @@ internal class AccordionPage : DemoPage() {
 
         private val english: AccordionTexts =
             AccordionTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "Each panel defines its header through summary and the children are the expanded " +
                     "content; only one panel stays open at a time.",
@@ -286,6 +281,7 @@ internal class AccordionPage : DemoPage() {
             )
         private val chinese: AccordionTexts =
             AccordionTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "每个 panel 用 summary 定义标题，子节点是展开后的内容；同一时间只展开一个面板（手风琴模式）。",
                 summaryHeading = "自定义 summary",
@@ -328,9 +324,9 @@ internal class AccordionPage : DemoPage() {
                 transactions = "交易",
                 statements = "对账单",
             )
-        private val accordionTexts: Translations<AccordionTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val accordionTexts: Translations<AccordionTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

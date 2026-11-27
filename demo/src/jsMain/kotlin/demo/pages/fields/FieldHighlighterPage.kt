@@ -2,7 +2,6 @@ package demo.pages.fields
 
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
-import io.github.shijianjs.ktjs.demo.page.Blocks.anchor as kitAnchor
 import demo.CatalogEntry
 import demo.Catalog
 import demo.Groups
@@ -16,11 +15,9 @@ import io.github.shijianjs.ktjs.vaadin.fieldhighlighter.FieldHighlighter
 import io.github.shijianjs.ktjs.vaadin.fieldhighlighter.FieldHighlighterUser
 import io.github.shijianjs.ktjs.vaadin.fieldhighlighter.createAiFieldMarker
 import io.github.shijianjs.ktjs.vaadin.fieldhighlighter.fieldHighlighterUser
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
@@ -35,6 +32,7 @@ import web.html.HTMLAnchorElement
 import web.dom.clickEvent
 import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
+import web.html.HtmlTagName
 
 /**
  * The page on kit blocks.
@@ -46,8 +44,6 @@ import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
  */
 internal class FieldHighlighterPage : DemoPage() {
     private val meta: PageMeta = ENTRY.meta
-
-    private val texts = Binder(fieldHighlighterTexts)
 
     private val collab = SectionBlock.NAME { show() }
 
@@ -92,15 +88,15 @@ internal class FieldHighlighterPage : DemoPage() {
     private var generating: Boolean = true
 
     init {
-        val docs = kitAnchor("", meta.docsUrlFor(Langs.EN))
-        val source = kitAnchor("", "$REPO_SOURCE_ROOT/${meta.sourcePath}")
-        val api = kitAnchor("", Catalog.componentApiUrl(ENTRY.id))
+        val docs = HtmlTagName.a { textContent = ""; href = meta.docsUrlFor(Langs.EN) }
+        val source = HtmlTagName.a { textContent = ""; href = "$REPO_SOURCE_ROOT/${meta.sourcePath}" }
+        val api = HtmlTagName.a { textContent = ""; href = Catalog.componentApiUrl(ENTRY.id) }
         links += docs
         links += source
         links += api
-        addLink(texts.bind(docs, { it.docsLink }))
-        addLink(texts.bind(source, { it.sourceLink }))
-        addLink(texts.bind(api, { it.apiLink }))
+        addLink(fieldHighlighterTexts.bind(docs) { textContent = it.docsLink })
+        addLink(fieldHighlighterTexts.bind(source) { textContent = it.sourceLink })
+        addLink(fieldHighlighterTexts.bind(api) { textContent = it.apiLink })
 
         addAlice.clickEvent.addHandler { markEditing(editing + "Alice", alice) }
         addBob.clickEvent.addHandler { markEditing(editing + "Bob", bob) }
@@ -121,7 +117,7 @@ internal class FieldHighlighterPage : DemoPage() {
         ai.body.append(ExampleBox.NAME { add(Col.NAME { add(aiField, toggleGeneration) }) })
         body.append(ai.root)
 
-        applyTranslation(Langs.EN)
+        fieldHighlighterTexts.bind(this) { showCopy(it) }
     }
 
     /** Marks [user] as editing and records that in the readout. */
@@ -152,9 +148,9 @@ internal class FieldHighlighterPage : DemoPage() {
             else -> copy.editingPrefix + copy.namesAlice
         }
 
-    override fun applyTranslation(lang: Lang) {
-        language = lang
-        texts.apply(lang)
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: FieldHighlighterTexts) {
+        language = copy.i18nLang
         collab.setText(copy.collabTitle, copy.collabHint)
         ai.setText(copy.aiTitle, copy.aiHint)
         field.label = copy.fieldLabel
@@ -167,9 +163,9 @@ internal class FieldHighlighterPage : DemoPage() {
         removeAll.textContent = copy.removeAll
         setEditing(editing)
         setGenerating(generating)
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        links.first().href = meta.docsUrlFor(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+        links.first().href = meta.docsUrlFor(copy.i18nLang)
     }
 
     companion object : FieldHighlighterPageDefaultReference() {
@@ -203,6 +199,7 @@ internal class FieldHighlighterPage : DemoPage() {
         // ---------------------------------------------------------------------------------------------
 
         private val fieldHighlighterEnglish: FieldHighlighterTexts = FieldHighlighterTexts(
+            i18nLang = Langs.EN,
             docsLink = "Vaadin documentation",
             sourceLink = "Kotlin source",
             apiLink = "Kotlin API reference",
@@ -228,6 +225,7 @@ internal class FieldHighlighterPage : DemoPage() {
             restartGeneration = "Restart generation",
         )
         private val fieldHighlighterChinese: FieldHighlighterTexts = FieldHighlighterTexts(
+            i18nLang = Langs.ZH_HANS,
             docsLink = "Vaadin 官方文档",
             sourceLink = "查看 Kotlin 源码",
             apiLink = "Kotlin API 文档",
@@ -250,9 +248,9 @@ internal class FieldHighlighterPage : DemoPage() {
             finishGeneration = "结束 AI 生成",
             restartGeneration = "重新开始生成",
         )
-        private val fieldHighlighterTexts: Translations<FieldHighlighterTexts> = texts(
-            Langs.EN to fieldHighlighterEnglish,
-            Langs.ZH_HANS to fieldHighlighterChinese,
+        private val fieldHighlighterTexts: Translations<FieldHighlighterTexts> = Translations(
+            fieldHighlighterEnglish,
+            fieldHighlighterChinese,
         )
     }
 }

@@ -1,9 +1,12 @@
 package demo.pages.display
 
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Localized
 
 /** Every string this page shows, in one language. */
 internal class IconSetsTexts(
+    override val i18nLang: Lang,
     val vaadinHeading: String,
     val vaadinHint: String,
     val notifications: String,
@@ -26,4 +29,4 @@ internal class IconSetsTexts(
     val generatorHeading: String,
     val generatorHint: String,
     val generatorCaption: String,
-)
+) : Localized

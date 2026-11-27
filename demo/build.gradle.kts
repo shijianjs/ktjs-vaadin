@@ -25,6 +25,8 @@ kotlin {
             // other `ktjs-*` demo. It is not released yet — the working tree in `ktjs-dom-kit` publishes
             // `0.1.0-SNAPSHOT` to `mavenLocal`.
             implementation(libs.ktjs.demo.kit.js)
+            // The component index draws a group's mark with the same icons the drawer uses.
+            implementation(libs.ktjs.iconify.icon.js)
         }
 
         jvmTest.dependencies {

@@ -1,10 +1,7 @@
 package demo.pages.fields
 
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
@@ -30,7 +27,6 @@ import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldVariants
 
 internal class IntegerFieldPage : DemoPage() {
-    private val texts = Binder(integerFieldTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -63,8 +59,8 @@ internal class IntegerFieldPage : DemoPage() {
         frame.mount(this)
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        integerFieldTexts.bind(basic.heading) { textContent = it.basicHeading }
+        integerFieldTexts.bind(basic.hint) { textContent = it.basicHint }
         count.step = 1.0
         count.min = 0.0
         count.stepButtonsVisible = true
@@ -77,21 +73,21 @@ internal class IntegerFieldPage : DemoPage() {
         }
         count.listen(IntegerFieldEvents.unparsableChange) {
             history.add(Line(log.now(), null))
-            log.add(texts.current.unparsable)
+            log.add(integerFieldTexts.current.unparsable)
         }
 
         basic.body.append(
             ExampleBox.NAME { add(Col.NAME { add(count, readout.root) }) },
             // The kit draws the caption as the card's first child; an empty caption is bound afterwards.
             ExampleBox.NAME { add(log.root) }.also { card ->
-                texts.bind(card.caption) { it.eventLog }
+                integerFieldTexts.bind(card) { setCaption(it.eventLog) }
             },
         )
         body.append(basic.root)
 
         val variants = SectionBlock.NAME { show() }
-        texts.bind(variants.heading) { it.variantsHeading }
-        texts.bind(variants.hint) { it.variantsHint }
+        integerFieldTexts.bind(variants.heading) { textContent = it.variantsHeading }
+        integerFieldTexts.bind(variants.hint) { textContent = it.variantsHint }
         val variantLayout =
             VaadinTagName.formLayout {
                 autoResponsive = true
@@ -111,8 +107,8 @@ internal class IntegerFieldPage : DemoPage() {
         body.append(variants.root)
 
         val range = SectionBlock.NAME { show() }
-        texts.bind(range.heading) { it.rangeHeading }
-        texts.bind(range.hint) { it.rangeHint }
+        integerFieldTexts.bind(range.heading) { textContent = it.rangeHeading }
+        integerFieldTexts.bind(range.hint) { textContent = it.rangeHint }
         age.value = "30"
         age.min = 18.0
         age.max = 120.0
@@ -124,23 +120,23 @@ internal class IntegerFieldPage : DemoPage() {
         body.append(range.root)
 
         val styles = SectionBlock.NAME { show() }
-        texts.bind(styles.heading) { it.stylesHeading }
-        texts.bind(styles.hint) { it.stylesHint }
+        integerFieldTexts.bind(styles.heading) { textContent = it.stylesHeading }
+        integerFieldTexts.bind(styles.hint) { textContent = it.stylesHint }
         quantity.value = "42"
         quantity.addTheme(TextFieldVariants.alignRight, TextFieldVariants.small, TextFieldVariants.helperAbove)
         styles.body.append(ExampleBox.NAME { add(quantity) })
         body.append(styles.root)
 
-        applyTranslation(Langs.EN)
+        integerFieldTexts.bind(this) { showCopy(it) }
     }
 
     private fun renderReadout() {
-        val copy = texts.current
+        val copy = integerFieldTexts.current
         readout.set(copy.valuePrefix, lastValue.ifEmpty { copy.empty })
     }
 
     private fun renderResult() {
-        val copy = texts.current
+        val copy = integerFieldTexts.current
         val outcome = lastValidation ?: return result.set(copy.notValidated)
         result.set(copy.resultPrefix, if (outcome) copy.valid else copy.failed)
     }
@@ -149,17 +145,16 @@ internal class IntegerFieldPage : DemoPage() {
     private fun renderLog() {
         log.clear()
         history.forEach { line ->
-            log.addAt(line.time, if (line.value == null) texts.current.unparsable else "value-changed · ${line.value}")
+            log.addAt(line.time, if (line.value == null) integerFieldTexts.current.unparsable else "value-changed · ${line.value}")
         }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: IntegerFieldTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
-        val copy = texts.current
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         count.label = copy.itemCount
         age.label = copy.age
         age.errorMessage = copy.ageError
@@ -197,6 +192,7 @@ internal class IntegerFieldPage : DemoPage() {
             )
 
         private val english: IntegerFieldTexts = IntegerFieldTexts(
+            i18nLang = Langs.EN,
             basicHeading = "Basic usage",
             basicHint = "Only integers are parsed; input with a decimal point fires unparsable-change and leaves value " +
                 "unchanged.",
@@ -223,6 +219,7 @@ internal class IntegerFieldPage : DemoPage() {
             helper = "Helper text",
         )
         private val chinese: IntegerFieldTexts = IntegerFieldTexts(
+            i18nLang = Langs.ZH_HANS,
             basicHeading = "基本用法",
             basicHint = "只解析整数；带小数点的输入会触发 unparsable-change 并且不更新 value。",
             valuePrefix = "当前值：",
@@ -246,9 +243,9 @@ internal class IntegerFieldPage : DemoPage() {
             quantity = "数量",
             helper = "说明文字",
         )
-        private val integerFieldTexts: Translations<IntegerFieldTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val integerFieldTexts: Translations<IntegerFieldTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

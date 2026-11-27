@@ -1,10 +1,7 @@
 package demo.pages.display
 
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
@@ -43,7 +40,6 @@ import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 // ---------------------------------------------------------------------------------------------
 
 internal class IconPage : DemoPage() {
-    private val texts = Binder(iconTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -65,12 +61,12 @@ internal class IconPage : DemoPage() {
 
         // --- Basic usage (icons/icon-basic.ts) -----------------------------------------------------
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        iconTexts.bind(basic.heading) { textContent = it.basicHeading }
+        iconTexts.bind(basic.hint) { textContent = it.basicHint }
         val gallery =
             Row.NAME { add(VaadinTagName.icon { icon = "lumo:checkmark" }, VaadinTagName.icon { icon = "lumo:photo" }, VaadinTagName.icon { icon = "lumo:calendar" }, VaadinTagName.icon { icon = "vaadin:phone" }) }
         picker.setCustomProperty(IconCustomProperties.SIZE, 2.rem)
-        texts.bind(nextIcon) { it.nextIcon }
+        iconTexts.bind(nextIcon) { textContent = it.nextIcon }
         nextIcon.clickEvent.addHandler {
             iconIndex = (iconIndex + 1) % iconNames.size
             picker.icon = iconNames[iconIndex]
@@ -81,8 +77,8 @@ internal class IconPage : DemoPage() {
 
         // --- Size (icons/icons-sizing.ts) ---------------------------------------------------------
         val sizing = SectionBlock.NAME { show() }
-        texts.bind(sizing.heading) { it.sizingHeading }
-        texts.bind(sizing.hint) { it.sizingHint }
+        iconTexts.bind(sizing.heading) { textContent = it.sizingHeading }
+        iconTexts.bind(sizing.hint) { textContent = it.sizingHint }
         fun sizedIcon(size: Length): HTMLElement =
             VaadinTagName.icon { src = Images.codeBranchIcon }.apply {
                 setCustomProperty(IconCustomProperties.SIZE, size)
@@ -94,8 +90,8 @@ internal class IconPage : DemoPage() {
 
         // --- Colour (icons/icons-color.ts) -------------------------------------------------------
         val colours = SectionBlock.NAME { show() }
-        texts.bind(colours.heading) { it.colourHeading }
-        texts.bind(colours.hint) { it.colourHint }
+        iconTexts.bind(colours.heading) { textContent = it.colourHeading }
+        iconTexts.bind(colours.hint) { textContent = it.colourHint }
         val redSvg = VaadinTagName.icon { src = Images.codeBranchIcon }.apply { style.color = "red" }
         val redFont =
             VaadinTagName.icon {
@@ -111,8 +107,8 @@ internal class IconPage : DemoPage() {
 
         // --- Font icons (icons/icon-fonts.ts) ----------------------------------------------------
         val fonts = SectionBlock.NAME { show() }
-        texts.bind(fonts.heading) { it.fontsHeading }
-        texts.bind(fonts.hint) { it.fontsHint }
+        iconTexts.bind(fonts.heading) { textContent = it.fontsHeading }
+        iconTexts.bind(fonts.hint) { textContent = it.fontsHint }
         fun fontIcon(char: String, size: Length = 1.5.rem): HTMLElement =
             VaadinTagName.icon {
                 fontFamily = "lumo-icons"
@@ -125,8 +121,8 @@ internal class IconPage : DemoPage() {
 
         // --- SVG literals (wrapper API; see vaadin/icon/IconTypes.kt) -----------------------------
         val literals = SectionBlock.NAME { show() }
-        texts.bind(literals.heading) { it.literalsHeading }
-        texts.bind(literals.hint) { it.literalsHint }
+        iconTexts.bind(literals.heading) { textContent = it.literalsHeading }
+        iconTexts.bind(literals.hint) { textContent = it.literalsHint }
         val star = VaadinTagName.icon {
             svg = unsafeSvgLiteral(STAR_SVG_FRAGMENT)
             size = 24.0
@@ -142,15 +138,14 @@ internal class IconPage : DemoPage() {
         literals.body.append(ExampleBox.NAME { add(Row.NAME { add(star, reused) }) })
         body.append(literals.root)
 
-        applyTranslation(Langs.EN)
+        iconTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: IconTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
     }
 
     companion object : IconPageDefaultReference() {
@@ -169,6 +164,7 @@ internal class IconPage : DemoPage() {
             )
 
         private val english: IconTexts = IconTexts(
+            i18nLang = Langs.EN,
             basicHeading = "Basic usage",
             basicHint = "The icon property takes icon-set:name. registerLumoIcons() and registerVaadinIcons() make sure " +
                 "the two built-in sets are registered, otherwise the icons only show up in development mode.",
@@ -192,6 +188,7 @@ internal class IconPage : DemoPage() {
                 "the svg property, while size sets the viewBox.",
         )
         private val chinese: IconTexts = IconTexts(
+            i18nLang = Langs.ZH_HANS,
             basicHeading = "基本用法",
             basicHint = "icon 属性接受 图标集:名称。registerLumoIcons() 与 registerVaadinIcons() 保证两个内置集合" +
                 "已经注册，否则图标只在开发模式下可见。",
@@ -214,9 +211,9 @@ internal class IconPage : DemoPage() {
         private const val STAR_SVG_FRAGMENT =
             "<path d='M12 2.5l2.9 5.9 6.6.9-4.8 4.7 1.2 6.6-5.9-3.1-5.9 3.1 1.2-6.6L2.5 9.3l6.6-.9z' " +
                 "fill='currentColor'/>"
-        private val iconTexts: Translations<IconTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val iconTexts: Translations<IconTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

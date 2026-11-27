@@ -101,7 +101,9 @@ class FieldsTest {
         page.navigate("/#/checkbox")
 
         val box = page.getByTestId("checkbox-basic")
-        box.locator("input").click()
+        // Click the host rather than the native input: vaadin-checkbox stretches that input over the whole
+        // field with `opacity: 0`, so the label sits on top of it and the click lands on the label anyway.
+        box.click()
         assertThat(box).hasJSProperty("checked", true)
         assertThat(page.locator(".event-log")).containsText("change · true")
         assertThat(page.locator(".readout", Page.LocatorOptions().setHasText("checked")))
@@ -116,7 +118,7 @@ class FieldsTest {
     fun `switch drives a dependent component`(page: Page) {
         page.navigate("/#/switch")
 
-        page.getByTestId("switch-basic").locator("input").click()
+        page.getByTestId("switch-basic").click()
         assertThat(page.locator(".readout", Page.LocatorOptions().setHasText("State:"))).containsText("off")
     }
 

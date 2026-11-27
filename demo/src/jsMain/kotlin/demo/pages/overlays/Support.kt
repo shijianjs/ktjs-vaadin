@@ -1,7 +1,8 @@
 package demo.pages.overlays
 
 import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.demo.i18n.Binder
+import io.github.shijianjs.ktjs.dom.i18n.Localized
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.pages.fixtures.Person
 import demo.pages.fixtures.people
@@ -43,17 +44,17 @@ internal fun personGrid(list: List<Person> = people(5), withSelection: Boolean =
 }
 
 /** Binds the four column headers of a person grid to the page text table. */
-internal fun <T : Any> PersonGrid.bindHeaders(
-    texts: Binder<T>,
+internal fun <T : Localized> PersonGrid.bindHeaders(
+    texts: Translations<T>,
     firstName: (T) -> String,
     lastName: (T) -> String,
     email: (T) -> String,
     profession: (T) -> String,
 ) {
-    texts.bind(this.firstName, firstName) { this.firstName.header = it }
-    texts.bind(this.lastName, lastName) { this.lastName.header = it }
-    texts.bind(this.email, email) { this.email.header = it }
-    texts.bind(this.profession, profession) { this.profession.header = it }
+    texts.bind(this.firstName) { header = firstName(it) }
+    texts.bind(this.lastName) { header = lastName(it) }
+    texts.bind(this.email) { header = email(it) }
+    texts.bind(this.profession) { header = profession(it) }
 }
 
 internal val KEY_DOWN: EventType<KeyboardEvent> = EventType("keydown")
@@ -64,7 +65,6 @@ internal val KEY_DOWN: EventType<KeyboardEvent> = EventType("keydown")
  * The host wraps the button because the theme a caller adds (`tertiary` on the tooltip targets) belongs
  * on the button, and [addTheme] hands it there.
  */
-
 
 internal fun HTMLElement.ariaLabel(name: String) {
     ariaLabel = name

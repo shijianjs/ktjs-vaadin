@@ -6,12 +6,13 @@ import io.github.shijianjs.ktjs.demo.page.PAGE_SHEET
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleCaption
 import io.github.shijianjs.ktjs.demo.style.RESET
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachStyledShadow
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import web.cssom.ClassName
 import web.dom.clickEvent
+import web.html.HtmlTagName
 import web.events.addHandler
 
 /**
@@ -28,7 +29,8 @@ class ClickCounter : CustomElementAdapter() {
 
     private val log = EventLog()
 
-    private val caption = exampleCaption()
+    // The page sheet styles a caption by its class; the kit keeps that constant to itself.
+    private val caption = HtmlTagName.p { classList.add(ClassName("example__caption")) }
 
     private var count = 0
 

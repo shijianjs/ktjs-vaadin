@@ -3,11 +3,8 @@ package demo.pages.selection
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -38,7 +35,6 @@ import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.radiogroup.RadioGroupVariants
 
 internal class RadioGroupPage : DemoPage() {
-    private val texts = Binder(radioGroupTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -53,16 +49,16 @@ internal class RadioGroupPage : DemoPage() {
     private var validationResult: Boolean? = null
 
     private fun showValue() {
-        valueReadout.set("value = ", selectedValue?.ifEmpty { texts.current.noneSelected } ?: "standard")
+        valueReadout.set("value = ", selectedValue?.ifEmpty { radioGroupTexts.current.noneSelected } ?: "standard")
     }
 
     private fun showValidation() {
         val result = validationResult
         validationReadout.set(
             if (result == null) {
-                texts.current.notValidated
+                radioGroupTexts.current.notValidated
             } else {
-                texts.current.validationPrefix + if (result) texts.current.passed else texts.current.failed
+                radioGroupTexts.current.validationPrefix + if (result) radioGroupTexts.current.passed else radioGroupTexts.current.failed
             },
         )
     }
@@ -72,18 +68,18 @@ internal class RadioGroupPage : DemoPage() {
         addSheet(RADIO_SHEET)
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        radioGroupTexts.bind(basic.heading) { textContent = it.basicHeading }
+        radioGroupTexts.bind(basic.hint) { textContent = it.basicHint }
         val group = VaadinTagName.radioGroup().addTheme(RadioGroupVariants.vertical)
-        texts.bind(group, { it.plan }) { group.label = it }
+        radioGroupTexts.bind(group) { group.label = it.plan }
         group.value = "standard"
         group.dataset["test"] = "radio-group"
         val basicButton = VaadinTagName.radioButton { value = "basic" }
-        texts.bind(basicButton) { it.basicOption }
+        radioGroupTexts.bind(basicButton) { textContent = it.basicOption }
         val standardButton = VaadinTagName.radioButton { value = "standard" }
-        texts.bind(standardButton) { it.standardOption }
+        radioGroupTexts.bind(standardButton) { textContent = it.standardOption }
         val proButton = VaadinTagName.radioButton { value = "pro" }
-        texts.bind(proButton) { it.proOption }
+        radioGroupTexts.bind(proButton) { textContent = it.proOption }
         group.append(basicButton, standardButton, proButton)
         group.listen(RadioGroupEvents.valueChanged) {
             selectedValue = group.value
@@ -93,14 +89,14 @@ internal class RadioGroupPage : DemoPage() {
         body.append(basic.root)
 
         val defaults = SectionBlock.NAME { show() }
-        texts.bind(defaults.heading) { it.defaultsHeading }
-        texts.bind(defaults.hint) { it.defaultsHint }
+        radioGroupTexts.bind(defaults.heading) { textContent = it.defaultsHeading }
+        radioGroupTexts.bind(defaults.hint) { textContent = it.defaultsHint }
         val repeat = VaadinTagName.radioGroup().addTheme(RadioGroupVariants.vertical)
-        texts.bind(repeat, { it.repeat }) { repeat.label = it }
+        radioGroupTexts.bind(repeat) { repeat.label = it.repeat }
         fun repeatOption(value: String, copy: (RadioGroupTexts) -> String, checked: Boolean = false) {
             val node = VaadinTagName.radioButton { this.value = value }
             node.checked = checked
-            texts.bind(node, copy) { node.textContent = it }
+            radioGroupTexts.bind(node) { node.textContent = copy(it) }
             repeat.append(node)
         }
         repeatOption("none", { it.never }, checked = true)
@@ -111,21 +107,21 @@ internal class RadioGroupPage : DemoPage() {
         body.append(defaults.root)
 
         val orientation = SectionBlock.NAME { show() }
-        texts.bind(orientation.heading) { it.orientationHeading }
-        texts.bind(orientation.hint) { it.orientationHint }
+        radioGroupTexts.bind(orientation.heading) { textContent = it.orientationHeading }
+        radioGroupTexts.bind(orientation.hint) { textContent = it.orientationHint }
         val horizontal = VaadinTagName.radioGroup().addTheme(RadioGroupVariants.horizontal)
-        texts.bind(horizontal, { it.status }) { horizontal.label = it }
+        radioGroupTexts.bind(horizontal) { horizontal.label = it.status }
         horizontal.value = "pending"
         fun option(parent: io.github.shijianjs.ktjs.vaadin.radiogroup.RadioGroupElement, value: String, copy: (RadioGroupTexts) -> String) {
             val node = VaadinTagName.radioButton { this.value = value }
-            texts.bind(node, copy) { node.textContent = it }
+            radioGroupTexts.bind(node) { node.textContent = copy(it) }
             parent.append(node)
         }
         option(horizontal, "pending") { it.pending }
         option(horizontal, "submitted") { it.submitted }
         option(horizontal, "confirmed") { it.confirmed }
         val vertical = VaadinTagName.radioGroup().addTheme(RadioGroupVariants.vertical)
-        texts.bind(vertical, { it.travelClass }) { vertical.label = it }
+        radioGroupTexts.bind(vertical) { vertical.label = it.travelClass }
         option(vertical, "economy") { it.economy }
         option(vertical, "business") { it.business }
         option(vertical, "firstClass") { it.firstClass }
@@ -133,13 +129,13 @@ internal class RadioGroupPage : DemoPage() {
         body.append(orientation.root)
 
         val features = SectionBlock.NAME { show() }
-        texts.bind(features.heading) { it.featuresHeading }
-        texts.bind(features.hint) { it.featuresHint }
+        radioGroupTexts.bind(features.heading) { textContent = it.featuresHeading }
+        radioGroupTexts.bind(features.hint) { textContent = it.featuresHint }
         val labeled = VaadinTagName.radioGroup().addTheme(RadioGroupVariants.vertical)
-        texts.bind(labeled, { it.label }) { labeled.label = it }
-        texts.bind(labeled, { it.helperText }) { labeled.helperText = it }
+        radioGroupTexts.bind(labeled) { labeled.label = it.label }
+        radioGroupTexts.bind(labeled) { labeled.helperText = it.helperText }
         val tooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
-        texts.bind(tooltip, { it.tooltipText }) { tooltip.text = it }
+        radioGroupTexts.bind(tooltip) { tooltip.text = it.tooltipText }
         labeled.append(tooltip)
         option(labeled, "1") { it.item1 }
         option(labeled, "2") { it.item2 }
@@ -148,28 +144,28 @@ internal class RadioGroupPage : DemoPage() {
         body.append(features.root)
 
         val required = SectionBlock.NAME { show() }
-        texts.bind(required.heading) { it.requiredHeading }
-        texts.bind(required.hint) { it.requiredHint }
+        radioGroupTexts.bind(required.heading) { textContent = it.requiredHeading }
+        radioGroupTexts.bind(required.hint) { textContent = it.requiredHint }
         val payment = VaadinTagName.radioGroup()
-        texts.bind(payment, { it.paymentMethod }) { payment.label = it }
-        texts.bind(payment, { it.choosePayment }) { payment.errorMessage = it }
+        radioGroupTexts.bind(payment) { payment.label = it.paymentMethod }
+        radioGroupTexts.bind(payment) { payment.errorMessage = it.choosePayment }
         payment.required = true
         option(payment, "card") { it.card }
         option(payment, "transfer") { it.bankTransfer }
         val readOnly = VaadinTagName.radioGroup().addTheme(RadioGroupVariants.vertical)
-        texts.bind(readOnly, { it.readOnly }) { readOnly.label = it }
+        radioGroupTexts.bind(readOnly) { readOnly.label = it.readOnly }
         readOnly.value = "yes"
         readOnly.readonly = true
         option(readOnly, "yes") { it.yes }
         option(readOnly, "no") { it.no }
         val disabled = VaadinTagName.radioGroup().addTheme(RadioGroupVariants.vertical)
-        texts.bind(disabled, { it.disabled }) { disabled.label = it }
+        radioGroupTexts.bind(disabled) { disabled.label = it.disabled }
         disabled.value = "inProgress"
         disabled.disabled = true
         option(disabled, "inProgress") { it.inProgress }
         option(disabled, "done") { it.done }
         val validateButton = VaadinTagName.button()
-        texts.bind(validateButton) { it.validate }
+        radioGroupTexts.bind(validateButton) { textContent = it.validate }
         validateButton.clickEvent.addHandler {
             validationResult = payment.validate()
             showValidation()
@@ -181,17 +177,17 @@ internal class RadioGroupPage : DemoPage() {
         body.append(required.root)
 
         val customOption = SectionBlock.NAME { show() }
-        texts.bind(customOption.heading) { it.customOptionHeading }
-        texts.bind(customOption.hint) { it.customOptionHint }
+        radioGroupTexts.bind(customOption.heading) { textContent = it.customOptionHeading }
+        radioGroupTexts.bind(customOption.hint) { textContent = it.customOptionHint }
         val cardGroup = VaadinTagName.radioGroup().addTheme(RadioGroupVariants.vertical)
-        texts.bind(cardGroup, { it.paymentMethod }) { cardGroup.label = it }
+        radioGroupTexts.bind(cardGroup) { cardGroup.label = it.paymentMethod }
         val visa = VaadinTagName.radioButton { value = "visa" }
         val visaBox = Col.NAME { }
         visaBox.className = RADIO_OPTION
         val visaLine = HtmlTagName.span()
-        texts.bind(visaLine, { it.visaLine }) { visaLine.textContent = it }
+        radioGroupTexts.bind(visaLine) { visaLine.textContent = it.visaLine }
         val visaExpires = HtmlTagName.span()
-        texts.bind(visaExpires, { it.expires }) { visaExpires.textContent = it }
+        radioGroupTexts.bind(visaExpires) { visaExpires.textContent = it.expires }
         visaBox.append(visaLine, visaExpires)
         visaBox.slot = "label"
         visa.append(visaBox)
@@ -199,15 +195,15 @@ internal class RadioGroupPage : DemoPage() {
         val otherBox = Col.NAME { }
         otherBox.className = RADIO_OPTION
         val otherLine = HtmlTagName.span()
-        texts.bind(otherLine, { it.other }) { otherLine.textContent = it }
+        radioGroupTexts.bind(otherLine) { otherLine.textContent = it.other }
         val otherHint = HtmlTagName.span()
-        texts.bind(otherHint, { it.enterCardNumber }) { otherHint.textContent = it }
+        radioGroupTexts.bind(otherHint) { otherHint.textContent = it.enterCardNumber }
         otherBox.append(otherLine, otherHint)
         otherBox.slot = "label"
         other.append(otherBox)
         cardGroup.append(visa, other)
         val cardNumber = VaadinTagName.textField()
-        texts.bind(cardNumber, { it.cardNumber }) { cardNumber.label = it }
+        radioGroupTexts.bind(cardNumber) { cardNumber.label = it.cardNumber }
         cardNumber.toggleAttribute("hidden", true)
         cardGroup.listen(RadioGroupEvents.valueChanged) {
             cardNumber.toggleAttribute("hidden", cardGroup.value != "-1")
@@ -216,23 +212,23 @@ internal class RadioGroupPage : DemoPage() {
         body.append(customOption.root)
 
         val alternative = SectionBlock.NAME { show() }
-        texts.bind(alternative.heading) { it.alternativeHeading }
-        texts.bind(alternative.hint) { it.alternativeHint }
+        radioGroupTexts.bind(alternative.heading) { textContent = it.alternativeHeading }
+        radioGroupTexts.bind(alternative.hint) { textContent = it.alternativeHint }
         val replyGroup = VaadinTagName.radioGroup().addTheme(RadioGroupVariants.horizontal)
-        texts.bind(replyGroup, { it.replyBehavior }) { replyGroup.label = it }
+        radioGroupTexts.bind(replyGroup) { replyGroup.label = it.replyBehavior }
         option(replyGroup, "reply") { it.reply }
         option(replyGroup, "replyAll") { it.replyAll }
         replyGroup.value = "reply"
         val plainCheckbox = VaadinTagName.checkbox()
-        texts.bind(plainCheckbox) { it.checkboxLabel }
+        radioGroupTexts.bind(plainCheckbox) { textContent = it.checkboxLabel }
         alternative.body.append(ExampleBox.NAME { add(Col.NAME { add(plainCheckbox, replyGroup) }) })
         body.append(alternative.root)
 
         val presentation = SectionBlock.NAME { show() }
-        texts.bind(presentation.heading) { it.presentationHeading }
-        texts.bind(presentation.hint) { it.presentationHint }
+        radioGroupTexts.bind(presentation.heading) { textContent = it.presentationHeading }
+        radioGroupTexts.bind(presentation.hint) { textContent = it.presentationHint }
         val accounts = VaadinTagName.radioGroup().addTheme(RadioGroupVariants.vertical)
-        texts.bind(accounts, { it.paymentMethod }) { accounts.label = it }
+        radioGroupTexts.bind(accounts) { accounts.label = it.paymentMethod }
         accounts.value = "1"
         people(3).forEachIndexed { index, person ->
             val node = VaadinTagName.radioButton { value = "${person.id}" }
@@ -240,11 +236,11 @@ internal class RadioGroupPage : DemoPage() {
             box.className = RADIO_OPTION
             box.slot = "label"
             val accountLine = HtmlTagName.span()
-            texts.bind(accountLine, { copy -> copy.account(person.id) }) { accountLine.textContent = it }
+            radioGroupTexts.bind(accountLine) { accountLine.textContent = it.account(person.id) }
             val holderLine = HtmlTagName.span()
-            texts.bind(holderLine, { copy -> copy.holder(person.displayName) }) { holderLine.textContent = it }
+            radioGroupTexts.bind(holderLine) { holderLine.textContent = it.holder(person.displayName) }
             val expiresLine = HtmlTagName.span()
-            texts.bind(expiresLine, { it.expires }) { expiresLine.textContent = it }
+            radioGroupTexts.bind(expiresLine) { expiresLine.textContent = it.expires }
             box.append(accountLine, holderLine, expiresLine)
             node.append(box)
             if (index == 0) node.checked = true
@@ -254,26 +250,26 @@ internal class RadioGroupPage : DemoPage() {
         body.append(presentation.root)
 
         val styles = SectionBlock.NAME { show() }
-        texts.bind(styles.heading) { it.stylesHeading }
-        texts.bind(styles.hint) { it.stylesHint }
+        radioGroupTexts.bind(styles.heading) { textContent = it.stylesHeading }
+        radioGroupTexts.bind(styles.hint) { textContent = it.stylesHint }
         val styled = VaadinTagName.radioGroup().addTheme(RadioGroupVariants.helperAbove, RadioGroupVariants.vertical)
-        texts.bind(styled, { it.label }) { styled.label = it }
-        texts.bind(styled, { it.helperText }) { styled.helperText = it }
+        radioGroupTexts.bind(styled) { styled.label = it.label }
+        radioGroupTexts.bind(styled) { styled.helperText = it.helperText }
         listOf("Item 1", "Item 2", "Item 3").forEach { label ->
             styled.append(VaadinTagName.radioButton { value = label; textContent = label })
         }
         styles.body.append(ExampleBox.NAME { add(styled) })
         body.append(styles.root)
 
-        applyTranslation(Langs.EN)
+        radioGroupTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: RadioGroupTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         showValue()
         showValidation()
     }
@@ -307,6 +303,7 @@ internal class RadioGroupPage : DemoPage() {
         private val RADIO_OPTION: ClassName = ClassName("radio-option")
         private val english: RadioGroupTexts =
             RadioGroupTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "radio-buttons inside one radio-group are mutually exclusive; value is the selected " +
                     "string.",
@@ -384,6 +381,7 @@ internal class RadioGroupPage : DemoPage() {
             )
         private val chinese: RadioGroupTexts =
             RadioGroupTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "同一 radio-group 内的 radio-button 互斥；value 是选中的字符串。",
                 plan = "套餐",
@@ -464,9 +462,9 @@ internal class RadioGroupPage : DemoPage() {
                 color = Palette.muted
             }
         }
-        private val radioGroupTexts: Translations<RadioGroupTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val radioGroupTexts: Translations<RadioGroupTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

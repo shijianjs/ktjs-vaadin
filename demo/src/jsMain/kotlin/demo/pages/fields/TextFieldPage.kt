@@ -3,11 +3,8 @@ package demo.pages.fields
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import web.cssom.Margin
@@ -40,7 +37,6 @@ import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldVariants
 
 internal class TextFieldPage : DemoPage() {
-    private val texts = Binder(textFieldTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -69,39 +65,39 @@ internal class TextFieldPage : DemoPage() {
         registerVaadinIcons()
 
         fun field(copy: (TextFieldTexts) -> String): TextFieldElement =
-            VaadinTagName.textField().also { node -> texts.bind(node, copy) { node.label = it } }
+            VaadinTagName.textField().also { node -> textFieldTexts.bind(node) { node.label = copy(it) } }
 
         fun caption(copy: (TextFieldTexts) -> String): HTMLElement =
             HtmlTagName.p().apply {
                 inlineStyle.margin = Margin(0.px, 0.px, 0.75.rem)
                 inlineStyle.fontSize = 0.8125.rem
                 inlineStyle.color = `var`(LumoCustomProperties.SECONDARY_TEXT_COLOR)
-                texts.bind(this, copy) { textContent = it }
+                textFieldTexts.bind(this) { textContent = copy(it) }
             }
 
         // --- Basic usage (text-field-basic.ts) ------------------------------------------------------
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        textFieldTexts.bind(basic.heading) { textContent = it.basicHeading }
+        textFieldTexts.bind(basic.hint) { textContent = it.basicHint }
         val address = field { it.streetAddress }
         address.value = "Ruukinkatu 2"
         address.clearButtonVisible = true
         address.append(VaadinTagName.icon { icon = "vaadin:map-map-marker" }.apply { slot = "prefix" })
-        texts.bind(nameField, { it.name }) { nameField.label = it }
-        texts.bind(nameField, { it.namePlaceholder }) { nameField.placeholder = it }
-        texts.bind(nameField, { it.nameHelper }) { nameField.helperText = it }
+        textFieldTexts.bind(nameField) { nameField.label = it.name }
+        textFieldTexts.bind(nameField) { nameField.placeholder = it.namePlaceholder }
+        textFieldTexts.bind(nameField) { nameField.helperText = it.nameHelper }
         nameField.dataset["test"] = "text-field-basic"
         nameField.listen(TextFieldEvents.input) { showValue() }
         nameField.listen(TextFieldEvents.change) {
             log.add("change:${nameField.value}") { token ->
                 val value = token.substringAfter(':')
-                texts.current.changeLine(value)
+                textFieldTexts.current.changeLine(value)
             }
         }
         nameField.listen(TextFieldEvents.valueChanged) {
             log.add("value:${nameField.value}") { token ->
                 val value = token.substringAfter(':')
-                texts.current.valueChangedLine(value)
+                textFieldTexts.current.valueChangedLine(value)
             }
         }
         basic.body.append(
@@ -113,15 +109,15 @@ internal class TextFieldPage : DemoPage() {
 
         // --- Basic features (text-field-basic-features.ts) ------------------------------------------
         val features = SectionBlock.NAME { show() }
-        texts.bind(features.heading) { it.featuresHeading }
-        texts.bind(features.hint) { it.featuresHint }
+        textFieldTexts.bind(features.heading) { textContent = it.featuresHeading }
+        textFieldTexts.bind(features.hint) { textContent = it.featuresHint }
         val featureField = VaadinTagName.textField()
-        texts.bind(featureField, { it.label }) { featureField.label = it }
-        texts.bind(featureField, { it.helperText }) { featureField.helperText = it }
-        texts.bind(featureField, { it.placeholder }) { featureField.placeholder = it }
+        textFieldTexts.bind(featureField) { featureField.label = it.label }
+        textFieldTexts.bind(featureField) { featureField.helperText = it.helperText }
+        textFieldTexts.bind(featureField) { featureField.placeholder = it.placeholder }
         featureField.clearButtonVisible = true
         val featureTooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
-        texts.bind(featureTooltip, { it.tooltipText }) { featureTooltip.text = it }
+        textFieldTexts.bind(featureTooltip) { featureTooltip.text = it.tooltipText }
         featureField.append(
             featureTooltip,
             VaadinTagName.icon { icon = "vaadin:vaadin-h" }.apply { slot = "prefix" },
@@ -132,10 +128,10 @@ internal class TextFieldPage : DemoPage() {
 
         // --- Validation (text-field-validation.ts) --------------------------------------------------
         val validation = SectionBlock.NAME { show() }
-        texts.bind(validation.heading) { it.validationHeading }
-        texts.bind(validation.hint) { it.validationHint }
-        texts.bind(phone, { it.phone }) { phone.label = it }
-        texts.bind(phone, { it.phoneHelper }) { phone.helperText = it }
+        textFieldTexts.bind(validation.heading) { textContent = it.validationHeading }
+        textFieldTexts.bind(validation.hint) { textContent = it.validationHint }
+        textFieldTexts.bind(phone) { phone.label = it.phone }
+        textFieldTexts.bind(phone) { phone.helperText = it.phoneHelper }
         phone.required = true
         phone.minlength = 5.0
         phone.maxlength = 18.0
@@ -153,20 +149,20 @@ internal class TextFieldPage : DemoPage() {
                 }
             showPhone()
         }
-        texts.bind(codeField, { it.code }) { codeField.label = it }
-        texts.bind(codeField, { it.codeHelper }) { codeField.helperText = it }
+        textFieldTexts.bind(codeField) { codeField.label = it.code }
+        textFieldTexts.bind(codeField) { codeField.helperText = it.codeHelper }
         codeField.required = true
         codeField.pattern = "[a-z]{3,6}"
-        texts.bind(codeField, { it.codeError }) { codeField.errorMessage = it }
+        textFieldTexts.bind(codeField) { codeField.errorMessage = it.codeError }
         codeField.dataset["test"] = "text-field-validated"
         val validateButton = VaadinTagName.button()
-        texts.bind(validateButton) { it.validate }
+        textFieldTexts.bind(validateButton) { textContent = it.validate }
         validateButton.clickEvent.addHandler {
             manualStatus = if (codeField.validate()) "valid" else "invalid"
             showManual()
         }
         val resetButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
-        texts.bind(resetButton) { it.reset }
+        textFieldTexts.bind(resetButton) { textContent = it.reset }
         resetButton.clickEvent.addHandler {
             codeField.clear()
             codeField.invalid = false
@@ -181,23 +177,23 @@ internal class TextFieldPage : DemoPage() {
 
         // --- Read-only and disabled (text-field-readonly-and-disabled.ts) ---------------------------
         val states = SectionBlock.NAME { show() }
-        texts.bind(states.heading) { it.statesHeading }
-        texts.bind(states.hint) { it.statesHint }
+        textFieldTexts.bind(states.heading) { textContent = it.statesHeading }
+        textFieldTexts.bind(states.hint) { textContent = it.statesHint }
         val readonlyField = field { it.readonly }
-        texts.bind(readonlyField, { it.value }) { readonlyField.value = it }
+        textFieldTexts.bind(readonlyField) { readonlyField.value = it.value }
         readonlyField.readonly = true
         states.body.append(ExampleBox.NAME { add(Row.NAME { add(readonlyField, field { it.disabled }) }) })
         body.append(states.root)
 
         // --- Autoselect -----------------------------------------------------------------------------
         val autoselectSection = SectionBlock.NAME { show() }
-        texts.bind(autoselectSection.heading) { it.autoselectHeading }
-        texts.bind(autoselectSection.hint) { it.autoselectHint }
+        textFieldTexts.bind(autoselectSection.heading) { textContent = it.autoselectHeading }
+        textFieldTexts.bind(autoselectSection.hint) { textContent = it.autoselectHint }
         val autoselectField = field { it.value }
         autoselectField.value = "Ruukinkatu 2"
         autoselectField.autoselect = true
         val autoselectSwitch = VaadinTagName.switch { checked = true }
-        texts.bind(autoselectSwitch, { it.autoselect }) { autoselectSwitch.label = it }
+        textFieldTexts.bind(autoselectSwitch) { autoselectSwitch.label = it.autoselect }
         autoselectSwitch.listen(SwitchEvents.checkedChanged) {
             autoselectField.autoselect = autoselectSwitch.checked
         }
@@ -206,29 +202,29 @@ internal class TextFieldPage : DemoPage() {
 
         // --- Input mode -----------------------------------------------------------------------------
         val inputMode = SectionBlock.NAME { show() }
-        texts.bind(inputMode.heading) { it.inputModeHeading }
-        texts.bind(inputMode.hint) { it.inputModeHint }
+        textFieldTexts.bind(inputMode.heading) { textContent = it.inputModeHeading }
+        textFieldTexts.bind(inputMode.hint) { textContent = it.inputModeHint }
         inputMode.body.append(
             ExampleBox.NAME { add(Row.NAME { add(VaadinTagName.textField {
                         inputModeProperty = "url"
                         helperText = "inputmode=\"url\""
-                    }.also { node -> texts.bind(node, { it.url }) { node.label = it } }, VaadinTagName.textField {
+                    }.also { node -> textFieldTexts.bind(node) { node.label = it.url } }, VaadinTagName.textField {
                         inputModeProperty = "email"
                         helperText = "inputmode=\"email\""
-                    }.also { node -> texts.bind(node, { it.email }) { node.label = it } }, VaadinTagName.textField {
+                    }.also { node -> textFieldTexts.bind(node) { node.label = it.email } }, VaadinTagName.textField {
                         inputModeProperty = "search"
                         helperText = "inputmode=\"search\""
-                    }.also { node -> texts.bind(node, { it.search }) { node.label = it } }) }) },
+                    }.also { node -> textFieldTexts.bind(node) { node.label = it.search } }) }) },
         )
         body.append(inputMode.root)
 
         // --- Style variants (text-field-styles.ts) --------------------------------------------------
         val styles = SectionBlock.NAME { show() }
-        texts.bind(styles.heading) { it.stylesHeading }
-        texts.bind(styles.hint) { it.stylesHint }
+        textFieldTexts.bind(styles.heading) { textContent = it.stylesHeading }
+        textFieldTexts.bind(styles.hint) { textContent = it.stylesHint }
         val styledField = field { it.label }
-        texts.bind(styledField, { it.helperText }) { styledField.helperText = it }
-        texts.bind(styledField, { it.value }) { styledField.value = it }
+        textFieldTexts.bind(styledField) { styledField.helperText = it.helperText }
+        textFieldTexts.bind(styledField) { styledField.value = it.value }
         styledField.addTheme(TextFieldVariants.alignRight, TextFieldVariants.small, TextFieldVariants.helperAbove)
         styles.body.append(
             ExampleBox.NAME { add(caption { it.stylesCaption }, styledField) },
@@ -238,20 +234,20 @@ internal class TextFieldPage : DemoPage() {
 
         // --- Value change modes (text-field-value-change-mode.ts, Flow-only example) ----------------
         val modeField = field { it.typeHere }
-        texts.bind(modeField, { it.typeHerePlaceholder }) { modeField.placeholder = it }
+        textFieldTexts.bind(modeField) { modeField.placeholder = it.typeHerePlaceholder }
         modes =
             valueChangeModesSection(modeField, TextFieldEvents.valueChanged, TextFieldEvents.change) { modeField.value }
         body.append(modes!!.root)
 
-        applyTranslation(Langs.EN)
+        textFieldTexts.bind(this) { showCopy(it) }
     }
 
     private fun showValue() {
-        readout.set(texts.current.valuePrefix, nameField.value.ifEmpty { texts.current.empty })
+        readout.set(textFieldTexts.current.valuePrefix, nameField.value.ifEmpty { textFieldTexts.current.empty })
     }
 
     private fun showPhone() {
-        val copy = texts.current
+        val copy = textFieldTexts.current
         val message =
             when (phoneKind) {
                 "required" -> copy.required
@@ -268,7 +264,7 @@ internal class TextFieldPage : DemoPage() {
     }
 
     private fun showManual() {
-        val copy = texts.current
+        val copy = textFieldTexts.current
         when (manualStatus) {
             null -> result.set(copy.notValidated)
             "valid" -> result.set(copy.resultPrefix, copy.valid)
@@ -277,16 +273,16 @@ internal class TextFieldPage : DemoPage() {
         }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: TextFieldTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         showValue()
         showPhone()
         showManual()
-        modes?.show(lang)
+        modes?.show(copy.i18nLang)
     }
 
     companion object : TextFieldPageDefaultReference() {
@@ -311,6 +307,7 @@ internal class TextFieldPage : DemoPage() {
 
         private val english: TextFieldTexts =
             TextFieldTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "A text field supports a label, prefix / suffix slots and a built-in clear button; " +
                     "input fires after every keystroke and change on commit (Enter or blur).",
@@ -386,6 +383,7 @@ internal class TextFieldPage : DemoPage() {
             )
         private val chinese: TextFieldTexts =
             TextFieldTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "文本输入支持标签、前缀 / 后缀插槽和内置清空按钮；input 在每次按键后触发，change 在" +
                     "提交（回车或失焦）后触发。",
@@ -456,9 +454,9 @@ internal class TextFieldPage : DemoPage() {
             )
         /** Phone pattern of `text-field-validation.ts` (documents grouped digits with optional separators). */
         private const val PHONE_PATTERN = "^[+]?\\(?[0-9]{3}\\)?-?[0-9]{3}-?[0-9]{4,6}$"
-        private val textFieldTexts: Translations<TextFieldTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val textFieldTexts: Translations<TextFieldTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

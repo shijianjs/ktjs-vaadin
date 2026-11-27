@@ -1,17 +1,13 @@
 package demo.pages.overlays
 
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
-import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import demo.CatalogEntry
 import demo.Catalog
@@ -25,9 +21,9 @@ import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.dom.clickEvent
 import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
+import web.html.HtmlTagName
 
 internal class OverlayPage : DemoPage() {
-    private val texts = Binder(overlayTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -43,13 +39,13 @@ internal class OverlayPage : DemoPage() {
         frame.mount(this)
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        overlayTexts.bind(basic.heading) { textContent = it.basicHeading }
+        overlayTexts.bind(basic.hint) { textContent = it.basicHint }
         val overlay = VaadinTagName.overlay()
         overlay.dataset["test"] = "overlay-basic"
         overlay.withBackdrop = true
-        val bareOverlay = paragraph()
-        texts.bind(bareOverlay) { it.bareOverlay }
+        val bareOverlay = HtmlTagName.p()
+        overlayTexts.bind(bareOverlay) { textContent = it.bareOverlay }
         val overlayContent = Col.NAME { add(bareOverlay) }
         overlayClose.clickEvent.addHandler { overlay.opened = false }
         overlayContent.append(overlayClose)
@@ -60,13 +56,13 @@ internal class OverlayPage : DemoPage() {
         body.append(basic.root)
 
         val modeless = SectionBlock.NAME { show() }
-        texts.bind(modeless.heading) { it.modelessHeading }
-        texts.bind(modeless.hint) { it.modelessHint }
+        overlayTexts.bind(modeless.heading) { textContent = it.modelessHeading }
+        overlayTexts.bind(modeless.hint) { textContent = it.modelessHint }
         val modelessOverlay = VaadinTagName.overlay()
         modelessOverlay.withBackdrop = false
         modelessOverlay.modeless = true
-        val modelessBody = paragraph()
-        texts.bind(modelessBody) { it.modelessBody }
+        val modelessBody = HtmlTagName.p()
+        overlayTexts.bind(modelessBody) { textContent = it.modelessBody }
         val modelessContent = Col.NAME { add(modelessBody) }
         modelessClose.clickEvent.addHandler { modelessOverlay.opened = false }
         modelessContent.append(modelessClose)
@@ -77,16 +73,16 @@ internal class OverlayPage : DemoPage() {
         body.append(modeless.root)
 
         val sized = SectionBlock.NAME { show() }
-        texts.bind(sized.heading) { it.sizedHeading }
-        texts.bind(sized.hint) { it.sizedHint }
+        overlayTexts.bind(sized.heading) { textContent = it.sizedHeading }
+        overlayTexts.bind(sized.hint) { textContent = it.sizedHint }
         val sizedOverlay = VaadinTagName.overlay()
         val longContent = Col.NAME { }
-        val scrollableContent = paragraph()
-        texts.bind(scrollableContent) { it.scrollableContent }
+        val scrollableContent = HtmlTagName.p()
+        overlayTexts.bind(scrollableContent) { textContent = it.scrollableContent }
         longContent.append(scrollableContent)
         repeat(12) { index ->
-            val line = paragraph()
-            texts.bind(line) { copy -> copy.line(index + 1) }
+            val line = HtmlTagName.p()
+            overlayTexts.bind(line) { textContent = it.line(index + 1) }
             longContent.append(line)
         }
         sizedClose.clickEvent.addHandler { sizedOverlay.opened = false }
@@ -107,16 +103,15 @@ internal class OverlayPage : DemoPage() {
         sized.body.append(ExampleBox.NAME { add(Row.NAME { add(openSized, sizedOverlay) }) })
         body.append(sized.root)
 
-        applyTranslation(Langs.EN)
+        overlayTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: OverlayTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
-        val copy = texts.current
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         openButton.textContent = copy.openOverlay
         overlayClose.textContent = copy.close
         modelessClose.textContent = copy.close
@@ -151,6 +146,7 @@ internal class OverlayPage : DemoPage() {
             )
 
         private val english: OverlayTexts = OverlayTexts(
+            i18nLang = Langs.EN,
             basicHeading = "Basic usage",
             basicHint = "renderer(root, owner, model) supplies the content; withBackdrop shows the backdrop.",
             bareOverlay = "This is a bare overlay, without the dialog header and footer.",
@@ -168,6 +164,7 @@ internal class OverlayPage : DemoPage() {
             openSized = "Open sized overlay",
         )
         private val chinese: OverlayTexts = OverlayTexts(
+            i18nLang = Langs.ZH_HANS,
             basicHeading = "基本用法",
             basicHint = "renderer(root, owner, model) 负责内容；withBackdrop 打开遮罩。",
             bareOverlay = "这是一个裸 overlay，没有 dialog 的头部与底部。",
@@ -183,9 +180,9 @@ internal class OverlayPage : DemoPage() {
             line = { index -> "第 $index 行内容" },
             openSized = "打开固定尺寸 overlay",
         )
-        private val overlayTexts: Translations<OverlayTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val overlayTexts: Translations<OverlayTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

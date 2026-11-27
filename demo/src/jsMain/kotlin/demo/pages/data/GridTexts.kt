@@ -1,9 +1,9 @@
 package demo.pages.data
 
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Localized
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 
 /**
  * The copy of the grid page: section headings and hints, example captions, column headers, readouts
@@ -14,6 +14,7 @@ import io.github.shijianjs.ktjs.demo.i18n.texts
  * keeps its rows, its scroll position and its selection.
  */
 internal class GridTexts(
+    override val i18nLang: Lang,
     val basicHeading: String,
     val basicHint: String,
     val columnsHeading: String,
@@ -133,10 +134,11 @@ internal class GridTexts(
     val fieldCity: String,
     val fieldState: String,
     val cellFocusLines: (String, String, String, String) -> String,
-)
+) : Localized
 
 private val english: GridTexts =
     GridTexts(
+        i18nLang = Langs.EN,
         basicHeading = "Basic usage",
         basicHint = "Columns bind fields of items through path; the selection column writes selected rows into selectedItems.",
         columnsHeading = "Columns",
@@ -260,6 +262,7 @@ private val english: GridTexts =
 
 private val chinese: GridTexts =
     GridTexts(
+        i18nLang = Langs.ZH_HANS,
         basicHeading = "基本用法",
         basicHint = "列用 path 绑定 items 里的字段；选择列把选中项写进 selectedItems。",
         columnsHeading = "列",
@@ -381,7 +384,8 @@ private val chinese: GridTexts =
         cellFocusLines = { section, row, column, name -> "区块：$section\n行：$row\n列：$column\n成员：$name" },
     )
 
-private val gridTranslations: Translations<GridTexts> = texts(Langs.EN to english, Langs.ZH_HANS to chinese)
-
-/** The page's text table, shared with the grid elements that own copy of their own. */
-internal val gridTexts: Binder<GridTexts> = Binder(gridTranslations)
+/**
+ * The page's text table, shared with the grid elements that own copy of their own: a column header or a
+ * field label is a property, so it is bound with a setter instead of a text node.
+ */
+internal val gridTranslations: Translations<GridTexts> = Translations(english, chinese)

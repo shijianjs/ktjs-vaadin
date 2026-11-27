@@ -2,17 +2,12 @@ package demo.pages.upload
 
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
-import io.github.shijianjs.ktjs.demo.page.Blocks.anchor as kitAnchor
-import io.github.shijianjs.ktjs.demo.page.Blocks.heading
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.Grid
 import demo.CatalogEntry
@@ -57,7 +52,6 @@ import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 import io.github.shijianjs.ktjs.vaadin.upload.UploadFileListVariants
 
 internal class UploadPage : DemoPage() {
-    private val texts = Binder(uploadTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -81,7 +75,7 @@ internal class UploadPage : DemoPage() {
     }
 
     private fun reportRejection(event: Event) {
-        demo.pages.upload.showRejection(event, texts.current.fileNotUploaded)
+        demo.pages.upload.showRejection(event, uploadTexts.current.fileNotUploaded)
     }
 
     init {
@@ -98,13 +92,13 @@ internal class UploadPage : DemoPage() {
         appendErrorMessages()
         appendModular()
         appendDisabled()
-        applyTranslation(Langs.EN)
+        uploadTexts.bind(this) { showCopy(it) }
     }
 
     private fun appendBasic() {
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        uploadTexts.bind(basic.heading) { textContent = it.basicHeading }
+        uploadTexts.bind(basic.hint) { textContent = it.basicHint }
         val upload = mockedUpload { target = "/api/fileupload" }
         upload.dataset["test"] = "upload-basic"
         files(upload) { copy ->
@@ -125,16 +119,16 @@ internal class UploadPage : DemoPage() {
 
     private fun appendDragAndDrop() {
         val dragAndDrop = SectionBlock.NAME { show() }
-        texts.bind(dragAndDrop.heading) { it.dragHeading }
-        texts.bind(dragAndDrop.hint) { it.dragHint }
+        uploadTexts.bind(dragAndDrop.heading) { textContent = it.dragHeading }
+        uploadTexts.bind(dragAndDrop.hint) { textContent = it.dragHint }
         val dropEnabled = mockedUpload { nodrop = false }
         dropEnabled.dataset["test"] = "upload-drop-enabled"
         val dropDisabled = mockedUpload { nodrop = true }
         dropDisabled.dataset["test"] = "upload-drop-disabled"
         val enabledLabel = HtmlTagName.strong()
-        texts.bind(enabledLabel) { it.dragEnabled }
+        uploadTexts.bind(enabledLabel) { textContent = it.dragEnabled }
         val disabledLabel = HtmlTagName.strong()
-        texts.bind(disabledLabel) { it.dragDisabled }
+        uploadTexts.bind(disabledLabel) { textContent = it.dragDisabled }
         dragAndDrop.body.append(
             ExampleBox.NAME { add(Grid.NAME { show(260); add(Col.NAME { add(enabledLabel, dropEnabled) }, Col.NAME { add(disabledLabel, dropDisabled) }) }) },
         )
@@ -143,8 +137,8 @@ internal class UploadPage : DemoPage() {
 
     private fun appendAutoUpload() {
         val autoUpload = SectionBlock.NAME { show() }
-        texts.bind(autoUpload.heading) { it.autoHeading }
-        texts.bind(autoUpload.hint) { it.autoHint }
+        uploadTexts.bind(autoUpload.heading) { textContent = it.autoHeading }
+        uploadTexts.bind(autoUpload.hint) { textContent = it.autoHint }
 
         val manual = mockedUpload {
             noAuto = true
@@ -173,24 +167,24 @@ internal class UploadPage : DemoPage() {
         mockSuccessfulRequests(uploadAll)
         val readout = Readout("")
         fun refreshReadout() {
-            readout.set(texts.current.uploadStatus, fileSummary(uploadAll))
+            readout.set(uploadTexts.current.uploadStatus, fileSummary(uploadAll))
         }
         uploadAll.listen(UploadEvents.uploadStart) { refreshReadout() }
         uploadAll.listen(UploadEvents.uploadProgress) { refreshReadout() }
         uploadAll.listen(UploadEvents.uploadSuccess) { refreshReadout() }
         val startAll = VaadinTagName.button { textContent = "" }
-        texts.bind(startAll) { it.uploadAllFiles }
+        uploadTexts.bind(startAll) { textContent = it.uploadAllFiles }
         startAll.addTheme(ButtonVariants.primary)
         startAll.clickEvent.addHandler { uploadAll.uploadFiles() }
         val caption = HtmlTagName.p()
-        texts.bind(caption, { it.uploadAllCaption }) { caption.textContent = it }
+        uploadTexts.bind(caption) { caption.textContent = it.uploadAllCaption }
         val autoCaption = HtmlTagName.p()
-        texts.bind(autoCaption, { it.autoDisabledCaption }) { autoCaption.textContent = it }
+        uploadTexts.bind(autoCaption) { autoCaption.textContent = it.autoDisabledCaption }
         autoUpload.body.append(
             ExampleBox.NAME { add(Col.NAME { add(autoCaption, manual) }) },
             ExampleBox.NAME { add(Col.NAME { add(caption, uploadAll, startAll, readout.root) }) },
         )
-        readout.set(texts.current.notUploading)
+        readout.set(uploadTexts.current.notUploading)
         body.append(autoUpload.root)
         notUploadingReadout = readout
     }
@@ -199,8 +193,8 @@ internal class UploadPage : DemoPage() {
 
     private fun appendRestrictions() {
         val restrictions = SectionBlock.NAME { show() }
-        texts.bind(restrictions.heading) { it.restrictionsHeading }
-        texts.bind(restrictions.hint) { it.restrictionsHint }
+        uploadTexts.bind(restrictions.heading) { textContent = it.restrictionsHeading }
+        uploadTexts.bind(restrictions.hint) { textContent = it.restrictionsHint }
 
         val report = mockedUpload {
             accept = "application/pdf,.pdf"
@@ -215,10 +209,10 @@ internal class UploadPage : DemoPage() {
             }
         }
         report.listen(UploadEvents.fileReject) { event -> reportRejection(event) }
-        val reportHeading = heading(4)
-        texts.bind(reportHeading, { it.uploadReport }) { reportHeading.textContent = it }
+        val reportHeading = HtmlTagName.h4()
+        uploadTexts.bind(reportHeading) { reportHeading.textContent = it.uploadReport }
         val accepted = HtmlTagName.p { className = MUTED }
-        texts.bind(accepted, { it.acceptedPdf }) { accepted.textContent = it }
+        uploadTexts.bind(accepted) { accepted.textContent = it.acceptedPdf }
         restrictions.body.append(
             ExampleBox.NAME { add(Col.NAME { add(reportHeading, accepted, report) }) },
         )
@@ -231,10 +225,10 @@ internal class UploadPage : DemoPage() {
             }
         }
         count.listen(UploadEvents.fileReject) { event -> reportRejection(event) }
-        val countHeading = heading(4)
-        texts.bind(countHeading, { it.uploadFilesHeading }) { countHeading.textContent = it }
+        val countHeading = HtmlTagName.h4()
+        uploadTexts.bind(countHeading) { countHeading.textContent = it.uploadFilesHeading }
         val countHint = HtmlTagName.p { className = MUTED }
-        texts.bind(countHint, { it.maxThreeFiles }) { countHint.textContent = it }
+        uploadTexts.bind(countHint) { countHint.textContent = it.maxThreeFiles }
         restrictions.body.append(
             ExampleBox.NAME { add(Col.NAME { add(countHeading, countHint, count) }) },
         )
@@ -250,10 +244,10 @@ internal class UploadPage : DemoPage() {
             }
         }
         size.listen(UploadEvents.fileReject) { event -> reportRejection(event) }
-        val sizeHeading = heading(4)
-        texts.bind(sizeHeading, { it.uploadFileHeading }) { sizeHeading.textContent = it }
+        val sizeHeading = HtmlTagName.h4()
+        uploadTexts.bind(sizeHeading) { sizeHeading.textContent = it.uploadFileHeading }
         val sizeHint = HtmlTagName.p { className = MUTED }
-        texts.bind(sizeHint, { it.maxSize10 }) { sizeHint.textContent = it }
+        uploadTexts.bind(sizeHint) { sizeHint.textContent = it.maxSize10 }
         restrictions.body.append(
             ExampleBox.NAME { add(Col.NAME { add(sizeHeading, sizeHint, size) }) },
         )
@@ -262,8 +256,8 @@ internal class UploadPage : DemoPage() {
 
     private fun appendFileActions() {
         val actions = SectionBlock.NAME { show() }
-        texts.bind(actions.heading) { it.actionsHeading }
-        texts.bind(actions.hint) { it.actionsHint }
+        uploadTexts.bind(actions.heading) { textContent = it.actionsHeading }
+        uploadTexts.bind(actions.hint) { textContent = it.actionsHint }
         val inProgress = mockedUpload()
         inProgress.dataset["test"] = "upload-clear"
         inProgress.files =
@@ -277,7 +271,7 @@ internal class UploadPage : DemoPage() {
                 """.trimIndent(),
             )
         val clearCaption = HtmlTagName.p()
-        texts.bind(clearCaption, { it.clearCaption }) { clearCaption.textContent = it }
+        uploadTexts.bind(clearCaption) { clearCaption.textContent = it.clearCaption }
         actions.body.append(ExampleBox.NAME { add(Col.NAME { add(clearCaption, inProgress) }) })
 
         val failed = mockedUpload()
@@ -286,22 +280,22 @@ internal class UploadPage : DemoPage() {
             uploadFiles("""[{"name": "Financials.xlsx", "error": "${copy.somethingWrong}"}]""")
         }
         val retryCaption = HtmlTagName.p()
-        texts.bind(retryCaption, { it.retryCaption }) { retryCaption.textContent = it }
+        uploadTexts.bind(retryCaption) { retryCaption.textContent = it.retryCaption }
         actions.body.append(ExampleBox.NAME { add(Col.NAME { add(retryCaption, failed) }) })
 
         val queued = mockedUpload()
         queued.dataset["test"] = "upload-start"
         files(queued) { copy -> heldFiles(copy.queued, "Workflow.pdf") }
         val startCaption = HtmlTagName.p()
-        texts.bind(startCaption, { it.startCaption }) { startCaption.textContent = it }
+        uploadTexts.bind(startCaption) { startCaption.textContent = it.startCaption }
         actions.body.append(ExampleBox.NAME { add(Col.NAME { add(startCaption, queued) }) })
         body.append(actions.root)
     }
 
     private fun appendInternationalization() {
         val i18nSection = SectionBlock.NAME { show() }
-        texts.bind(i18nSection.heading) { it.i18nHeading }
-        texts.bind(i18nSection.hint) { it.i18nHint }
+        uploadTexts.bind(i18nSection.heading) { textContent = it.i18nHeading }
+        uploadTexts.bind(i18nSection.hint) { textContent = it.i18nHint }
         val upload = mockedUpload()
         upload.dataset["test"] = "upload-i18n"
         // The Finnish copy is the point of the example, so it does not follow the page language.
@@ -312,11 +306,11 @@ internal class UploadPage : DemoPage() {
 
     private fun appendCustomization() {
         val customization = SectionBlock.NAME { show() }
-        texts.bind(customization.heading) { it.customHeading }
-        texts.bind(customization.hint) { it.customHint }
+        uploadTexts.bind(customization.heading) { textContent = it.customHeading }
+        uploadTexts.bind(customization.hint) { textContent = it.customHint }
 
         val primaryButton = VaadinTagName.button { textContent = "" }
-        texts.bind(primaryButton) { it.uploadPdf }
+        uploadTexts.bind(primaryButton) { textContent = it.uploadPdf }
         primaryButton.addTheme(ButtonVariants.primary)
         primaryButton.slot = "add-button"
         val buttonUpload = mockedUpload {
@@ -335,12 +329,12 @@ internal class UploadPage : DemoPage() {
         }
         buttonUpload.listen(UploadEvents.fileReject) { event ->
             Notification.show(
-                texts.current.errorPrefix + rejectText(event) + " '" + rejectedFileName(event) + "'",
+                uploadTexts.current.errorPrefix + rejectText(event) + " '" + rejectedFileName(event) + "'",
                 unsafeJso<NotificationShowOptions> { theme = "error" },
             )
         }
         val customHint = HtmlTagName.p { className = MUTED }
-        texts.bind(customHint, { it.buttonLimitHint }) { customHint.textContent = it }
+        uploadTexts.bind(customHint) { customHint.textContent = it.buttonLimitHint }
         customization.body.append(
             ExampleBox.NAME { add(Col.NAME { add(customHint, buttonUpload) }) },
         )
@@ -348,9 +342,9 @@ internal class UploadPage : DemoPage() {
         val dropLabel = mockedUpload()
         dropLabel.dataset["test"] = "upload-drop-label"
         val dropLabelText = HtmlTagName.span()
-        texts.bind(dropLabelText, { it.cloudText }) { dropLabelText.textContent = it }
-        val privacy = kitAnchor("", "https://vaadin.com/privacy-policy")
-        texts.bind(privacy, { it.privacyPolicy }) { privacy.textContent = it }
+        uploadTexts.bind(dropLabelText) { dropLabelText.textContent = it.cloudText }
+        val privacy = HtmlTagName.a { textContent = ""; href = "https://vaadin.com/privacy-policy" }
+        uploadTexts.bind(privacy) { privacy.textContent = it.privacyPolicy }
         val dropLabelHolder = HtmlTagName.span().apply {
             slot = "drop-label"
             append(dropLabelText, privacy)
@@ -360,18 +354,18 @@ internal class UploadPage : DemoPage() {
             dropLabelHolder,
         )
         val dropCaption = HtmlTagName.p()
-        texts.bind(dropCaption, { it.dropLabelCaption }) { dropCaption.textContent = it }
+        uploadTexts.bind(dropCaption) { dropCaption.textContent = it.dropLabelCaption }
         customization.body.append(ExampleBox.NAME { add(Col.NAME { add(dropCaption, dropLabel) }) })
         body.append(customization.root)
     }
 
     private fun appendListeners() {
         val listeners = SectionBlock.NAME { show() }
-        texts.bind(listeners.heading) { it.listenersHeading }
-        texts.bind(listeners.hint) { it.listenersHint }
+        uploadTexts.bind(listeners.heading) { textContent = it.listenersHeading }
+        uploadTexts.bind(listeners.hint) { textContent = it.listenersHint }
         val upload = mockedUpload { target = "/api/fileupload" }
         upload.dataset["test"] = "upload-listeners"
-        upload.files = heldFiles(texts.current.queued, "Workflow.pdf")
+        upload.files = heldFiles(uploadTexts.current.queued, "Workflow.pdf")
         val log = EventLog(6)
         upload.listen(UploadEvents.uploadStart) { log.add("upload-start") }
         upload.listen(UploadEvents.uploadProgress) {
@@ -380,7 +374,7 @@ internal class UploadPage : DemoPage() {
         upload.listen(UploadEvents.uploadSuccess) { log.add("upload-success") }
         upload.listen(UploadEvents.uploadError) { log.add("upload-error") }
         val start = VaadinTagName.button { textContent = "" }
-        texts.bind(start) { it.startUpload }
+        uploadTexts.bind(start) { textContent = it.startUpload }
         start.addTheme(ButtonVariants.primary)
         start.clickEvent.addHandler { upload.uploadFiles() }
         listeners.body.append(ExampleBox.NAME { add(Col.NAME { add(upload, start, log.root) }) })
@@ -389,8 +383,8 @@ internal class UploadPage : DemoPage() {
 
     private fun appendBestPractices() {
         val bestPractices = SectionBlock.NAME { show() }
-        texts.bind(bestPractices.heading) { it.bestHeading }
-        texts.bind(bestPractices.hint) { it.bestHint }
+        uploadTexts.bind(bestPractices.heading) { textContent = it.bestHeading }
+        uploadTexts.bind(bestPractices.hint) { textContent = it.bestHint }
 
         val labelled = mockedUpload {
             maxFiles = 1.0
@@ -406,7 +400,7 @@ internal class UploadPage : DemoPage() {
         }
         labelled.listen(UploadEvents.fileReject) { event -> reportRejection(event) }
         val labellingCaption = HtmlTagName.p()
-        texts.bind(labellingCaption, { it.buttonLabellingCaption }) { labellingCaption.textContent = it }
+        uploadTexts.bind(labellingCaption) { labellingCaption.textContent = it.buttonLabellingCaption }
         bestPractices.body.append(ExampleBox.NAME { add(Col.NAME { add(labellingCaption, labelled) }) })
 
         val spreadsheet = mockedUpload {
@@ -426,13 +420,13 @@ internal class UploadPage : DemoPage() {
         }
         spreadsheet.listen(UploadEvents.fileReject) { event -> reportRejection(event) }
         val helperCaption = HtmlTagName.p()
-        texts.bind(helperCaption, { it.helperCaption }) { helperCaption.textContent = it }
-        val spreadsheetHeading = heading(4)
-        texts.bind(spreadsheetHeading, { it.uploadSpreadsheet }) { spreadsheetHeading.textContent = it }
+        uploadTexts.bind(helperCaption) { helperCaption.textContent = it.helperCaption }
+        val spreadsheetHeading = HtmlTagName.h4()
+        uploadTexts.bind(spreadsheetHeading) { spreadsheetHeading.textContent = it.uploadSpreadsheet }
         val sizeHint = HtmlTagName.p { className = MUTED }
-        texts.bind(sizeHint, { it.tooBigOneMb }) { sizeHint.textContent = it }
+        uploadTexts.bind(sizeHint) { sizeHint.textContent = it.tooBigOneMb }
         val formatHint = HtmlTagName.p { className = MUTED }
-        texts.bind(formatHint, { it.spreadsheetOnly }) { formatHint.textContent = it }
+        uploadTexts.bind(formatHint) { formatHint.textContent = it.spreadsheetOnly }
         bestPractices.body.append(
             ExampleBox.NAME { add(Col.NAME { add(helperCaption, spreadsheetHeading, sizeHint, formatHint, spreadsheet) }) },
         )
@@ -441,8 +435,8 @@ internal class UploadPage : DemoPage() {
 
     private fun appendErrorMessages() {
         val errorMessages = SectionBlock.NAME { show() }
-        texts.bind(errorMessages.heading) { it.errorsHeading }
-        texts.bind(errorMessages.hint) { it.errorsHint }
+        uploadTexts.bind(errorMessages.heading) { textContent = it.errorsHeading }
+        uploadTexts.bind(errorMessages.hint) { textContent = it.errorsHint }
         val caution = mockedUpload { nodrop = true }
         caution.dataset["test"] = "upload-caution"
         i18n(caution) { copy ->
@@ -467,9 +461,9 @@ internal class UploadPage : DemoPage() {
             uploadFiles("""[{"name": "Financials.xlsx", "error": "${copy.fileNotUploaded}"}]""")
         }
         val cautionLabel = HtmlTagName.strong()
-        texts.bind(cautionLabel, { it.cautionCaption }) { cautionLabel.textContent = it }
+        uploadTexts.bind(cautionLabel) { cautionLabel.textContent = it.cautionCaption }
         val recommendedLabel = HtmlTagName.strong()
-        texts.bind(recommendedLabel, { it.recommendedCaption }) { recommendedLabel.textContent = it }
+        uploadTexts.bind(recommendedLabel) { recommendedLabel.textContent = it.recommendedCaption }
         errorMessages.body.append(
             ExampleBox.NAME { add(Grid.NAME { show(260); add(Col.NAME { add(cautionLabel, caution) }, Col.NAME { add(recommendedLabel, recommended) }) }) },
         )
@@ -478,8 +472,8 @@ internal class UploadPage : DemoPage() {
 
     private fun appendModular() {
         val modular = SectionBlock.NAME { show() }
-        texts.bind(modular.heading) { it.modularHeading }
-        texts.bind(modular.hint) { it.modularHint }
+        uploadTexts.bind(modular.heading) { textContent = it.modularHeading }
+        uploadTexts.bind(modular.hint) { textContent = it.modularHint }
 
         val basicManager = createUploadManager(
             unsafeJso<UploadManagerOptions> {
@@ -501,20 +495,20 @@ internal class UploadPage : DemoPage() {
                 """.trimIndent(),
             )
         val basicButton = VaadinTagName.uploadButton { textContent = "" }
-        texts.bind(basicButton) { it.selectFilesOne }
+        uploadTexts.bind(basicButton) { textContent = it.selectFilesOne }
         basicButton.manager = basicManager
         val basicList = VaadinTagName.uploadFileList()
         basicList.manager = basicManager
         fullWidth(basicList)
         val basicCaption = HtmlTagName.p()
-        texts.bind(basicCaption, { it.modularBasicCaption }) { basicCaption.textContent = it }
+        uploadTexts.bind(basicCaption) { basicCaption.textContent = it.modularBasicCaption }
         modular.body.append(ExampleBox.NAME { add(Col.NAME { add(basicCaption, basicButton, basicList) }) })
 
         val zoneManager = createUploadManager(unsafeJso<UploadManagerOptions> { target = "/api/fileupload"; maxFiles = 10.0 })
         mockSuccessfulRequests(zoneManager)
         files(zoneManager) { copy -> heldFiles(copy.queued, "Quarterly budget.pdf") }
         val browseButton = VaadinTagName.uploadButton { textContent = "" }
-        texts.bind(browseButton) { it.browse }
+        uploadTexts.bind(browseButton) { textContent = it.browse }
         browseButton.manager = zoneManager
         val dropZone = VaadinTagName.uploadDropZone()
         dropZone.manager = zoneManager
@@ -524,7 +518,7 @@ internal class UploadPage : DemoPage() {
         dropZone.inlineStyle.border = Border(1.px, LineStyle.dashed, `var`(LumoCustomProperties.CONTRAST_30PCT))
         dropZone.inlineStyle.borderRadius = `var`(LumoCustomProperties.BORDER_RADIUS_L)
         val dropHint = HtmlTagName.span()
-        texts.bind(dropHint, { it.dropHereOr }) { dropHint.textContent = it }
+        uploadTexts.bind(dropHint) { dropHint.textContent = it.dropHereOr }
         dropZone.append(
             HtmlTagName.div().apply {
                 inlineStyle.apply {
@@ -544,7 +538,7 @@ internal class UploadPage : DemoPage() {
         zoneList.manager = zoneManager
         fullWidth(zoneList)
         val zoneCaption = HtmlTagName.p()
-        texts.bind(zoneCaption, { it.dropZoneCaption }) { zoneCaption.textContent = it }
+        uploadTexts.bind(zoneCaption) { zoneCaption.textContent = it.dropZoneCaption }
         modular.body.append(ExampleBox.NAME { add(Col.NAME { add(zoneCaption, dropZone, zoneList) }) })
 
         val thumbnailsManager = createUploadManager(unsafeJso<UploadManagerOptions> { target = "/api/fileupload" })
@@ -560,22 +554,22 @@ internal class UploadPage : DemoPage() {
             )
         }
         val thumbnailsButton = VaadinTagName.uploadButton { textContent = "" }
-        texts.bind(thumbnailsButton) { it.selectFilesOne }
+        uploadTexts.bind(thumbnailsButton) { textContent = it.selectFilesOne }
         thumbnailsButton.manager = thumbnailsManager
         val thumbnailsList = VaadinTagName.uploadFileList()
         thumbnailsList.manager = thumbnailsManager
         thumbnailsList.addTheme(UploadFileListVariants.thumbnails)
         fullWidth(thumbnailsList)
         val thumbnailsCaption = HtmlTagName.p()
-        texts.bind(thumbnailsCaption, { it.thumbnailsCaption }) { thumbnailsCaption.textContent = it }
+        uploadTexts.bind(thumbnailsCaption) { thumbnailsCaption.textContent = it.thumbnailsCaption }
         modular.body.append(ExampleBox.NAME { add(Col.NAME { add(thumbnailsCaption, thumbnailsButton, thumbnailsList) }) })
         body.append(modular.root)
     }
 
     private fun appendDisabled() {
         val disabled = SectionBlock.NAME { show() }
-        texts.bind(disabled.heading) { it.disabledHeading }
-        texts.bind(disabled.hint) { it.disabledHint }
+        uploadTexts.bind(disabled.heading) { textContent = it.disabledHeading }
+        uploadTexts.bind(disabled.hint) { textContent = it.disabledHint }
         val upload = mockedUpload {
             noAuto = true
             this.disabled = true
@@ -586,14 +580,14 @@ internal class UploadPage : DemoPage() {
         val lockedManager = createUploadManager(unsafeJso<UploadManagerOptions> { target = "/api/fileupload" })
         lockedManager.disabled = true
         val lockedButton = VaadinTagName.uploadButton { textContent = "" }
-        texts.bind(lockedButton) { it.uploadDisabled }
+        uploadTexts.bind(lockedButton) { textContent = it.uploadDisabled }
         lockedButton.manager = lockedManager
         val lockedList = VaadinTagName.uploadFileList()
         lockedList.manager = lockedManager
         lockedList.disabled = true
         fullWidth(lockedList)
         val lockedCaption = HtmlTagName.p()
-        texts.bind(lockedCaption, { it.disabledManagerCaption }) { lockedCaption.textContent = it }
+        uploadTexts.bind(lockedCaption) { lockedCaption.textContent = it.disabledManagerCaption }
         disabled.body.append(ExampleBox.NAME { add(Col.NAME { add(lockedCaption, lockedButton, lockedList) }) })
         body.append(disabled.root)
     }
@@ -602,13 +596,12 @@ internal class UploadPage : DemoPage() {
     private fun <T : HTMLElement> fullWidth(node: T): T =
         node.apply { inlineStyle.width = 100.pct }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: UploadTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
-        val copy = texts.current
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         i18nFills.forEach { (upload, fill) -> upload.i18nProperty = fill(copy) }
         fileFills.forEach { (apply, fill) -> apply(fill(copy)) }
         notUploadingReadout?.set(copy.notUploading)
@@ -636,6 +629,7 @@ internal class UploadPage : DemoPage() {
 
         private val english: UploadTexts =
             UploadTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "target points at the URL that handles the upload; each entry in files describes its " +
                     "state through status / progress / error. The example fills in fake files showing a completed, " +
@@ -734,6 +728,7 @@ internal class UploadPage : DemoPage() {
             )
         private val chinese: UploadTexts =
             UploadTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "target 指向处理上传的 URL；files 里每个条目用 status / progress / error 描述上传状态。" +
                     "示例直接填入假文件，展示完成、上传中与失败三种状态，不会发出请求。",
@@ -820,9 +815,9 @@ internal class UploadPage : DemoPage() {
                 disabledManagerCaption = "禁用的管理器",
                 queued = "排队中",
             )
-        private val uploadTexts: Translations<UploadTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val uploadTexts: Translations<UploadTexts> = Translations(
+            english,
+            chinese,
         )
         /** The Finnish copy the internationalization example shows; it never follows the page language. */
         private const val FINNISH_I18N =

@@ -1,10 +1,7 @@
 package demo.pages.display
 
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.DemoPage
@@ -32,7 +29,6 @@ import kotlin.js.JsAny
 import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 
 internal class AvatarGroupPage : DemoPage() {
-    private val texts = Binder(avatarGroupTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -51,8 +47,8 @@ internal class AvatarGroupPage : DemoPage() {
 
         // --- Basic usage (avatar/avatar-group-basic.ts) ---------------------------------------------
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        avatarGroupTexts.bind(basic.heading) { textContent = it.basicHeading }
+        avatarGroupTexts.bind(basic.hint) { textContent = it.basicHint }
         val three = SIMULATED_PEOPLE.take(3).map { groupItem(name = it) }
         val group = VaadinTagName.avatarGroup()
         group.dataset["test"] = "avatar-group"
@@ -62,8 +58,8 @@ internal class AvatarGroupPage : DemoPage() {
 
         // --- Maximum number of items (avatar/avatar-group-max-items.ts) -----------------------------
         val limit = SectionBlock.NAME { show() }
-        texts.bind(limit.heading) { it.limitHeading }
-        texts.bind(limit.hint) { it.limitHint }
+        avatarGroupTexts.bind(limit.heading) { textContent = it.limitHeading }
+        avatarGroupTexts.bind(limit.hint) { textContent = it.limitHint }
         val six = SIMULATED_PEOPLE.map { groupItem(name = it) }
         val limited = VaadinTagName.avatarGroup { maxItemsVisible = 3.0 }
         limited.items = six.toTypedArray()
@@ -87,8 +83,8 @@ internal class AvatarGroupPage : DemoPage() {
 
         // --- Background colour (avatar/avatar-group-bg-color.ts) -----------------------------------
         val colours = SectionBlock.NAME { show() }
-        texts.bind(colours.heading) { it.coloursHeading }
-        texts.bind(colours.hint) { it.coloursHint }
+        avatarGroupTexts.bind(colours.heading) { textContent = it.coloursHeading }
+        avatarGroupTexts.bind(colours.hint) { textContent = it.coloursHint }
         val coloured = VaadinTagName.avatarGroup()
         coloured.items =
             SIMULATED_PEOPLE.mapIndexed { index, name -> groupItem(name = name, colorIndex = index.toDouble()) }
@@ -98,8 +94,8 @@ internal class AvatarGroupPage : DemoPage() {
 
         // --- Internationalisation (avatar/avatar-group-internationalisation.ts) --------------------
         val i18n = SectionBlock.NAME { show() }
-        texts.bind(i18n.heading) { it.i18nHeading }
-        texts.bind(i18n.hint) { it.i18nHint }
+        avatarGroupTexts.bind(i18n.heading) { textContent = it.i18nHeading }
+        avatarGroupTexts.bind(i18n.hint) { textContent = it.i18nHint }
         val baseMembers = listOf(groupItem(), groupItem(name = "Ada Lovelace"), groupItem(name = "Grace Hopper"))
         localised.maxItemsVisible = 2.0
         localised.items = baseMembers.toTypedArray()
@@ -108,23 +104,23 @@ internal class AvatarGroupPage : DemoPage() {
             hasExtraMember = !hasExtraMember
             localised.items = (if (hasExtraMember) baseMembers + extraMember else baseMembers).toTypedArray()
             memberToggle.textContent =
-                if (hasExtraMember) texts.current.removeMember else texts.current.addMember
+                if (hasExtraMember) avatarGroupTexts.current.removeMember else avatarGroupTexts.current.addMember
         }
         i18n.body.append(ExampleBox.NAME { add(Col.NAME { add(localised, memberToggle) }) })
         body.append(i18n.root)
 
-        applyTranslation(Langs.EN)
+        avatarGroupTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: AvatarGroupTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
-        localised.i18n = avatarGroupI18n(texts.current)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
+        localised.i18n = avatarGroupI18n(avatarGroupTexts.current)
         memberToggle.textContent =
-            if (hasExtraMember) texts.current.removeMember else texts.current.addMember
+            if (hasExtraMember) avatarGroupTexts.current.removeMember else avatarGroupTexts.current.addMember
     }
 
     companion object : AvatarGroupPageDefaultReference() {
@@ -144,6 +140,7 @@ internal class AvatarGroupPage : DemoPage() {
             )
 
         private val english: AvatarGroupTexts = AvatarGroupTexts(
+            i18nLang = Langs.EN,
             basicHeading = "Basic usage",
             basicHint = "Each object in items describes one avatar; the official example maps three people from the " +
                 "backend, fixed data is used here.",
@@ -166,6 +163,7 @@ internal class AvatarGroupPage : DemoPage() {
             removeMember = "Remove member",
         )
         private val chinese: AvatarGroupTexts = AvatarGroupTexts(
+            i18nLang = Langs.ZH_HANS,
             basicHeading = "基本用法",
             basicHint = "items 里每个对象描述一个头像；官方示例把后端返回的三个人名映射成 items，这里是固定数据。",
             limitHeading = "最多显示数量",
@@ -209,9 +207,9 @@ internal class AvatarGroupPage : DemoPage() {
                 colorIndex?.let { this.colorIndex = it }
                 img?.let { this.img = it }
             }
-        private val avatarGroupTexts: Translations<AvatarGroupTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val avatarGroupTexts: Translations<AvatarGroupTexts> = Translations(
+            english,
+            chinese,
         )
         /** The `i18n` object of the last example; its strings are the group's accessible names. */
         private fun avatarGroupI18n(copy: AvatarGroupTexts): JsAny =

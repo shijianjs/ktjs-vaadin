@@ -3,11 +3,8 @@ package demo.pages.fields
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -28,7 +25,6 @@ import web.html.HTMLParagraphElement
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldVariants
 
 internal class EmailFieldPage : DemoPage() {
-    private val texts = Binder(emailFieldTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -54,16 +50,16 @@ internal class EmailFieldPage : DemoPage() {
 
         // --- Basic usage (email-field-basic.ts) -----------------------------------------------------
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        emailFieldTexts.bind(basic.heading) { textContent = it.basicHeading }
+        emailFieldTexts.bind(basic.hint) { textContent = it.basicHint }
         val validEmail =
             VaadinTagName.emailField {
                 name = "email"
                 value = "julia.scheider@email.com"
                 clearButtonVisible = true
             }
-        texts.bind(validEmail, { it.emailAddress }) { validEmail.label = it }
-        texts.bind(validEmail, { it.invalidMessage }) { validEmail.errorMessage = it }
+        emailFieldTexts.bind(validEmail) { validEmail.label = it.emailAddress }
+        emailFieldTexts.bind(validEmail) { validEmail.errorMessage = it.invalidMessage }
         val invalidEmail =
             VaadinTagName.emailField {
                 name = "email"
@@ -71,14 +67,14 @@ internal class EmailFieldPage : DemoPage() {
                 clearButtonVisible = true
                 invalid = true
             }
-        texts.bind(invalidEmail, { it.emailAddress }) { invalidEmail.label = it }
-        texts.bind(invalidEmail, { it.invalidMessage }) { invalidEmail.errorMessage = it }
+        emailFieldTexts.bind(invalidEmail) { invalidEmail.label = it.emailAddress }
+        emailFieldTexts.bind(invalidEmail) { invalidEmail.errorMessage = it.invalidMessage }
         emailField.placeholder = "ada@example.com"
         emailField.required = true
         emailField.clearButtonVisible = true
-        texts.bind(emailField, { it.emailAddress }) { emailField.label = it }
-        texts.bind(emailField, { it.helper }) { emailField.helperText = it }
-        texts.bind(emailField, { it.invalidMessage }) { emailField.errorMessage = it }
+        emailFieldTexts.bind(emailField) { emailField.label = it.emailAddress }
+        emailFieldTexts.bind(emailField) { emailField.helperText = it.helper }
+        emailFieldTexts.bind(emailField) { emailField.errorMessage = it.invalidMessage }
         emailField.dataset["test"] = "email-field"
         emailField.append(VaadinTagName.icon { icon = "lumo:user" }.apply { slot = "prefix" })
         fun syncValidity() {
@@ -87,22 +83,22 @@ internal class EmailFieldPage : DemoPage() {
         emailField.listen(EmailFieldEvents.input) { syncValidity() }
         emailField.listen(EmailFieldEvents.change) { syncValidity() }
         val validInvalidCard = ExampleBox.NAME { add(Row.NAME { add(validEmail, invalidEmail) }) }
-        texts.bind(validInvalidCard.caption) { it.validInvalidCaption }
+        emailFieldTexts.bind(validInvalidCard) { setCaption(it.validInvalidCaption) }
         val validityCard = ExampleBox.NAME { add(Col.NAME { add(emailField, validityReadout.root) }) }
-        texts.bind(validityCard.caption) { it.validityCaption }
+        emailFieldTexts.bind(validityCard) { setCaption(it.validityCaption) }
         basic.body.append(validInvalidCard, validityCard)
         body.append(basic.root)
 
         // --- Basic features (email-field-basic-features.ts) -----------------------------------------
         val features = SectionBlock.NAME { show() }
-        texts.bind(features.heading) { it.featuresHeading }
-        texts.bind(features.hint) { it.featuresHint }
+        emailFieldTexts.bind(features.heading) { textContent = it.featuresHeading }
+        emailFieldTexts.bind(features.hint) { textContent = it.featuresHint }
         val featureField = VaadinTagName.emailField { clearButtonVisible = true }
-        texts.bind(featureField, { it.label }) { featureField.label = it }
-        texts.bind(featureField, { it.helperText }) { featureField.helperText = it }
-        texts.bind(featureField, { it.placeholder }) { featureField.placeholder = it }
+        emailFieldTexts.bind(featureField) { featureField.label = it.label }
+        emailFieldTexts.bind(featureField) { featureField.helperText = it.helperText }
+        emailFieldTexts.bind(featureField) { featureField.placeholder = it.placeholder }
         val featureTooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
-        texts.bind(featureTooltip, { it.tooltipText }) { featureTooltip.text = it }
+        emailFieldTexts.bind(featureTooltip) { featureTooltip.text = it.tooltipText }
         featureField.append(
             featureTooltip,
             VaadinTagName.icon { icon = "vaadin:envelope" }.apply { slot = "prefix" },
@@ -112,12 +108,12 @@ internal class EmailFieldPage : DemoPage() {
 
         // --- Validation (email-field-validation.ts) -------------------------------------------------
         val validation = SectionBlock.NAME { show() }
-        texts.bind(validation.heading) { it.validationHeading }
-        texts.bind(validation.hint) { it.validationHint }
+        emailFieldTexts.bind(validation.heading) { textContent = it.validationHeading }
+        emailFieldTexts.bind(validation.hint) { textContent = it.validationHint }
         restricted.required = true
         restricted.pattern = EMAIL_EXAMPLE_PATTERN
-        texts.bind(restricted, { it.emailAddress }) { restricted.label = it }
-        texts.bind(restricted, { it.onlyExample }) { restricted.helperText = it }
+        emailFieldTexts.bind(restricted) { restricted.label = it.emailAddress }
+        emailFieldTexts.bind(restricted) { restricted.helperText = it.onlyExample }
         restricted.listen(EmailFieldEvents.validated) {
             val validity = validityOf(restricted)
             val message: ((EmailFieldTexts) -> String)? =
@@ -135,60 +131,60 @@ internal class EmailFieldPage : DemoPage() {
 
         // --- Read-only and disabled (email-field-readonly-and-disabled.ts) --------------------------
         val states = SectionBlock.NAME { show() }
-        texts.bind(states.heading) { it.statesHeading }
-        texts.bind(states.hint) { it.statesHint }
+        emailFieldTexts.bind(states.heading) { textContent = it.statesHeading }
+        emailFieldTexts.bind(states.hint) { textContent = it.statesHint }
         val readonlyField = VaadinTagName.emailField {
             value = "example@example.com"
             readonly = true
         }
-        texts.bind(readonlyField, { it.readonly }) { readonlyField.label = it }
+        emailFieldTexts.bind(readonlyField) { readonlyField.label = it.readonly }
         val disabledField = VaadinTagName.emailField()
-        texts.bind(disabledField, { it.disabled }) { disabledField.label = it }
+        emailFieldTexts.bind(disabledField) { disabledField.label = it.disabled }
         states.body.append(ExampleBox.NAME { add(Row.NAME { add(readonlyField, disabledField) }) })
         body.append(states.root)
 
         // --- Style variants (email-field-styles.ts) -------------------------------------------------
         val styles = SectionBlock.NAME { show() }
-        texts.bind(styles.heading) { it.stylesHeading }
-        texts.bind(styles.hint) { it.stylesHint }
+        emailFieldTexts.bind(styles.heading) { textContent = it.stylesHeading }
+        emailFieldTexts.bind(styles.hint) { textContent = it.stylesHint }
         val styledField =
             VaadinTagName.emailField { value = "foo@bar.com" }.addTheme(TextFieldVariants.alignRight, TextFieldVariants.small, TextFieldVariants.helperAbove)
-        texts.bind(styledField, { it.label }) { styledField.label = it }
-        texts.bind(styledField, { it.helperText }) { styledField.helperText = it }
+        emailFieldTexts.bind(styledField) { styledField.label = it.label }
+        emailFieldTexts.bind(styledField) { styledField.helperText = it.helperText }
         styles.body.append(ExampleBox.NAME { add(styledField) })
         body.append(styles.root)
 
         // --- Value change modes (email-field-value-change-mode.ts, Flow-only example) ---------------
         val modeField = VaadinTagName.emailField { placeholder = "ada@example.com" }
-        texts.bind(modeField, { it.emailAddress }) { modeField.label = it }
+        emailFieldTexts.bind(modeField) { modeField.label = it.emailAddress }
         val section = valueChangeModesSection(modeField, EmailFieldEvents.valueChanged, EmailFieldEvents.change) {
             modeField.value
         }
         modes = section
         body.append(section.root)
 
-        applyTranslation(Langs.EN)
+        emailFieldTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: EmailFieldTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         showValidity()
         showRestricted()
-        modes?.show(lang)
+        modes?.show(copy.i18nLang)
     }
 
     /** The live validity line of the basic example. */
     private fun showValidity() {
-        validityReadout.set(texts.current.validityLine(emailField.checkValidity(), emailField.value))
+        validityReadout.set(emailFieldTexts.current.validityLine(emailField.checkValidity(), emailField.value))
     }
 
     /** The validation example's readout and error message, from the last validated event. */
     private fun showRestricted() {
-        val copy = texts.current
+        val copy = emailFieldTexts.current
         restricted.errorMessage = restrictedMessage?.invoke(copy) ?: ""
         val passed = restrictedPassed
         if (passed == null) {
@@ -219,6 +215,7 @@ internal class EmailFieldPage : DemoPage() {
 
         private val english: EmailFieldTexts =
             EmailFieldTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "Email Field inherits every Text Field feature and validates the address against " +
                     "RFC 5322; an invalid value highlights the field and shows the error message.",
@@ -257,6 +254,7 @@ internal class EmailFieldPage : DemoPage() {
             )
         private val chinese: EmailFieldTexts =
             EmailFieldTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "Email Field 继承 Text Field 的全部功能，并按 RFC 5322 校验邮箱格式；值无效时字段高亮并显示错误信息。",
                 emailAddress = "邮箱地址",
@@ -290,9 +288,9 @@ internal class EmailFieldPage : DemoPage() {
             )
         /** Pattern of `email-field-validation.ts`: only addresses in the `example.com` domain. */
         private const val EMAIL_EXAMPLE_PATTERN = "^[a-zA-Z0-9_\\-+]+(?:\\.[a-zA-Z0-9_\\-+]+)*@example\\.com$"
-        private val emailFieldTexts: Translations<EmailFieldTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val emailFieldTexts: Translations<EmailFieldTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

@@ -2,11 +2,9 @@ package demo.pages.layout
 
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.demo.page.bullets
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import web.cssom.pct
@@ -15,7 +13,6 @@ import web.html.HTMLElement
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
-import io.github.shijianjs.ktjs.demo.page.Blocks.bulletList
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import demo.CatalogEntry
 import demo.Catalog
@@ -50,7 +47,6 @@ import io.github.shijianjs.ktjs.vaadin.badge.BadgeVariants
 import io.github.shijianjs.ktjs.vaadin.verticallayout.VerticalLayoutVariants
 
 internal class SideNavPage : DemoPage() {
-    private val texts = Binder(sideNavTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -78,7 +74,7 @@ internal class SideNavPage : DemoPage() {
                     if (path != null) this.path = path
                     configure()
                 }
-            texts.bind(node, copy) { node.textContent = it }
+            sideNavTexts.bind(node) { node.textContent = copy(it) }
             if (iconName != null) node.append(VaadinTagName.icon { icon = iconName }.apply { slot = "prefix" })
             return node
         }
@@ -95,13 +91,13 @@ internal class SideNavPage : DemoPage() {
         fun badgeSuffix(copy: (SideNavTexts) -> String): io.github.shijianjs.ktjs.vaadin.badge.BadgeElement {
             val badge = VaadinTagName.badge { number = 12.0 }.addTheme(BadgeVariants.filled, BadgeVariants.numberOnly)
             badge.slot = "suffix"
-            texts.bind(badge, copy) { badge.ariaLabel = it }
+            sideNavTexts.bind(badge) { badge.ariaLabel = copy(it) }
             return badge
         }
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        sideNavTexts.bind(basic.heading) { textContent = it.basicHeading }
+        sideNavTexts.bind(basic.hint) { textContent = it.basicHint }
         val basicNav =
             navOf(
                 item({ it.dashboard }, "vaadin:dashboard", "/dashboard"),
@@ -117,8 +113,8 @@ internal class SideNavPage : DemoPage() {
         body.append(basic.root)
 
         val current = SectionBlock.NAME { show() }
-        texts.bind(current.heading) { it.currentHeading }
-        texts.bind(current.hint) { it.currentHint }
+        sideNavTexts.bind(current.heading) { textContent = it.currentHeading }
+        sideNavTexts.bind(current.hint) { textContent = it.currentHint }
         val currentNav =
             VaadinTagName.sideNav {
                 onNavigate = { _ -> null }
@@ -134,15 +130,15 @@ internal class SideNavPage : DemoPage() {
         body.append(current.root)
 
         val suffix = SectionBlock.NAME { show() }
-        texts.bind(suffix.heading) { it.suffixHeading }
-        texts.bind(suffix.hint) { it.suffixHint }
+        sideNavTexts.bind(suffix.heading) { textContent = it.suffixHeading }
+        sideNavTexts.bind(suffix.hint) { textContent = it.suffixHint }
         val suffixNav =
             navOf(
                 item({ it.inbox }, "vaadin:envelope", "/inbox") { append(badgeSuffix { it.unreadMessages }) },
                 item({ it.calendar }, "vaadin:calendar", "/calendar") {
                     val badge = VaadinTagName.badge().addTheme(BadgeVariants.error, BadgeVariants.iconOnly)
                     badge.slot = "suffix"
-                    texts.bind(badge, { it.upcomingAppointment }) { badge.ariaLabel = it }
+                    sideNavTexts.bind(badge) { badge.ariaLabel = it.upcomingAppointment }
                     badge.append(VaadinTagName.icon { icon = "vaadin:bell" }.apply { slot = "icon" })
                     append(badge)
                 },
@@ -152,8 +148,8 @@ internal class SideNavPage : DemoPage() {
         body.append(suffix.root)
 
         val hierarchy = SectionBlock.NAME { show() }
-        texts.bind(hierarchy.heading) { it.hierarchyHeading }
-        texts.bind(hierarchy.hint) { it.hierarchyHint }
+        sideNavTexts.bind(hierarchy.heading) { textContent = it.hierarchyHeading }
+        sideNavTexts.bind(hierarchy.hint) { textContent = it.hierarchyHint }
         val messages =
             item({ it.messages }, "vaadin:envelope", "/messages") {
                 append(
@@ -175,12 +171,12 @@ internal class SideNavPage : DemoPage() {
         body.append(hierarchy.root)
 
         val labelled = SectionBlock.NAME { show() }
-        texts.bind(labelled.heading) { it.labelledHeading }
-        texts.bind(labelled.hint) { it.labelledHint }
+        sideNavTexts.bind(labelled.heading) { textContent = it.labelledHeading }
+        sideNavTexts.bind(labelled.hint) { textContent = it.labelledHint }
         fun labelNode(copy: (SideNavTexts) -> String): HTMLElement =
             HtmlTagName.span().also { node ->
                 node.slot = "label"
-                texts.bind(node, copy) { node.textContent = it }
+                sideNavTexts.bind(node) { node.textContent = copy(it) }
             }
         val messagesNav =
             VaadinTagName.sideNav {
@@ -213,8 +209,8 @@ internal class SideNavPage : DemoPage() {
         body.append(labelled.root)
 
         val newTab = SectionBlock.NAME { show() }
-        texts.bind(newTab.heading) { it.newTabHeading }
-        texts.bind(newTab.hint) { it.newTabHint }
+        sideNavTexts.bind(newTab.heading) { textContent = it.newTabHeading }
+        sideNavTexts.bind(newTab.hint) { textContent = it.newTabHint }
         val newTabNav =
             navOf(item({ it.exampleSite }, path = "https://example.com") { target = "_blank" })
         newTabNav.inlineStyle.width = 100.pct
@@ -222,8 +218,8 @@ internal class SideNavPage : DemoPage() {
         body.append(newTab.root)
 
         val scrolling = SectionBlock.NAME { show() }
-        texts.bind(scrolling.heading) { it.scrollingHeading }
-        texts.bind(scrolling.hint) { it.scrollingHint }
+        sideNavTexts.bind(scrolling.heading) { textContent = it.scrollingHeading }
+        sideNavTexts.bind(scrolling.hint) { textContent = it.scrollingHint }
         val longNav =
             navOf(*Array(12) { index -> item({ it.item(index + 1) }, "vaadin:folder", "/item-${index + 1}") })
         longNav.inlineStyle.width = 100.pct
@@ -235,8 +231,8 @@ internal class SideNavPage : DemoPage() {
         body.append(scrolling.root)
 
         val styling = SectionBlock.NAME { show() }
-        texts.bind(styling.heading) { it.stylingHeading }
-        texts.bind(styling.hint) { it.stylingHint }
+        sideNavTexts.bind(styling.heading) { textContent = it.stylingHeading }
+        sideNavTexts.bind(styling.hint) { textContent = it.stylingHint }
         val stylingNav =
             navOf(
                 item({ it.dashboard }, "vaadin:dashboard", "/dashboard"),
@@ -251,31 +247,31 @@ internal class SideNavPage : DemoPage() {
         body.append(styling.root)
 
         val keyboard = SectionBlock.NAME { show() }
-        texts.bind(keyboard.heading) { it.keyboardHeading }
-        texts.bind(keyboard.hint) { it.keyboardHint }
+        sideNavTexts.bind(keyboard.heading) { textContent = it.keyboardHeading }
+        sideNavTexts.bind(keyboard.hint) { textContent = it.keyboardHint }
         keyboard.body.append(ExampleBox.NAME { add(keyboardList) })
         body.append(keyboard.root)
 
-        applyTranslation(Langs.EN)
+        sideNavTexts.bind(this) { showCopy(it) }
     }
 
     private fun showCollapsed() {
-        collapsed.set(texts.current.collapsed(adminNav.collapsed))
+        collapsed.set(sideNavTexts.current.collapsed(adminNav.collapsed))
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: SideNavTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         showCollapsed()
         showKeyboard()
     }
 
     private fun showKeyboard() {
-        val copy = texts.current
-        keyboardList.replaceChildren(bulletList(listOf(copy.tabLine, copy.toggleLine, copy.enterLine)))
+        val copy = sideNavTexts.current
+        keyboardList.replaceChildren(HtmlTagName.ul { bullets(listOf(copy.tabLine, copy.toggleLine, copy.enterLine)) })
     }
 
     companion object : SideNavPageDefaultReference() {
@@ -303,6 +299,7 @@ internal class SideNavPage : DemoPage() {
         private val ACCENT: Color = Color("deepskyblue")
         private val english: SideNavTexts =
             SideNavTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "Side Navigation is a vertical list of navigation links, usually placed in an App " +
                     "Layout drawer. Same-origin links here do not navigate: onNavigate intercepts the click and " +
@@ -363,6 +360,7 @@ internal class SideNavPage : DemoPage() {
             )
         private val chinese: SideNavTexts =
             SideNavTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "Side Navigation 是带链接的纵向导航列表，通常放在 App Layout 的抽屉里。示例里的" +
                     "同源链接不会真的跳转：onNavigate 拦截点击并把路径写进事件日志；外部链接与 _blank 目标不受影响。",
@@ -427,9 +425,9 @@ internal class SideNavPage : DemoPage() {
             compound(externalItem, pseudo(Pseudos.hover), linkPart).invoke { color = ACCENT }
             (externalItem child tag(VaadinTagName.icon)).invoke { color = ACCENT }
         }
-        private val sideNavTexts: Translations<SideNavTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val sideNavTexts: Translations<SideNavTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

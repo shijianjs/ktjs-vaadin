@@ -1,9 +1,12 @@
 package demo.pages.fields
 
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Localized
 
 /** Every string this page shows, in one language. */
 internal class FieldHighlighterTexts(
+    override val i18nLang: Lang,
     val docsLink: String,
     val sourceLink: String,
     val apiLink: String,
@@ -25,4 +28,4 @@ internal class FieldHighlighterTexts(
     val aiFieldValue: String,
     val finishGeneration: String,
     val restartGeneration: String,
-)
+) : Localized

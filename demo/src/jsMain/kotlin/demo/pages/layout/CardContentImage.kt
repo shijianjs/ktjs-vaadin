@@ -1,8 +1,6 @@
 package demo.pages.layout
 
 import demo.ui.Images
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
@@ -18,11 +16,11 @@ import web.html.HtmlTagName
  * The photo is the one the official card example ships; the caption under it is the same short Lapland
  * paragraph, so the two variants of the slot read alike.
  */
-internal class CardContentImage : CustomElementAdapter(), CardTranslatable {
+internal class CardContentImage : CustomElementAdapter() {
     private val caption = HtmlTagName.div()
 
     init {
-        cardTexts.bind(caption, { it.shortText }) { caption.textContent = it }
+        cardTranslations.bind(caption) { caption.textContent = it.shortText }
         attachShadowRoot().append(
             HtmlTagName.div().apply {
                 append(
@@ -36,11 +34,6 @@ internal class CardContentImage : CustomElementAdapter(), CardTranslatable {
                 )
             },
         )
-        cardTexts.apply(Langs.EN)
-    }
-
-    override fun applyTranslation(lang: Lang) {
-        cardTexts.apply(lang)
     }
 
     companion object : CardContentImageDefaultReference(name = "demo-card-content-image")

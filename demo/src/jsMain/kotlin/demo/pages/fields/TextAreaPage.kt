@@ -3,11 +3,8 @@ package demo.pages.fields
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import web.cssom.Margin
@@ -38,7 +35,6 @@ import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.textarea.TextAreaVariants
 
 internal class TextAreaPage : DemoPage() {
-    private val texts = Binder(textAreaTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -66,10 +62,10 @@ internal class TextAreaPage : DemoPage() {
 
         // --- Basic usage (text-area-basic.ts) -------------------------------------------------------
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        textAreaTexts.bind(basic.heading) { textContent = it.basicHeading }
+        textAreaTexts.bind(basic.hint) { textContent = it.basicHint }
         val initialComment = "Great job. This is excellent!"
-        texts.bind(messageField, { it.comment }) { messageField.label = it }
+        textAreaTexts.bind(messageField) { messageField.label = it.comment }
         messageField.value = initialComment
         messageField.maxlength = 200.0
         messageField.helperText = "${initialComment.length}/200"
@@ -84,10 +80,10 @@ internal class TextAreaPage : DemoPage() {
 
         // --- Automatic height (text-area-auto-height.ts, text-area-height.ts) -----------------------
         val height = SectionBlock.NAME { show() }
-        texts.bind(height.heading) { it.heightHeading }
-        texts.bind(height.hint) { it.heightHint }
+        textAreaTexts.bind(height.heading) { textContent = it.heightHeading }
+        textAreaTexts.bind(height.hint) { textContent = it.heightHint }
         fun area(copy: (TextAreaTexts) -> String): TextAreaElement =
-            VaadinTagName.textArea().also { node -> texts.bind(node, copy) { node.label = it } }
+            VaadinTagName.textArea().also { node -> textAreaTexts.bind(node) { node.label = copy(it) } }
         val autoHeight = area { it.description }
         autoHeight.value = LOREM_IPSUM
         autoHeight.inlineStyle.width = 100.pct
@@ -99,7 +95,7 @@ internal class TextAreaPage : DemoPage() {
         val rowsHeight = area { it.threeToFiveRows }
         rowsHeight.minRows = 3.0
         rowsHeight.maxRows = 5.0
-        texts.bind(rowsHeight, { it.threeLines }) { rowsHeight.value = it }
+        textAreaTexts.bind(rowsHeight) { rowsHeight.value = it.threeLines }
         val singleRow = area { it.singleRow }
         singleRow.minRows = 1.0
         singleRow.maxRows = 1.0
@@ -112,16 +108,16 @@ internal class TextAreaPage : DemoPage() {
 
         // --- Basic features (text-area-basic-features.ts) -------------------------------------------
         val features = SectionBlock.NAME { show() }
-        texts.bind(features.heading) { it.featuresHeading }
-        texts.bind(features.hint) { it.featuresHint }
+        textAreaTexts.bind(features.heading) { textContent = it.featuresHeading }
+        textAreaTexts.bind(features.hint) { textContent = it.featuresHint }
         val featureField = VaadinTagName.textArea()
-        texts.bind(featureField, { it.label }) { featureField.label = it }
-        texts.bind(featureField, { it.helperText }) { featureField.helperText = it }
-        texts.bind(featureField, { it.placeholder }) { featureField.placeholder = it }
+        textAreaTexts.bind(featureField) { featureField.label = it.label }
+        textAreaTexts.bind(featureField) { featureField.helperText = it.helperText }
+        textAreaTexts.bind(featureField) { featureField.placeholder = it.placeholder }
         featureField.clearButtonVisible = true
         featureField.inlineStyle.width = 100.pct
         val tooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
-        texts.bind(tooltip, { it.tooltipText }) { tooltip.text = it }
+        textAreaTexts.bind(tooltip) { tooltip.text = it.tooltipText }
         featureField.append(
             tooltip,
             VaadinTagName.icon { icon = "vaadin:vaadin-h" }.apply { slot = "prefix" },
@@ -132,10 +128,10 @@ internal class TextAreaPage : DemoPage() {
 
         // --- Validation (text-area-validation.ts) ---------------------------------------------------
         val validation = SectionBlock.NAME { show() }
-        texts.bind(validation.heading) { it.validationHeading }
-        texts.bind(validation.hint) { it.validationHint }
-        texts.bind(sentence, { it.sentence }) { sentence.label = it }
-        texts.bind(sentence, { it.sentenceHelper }) { sentence.helperText = it }
+        textAreaTexts.bind(validation.heading) { textContent = it.validationHeading }
+        textAreaTexts.bind(validation.hint) { textContent = it.validationHint }
+        textAreaTexts.bind(sentence) { sentence.label = it.sentence }
+        textAreaTexts.bind(sentence) { sentence.helperText = it.sentenceHelper }
         sentence.required = true
         sentence.minlength = 5.0
         sentence.maxlength = 50.0
@@ -154,12 +150,12 @@ internal class TextAreaPage : DemoPage() {
                 }
             showSentence()
         }
-        texts.bind(requiredArea, { it.requiredNote }) { requiredArea.label = it }
-        texts.bind(requiredArea, { it.requiredError }) { requiredArea.errorMessage = it }
+        textAreaTexts.bind(requiredArea) { requiredArea.label = it.requiredNote }
+        textAreaTexts.bind(requiredArea) { requiredArea.errorMessage = it.requiredError }
         requiredArea.required = true
         requiredArea.dataset["test"] = "text-area-required"
         val validateButton = VaadinTagName.button()
-        texts.bind(validateButton) { it.validate }
+        textAreaTexts.bind(validateButton) { textContent = it.validate }
         validateButton.clickEvent.addHandler {
             manualResult = requiredArea.validate()
             showManual()
@@ -172,18 +168,18 @@ internal class TextAreaPage : DemoPage() {
 
         // --- Read-only and disabled (text-area-readonly-and-disabled.ts) ----------------------------
         val states = SectionBlock.NAME { show() }
-        texts.bind(states.heading) { it.statesHeading }
-        texts.bind(states.hint) { it.statesHint }
+        textAreaTexts.bind(states.heading) { textContent = it.statesHeading }
+        textAreaTexts.bind(states.hint) { textContent = it.statesHint }
         val readonlyArea = area { it.readonly }
-        texts.bind(readonlyArea, { it.value }) { readonlyArea.value = it }
+        textAreaTexts.bind(readonlyArea) { readonlyArea.value = it.value }
         readonlyArea.readonly = true
         states.body.append(ExampleBox.NAME { add(Row.NAME { add(readonlyArea, area { it.disabled }) }) })
         body.append(states.root)
 
         // --- Character counter (text-area-helper.ts) ------------------------------------------------
         val counterSection = SectionBlock.NAME { show() }
-        texts.bind(counterSection.heading) { it.counterHeading }
-        texts.bind(counterSection.hint) { it.counterHint }
+        textAreaTexts.bind(counterSection.heading) { textContent = it.counterHeading }
+        textAreaTexts.bind(counterSection.hint) { textContent = it.counterHint }
         val longArea = area { it.description }
         longArea.value = LOREM_IPSUM
         longArea.maxlength = 600.0
@@ -195,11 +191,11 @@ internal class TextAreaPage : DemoPage() {
 
         // --- Style variants (text-area-styles.ts) ---------------------------------------------------
         val styles = SectionBlock.NAME { show() }
-        texts.bind(styles.heading) { it.stylesHeading }
-        texts.bind(styles.hint) { it.stylesHint }
+        textAreaTexts.bind(styles.heading) { textContent = it.stylesHeading }
+        textAreaTexts.bind(styles.hint) { textContent = it.stylesHint }
         val styledArea = area { it.label }
-        texts.bind(styledArea, { it.helperText }) { styledArea.helperText = it }
-        texts.bind(styledArea, { it.value }) { styledArea.value = it }
+        textAreaTexts.bind(styledArea) { styledArea.helperText = it.helperText }
+        textAreaTexts.bind(styledArea) { styledArea.value = it.value }
         styledArea.addTheme(TextAreaVariants.alignRight, TextAreaVariants.small, TextAreaVariants.helperAbove)
         styledArea.inlineStyle.width = 100.pct
         styles.body.append(ExampleBox.NAME { add(styledArea) })
@@ -211,7 +207,7 @@ internal class TextAreaPage : DemoPage() {
             valueChangeModesSection(modeField, TextAreaEvents.valueChanged, TextAreaEvents.change) { modeField.value }
         body.append(modes!!.root)
 
-        applyTranslation(Langs.EN)
+        textAreaTexts.bind(this) { showCopy(it) }
     }
 
     /** A paragraph above an example, used where the caption is copy rather than a CSS snippet. */
@@ -220,15 +216,15 @@ internal class TextAreaPage : DemoPage() {
             inlineStyle.margin = Margin(0.px, 0.px, 0.75.rem)
             inlineStyle.fontSize = 0.8125.rem
             inlineStyle.color = `var`(LumoCustomProperties.SECONDARY_TEXT_COLOR)
-            texts.bind(this, copy) { textContent = it }
+            textAreaTexts.bind(this) { textContent = copy(it) }
         }
 
     private fun showCounter() {
-        counter.set(texts.current.characters(messageField.value.length, 200))
+        counter.set(textAreaTexts.current.characters(messageField.value.length, 200))
     }
 
     private fun showSentence() {
-        val copy = texts.current
+        val copy = textAreaTexts.current
         val message =
             when (sentenceCheck) {
                 "required" -> copy.required
@@ -245,7 +241,7 @@ internal class TextAreaPage : DemoPage() {
     }
 
     private fun showManual() {
-        val copy = texts.current
+        val copy = textAreaTexts.current
         val result = manualResult
         this.result.set(
             if (result == null) copy.notValidated
@@ -253,16 +249,16 @@ internal class TextAreaPage : DemoPage() {
         )
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: TextAreaTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         showCounter()
         showSentence()
         showManual()
-        modes?.show(lang)
+        modes?.show(copy.i18nLang)
     }
 
     companion object : TextAreaPageDefaultReference() {
@@ -286,6 +282,7 @@ internal class TextAreaPage : DemoPage() {
 
         private val english: TextAreaTexts =
             TextAreaTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "A text area starts at two rows and grows with its content; maxlength caps the " +
                     "number of characters and the helper text shows the current length against that cap.",
@@ -348,6 +345,7 @@ internal class TextAreaPage : DemoPage() {
             )
         private val chinese: TextAreaTexts =
             TextAreaTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "多行输入默认两行高，并随内容自动增长；maxlength 限制字符数，辅助文本实时显示已输入" +
                     "的长度与上限。",
@@ -421,9 +419,9 @@ internal class TextAreaPage : DemoPage() {
             if (pattern.isEmpty() || value.isEmpty()) return false
             return runCatching { !Regex(pattern).matches(value) }.getOrDefault(false)
         }
-        private val textAreaTexts: Translations<TextAreaTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val textAreaTexts: Translations<TextAreaTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

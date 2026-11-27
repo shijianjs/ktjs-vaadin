@@ -10,13 +10,9 @@ import demo.ui.PageMeta
 import demo.ui.REPO_SOURCE_ROOT
 import demo.ui.listen
 import js.objects.unsafeJso
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.demo.page.Blocks.anchor as kitAnchor
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
@@ -34,6 +30,7 @@ import web.events.addHandler
 import web.html.HTMLAnchorElement
 import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 import io.github.shijianjs.ktjs.vaadin.timepicker.TimePickerVariants
+import web.html.HtmlTagName
 
 // ---------------------------------------------------------------------------------------------
 // Time picker
@@ -45,8 +42,6 @@ import io.github.shijianjs.ktjs.vaadin.timepicker.TimePickerVariants
  */
 internal class TimePickerPage : DemoPage() {
     private val meta: PageMeta = ENTRY.meta
-
-    private val texts = Binder(timePickerTexts)
 
     private val basicPicker = VaadinTagName.timePicker { value = "07:00" }.apply { dataset["test"] = "time-picker-basic" }
 
@@ -141,15 +136,15 @@ internal class TimePickerPage : DemoPage() {
 
     init {
         registerVaadinIcons()
-        val docs = kitAnchor("", meta.docsUrlFor(Langs.EN))
-        val source = kitAnchor("", "$REPO_SOURCE_ROOT/${meta.sourcePath}")
-        val api = kitAnchor("", Catalog.componentApiUrl(ENTRY.id))
+        val docs = HtmlTagName.a { textContent = ""; href = meta.docsUrlFor(Langs.EN) }
+        val source = HtmlTagName.a { textContent = ""; href = "$REPO_SOURCE_ROOT/${meta.sourcePath}" }
+        val api = HtmlTagName.a { textContent = ""; href = Catalog.componentApiUrl(ENTRY.id) }
         links += docs
         links += source
         links += api
-        addLink(texts.bind(docs, { it.docsLink }))
-        addLink(texts.bind(source, { it.sourceLink }))
-        addLink(texts.bind(api, { it.apiLink }))
+        addLink(timePickerTexts.bind(docs) { textContent = it.docsLink })
+        addLink(timePickerTexts.bind(source) { textContent = it.sourceLink })
+        addLink(timePickerTexts.bind(api) { textContent = it.apiLink })
 
         buildBasic()
         buildMinutes()
@@ -162,14 +157,14 @@ internal class TimePickerPage : DemoPage() {
         buildStyles()
         buildParser()
 
-        applyTranslation(Langs.EN)
+        timePickerTexts.bind(this) { showCopy(it) }
     }
 
     private fun buildBasic() {
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading, { it.basicTitle })
-        texts.bind(basic.hint, { it.basicHint })
-        texts.bind(basicPicker, { it.alarm })
+        timePickerTexts.bind(basic.heading) { textContent = it.basicTitle }
+        timePickerTexts.bind(basic.hint) { textContent = it.basicHint }
+        timePickerTexts.bind(basicPicker) { textContent = it.alarm }
         basic.body.append(ExampleBox.NAME { add(Col.NAME { add(basicPicker, basicReadout.root) }) })
         body.append(basic.root)
         basicPicker.listen(TimePickerEvents.valueChanged) {
@@ -179,30 +174,30 @@ internal class TimePickerPage : DemoPage() {
 
     private fun buildMinutes() {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.minutesTitle })
-        texts.bind(section.hint, { it.minutesHint })
-        texts.bind(minutesPicker, { it.meetingTime })
-        texts.bind(minutesPicker, { it.halfHour }) { text -> minutesPicker.helperText = text }
+        timePickerTexts.bind(section.heading) { textContent = it.minutesTitle }
+        timePickerTexts.bind(section.hint) { textContent = it.minutesHint }
+        timePickerTexts.bind(minutesPicker) { textContent = it.meetingTime }
+        timePickerTexts.bind(minutesPicker) { minutesPicker.helperText = it.halfHour }
         section.body.append(ExampleBox.NAME { add(minutesPicker) })
         body.append(section.root)
     }
 
     private fun buildSeconds() {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.secondsTitle })
-        texts.bind(section.hint, { it.secondsHint })
-        texts.bind(secondsPicker, { it.received })
+        timePickerTexts.bind(section.heading) { textContent = it.secondsTitle }
+        timePickerTexts.bind(section.hint) { textContent = it.secondsHint }
+        timePickerTexts.bind(secondsPicker) { textContent = it.received }
         section.body.append(ExampleBox.NAME { add(secondsPicker) })
         body.append(section.root)
     }
 
     private fun buildAutoOpen() {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.autoTitle })
-        texts.bind(section.hint, { it.autoHint })
-        texts.bind(autoPicker, { it.alarm })
-        texts.bind(openButton, { it.open })
-        texts.bind(closeButton, { it.close })
+        timePickerTexts.bind(section.heading) { textContent = it.autoTitle }
+        timePickerTexts.bind(section.hint) { textContent = it.autoHint }
+        timePickerTexts.bind(autoPicker) { textContent = it.alarm }
+        timePickerTexts.bind(openButton) { textContent = it.open }
+        timePickerTexts.bind(closeButton) { textContent = it.close }
         openButton.clickEvent.addHandler { autoPicker.open() }
         closeButton.clickEvent.addHandler { autoPicker.close() }
         autoPicker.listen(TimePickerEvents.openedChanged) {
@@ -215,11 +210,11 @@ internal class TimePickerPage : DemoPage() {
 
     private fun buildValidation() {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.validationTitle })
-        texts.bind(section.hint, { it.validationHint })
-        texts.bind(validatedPicker, { it.appointment })
-        texts.bind(validatedPicker, { it.openHours }) { text -> validatedPicker.helperText = text }
-        texts.bind(validateButton, { it.validate })
+        timePickerTexts.bind(section.heading) { textContent = it.validationTitle }
+        timePickerTexts.bind(section.hint) { textContent = it.validationHint }
+        timePickerTexts.bind(validatedPicker) { textContent = it.appointment }
+        timePickerTexts.bind(validatedPicker) { validatedPicker.helperText = it.openHours }
+        timePickerTexts.bind(validateButton) { textContent = it.validate }
         validateButton.clickEvent.addHandler { validatedPicker.validate() }
         validatedPicker.listen(TimePickerEvents.validated) {
             val value = validatedPicker.value
@@ -242,16 +237,16 @@ internal class TimePickerPage : DemoPage() {
 
     private fun buildCustomValidation() {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.customTitle })
-        texts.bind(section.hint, { it.customHint })
-        texts.bind(customPicker, { it.appointment })
-        texts.bind(customPicker, { it.customHours }) { text -> customPicker.helperText = text }
-        texts.bind(customValidateButton, { it.validate })
+        timePickerTexts.bind(section.heading) { textContent = it.customTitle }
+        timePickerTexts.bind(section.hint) { textContent = it.customHint }
+        timePickerTexts.bind(customPicker) { textContent = it.appointment }
+        timePickerTexts.bind(customPicker) { customPicker.helperText = it.customHours }
+        timePickerTexts.bind(customValidateButton) { textContent = it.validate }
         customValidateButton.clickEvent.addHandler { customPicker.validate() }
         customPicker.listen(TimePickerEvents.validated) {
             val value = customPicker.value
             val available = (value >= "08:00" && value <= "12:00") || (value >= "13:00" && value <= "16:00")
-            customErrorText = if (available) "" else texts.current.unavailable
+            customErrorText = if (available) "" else timePickerTexts.current.unavailable
             customPicker.errorMessage = customErrorText
             customPicker.invalid = customErrorText.isNotEmpty()
             renderCustomReadout()
@@ -263,12 +258,12 @@ internal class TimePickerPage : DemoPage() {
 
     private fun buildFeatures() {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.featuresTitle })
-        texts.bind(section.hint, { it.featuresHint })
-        texts.bind(featuredPicker, { it.label })
-        texts.bind(featuredPicker, { it.helper }) { text -> featuredPicker.helperText = text }
-        texts.bind(featuredPicker, { it.placeholder }) { text -> featuredPicker.placeholder = text }
-        texts.bind(featuredTooltip, { it.tooltip }) { text -> featuredTooltip.text = text }
+        timePickerTexts.bind(section.heading) { textContent = it.featuresTitle }
+        timePickerTexts.bind(section.hint) { textContent = it.featuresHint }
+        timePickerTexts.bind(featuredPicker) { textContent = it.label }
+        timePickerTexts.bind(featuredPicker) { featuredPicker.helperText = it.helper }
+        timePickerTexts.bind(featuredPicker) { featuredPicker.placeholder = it.placeholder }
+        timePickerTexts.bind(featuredTooltip) { featuredTooltip.text = it.tooltip }
         featuredTooltip.slot = "tooltip"
         featuredPicker.append(featuredTooltip)
         featuredPicker.append(VaadinTagName.icon { icon = "vaadin:vaadin-h" }.apply { slot = "prefix" })
@@ -278,44 +273,44 @@ internal class TimePickerPage : DemoPage() {
 
     private fun buildStates() {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.statesTitle })
-        texts.bind(section.hint, { it.statesHint })
-        texts.bind(readonlyPicker, { it.readonly })
-        texts.bind(disabledPicker, { it.disabled })
+        timePickerTexts.bind(section.heading) { textContent = it.statesTitle }
+        timePickerTexts.bind(section.hint) { textContent = it.statesHint }
+        timePickerTexts.bind(readonlyPicker) { textContent = it.readonly }
+        timePickerTexts.bind(disabledPicker) { textContent = it.disabled }
         section.body.append(ExampleBox.NAME { add(Row.NAME { add(readonlyPicker, disabledPicker) }) })
         body.append(section.root)
     }
 
     private fun buildStyles() {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.stylesTitle })
-        texts.bind(section.hint, { it.stylesHint })
-        texts.bind(styledPicker, { it.label })
-        texts.bind(styledPicker, { it.helper }) { text -> styledPicker.helperText = text }
+        timePickerTexts.bind(section.heading) { textContent = it.stylesTitle }
+        timePickerTexts.bind(section.hint) { textContent = it.stylesHint }
+        timePickerTexts.bind(styledPicker) { textContent = it.label }
+        timePickerTexts.bind(styledPicker) { styledPicker.helperText = it.helper }
         section.body.append(ExampleBox.NAME { add(styledPicker) })
         body.append(section.root)
     }
 
     private fun buildParser() {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.parserTitle })
-        texts.bind(section.hint, { it.parserHint })
-        texts.bind(plainPicker, { it.alarm })
-        texts.bind(loosePicker, { it.looseAlarm })
-        texts.bind(loosePicker, { it.looseHelper }) { text -> loosePicker.helperText = text }
+        timePickerTexts.bind(section.heading) { textContent = it.parserTitle }
+        timePickerTexts.bind(section.hint) { textContent = it.parserHint }
+        timePickerTexts.bind(plainPicker) { textContent = it.alarm }
+        timePickerTexts.bind(loosePicker) { textContent = it.looseAlarm }
+        timePickerTexts.bind(loosePicker) { loosePicker.helperText = it.looseHelper }
         section.body.append(
-            ExampleBox.NAME { show(texts.current.defaultParser); add(plainPicker) },
-            ExampleBox.NAME { show(texts.current.parseTimeCaption); add(Col.NAME { add(loosePicker, looseReadout.root) }) },
+            ExampleBox.NAME { show(timePickerTexts.current.defaultParser); add(plainPicker) },
+            ExampleBox.NAME { show(timePickerTexts.current.parseTimeCaption); add(Col.NAME { add(loosePicker, looseReadout.root) }) },
         )
         body.append(section.root)
         loosePicker.listen(TimePickerEvents.valueChanged) { renderLooseReadout() }
     }
 
-    override fun applyTranslation(lang: Lang) {
-        texts.apply(lang)
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        links.first().href = meta.docsUrlFor(lang)
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: TimePickerTexts) {
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+        links.first().href = meta.docsUrlFor(copy.i18nLang)
         renderBasic()
         renderValidatedReadout()
         renderCustomReadout()
@@ -323,27 +318,27 @@ internal class TimePickerPage : DemoPage() {
     }
 
     private fun renderBasic() {
-        val copy = texts.current
+        val copy = timePickerTexts.current
         basicReadout.set(copy.currentTime + basicPicker.value.ifEmpty { copy.empty })
     }
 
     private fun renderValidatedReadout() {
-        val copy = texts.current
+        val copy = timePickerTexts.current
         validatedError.set(copy.errorPrefix + validationMessage(validationReason).ifEmpty { copy.none })
     }
 
     private fun renderCustomReadout() {
-        val copy = texts.current
+        val copy = timePickerTexts.current
         customError.set(copy.errorPrefix + customErrorText.ifEmpty { copy.none })
     }
 
     private fun renderLooseReadout() {
-        val copy = texts.current
+        val copy = timePickerTexts.current
         looseReadout.set(copy.committed + loosePicker.value.ifEmpty { copy.empty })
     }
 
     private fun validationMessage(reason: ValidationReason): String {
-        val copy = texts.current
+        val copy = timePickerTexts.current
         return when (reason) {
             ValidationReason.NONE -> ""
             ValidationReason.FORMAT -> copy.invalidFormat
@@ -373,6 +368,7 @@ internal class TimePickerPage : DemoPage() {
             )
 
         private val timePickerEnglish: TimePickerTexts = TimePickerTexts(
+            i18nLang = Langs.EN,
             docsLink = "Vaadin documentation",
             sourceLink = "Kotlin source",
             apiLink = "Kotlin API reference",
@@ -435,6 +431,7 @@ internal class TimePickerPage : DemoPage() {
             parseTimeCaption = "i18n.parseTime",
         )
         private val timePickerChinese: TimePickerTexts = TimePickerTexts(
+            i18nLang = Langs.ZH_HANS,
             docsLink = "Vaadin 官方文档",
             sourceLink = "查看 Kotlin 源码",
             apiLink = "Kotlin API 文档",
@@ -492,9 +489,9 @@ internal class TimePickerPage : DemoPage() {
             committed = "提交的值：",
             parseTimeCaption = "i18n.parseTime",
         )
-        private val timePickerTexts: Translations<TimePickerTexts> = texts(
-            Langs.EN to timePickerEnglish,
-            Langs.ZH_HANS to timePickerChinese,
+        private val timePickerTexts: Translations<TimePickerTexts> = Translations(
+            timePickerEnglish,
+            timePickerChinese,
         )
         /**
          * Time picker parser that accepts `7.30` as well as `07:30`, the custom-parser example. Text with

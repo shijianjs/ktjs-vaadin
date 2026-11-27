@@ -3,10 +3,10 @@ package demo.pages.fields
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Localized
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import demo.ui.Readout
 import demo.ui.listen
 import js.objects.unsafeJso
@@ -51,6 +51,7 @@ private fun clearTimeout(handle: Int) {
 
 /** The copy of the shared "value change modes" section, in one language. */
 private class ValueChangeTexts(
+    override val i18nLang: Lang,
     val heading: String,
     val hint: String,
     val syncMode: String,
@@ -62,10 +63,11 @@ private class ValueChangeTexts(
     val serverEmpty: String,
     val serverPrefix: String,
     val empty: String,
-)
+) : Localized
 
 private val valueChangeEnglish: ValueChangeTexts =
     ValueChangeTexts(
+        i18nLang = Langs.EN,
         heading = "Value change modes",
         hint = "ValueChangeMode is a Flow server-side API without a web-component counterpart; this " +
             "example simulates the four modes with local timers, and the server received line shows " +
@@ -83,6 +85,7 @@ private val valueChangeEnglish: ValueChangeTexts =
 
 private val valueChangeChinese: ValueChangeTexts =
     ValueChangeTexts(
+        i18nLang = Langs.ZH_HANS,
         heading = "值变化模式",
         hint = "ValueChangeMode 是 Flow 的服务端 API，Web Component 没有对应属性；这里用本地定时器模拟四种模式，" +
             "“服务端收到”一行就是服务端最终会拿到的值。",
@@ -97,9 +100,9 @@ private val valueChangeChinese: ValueChangeTexts =
         empty = "（空）",
     )
 
-private val valueChangeTexts: Translations<ValueChangeTexts> = texts(
-    Langs.EN to valueChangeEnglish,
-    Langs.ZH_HANS to valueChangeChinese,
+private val valueChangeTexts: Translations<ValueChangeTexts> = Translations(
+    valueChangeEnglish,
+    valueChangeChinese,
 )
 
 /**
@@ -112,7 +115,6 @@ internal fun valueChangeModesSection(
     change: EventType<Event>,
     readValue: () -> String,
 ): ValueChangeSection {
-    val binder = Binder(valueChangeTexts)
     val typed = Readout("")
     val synced = Readout("")
     var lastTyped: String? = null
@@ -151,7 +153,7 @@ internal fun valueChangeModesSection(
             items = modeItems(valueChangeEnglish)
             value = VALUE_CHANGE_ON_CHANGE
         }
-    binder.bind(modes, { it.syncMode }) { modes.label = it }
+    valueChangeTexts.bind(modes) { modes.label = it.syncMode }
 
     fun nowTyped(copy: ValueChangeTexts) {
         val text = lastTyped
@@ -167,7 +169,7 @@ internal fun valueChangeModesSection(
         cancelTimer()
         val value = readValue()
         lastSynced = value
-        nowSynced(binder.current)
+        nowSynced(valueChangeTexts.current)
     }
 
     modes.listen(SelectEvents.valueChanged) {
@@ -177,7 +179,7 @@ internal fun valueChangeModesSection(
 
     field.listen(valueChanged) {
         lastTyped = readValue()
-        nowTyped(binder.current)
+        nowTyped(valueChangeTexts.current)
         when (mode) {
             VALUE_CHANGE_EAGER -> showSynced()
             VALUE_CHANGE_LAZY -> {
@@ -190,13 +192,12 @@ internal fun valueChangeModesSection(
     field.listen(change) { showSynced() }
 
     val section = SectionBlock.NAME { show() }
-    binder.bind(section.heading) { it.heading }
-    binder.bind(section.hint) { it.hint }
+    valueChangeTexts.bind(section.heading) { textContent = it.heading }
+    valueChangeTexts.bind(section.hint) { textContent = it.hint }
     section.body.append(ExampleBox.NAME { add(Col.NAME { add(modes, field, typed.root, synced.root) }) })
 
-    return ValueChangeSection(section) { lang ->
-        binder.apply(lang)
-        val copy = binder.current
+    return ValueChangeSection(section) {
+        val copy = valueChangeTexts.current
         modes.items = modeItems(copy)
         modes.value = mode
         nowTyped(copy)

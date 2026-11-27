@@ -1,7 +1,7 @@
 package demo
 
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Langs
 import kotlin.js.js
 
 /**
@@ -17,7 +17,6 @@ class Bilingual(private val zh: String, private val en: String) {
 
 /** Chinese/English metadata for a catalog entry. */
 fun bi(zh: String, en: String): Bilingual = Bilingual(zh, en)
-
 
 /** The language a first visit starts in: the browser's, when it asks for Chinese. */
 fun detectedLang(): Lang {

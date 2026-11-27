@@ -2,9 +2,12 @@ package demo.pages.theming
 
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.css.dsl.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Localized
 
 /** Every string this page shows, in one language. */
 internal class ThemingTexts(
+    override val i18nLang: Lang,
     val docsLink: String,
     val sourceLink: String,
     val apiLink: String,
@@ -51,4 +54,4 @@ internal class ThemingTexts(
     val elementMixin: String,
     val inputControl: String,
     val tagNames: String,
-)
+) : Localized

@@ -1,7 +1,7 @@
 package demo
 
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Langs
 
 /**
  * A sidebar group. [id] is stable across languages; [label] is resolved for display.

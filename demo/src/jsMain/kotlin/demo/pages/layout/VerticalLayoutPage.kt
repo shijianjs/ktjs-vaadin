@@ -1,11 +1,8 @@
 package demo.pages.layout
 
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
@@ -34,7 +31,6 @@ import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.verticallayout.VerticalLayoutVariants
 
 internal class VerticalLayoutPage : DemoPage() {
-    private val texts = Binder(verticalLayoutTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -55,14 +51,14 @@ internal class VerticalLayoutPage : DemoPage() {
                 inlineStyle.fontSize = 0.8125.rem
                 inlineStyle.color = `var`(LumoCustomProperties.SECONDARY_TEXT_COLOR)
             }
-            texts.bind(node, copy) { node.textContent = it }
+            verticalLayoutTexts.bind(node) { node.textContent = copy(it) }
             captionKeys += node to copy
             return node
         }
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        verticalLayoutTexts.bind(basic.heading) { textContent = it.basicHeading }
+        verticalLayoutTexts.bind(basic.hint) { textContent = it.basicHint }
         basic.body.append(
             ExampleBox.NAME { show("theme=\"spacing padding\""); add(VaadinTagName.verticalLayout().apply {
                     addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
@@ -72,8 +68,8 @@ internal class VerticalLayoutPage : DemoPage() {
         body.append(basic.root)
 
         val verticalAlignment = SectionBlock.NAME { show() }
-        texts.bind(verticalAlignment.heading) { it.verticalHeading }
-        texts.bind(verticalAlignment.hint) { it.verticalHint }
+        verticalLayoutTexts.bind(verticalAlignment.heading) { textContent = it.verticalHeading }
+        verticalLayoutTexts.bind(verticalAlignment.hint) { textContent = it.verticalHint }
         verticalAlignment.body.append(
             ExampleBox.NAME { show("justify-content: center"); add(VaadinTagName.verticalLayout().apply {
                     addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
@@ -85,8 +81,8 @@ internal class VerticalLayoutPage : DemoPage() {
         body.append(verticalAlignment.root)
 
         val horizontalAlignment = SectionBlock.NAME { show() }
-        texts.bind(horizontalAlignment.heading) { it.horizontalHeading }
-        texts.bind(horizontalAlignment.hint) { it.horizontalHint }
+        verticalLayoutTexts.bind(horizontalAlignment.heading) { textContent = it.horizontalHeading }
+        verticalLayoutTexts.bind(horizontalAlignment.hint) { textContent = it.horizontalHint }
         horizontalAlignment.body.append(
             ExampleBox.NAME { show("align-items: center"); add(VaadinTagName.verticalLayout().apply {
                     addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
@@ -97,8 +93,8 @@ internal class VerticalLayoutPage : DemoPage() {
         body.append(horizontalAlignment.root)
 
         val individual = SectionBlock.NAME { show() }
-        texts.bind(individual.heading) { it.individualHeading }
-        texts.bind(individual.hint) { it.individualHint }
+        verticalLayoutTexts.bind(individual.heading) { textContent = it.individualHeading }
+        verticalLayoutTexts.bind(individual.hint) { textContent = it.individualHint }
         individual.body.append(
             ExampleBox.NAME { add(VaadinTagName.verticalLayout().apply {
                     addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
@@ -113,8 +109,8 @@ internal class VerticalLayoutPage : DemoPage() {
         body.append(individual.root)
 
         val spacing = SectionBlock.NAME { show() }
-        texts.bind(spacing.heading) { it.spacingHeading }
-        texts.bind(spacing.hint) { it.spacingHint }
+        verticalLayoutTexts.bind(spacing.heading) { textContent = it.spacingHeading }
+        verticalLayoutTexts.bind(spacing.hint) { textContent = it.spacingHint }
         spacing.body.append(
             ExampleBox.NAME { add(caption { it.withoutSpacing }, VaadinTagName.verticalLayout().apply {
                     addTheme(VerticalLayoutVariants.padding)
@@ -128,8 +124,8 @@ internal class VerticalLayoutPage : DemoPage() {
         body.append(spacing.root)
 
         val padding = SectionBlock.NAME { show() }
-        texts.bind(padding.heading) { it.paddingHeading }
-        texts.bind(padding.hint) { it.paddingHint }
+        verticalLayoutTexts.bind(padding.heading) { textContent = it.paddingHeading }
+        verticalLayoutTexts.bind(padding.hint) { textContent = it.paddingHint }
         padding.body.append(
             ExampleBox.NAME { add(caption { it.withoutPadding }, VaadinTagName.verticalLayout().apply {
                     addTheme(VerticalLayoutVariants.spacing)
@@ -143,8 +139,8 @@ internal class VerticalLayoutPage : DemoPage() {
         body.append(padding.root)
 
         val margin = SectionBlock.NAME { show() }
-        texts.bind(margin.heading) { it.marginHeading }
-        texts.bind(margin.hint) { it.marginHint }
+        verticalLayoutTexts.bind(margin.heading) { textContent = it.marginHeading }
+        verticalLayoutTexts.bind(margin.hint) { textContent = it.marginHint }
         margin.body.append(
             ExampleBox.NAME { add(caption { it.withoutMargin }, HtmlTagName.div().apply {
                     inlineStyle.border = Border(1.px, LineStyle.dashed, `var`(LumoCustomProperties.CONTRAST_30PCT))
@@ -168,8 +164,8 @@ internal class VerticalLayoutPage : DemoPage() {
         body.append(margin.root)
 
         val wrapping = SectionBlock.NAME { show() }
-        texts.bind(wrapping.heading) { it.wrappingHeading }
-        texts.bind(wrapping.hint) { it.wrappingHint }
+        verticalLayoutTexts.bind(wrapping.heading) { textContent = it.wrappingHeading }
+        verticalLayoutTexts.bind(wrapping.hint) { textContent = it.wrappingHint }
         wrapping.body.append(
             ExampleBox.NAME { add(caption { it.withoutWrap }, VaadinTagName.verticalLayout().apply {
                     addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
@@ -186,17 +182,17 @@ internal class VerticalLayoutPage : DemoPage() {
         )
         body.append(wrapping.root)
 
-        applyTranslation(Langs.EN)
+        verticalLayoutTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: VerticalLayoutTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
-        boxes.forEachIndexed { index, node -> node.textContent = texts.current.item(index + 1) }
-        captionKeys.forEach { (node, copy) -> node.textContent = copy(texts.current) }
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
+        boxes.forEachIndexed { index, node -> node.textContent = verticalLayoutTexts.current.item(index + 1) }
+        captionKeys.forEach { (node, copy) -> node.textContent = copy(verticalLayoutTexts.current) }
     }
 
     companion object : VerticalLayoutPageDefaultReference() {
@@ -216,6 +212,7 @@ internal class VerticalLayoutPage : DemoPage() {
 
         private val english: VerticalLayoutTexts =
             VerticalLayoutTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "Same theme variants as Horizontal Layout, laid out vertically; spacing becomes the " +
                     "row gap.",
@@ -247,6 +244,7 @@ internal class VerticalLayoutPage : DemoPage() {
             )
         private val chinese: VerticalLayoutTexts =
             VerticalLayoutTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "与 Horizontal Layout 相同的主题，方向改为纵向；spacing 变成行间距。",
                 verticalHeading = "纵向对齐",
@@ -273,9 +271,9 @@ internal class VerticalLayoutPage : DemoPage() {
                 withoutWrap = "没有 wrap",
                 withWrap = "有 wrap",
             )
-        private val verticalLayoutTexts: Translations<VerticalLayoutTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val verticalLayoutTexts: Translations<VerticalLayoutTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

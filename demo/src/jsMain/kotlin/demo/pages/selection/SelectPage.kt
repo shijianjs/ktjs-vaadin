@@ -3,11 +3,8 @@ package demo.pages.selection
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import web.html.HtmlTagName
@@ -39,7 +36,6 @@ import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.select.SelectVariants
 
 internal class SelectPage : DemoPage() {
-    private val texts = Binder(selectTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -55,36 +51,36 @@ internal class SelectPage : DemoPage() {
         frame.mount(this)
 
         fun field(copy: (SelectTexts) -> String): SelectElement =
-            VaadinTagName.select().also { node -> texts.bind(node, copy) { node.label = it } }
+            VaadinTagName.select().also { node -> selectTexts.bind(node) { node.label = copy(it) } }
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        selectTexts.bind(basic.heading) { textContent = it.basicHeading }
+        selectTexts.bind(basic.hint) { textContent = it.basicHint }
         cities.value = "helsinki"
         cities.items = selectItems(CITIES_JSON)
-        texts.bind(cities, { it.city }) { cities.label = it }
-        texts.bind(cities, { it.chooseOne }) { cities.placeholder = it }
+        selectTexts.bind(cities) { cities.label = it.city }
+        selectTexts.bind(cities) { cities.placeholder = it.chooseOne }
         cities.dataset["test"] = "select-basic"
         cities.listen(SelectEvents.valueChanged) { showValue() }
         basic.body.append(ExampleBox.NAME { add(Col.NAME { add(cities, readout.root) }) })
         body.append(basic.root)
 
         val features = SectionBlock.NAME { show() }
-        texts.bind(features.heading) { it.featuresHeading }
-        texts.bind(features.hint) { it.featuresHint }
+        selectTexts.bind(features.heading) { textContent = it.featuresHeading }
+        selectTexts.bind(features.hint) { textContent = it.featuresHint }
         val sortBy = field { it.sortBy }
         sortBy.items = selectItems(SORT_ITEMS_JSON)
-        texts.bind(sortBy, { it.helper }) { sortBy.helperText = it }
-        texts.bind(sortBy, { it.placeholder }) { sortBy.placeholder = it }
+        selectTexts.bind(sortBy) { sortBy.helperText = it.helper }
+        selectTexts.bind(sortBy) { sortBy.placeholder = it.placeholder }
         val tooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
-        texts.bind(tooltip, { it.tooltipText }) { tooltip.text = it }
+        selectTexts.bind(tooltip) { tooltip.text = it.tooltipText }
         sortBy.append(tooltip, VaadinTagName.icon { icon = "vaadin:vaadin-h" }.apply { slot = "prefix" })
         features.body.append(ExampleBox.NAME { add(sortBy) })
         body.append(features.root)
 
         val dividersAndDisabled = SectionBlock.NAME { show() }
-        texts.bind(dividersAndDisabled.heading) { it.dividersHeading }
-        texts.bind(dividersAndDisabled.hint) { it.dividersHint }
+        selectTexts.bind(dividersAndDisabled.heading) { textContent = it.dividersHeading }
+        selectTexts.bind(dividersAndDisabled.hint) { textContent = it.dividersHint }
         val divided = field { it.sortBy }
         divided.value = "recent"
         divided.items = selectItems(DIVIDED_SORT_ITEMS_JSON)
@@ -95,8 +91,8 @@ internal class SelectPage : DemoPage() {
         body.append(dividersAndDisabled.root)
 
         val overlay = SectionBlock.NAME { show() }
-        texts.bind(overlay.heading) { it.overlayHeading }
-        texts.bind(overlay.hint) { it.overlayHint }
+        selectTexts.bind(overlay.heading) { textContent = it.overlayHeading }
+        selectTexts.bind(overlay.hint) { textContent = it.overlayHint }
         val noOverlap = field { it.sortBy }
         noOverlap.noVerticalOverlap = true
         noOverlap.items = selectItems(SORT_ITEMS_JSON)
@@ -116,8 +112,8 @@ internal class SelectPage : DemoPage() {
         body.append(overlay.root)
 
         val placeholderSection = SectionBlock.NAME { show() }
-        texts.bind(placeholderSection.heading) { it.placeholderHeading }
-        texts.bind(placeholderSection.hint) { it.placeholderHint }
+        selectTexts.bind(placeholderSection.heading) { textContent = it.placeholderHeading }
+        selectTexts.bind(placeholderSection.hint) { textContent = it.placeholderHint }
         team.items =
             selectItems(
                 """
@@ -127,22 +123,22 @@ internal class SelectPage : DemoPage() {
                 ]
                 """,
             )
-        texts.bind(team, { it.team }) { team.label = it }
-        texts.bind(team, { it.nothingSelected }) { team.placeholder = it }
+        selectTexts.bind(team) { team.label = it.team }
+        selectTexts.bind(team) { team.placeholder = it.nothingSelected }
         team.listen(SelectEvents.valueChanged) { showTeam() }
         val clear = VaadinTagName.button().apply { clickEvent.addHandler { team.value = "" } }
-        texts.bind(clear) { it.clear }
+        selectTexts.bind(clear) { textContent = it.clear }
         placeholderSection.body.append(ExampleBox.NAME { add(Col.NAME { add(team, Row.NAME { add(clear, teamReadout.root) }) }) })
         body.append(placeholderSection.root)
 
         val emptySelection = SectionBlock.NAME { show() }
-        texts.bind(emptySelection.heading) { it.emptySelectionHeading }
-        texts.bind(emptySelection.hint) { it.emptySelectionHint }
+        selectTexts.bind(emptySelection.heading) { textContent = it.emptySelectionHeading }
+        selectTexts.bind(emptySelection.hint) { textContent = it.emptySelectionHint }
         body.append(emptySelection.root)
 
         val customLabel = SectionBlock.NAME { show() }
-        texts.bind(customLabel.heading) { it.customLabelHeading }
-        texts.bind(customLabel.hint) { it.customLabelHint }
+        selectTexts.bind(customLabel.heading) { textContent = it.customLabelHeading }
+        selectTexts.bind(customLabel.hint) { textContent = it.customLabelHint }
         val assignee = field { it.assignee }
         val assigneeBox = VaadinTagName.selectListBox().apply { slot = "overlay" }
         employees.forEach { person ->
@@ -163,8 +159,8 @@ internal class SelectPage : DemoPage() {
         body.append(customLabel.root)
 
         val presentation = SectionBlock.NAME { show() }
-        texts.bind(presentation.heading) { it.presentationHeading }
-        texts.bind(presentation.hint) { it.presentationHint }
+        selectTexts.bind(presentation.heading) { textContent = it.presentationHeading }
+        selectTexts.bind(presentation.hint) { textContent = it.presentationHint }
         val doctors = field { it.chooseDoctor }
         doctors.style.width = "15em"
         val doctorBox = VaadinTagName.selectListBox().apply { slot = "overlay" }
@@ -186,7 +182,7 @@ internal class SelectPage : DemoPage() {
         body.append(presentation.root)
 
         val states = SectionBlock.NAME { show() }
-        texts.bind(states.heading) { it.statesHeading }
+        selectTexts.bind(states.heading) { textContent = it.statesHeading }
         val readonlySelect =
             VaadinTagName.select {
                 value = "bravo"
@@ -202,7 +198,7 @@ internal class SelectPage : DemoPage() {
                         """,
                     )
             }
-        texts.bind(readonlySelect, { it.readonly }) { readonlySelect.label = it }
+        selectTexts.bind(readonlySelect) { readonlySelect.label = it.readonly }
         val disabledSelect =
             VaadinTagName.select {
                 value = "alpha"
@@ -217,39 +213,39 @@ internal class SelectPage : DemoPage() {
                         """,
                     )
             }
-        texts.bind(disabledSelect, { it.disabled }) { disabledSelect.label = it }
+        selectTexts.bind(disabledSelect) { disabledSelect.label = it.disabled }
         states.body.append(ExampleBox.NAME { add(Row.NAME { add(readonlySelect, disabledSelect) }) })
         body.append(states.root)
 
         val styles = SectionBlock.NAME { show() }
-        texts.bind(styles.heading) { it.stylesHeading }
-        texts.bind(styles.hint) { it.stylesHint }
+        selectTexts.bind(styles.heading) { textContent = it.stylesHeading }
+        selectTexts.bind(styles.hint) { textContent = it.stylesHint }
         val styled = VaadinTagName.select { value = "recent" }.addTheme(SelectVariants.alignRight, SelectVariants.small, SelectVariants.helperAbove)
-        texts.bind(styled, { it.label }) { styled.label = it }
-        texts.bind(styled, { it.helperText }) { styled.helperText = it }
+        selectTexts.bind(styled) { styled.label = it.label }
+        selectTexts.bind(styled) { styled.helperText = it.helperText }
         styled.items = selectItems(SORT_ITEMS_JSON)
         styles.body.append(ExampleBox.NAME { add(styled) })
         body.append(styles.root)
 
-        applyTranslation(Langs.EN)
+        selectTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: SelectTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         showValue()
         showTeam()
     }
 
     private fun showValue() {
-        readout.set("value = ", cities.value.ifEmpty { texts.current.none })
+        readout.set("value = ", cities.value.ifEmpty { selectTexts.current.none })
     }
 
     private fun showTeam() {
-        val copy = texts.current
+        val copy = selectTexts.current
         teamReadout.set(copy.currentPrefix, team.value.ifEmpty { copy.empty })
     }
 
@@ -275,6 +271,7 @@ internal class SelectPage : DemoPage() {
 
         private val english: SelectTexts =
             SelectTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "items takes an array of { label, value }; the dropdown renders in an overlay and " +
                     "value is a string.",
@@ -327,6 +324,7 @@ internal class SelectPage : DemoPage() {
             )
         private val chinese: SelectTexts =
             SelectTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "items 接受 { label, value } 数组；下拉在浮层中渲染，value 是字符串。",
                 city = "所在城市",
@@ -390,9 +388,9 @@ internal class SelectPage : DemoPage() {
               {"label": "Price: low to high", "value": "price-asc"}
             ]
             """
-        private val selectTexts: Translations<SelectTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val selectTexts: Translations<SelectTexts> = Translations(
+            english,
+            chinese,
         )
         /** Parses a JSON array of `{label, value, ...}` entries into the type `<vaadin-select>` takes. */
         private fun selectItems(json: String): Array<SelectItemData> =

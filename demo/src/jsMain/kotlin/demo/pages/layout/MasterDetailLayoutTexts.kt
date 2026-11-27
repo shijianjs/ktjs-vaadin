@@ -1,9 +1,12 @@
 package demo.pages.layout
 
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Localized
 
 /** Every string this page shows, in one language. */
 internal class MasterDetailLayoutTexts(
+    override val i18nLang: Lang,
     val basicHeading: String,
     val basicHint: String,
     val firstName: String,
@@ -34,4 +37,4 @@ internal class MasterDetailLayoutTexts(
     val innerMaster: String,
     val innerDetail: String,
     val outerMaster: String,
-)
+) : Localized

@@ -1,9 +1,12 @@
 package demo.pages.overlays
 
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Localized
 
 /** Every string this page shows, in one language. */
 internal class LoginTexts(
+    override val i18nLang: Lang,
     val formHeading: String,
     val formHint: String,
     val showError: String,
@@ -36,4 +39,4 @@ internal class LoginTexts(
     val openExtra: String,
     val richHeading: String,
     val richHint: String,
-)
+) : Localized

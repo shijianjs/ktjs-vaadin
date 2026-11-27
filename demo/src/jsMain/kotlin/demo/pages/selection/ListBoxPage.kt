@@ -1,10 +1,7 @@
 package demo.pages.selection
 
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
@@ -29,7 +26,6 @@ import web.html.HTMLSpanElement
 import web.html.HtmlTagName
 
 internal class ListBoxPage : DemoPage() {
-    private val texts = Binder(listBoxTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -53,15 +49,15 @@ internal class ListBoxPage : DemoPage() {
         frame.mount(this)
 
         val dividers = SectionBlock.NAME { show() }
-        texts.bind(dividers.heading) { it.dividersHeading }
-        texts.bind(dividers.hint) { it.dividersHint }
+        listBoxTexts.bind(dividers.heading) { textContent = it.dividersHeading }
+        listBoxTexts.bind(dividers.hint) { textContent = it.dividersHint }
         val separated = VaadinTagName.listBox { multiple = true }
         separated.selectedValues = arrayOf(0.0, 2.0, 3.0)
-        texts.bind(toggleItems[0]) { it.assignee }
-        texts.bind(toggleItems[1]) { it.dueDate }
-        texts.bind(toggleItems[2]) { it.status }
-        texts.bind(toggleItems[3]) { it.thumbnail }
-        texts.bind(toggleItems[4]) { it.preview }
+        listBoxTexts.bind(toggleItems[0]) { textContent = it.assignee }
+        listBoxTexts.bind(toggleItems[1]) { textContent = it.dueDate }
+        listBoxTexts.bind(toggleItems[2]) { textContent = it.status }
+        listBoxTexts.bind(toggleItems[3]) { textContent = it.thumbnail }
+        listBoxTexts.bind(toggleItems[4]) { textContent = it.preview }
         separated.append(
             toggleItems[0],
             toggleItems[1],
@@ -78,27 +74,27 @@ internal class ListBoxPage : DemoPage() {
         body.append(dividers.root)
 
         val disabledItemsSection = SectionBlock.NAME { show() }
-        texts.bind(disabledItemsSection.heading) { it.disabledHeading }
-        texts.bind(disabledItemsSection.hint) { it.disabledHint }
+        listBoxTexts.bind(disabledItemsSection.heading) { textContent = it.disabledHeading }
+        listBoxTexts.bind(disabledItemsSection.hint) { textContent = it.disabledHint }
         val withDisabled = VaadinTagName.listBox()
         withDisabled.selected = 0.0
-        texts.bind(statusItems[0]) { it.inProgressWithCount }
-        texts.bind(statusItems[1]) { it.doneWithCount }
-        texts.bind(statusItems[2]) { it.cancelledWithCount }
+        listBoxTexts.bind(statusItems[0]) { textContent = it.inProgressWithCount }
+        listBoxTexts.bind(statusItems[1]) { textContent = it.doneWithCount }
+        listBoxTexts.bind(statusItems[2]) { textContent = it.cancelledWithCount }
         statusItems[2].disabled = true
         withDisabled.append(*statusItems.toTypedArray())
         disabledItemsSection.body.append(ExampleBox.NAME { add(withDisabled) })
         body.append(disabledItemsSection.root)
 
         val single = SectionBlock.NAME { show() }
-        texts.bind(single.heading) { it.singleHeading }
-        texts.bind(single.hint) { it.singleHint }
+        listBoxTexts.bind(single.heading) { textContent = it.singleHeading }
+        listBoxTexts.bind(single.hint) { textContent = it.singleHint }
         val singleBox = VaadinTagName.listBox()
         singleBox.dataset["test"] = "list-box-single"
         singleBox.selected = 0.0
-        texts.bind(singleItems[0]) { it.inProgress }
-        texts.bind(singleItems[1]) { it.done }
-        texts.bind(singleItems[2]) { it.cancelled }
+        listBoxTexts.bind(singleItems[0]) { textContent = it.inProgress }
+        listBoxTexts.bind(singleItems[1]) { textContent = it.done }
+        listBoxTexts.bind(singleItems[2]) { textContent = it.cancelled }
         singleBox.append(*singleItems.toTypedArray())
         val readout = Readout("selected = 0")
         singleBox.listen(ListBoxEvents.selectedChanged) {
@@ -108,8 +104,8 @@ internal class ListBoxPage : DemoPage() {
         body.append(single.root)
 
         val multipleSection = SectionBlock.NAME { show() }
-        texts.bind(multipleSection.heading) { it.multipleHeading }
-        texts.bind(multipleSection.hint) { it.multipleHint }
+        listBoxTexts.bind(multipleSection.heading) { textContent = it.multipleHeading }
+        listBoxTexts.bind(multipleSection.hint) { textContent = it.multipleHint }
         val multiBox = VaadinTagName.listBox { multiple = true }
         multiBox.selectedValues = arrayOf(0.0, 3.0)
         multiBox.style.height = "200px"
@@ -124,8 +120,8 @@ internal class ListBoxPage : DemoPage() {
         body.append(multipleSection.root)
 
         val presentation = SectionBlock.NAME { show() }
-        texts.bind(presentation.heading) { it.presentationHeading }
-        texts.bind(presentation.hint) { it.presentationHint }
+        listBoxTexts.bind(presentation.heading) { textContent = it.presentationHeading }
+        listBoxTexts.bind(presentation.hint) { textContent = it.presentationHint }
         val rich = VaadinTagName.listBox { multiple = true }
         rich.selectedValues = arrayOf(0.0, 2.0)
         val people = people(5)
@@ -142,36 +138,35 @@ internal class ListBoxPage : DemoPage() {
             }.toTypedArray(),
         )
         professionSpans.forEachIndexed { index, span ->
-            texts.bind(span) { copy -> copy.professions[index % copy.professions.size] }
+            listBoxTexts.bind(span) { textContent = it.professions[index % it.professions.size] }
         }
         presentation.body.append(ExampleBox.NAME { add(rich) })
         body.append(presentation.root)
 
         val orientationSection = SectionBlock.NAME { show() }
-        texts.bind(orientationSection.heading) { it.orientationHeading }
-        texts.bind(orientationSection.hint) { it.orientationHint }
+        listBoxTexts.bind(orientationSection.heading) { textContent = it.orientationHeading }
+        listBoxTexts.bind(orientationSection.hint) { textContent = it.orientationHint }
         val horizontal = VaadinTagName.listBox { orientation = ListOrientations.horizontal }
-        texts.bind(horizontalItems[0]) { it.one }
-        texts.bind(horizontalItems[1]) { it.two }
-        texts.bind(horizontalItems[2]) { it.three }
+        listBoxTexts.bind(horizontalItems[0]) { textContent = it.one }
+        listBoxTexts.bind(horizontalItems[1]) { textContent = it.two }
+        listBoxTexts.bind(horizontalItems[2]) { textContent = it.three }
         horizontal.append(*horizontalItems.toTypedArray())
         val disabledBox = VaadinTagName.listBox()
         disabledBox.disabled = true
-        texts.bind(disabledItems[0]) { it.disabledItemOne }
-        texts.bind(disabledItems[1]) { it.disabledItemTwo }
+        listBoxTexts.bind(disabledItems[0]) { textContent = it.disabledItemOne }
+        listBoxTexts.bind(disabledItems[1]) { textContent = it.disabledItemTwo }
         disabledBox.append(*disabledItems.toTypedArray())
         orientationSection.body.append(ExampleBox.NAME { add(Row.NAME { add(horizontal, disabledBox) }) })
         body.append(orientationSection.root)
 
-        applyTranslation(Langs.EN)
+        listBoxTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: ListBoxTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
     }
 
     companion object : ListBoxPageDefaultReference() {
@@ -195,6 +190,7 @@ internal class ListBoxPage : DemoPage() {
             )
 
         private val english: ListBoxTexts = ListBoxTexts(
+            i18nLang = Langs.EN,
             dividersHeading = "Dividers",
             dividersHint = "A list can mix in <hr> elements as group dividers; they take no part in selection.",
             assignee = "Show assignee",
@@ -235,6 +231,7 @@ internal class ListBoxPage : DemoPage() {
             ),
         )
         private val chinese: ListBoxTexts = ListBoxTexts(
+            i18nLang = Langs.ZH_HANS,
             dividersHeading = "分隔线",
             dividersHint = "列表里可以混入 <hr> 作为分组分隔线，它不参与选择。",
             assignee = "显示负责人",
@@ -265,9 +262,9 @@ internal class ListBoxPage : DemoPage() {
             disabledItemTwo = "禁用项二",
             professions = listOf("软件工程师", "产品设计师", "数据分析师", "前端开发", "架构师", "测试工程师"),
         )
-        private val listBoxTexts: Translations<ListBoxTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val listBoxTexts: Translations<ListBoxTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

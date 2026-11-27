@@ -3,11 +3,8 @@ package demo.pages.selection
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -41,7 +38,6 @@ import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.combobox.ComboBoxVariants
 
 internal class ComboBoxPage : DemoPage() {
-    private val texts = Binder(comboBoxTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -80,30 +76,30 @@ internal class ComboBoxPage : DemoPage() {
         ): ComboBoxElement = VaadinTagName.comboBox(configure)
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
+        comboBoxTexts.bind(basic.heading) { textContent = it.basicHeading }
+        comboBoxTexts.bind(basic.hint) { textContent = it.basicHint }
         owners.itemLabelPath = "name"
         owners.itemValuePath = "id"
         owners.items = jsArray<JsAny>(OWNERS_JSON)
         owners.value = "grace"
         owners.clearButtonVisible = true
-        texts.bind(owners, { it.owner }) { owners.label = it }
+        comboBoxTexts.bind(owners) { owners.label = it.owner }
         owners.dataset["test"] = "combo-box-basic"
         owners.listen(ComboBoxEvents.valueChanged) { showOwner() }
         basic.body.append(ExampleBox.NAME { add(Col.NAME { add(owners, readout.root) }) })
         body.append(basic.root)
 
         val features = SectionBlock.NAME { show() }
-        texts.bind(features.heading) { it.featuresHeading }
-        texts.bind(features.hint) { it.featuresHint }
+        comboBoxTexts.bind(features.heading) { textContent = it.featuresHeading }
+        comboBoxTexts.bind(features.hint) { textContent = it.featuresHint }
         val featured = field()
-        texts.bind(featured, { it.label }) { featured.label = it }
-        texts.bind(featured, { it.helper }) { featured.helperText = it }
-        texts.bind(featured, { it.placeholder }) { featured.placeholder = it }
+        comboBoxTexts.bind(featured) { featured.label = it.label }
+        comboBoxTexts.bind(featured) { featured.helperText = it.helper }
+        comboBoxTexts.bind(featured) { featured.placeholder = it.placeholder }
         featured.clearButtonVisible = true
         featured.items = jsArray("""["Value"]""")
         val featuredTooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
-        texts.bind(featuredTooltip, { it.tooltip }) { featuredTooltip.text = it }
+        comboBoxTexts.bind(featuredTooltip) { featuredTooltip.text = it.tooltip }
         featured.append(
             featuredTooltip,
             VaadinTagName.icon { icon = "vaadin:search" }.apply { slot = "prefix" },
@@ -112,11 +108,11 @@ internal class ComboBoxPage : DemoPage() {
         body.append(features.root)
 
         val customValueSection = SectionBlock.NAME { show() }
-        texts.bind(customValueSection.heading) { it.customHeading }
-        texts.bind(customValueSection.hint) { it.customHint }
+        comboBoxTexts.bind(customValueSection.heading) { textContent = it.customHeading }
+        comboBoxTexts.bind(customValueSection.hint) { textContent = it.customHint }
         val browsers = jsArray<JsAny>("""["Chrome", "Edge", "Firefox", "Safari"]""")
-        texts.bind(browser, { it.browser }) { browser.label = it }
-        texts.bind(browser, { it.browserHelper }) { browser.helperText = it }
+        comboBoxTexts.bind(browser) { browser.label = it.browser }
+        comboBoxTexts.bind(browser) { browser.helperText = it.browserHelper }
         browser.allowCustomValue = true
         browser.items = browsers
         browser.listen(ComboBoxEvents.customValueSet) {
@@ -129,20 +125,20 @@ internal class ComboBoxPage : DemoPage() {
         body.append(customValueSection.root)
 
         val classNames = SectionBlock.NAME { show() }
-        texts.bind(classNames.heading) { it.classNamesHeading }
-        texts.bind(classNames.hint) { it.classNamesHint }
+        comboBoxTexts.bind(classNames.heading) { textContent = it.classNamesHeading }
+        comboBoxTexts.bind(classNames.hint) { textContent = it.classNamesHint }
         val fruit = field()
-        texts.bind(fruit, { it.fruit }) { fruit.label = it }
+        comboBoxTexts.bind(fruit) { fruit.label = it.fruit }
         fruit.items = jsArray(FRUITS_JSON)
         fruit.itemClassNameGenerator = { item -> fruitClass(item.unsafeCast<String>()) }
         classNames.body.append(ExampleBox.NAME { add(fruit) })
         body.append(classNames.root)
 
         val autoOpen = SectionBlock.NAME { show() }
-        texts.bind(autoOpen.heading) { it.autoOpenHeading }
-        texts.bind(autoOpen.hint) { it.autoOpenHint }
+        comboBoxTexts.bind(autoOpen.heading) { textContent = it.autoOpenHeading }
+        comboBoxTexts.bind(autoOpen.hint) { textContent = it.autoOpenHint }
         val country = field()
-        texts.bind(country, { it.country }) { country.label = it }
+        comboBoxTexts.bind(country) { country.label = it.country }
         country.itemLabelPath = "name"
         country.itemValuePath = "id"
         country.items = jsArray<JsAny>(COUNTRIES_JSON)
@@ -151,11 +147,11 @@ internal class ComboBoxPage : DemoPage() {
         body.append(autoOpen.root)
 
         val popupWidth = SectionBlock.NAME { show() }
-        texts.bind(popupWidth.heading) { it.popupHeading }
-        texts.bind(popupWidth.hint) { it.popupHint }
+        comboBoxTexts.bind(popupWidth.heading) { textContent = it.popupHeading }
+        comboBoxTexts.bind(popupWidth.hint) { textContent = it.popupHint }
         val employeeItems = personItems(people(5), withDisplayName = true)
         val employee = field()
-        texts.bind(employee, { it.employee }) { employee.label = it }
+        comboBoxTexts.bind(employee) { employee.label = it.employee }
         employee.itemLabelPath = "displayName"
         employee.itemValuePath = "id"
         employee.items = employeeItems
@@ -164,12 +160,12 @@ internal class ComboBoxPage : DemoPage() {
         body.append(popupWidth.root)
 
         val customFiltering = SectionBlock.NAME { show() }
-        texts.bind(customFiltering.heading) { it.filterHeading }
-        texts.bind(customFiltering.hint) { it.filterHint }
+        comboBoxTexts.bind(customFiltering.heading) { textContent = it.filterHeading }
+        comboBoxTexts.bind(customFiltering.hint) { textContent = it.filterHint }
         val filterPeople = people(6)
         val filtered = VaadinTagName.comboBox()
         val filterItems = personItems(filterPeople, withDisplayName = true)
-        texts.bind(filtered, { it.employee }) { filtered.label = it }
+        comboBoxTexts.bind(filtered) { filtered.label = it.employee }
         filtered.itemLabelPath = "displayName"
         filtered.items = filterItems
         filtered.filteredItems = filterItems
@@ -187,10 +183,10 @@ internal class ComboBoxPage : DemoPage() {
         body.append(customFiltering.root)
 
         val partialMatch = SectionBlock.NAME { show() }
-        texts.bind(partialMatch.heading) { it.partialHeading }
-        texts.bind(partialMatch.hint) { it.partialHint }
+        comboBoxTexts.bind(partialMatch.heading) { textContent = it.partialHeading }
+        comboBoxTexts.bind(partialMatch.hint) { textContent = it.partialHint }
         val partial = field()
-        texts.bind(partial, { it.country }) { partial.label = it }
+        comboBoxTexts.bind(partial) { partial.label = it.country }
         partial.itemLabelPath = "name"
         partial.itemValuePath = "id"
         partial.items = jsArray<JsAny>(COUNTRIES_JSON)
@@ -199,9 +195,9 @@ internal class ComboBoxPage : DemoPage() {
         body.append(partialMatch.root)
 
         val lazyLoading = SectionBlock.NAME { show() }
-        texts.bind(lazyLoading.heading) { it.lazyHeading }
-        texts.bind(lazyLoading.hint) { it.lazyHint }
-        texts.bind(lazy, { it.country }) { lazy.label = it }
+        comboBoxTexts.bind(lazyLoading.heading) { textContent = it.lazyHeading }
+        comboBoxTexts.bind(lazyLoading.hint) { textContent = it.lazyHint }
+        comboBoxTexts.bind(lazy) { lazy.label = it.country }
         lazy.dataProvider = { params, callback ->
             val filter = params.filter.lowercase()
             val matching = countryNames.filter { it.lowercase().startsWith(filter) }
@@ -216,17 +212,17 @@ internal class ComboBoxPage : DemoPage() {
         body.append(lazyLoading.root)
 
         val validation = SectionBlock.NAME { show() }
-        texts.bind(validation.heading) { it.validationHeading }
-        texts.bind(validation.hint) { it.validationHint }
-        texts.bind(countryCode, { it.countryCode }) { countryCode.label = it }
-        texts.bind(countryCode, { it.codeHelper }) { countryCode.helperText = it }
+        comboBoxTexts.bind(validation.heading) { textContent = it.validationHeading }
+        comboBoxTexts.bind(validation.hint) { textContent = it.validationHint }
+        comboBoxTexts.bind(countryCode) { countryCode.label = it.countryCode }
+        comboBoxTexts.bind(countryCode) { countryCode.helperText = it.codeHelper }
         countryCode.required = true
         countryCode.allowedCharPattern = "[A-Z]"
-        texts.bind(countryCode, { it.requiredError }) { countryCode.errorMessage = it }
+        comboBoxTexts.bind(countryCode) { countryCode.errorMessage = it.requiredError }
         countryCode.allowCustomValue = true
         countryCode.items = jsArray("""["DE", "FI", "US"]""")
         val validateButton = VaadinTagName.button()
-        texts.bind(validateButton) { it.validate }
+        comboBoxTexts.bind(validateButton) { textContent = it.validate }
         validateButton.clickEvent.addHandler {
             validated = countryCode.validate()
             showValidation()
@@ -237,15 +233,15 @@ internal class ComboBoxPage : DemoPage() {
         body.append(validation.root)
 
         val presentation = SectionBlock.NAME { show() }
-        texts.bind(presentation.heading) { it.presentationHeading }
-        texts.bind(presentation.hint) { it.presentationHint }
+        comboBoxTexts.bind(presentation.heading) { textContent = it.presentationHeading }
+        comboBoxTexts.bind(presentation.hint) { textContent = it.presentationHint }
         val doctors = people(6)
         val doctorItems = personItems(doctors, withDisplayName = true)
         // `model.index` counts within `filteredItems`, so the renderer needs the list behind the current
         // filter rather than the full one.
         var visibleDoctors = doctors
         val doctorCombo = field()
-        texts.bind(doctorCombo, { it.chooseDoctor }) { doctorCombo.label = it }
+        comboBoxTexts.bind(doctorCombo) { doctorCombo.label = it.chooseDoctor }
         doctorCombo.itemLabelPath = "displayName"
         doctorCombo.items = doctorItems
         doctorCombo.filteredItems = doctorItems
@@ -268,41 +264,41 @@ internal class ComboBoxPage : DemoPage() {
         body.append(presentation.root)
 
         val states = SectionBlock.NAME { show() }
-        texts.bind(states.heading) { it.statesHeading }
+        comboBoxTexts.bind(states.heading) { textContent = it.statesHeading }
         val readonlyField = field { items = jsArray("""["Value"]"""); value = "Value"; readonly = true }
-        texts.bind(readonlyField, { it.readonly }) { readonlyField.label = it }
+        comboBoxTexts.bind(readonlyField) { readonlyField.label = it.readonly }
         val disabledField = field { disabled = true }
-        texts.bind(disabledField, { it.disabled }) { disabledField.label = it }
+        comboBoxTexts.bind(disabledField) { disabledField.label = it.disabled }
         states.body.append(ExampleBox.NAME { add(Row.NAME { add(readonlyField, disabledField) }) })
         body.append(states.root)
 
         val styles = SectionBlock.NAME { show() }
-        texts.bind(styles.heading) { it.stylesHeading }
-        texts.bind(styles.hint) { it.stylesHint }
+        comboBoxTexts.bind(styles.heading) { textContent = it.stylesHeading }
+        comboBoxTexts.bind(styles.hint) { textContent = it.stylesHint }
         val styled = field { items = jsArray("""["Value"]"""); value = "Value" }
         styled.addTheme(ComboBoxVariants.alignRight, ComboBoxVariants.small, ComboBoxVariants.helperAbove)
-        texts.bind(styled, { it.label }) { styled.label = it }
-        texts.bind(styled, { it.helper }) { styled.helperText = it }
+        comboBoxTexts.bind(styled) { styled.label = it.label }
+        comboBoxTexts.bind(styled) { styled.helperText = it.helper }
         styles.body.append(ExampleBox.NAME { add(styled) })
         body.append(styles.root)
 
-        applyTranslation(Langs.EN)
+        comboBoxTexts.bind(this) { showCopy(it) }
     }
 
     private fun showOwner() {
-        readout.set("value = ", owners.value.ifEmpty { texts.current.empty })
+        readout.set("value = ", owners.value.ifEmpty { comboBoxTexts.current.empty })
     }
 
     private fun showCustom() {
         val value = customValue
         customReadout.set(
-            if (value == null) texts.current.customValueEmpty
-            else texts.current.customValuePrefix + value,
+            if (value == null) comboBoxTexts.current.customValueEmpty
+            else comboBoxTexts.current.customValuePrefix + value,
         )
     }
 
     private fun showLazy() {
-        val copy = texts.current
+        val copy = comboBoxTexts.current
         val request = lazyPage
         lazyReadout.set(
             if (request == null) copy.noRequest else copy.pageLine(request.first, request.second, request.third),
@@ -310,19 +306,19 @@ internal class ComboBoxPage : DemoPage() {
     }
 
     private fun showValidation() {
-        val copy = texts.current
+        val copy = comboBoxTexts.current
         validationResult.set(
             copy.checkPrefix,
             if (validated == null) copy.notValidated else if (validated == true) copy.passed else copy.failed,
         )
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: ComboBoxTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         showOwner()
         showCustom()
         showLazy()
@@ -332,7 +328,7 @@ internal class ComboBoxPage : DemoPage() {
 
     private fun showFilter() {
         val count = filterMatches
-        filterReadout.set(if (count == null) texts.current.totalItems(6) else texts.current.matchedItems(count))
+        filterReadout.set(if (count == null) comboBoxTexts.current.totalItems(6) else comboBoxTexts.current.matchedItems(count))
     }
 
     companion object : ComboBoxPageDefaultReference() {
@@ -357,6 +353,7 @@ internal class ComboBoxPage : DemoPage() {
 
         private val english: ComboBoxTexts =
             ComboBoxTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "With itemLabelPath and itemValuePath set, items can be any object.",
                 owner = "Owner",
@@ -424,6 +421,7 @@ internal class ComboBoxPage : DemoPage() {
             )
         private val chinese: ComboBoxTexts =
             ComboBoxTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "给定 itemLabelPath 与 itemValuePath 后，items 可以是任意对象。",
                 owner = "负责人",
@@ -499,9 +497,9 @@ internal class ComboBoxPage : DemoPage() {
                 "Czechia", "Slovakia", "Hungary", "Romania", "Bulgaria", "Greece", "Croatia", "Slovenia",
                 "Estonia", "Latvia", "Lithuania", "Luxembourg", "Malta", "Cyprus",
             )
-        private val comboBoxTexts: Translations<ComboBoxTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val comboBoxTexts: Translations<ComboBoxTexts> = Translations(
+            english,
+            chinese,
         )
         /** Appends a typed string to a JS array without rebuilding the original items. */
         private fun appendItem(items: Array<JsAny>, value: String): Array<JsAny> =

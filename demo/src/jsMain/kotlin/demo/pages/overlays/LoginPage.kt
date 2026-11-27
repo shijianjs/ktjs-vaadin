@@ -3,11 +3,8 @@ package demo.pages.overlays
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import web.cssom.Color
 import web.cssom.TextAlign
@@ -21,7 +18,6 @@ import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
-import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import demo.CatalogEntry
 import demo.Catalog
@@ -49,7 +45,6 @@ import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 import io.github.shijianjs.ktjs.vaadin.theme.ThemeVariant
 
 internal class LoginPage : DemoPage() {
-    private val texts = Binder(loginTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -65,8 +60,8 @@ internal class LoginPage : DemoPage() {
         frame.mount(this)
 
         val formSection = SectionBlock.NAME { show() }
-        texts.bind(formSection.heading) { it.formHeading }
-        texts.bind(formSection.hint) { it.formHint }
+        loginTexts.bind(formSection.heading) { textContent = it.formHeading }
+        loginTexts.bind(formSection.hint) { textContent = it.formHint }
         val log = EventLog(5)
         val loginForm = VaadinTagName.loginForm()
         loginForm.dataset["test"] = "login-form"
@@ -77,18 +72,18 @@ internal class LoginPage : DemoPage() {
         loginForm.listen(LoginFormEvents.errorChanged) { if (loginForm.error) log.add("error-changed · true") }
 
         val errorSwitch = VaadinTagName.switch()
-        texts.bind(errorSwitch, { it.showError }) { errorSwitch.label = it }
+        loginTexts.bind(errorSwitch) { errorSwitch.label = it.showError }
         errorSwitch.listen(SwitchEvents.checkedChanged) { loginForm.error = errorSwitch.checked }
         val disabledSwitch = VaadinTagName.switch()
-        texts.bind(disabledSwitch, { it.disableForm }) { disabledSwitch.label = it }
+        loginTexts.bind(disabledSwitch) { disabledSwitch.label = it.disableForm }
         disabledSwitch.listen(SwitchEvents.checkedChanged) { loginForm.disabled = disabledSwitch.checked }
 
         formSection.body.append(ExampleBox.NAME { add(Row.NAME { add(loginForm, Col.NAME { add(errorSwitch, disabledSwitch, log.root) }) }) })
         body.append(formSection.root)
 
         val eventSection = SectionBlock.NAME { show() }
-        texts.bind(eventSection.heading) { it.disableHeading }
-        texts.bind(eventSection.hint) { it.disableHint }
+        loginTexts.bind(eventSection.heading) { textContent = it.disableHeading }
+        loginTexts.bind(eventSection.hint) { textContent = it.disableHint }
         val slowForm = VaadinTagName.loginForm()
         slowForm.noAutofocus = true
         slowForm.listen(LoginFormEvents.login) {
@@ -108,8 +103,8 @@ internal class LoginPage : DemoPage() {
         body.append(eventSection.root)
 
         val i18nSection = SectionBlock.NAME { show() }
-        texts.bind(i18nSection.heading) { it.i18nHeading }
-        texts.bind(i18nSection.hint) { it.i18nHint }
+        loginTexts.bind(i18nSection.heading) { textContent = it.i18nHeading }
+        loginTexts.bind(i18nSection.hint) { textContent = it.i18nHint }
         val finnishForm = VaadinTagName.loginForm()
         finnishForm.noAutofocus = true
         finnishForm.i18nProperty =
@@ -134,51 +129,51 @@ internal class LoginPage : DemoPage() {
         body.append(i18nSection.root)
 
         val overlay = SectionBlock.NAME { show() }
-        texts.bind(overlay.heading) { it.overlayHeading }
-        texts.bind(overlay.hint) { it.overlayHint }
+        loginTexts.bind(overlay.heading) { textContent = it.overlayHeading }
+        loginTexts.bind(overlay.hint) { textContent = it.overlayHint }
         val loginOverlay = VaadinTagName.loginOverlay { opened = false }
         loginOverlay.dataset["test"] = "login-overlay"
-        texts.bind(loginOverlay, { it.overlayDescription }) { loginOverlay.description = it }
+        loginTexts.bind(loginOverlay) { loginOverlay.description = it.overlayDescription }
         loginOverlay.noAutofocus = true
         loginOverlay.listen(LoginFormEvents.login) { loginOverlay.opened = false }
         val openLogin = VaadinTagName.button { }.addTheme(ButtonVariants.primary).apply {
             clickEvent.addHandler { loginOverlay.opened = true }
         }
-        texts.bind(openLogin) { it.openOverlay }
+        loginTexts.bind(openLogin) { textContent = it.openOverlay }
         overlay.body.append(ExampleBox.NAME { add(Row.NAME { add(openLogin, loginOverlay) }) })
         body.append(overlay.root)
 
         val overlayParts = SectionBlock.NAME { show() }
-        texts.bind(overlayParts.heading) { it.partsHeading }
-        texts.bind(overlayParts.hint) { it.partsHint }
+        loginTexts.bind(overlayParts.heading) { textContent = it.partsHeading }
+        loginTexts.bind(overlayParts.hint) { textContent = it.partsHint }
         val codeOverlay = VaadinTagName.loginOverlay { opened = false }
         codeOverlay.noAutofocus = true
         val codeField = VaadinTagName.integerField { slot = "custom-form-area" }
-        texts.bind(codeField, { it.oneTimeCode }) { codeField.label = it }
+        loginTexts.bind(codeField) { codeField.label = it.oneTimeCode }
         codeOverlay.append(codeField)
         val footerOverlay = VaadinTagName.loginOverlay { opened = false }
         footerOverlay.noAutofocus = true
-        val footerNote = paragraph()
-        texts.bind(footerNote) { it.privacyNote }
+        val footerNote = HtmlTagName.p()
+        loginTexts.bind(footerNote) { textContent = it.privacyNote }
         footerNote.slot = "footer"
         footerNote.inlineStyle.textAlign = TextAlign.center
         footerOverlay.append(footerNote)
         val openCode = openOverlay(codeOverlay)
-        texts.bind(openCode) { it.openCode }
+        loginTexts.bind(openCode) { textContent = it.openCode }
         val openFooter = openOverlay(footerOverlay)
-        texts.bind(openFooter) { it.openFooter }
+        loginTexts.bind(openFooter) { textContent = it.openFooter }
         overlayParts.body.append(
             ExampleBox.NAME { add(Row.NAME { add(openCode, openFooter, codeOverlay, footerOverlay) }) },
         )
         body.append(overlayParts.root)
 
         val overlayHeader = SectionBlock.NAME { show() }
-        texts.bind(overlayHeader.heading) { it.headerHeading }
-        texts.bind(overlayHeader.hint) { it.headerHint }
+        loginTexts.bind(overlayHeader.heading) { textContent = it.headerHeading }
+        loginTexts.bind(overlayHeader.hint) { textContent = it.headerHint }
         val brandedOverlay = VaadinTagName.loginOverlay { opened = false }
         brandedOverlay.noAutofocus = true
         brandedOverlay.title = "TaskMob"
-        texts.bind(brandedOverlay, { it.brandedDescription }) { brandedOverlay.description = it }
+        loginTexts.bind(brandedOverlay) { brandedOverlay.description = it.brandedDescription }
 
         val localizedOverlay = VaadinTagName.loginOverlay { opened = false }
         localizedOverlay.noAutofocus = true
@@ -197,33 +192,33 @@ internal class LoginPage : DemoPage() {
                 additionalInformation = "Jos tarvitset lisätietoja käyttäjälle."
             }
         val openBranded = openOverlay(brandedOverlay)
-        texts.bind(openBranded) { it.openBranded }
+        loginTexts.bind(openBranded) { textContent = it.openBranded }
         val openLocalized = openOverlay(localizedOverlay)
-        texts.bind(openLocalized) { it.openLocalized }
+        loginTexts.bind(openLocalized) { textContent = it.openLocalized }
         overlayHeader.body.append(
             ExampleBox.NAME { add(Row.NAME { add(openBranded, openLocalized, brandedOverlay, localizedOverlay) }) },
         )
         body.append(overlayHeader.root)
 
         val states = SectionBlock.NAME { show() }
-        texts.bind(states.heading) { it.statesHeading }
-        texts.bind(states.hint) { it.statesHint }
+        loginTexts.bind(states.heading) { textContent = it.statesHeading }
+        loginTexts.bind(states.hint) { textContent = it.statesHint }
         val errorOverlay = VaadinTagName.loginOverlay { opened = false }
         errorOverlay.noAutofocus = true
         errorOverlay.error = true
         infoOverlay.noAutofocus = true
         val openError = openOverlay(errorOverlay)
-        texts.bind(openError) { it.openError }
+        loginTexts.bind(openError) { textContent = it.openError }
         val openExtra = openOverlay(infoOverlay)
-        texts.bind(openExtra) { it.openExtra }
+        loginTexts.bind(openExtra) { textContent = it.openExtra }
         states.body.append(
             ExampleBox.NAME { add(Row.NAME { add(openError, openExtra, errorOverlay, infoOverlay) }) },
         )
         body.append(states.root)
 
         val rich = SectionBlock.NAME { show() }
-        texts.bind(rich.heading) { it.richHeading }
-        texts.bind(rich.hint) { it.richHint }
+        loginTexts.bind(rich.heading) { textContent = it.richHeading }
+        loginTexts.bind(rich.hint) { textContent = it.richHint }
         val richForm = VaadinTagName.loginForm()
         richForm.noAutofocus = true
         richForm.addTheme(ThemeVariant("dark"))
@@ -242,17 +237,16 @@ internal class LoginPage : DemoPage() {
         rich.body.append(ExampleBox.NAME { add(richHost) })
         body.append(rich.root)
 
-        applyTranslation(Langs.EN)
+        loginTexts.bind(this) { showCopy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: LoginTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         showStatus()
-        val copy = texts.current
         infoOverlay.i18nProperty =
             unsafeJso<LoginI18n> {
                 additionalInformation = copy.contact
@@ -261,7 +255,7 @@ internal class LoginPage : DemoPage() {
 
     /** Writes the status line from the state the last submit left it in. */
     private fun showStatus() {
-        slowStatus.set(slowState(texts.current))
+        slowStatus.set(slowState(loginTexts.current))
     }
 
     /**
@@ -296,6 +290,7 @@ internal class LoginPage : DemoPage() {
 
         private val english: LoginTexts =
             LoginTexts(
+                i18nLang = Langs.EN,
                 formHeading = "Login form",
                 formHint = "Submitting validates the fields first and then fires login (this page has no backend).",
                 showError = "Show error state",
@@ -336,6 +331,7 @@ internal class LoginPage : DemoPage() {
             )
         private val chinese: LoginTexts =
             LoginTexts(
+                i18nLang = Langs.ZH_HANS,
                 formHeading = "登录表单",
                 formHint = "点击提交后字段会先校验，然后触发 login 事件（本页不连后端）。",
                 showError = "显示错误状态",
@@ -369,9 +365,9 @@ internal class LoginPage : DemoPage() {
                 richHeading = "富内容背景",
                 richHint = "登录表单可以放在任意背景上；深色背景配合 theme=\"dark\" 保持对比度。",
             )
-        private val loginTexts: Translations<LoginTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val loginTexts: Translations<LoginTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

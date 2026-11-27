@@ -3,11 +3,8 @@ package demo.pages.overlays
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import web.cssom.TextAlign
 import web.cssom.`var`
@@ -21,8 +18,6 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.VaadinSharedCustomProperties
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
-import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
-import io.github.shijianjs.ktjs.demo.page.Blocks.heading
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import demo.CatalogEntry
 import demo.Catalog
@@ -78,7 +73,6 @@ private fun divider(): ContextMenuItemData =
     unsafeJso { component = HTMLElementOrString("hr") }
 
 internal class ContextMenuPage : DemoPage() {
-    private val texts = Binder(contextMenuTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -131,8 +125,8 @@ internal class ContextMenuPage : DemoPage() {
         }
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.rightClickHeading }
-        texts.bind(basic.hint) { it.rightClickHint }
+        contextMenuTexts.bind(basic.heading) { textContent = it.rightClickHeading }
+        contextMenuTexts.bind(basic.hint) { textContent = it.rightClickHint }
         // The right-click target: a dashed box that reads as "click me", inline because nothing else on
         // the page shares it.
         val surface = HtmlTagName.div().apply {
@@ -141,34 +135,34 @@ internal class ContextMenuPage : DemoPage() {
             inlineStyle.borderRadius = `var`(LumoCustomProperties.BORDER_RADIUS_L)
             inlineStyle.textAlign = TextAlign.center
         }
-        texts.bind(surface, { it.surface }) { surface.textContent = it }
+        contextMenuTexts.bind(surface) { surface.textContent = it.surface }
         surface.dataset["test"] = "context-menu-surface"
         menu.openOn = "contextmenu"
         menu.listenOn = surface
         menus += menu to primaryItems
         menu.listen(ContextMenuEvents.itemSelected) {
-            log.add("selected") { _ -> texts.current.selectedLine }
+            log.add("selected") { _ -> contextMenuTexts.current.selectedLine }
         }
         menu.listen(ContextMenuEvents.openedChanged) {
-            log.add("open=${menu.opened}") { token -> texts.current.openedLine(token.endsWith("true")) }
+            log.add("open=${menu.opened}") { token -> contextMenuTexts.current.openedLine(token.endsWith("true")) }
         }
         basic.body.append(ExampleBox.NAME { add(Col.NAME { add(surface, log.root, menu) }) })
         body.append(basic.root)
 
         val gridSection = SectionBlock.NAME { show() }
-        texts.bind(gridSection.heading) { it.gridRowsHeading }
-        texts.bind(gridSection.hint) { it.gridRowsHint }
+        contextMenuTexts.bind(gridSection.heading) { textContent = it.gridRowsHeading }
+        contextMenuTexts.bind(gridSection.hint) { textContent = it.gridRowsHint }
         val rowMenu = VaadinTagName.contextMenu()
         menus += rowMenu to { copy -> arrayOf(entry(copy.view), entry(copy.edit), entry(copy.delete)) }
         val rowTable = personGrid(people(5))
-        rowTable.bindHeaders(texts, { it.firstNameHeader }, { it.lastNameHeader }, { it.emailHeader }, { it.professionHeader })
+        rowTable.bindHeaders(contextMenuTexts, { it.firstNameHeader }, { it.lastNameHeader }, { it.emailHeader }, { it.professionHeader })
         rowMenu.append(rowTable.grid)
         gridSection.body.append(ExampleBox.NAME { add(rowMenu) })
         body.append(gridSection.root)
 
         val checkable = SectionBlock.NAME { show() }
-        texts.bind(checkable.heading) { it.checkableHeading }
-        texts.bind(checkable.hint) { it.checkableHint }
+        contextMenuTexts.bind(checkable.heading) { textContent = it.checkableHeading }
+        contextMenuTexts.bind(checkable.hint) { textContent = it.checkableHint }
         val assignees =
             mutableListOf(
                 unsafeJso<ContextMenuItemData> { text = "Abigail Lewis"; checked = true },
@@ -179,7 +173,7 @@ internal class ContextMenuPage : DemoPage() {
         val assigneeMenu = VaadinTagName.contextMenu()
         assigneeMenu.items = assignees.toTypedArray()
         val assigneeLabel = HtmlTagName.span()
-        texts.bind(assigneeLabel, { it.assigneePrefix }) { assigneeLabel.textContent = it }
+        contextMenuTexts.bind(assigneeLabel) { assigneeLabel.textContent = it.assigneePrefix }
         assigneeLabel.append(assigneeValue)
         assigneeMenu.append(assigneeLabel)
         assigneeMenu.listen(ContextMenuEvents.itemSelected) {
@@ -192,8 +186,8 @@ internal class ContextMenuPage : DemoPage() {
         body.append(checkable.root)
 
         val classNames = SectionBlock.NAME { show() }
-        texts.bind(classNames.heading) { it.classNamesHeading }
-        texts.bind(classNames.hint) { it.classNamesHint }
+        contextMenuTexts.bind(classNames.heading) { textContent = it.classNamesHeading }
+        contextMenuTexts.bind(classNames.hint) { textContent = it.classNamesHint }
         classMenu.openOn = "click"
         menus += classMenu to { copy ->
             arrayOf(
@@ -203,14 +197,14 @@ internal class ContextMenuPage : DemoPage() {
             )
         }
         val actionsButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
-        texts.bind(actionsButton) { it.actions }
+        contextMenuTexts.bind(actionsButton) { textContent = it.actions }
         classMenu.append(actionsButton)
         classNames.body.append(ExampleBox.NAME { add(classMenu) })
         body.append(classNames.root)
 
         val customData = SectionBlock.NAME { show() }
-        texts.bind(customData.heading) { it.customDataHeading }
-        texts.bind(customData.hint) { it.customDataHint }
+        contextMenuTexts.bind(customData.heading) { textContent = it.customDataHeading }
+        contextMenuTexts.bind(customData.hint) { textContent = it.customDataHint }
         menus += copyMenu to { copy ->
             arrayOf(
                 copyMenuItem(copy.copyAsPlain, "Context Menu"),
@@ -218,9 +212,9 @@ internal class ContextMenuPage : DemoPage() {
                 copyMenuItem(copy.copyAsMarkdown, "# Context Menu"),
             ).unsafeCast<Array<ContextMenuItemData>>()
         }
-        val copyHint = paragraph()
-        texts.bind(copyHint, { it.copyTextHint }) { copyHint.textContent = it }
-        copyMenu.append(Col.NAME { add(heading(2).apply { textContent = "Context Menu" }, copyHint) })
+        val copyHint = HtmlTagName.p()
+        contextMenuTexts.bind(copyHint) { copyHint.textContent = it.copyTextHint }
+        copyMenu.append(Col.NAME { add(HtmlTagName.h2().apply { textContent = "Context Menu" }, copyHint) })
         copyMenu.listen(ContextMenuEvents.itemSelected) {
             copied = js("(event) => event.detail.value.value")(it.unsafeCast<JsAny>()) as String?
             showCopied()
@@ -229,8 +223,8 @@ internal class ContextMenuPage : DemoPage() {
         body.append(customData.root)
 
         val dividers = SectionBlock.NAME { show() }
-        texts.bind(dividers.heading) { it.dividersHeading }
-        texts.bind(dividers.hint) { it.dividersHint }
+        contextMenuTexts.bind(dividers.heading) { textContent = it.dividersHeading }
+        contextMenuTexts.bind(dividers.hint) { textContent = it.dividersHint }
         val dividerMenu = VaadinTagName.contextMenu()
         menus += dividerMenu to { copy ->
             arrayOf(
@@ -252,16 +246,16 @@ internal class ContextMenuPage : DemoPage() {
             )
         }
         val dividerTable = personGrid(people(4))
-        dividerTable.bindHeaders(texts, { it.firstNameHeader }, { it.lastNameHeader }, { it.emailHeader }, { it.professionHeader })
+        dividerTable.bindHeaders(contextMenuTexts, { it.firstNameHeader }, { it.lastNameHeader }, { it.emailHeader }, { it.professionHeader })
         dividerMenu.append(dividerTable.grid)
         dividers.body.append(ExampleBox.NAME { add(dividerMenu) })
         body.append(dividers.root)
 
         val leftClick = SectionBlock.NAME { show() }
-        texts.bind(leftClick.heading) { it.leftClickHeading }
-        texts.bind(leftClick.hint) { it.leftClickHint }
+        contextMenuTexts.bind(leftClick.heading) { textContent = it.leftClickHeading }
+        contextMenuTexts.bind(leftClick.hint) { textContent = it.leftClickHint }
         val clickActions = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
-        texts.bind(clickActions) { it.actions }
+        contextMenuTexts.bind(clickActions) { textContent = it.actions }
         clickMenu.openOn = "click"
         clickMenu.listenOn = clickActions
         menus += clickMenu to primaryItems
@@ -269,8 +263,8 @@ internal class ContextMenuPage : DemoPage() {
         body.append(leftClick.root)
 
         val customItems = SectionBlock.NAME { show() }
-        texts.bind(customItems.heading) { it.customItemsHeading }
-        texts.bind(customItems.hint) { it.customItemsHint }
+        contextMenuTexts.bind(customItems.heading) { textContent = it.customItemsHeading }
+        contextMenuTexts.bind(customItems.hint) { textContent = it.customItemsHint }
         fun menuItem(iconName: String, copy: (ContextMenuTexts) -> String): ContextMenuItemData {
             val row = VaadinTagName.contextMenuItem()
             row.append(
@@ -280,7 +274,7 @@ internal class ContextMenuPage : DemoPage() {
                 },
             )
             val labelNode = HtmlTagName.span()
-            texts.bind(labelNode, copy) { labelNode.textContent = it }
+            contextMenuTexts.bind(labelNode) { labelNode.textContent = copy(it) }
             row.append(labelNode)
             return componentEntry(row)
         }
@@ -301,7 +295,7 @@ internal class ContextMenuPage : DemoPage() {
                     VaadinTagName.contextMenuItem().apply {
                         append(VaadinTagName.icon { icon = "vaadin:user-check" })
                         val assignLabel = HtmlTagName.span()
-                        texts.bind(assignLabel, { it.assign }) { assignLabel.textContent = it }
+                        contextMenuTexts.bind(assignLabel) { assignLabel.textContent = it.assign }
                         append(assignLabel)
                     },
                     children = assignChildren,
@@ -310,14 +304,14 @@ internal class ContextMenuPage : DemoPage() {
                 menuItem("vaadin:trash") { it.delete },
             )
         val presentTable = personGrid(people(4))
-        presentTable.bindHeaders(texts, { it.firstNameHeader }, { it.lastNameHeader }, { it.emailHeader }, { it.professionHeader })
+        presentTable.bindHeaders(contextMenuTexts, { it.firstNameHeader }, { it.lastNameHeader }, { it.emailHeader }, { it.professionHeader })
         presentMenu.append(presentTable.grid)
         customItems.body.append(ExampleBox.NAME { add(presentMenu) })
         body.append(customItems.root)
 
         val tooltips = SectionBlock.NAME { show() }
-        texts.bind(tooltips.heading) { it.tooltipsHeading }
-        texts.bind(tooltips.hint) { it.tooltipsHint }
+        contextMenuTexts.bind(tooltips.heading) { textContent = it.tooltipsHeading }
+        contextMenuTexts.bind(tooltips.hint) { textContent = it.tooltipsHint }
         menus += tooltipMenu to { copy ->
             arrayOf(
                 entry(copy.edit, tooltip = copy.tooltipEdit),
@@ -333,18 +327,18 @@ internal class ContextMenuPage : DemoPage() {
         }
         tooltipMenu.append(VaadinTagName.tooltip().also { it.slot = "tooltip" })
         val tooltipTable = personGrid(people(4))
-        tooltipTable.bindHeaders(texts, { it.firstNameHeader }, { it.lastNameHeader }, { it.emailHeader }, { it.professionHeader })
+        tooltipTable.bindHeaders(contextMenuTexts, { it.firstNameHeader }, { it.lastNameHeader }, { it.emailHeader }, { it.professionHeader })
         tooltipMenu.append(tooltipTable.grid)
         tooltips.body.append(ExampleBox.NAME { add(tooltipMenu) })
         body.append(tooltips.root)
 
         val bestPractice = SectionBlock.NAME { show() }
-        texts.bind(bestPractice.heading) { it.bestPracticeHeading }
-        texts.bind(bestPractice.hint) { it.bestPracticeHint }
+        contextMenuTexts.bind(bestPractice.heading) { textContent = it.bestPracticeHeading }
+        contextMenuTexts.bind(bestPractice.hint) { textContent = it.bestPracticeHint }
         val filesMenu = VaadinTagName.contextMenu()
         menus += filesMenu to fileItemsBuilder
-        texts.bind(fileColumn, { it.fileHeader }) { fileColumn.header = it }
-        texts.bind(sizeColumn, { it.sizeHeader }) { sizeColumn.header = it }
+        contextMenuTexts.bind(fileColumn) { fileColumn.header = it.fileHeader }
+        contextMenuTexts.bind(sizeColumn) { sizeColumn.header = it.sizeHeader }
         val filesGrid = VaadinTagName.grid()
         filesGrid.allRowsVisible = true
         filesGrid.items =
@@ -364,7 +358,7 @@ internal class ContextMenuPage : DemoPage() {
                 flexGrow = 0.0
                 renderer = { container, _, _ ->
                     val menuBar = VaadinTagName.menuBar { addTheme(MenuBarVariants.tertiary) }
-                    menuBar.items = fileItemsBuilder(texts.current).unsafeCast<Array<MenuBarItem>>()
+                    menuBar.items = fileItemsBuilder(contextMenuTexts.current).unsafeCast<Array<MenuBarItem>>()
                     container.append(menuBar)
                 }
             },
@@ -373,25 +367,25 @@ internal class ContextMenuPage : DemoPage() {
         bestPractice.body.append(ExampleBox.NAME { add(filesMenu) })
         body.append(bestPractice.root)
 
-        applyTranslation(Langs.EN)
+        contextMenuTexts.bind(this) { showCopy(it) }
     }
 
     private fun showAssignee() {
-        assigneeReadout.set(texts.current.assigneePrefix, assigneeValue.textContent ?: "")
+        assigneeReadout.set(contextMenuTexts.current.assigneePrefix, assigneeValue.textContent ?: "")
     }
 
     private fun showCopied() {
         val value = copied
-        copyReadout.set(if (value == null) texts.current.nothingCopied else texts.current.copiedPrefix + value)
+        copyReadout.set(if (value == null) contextMenuTexts.current.nothingCopied else contextMenuTexts.current.copiedPrefix + value)
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: ContextMenuTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
-        menus.forEach { (menuNode, fill) -> menuNode.items = fill(texts.current) }
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
+        menus.forEach { (menuNode, fill) -> menuNode.items = fill(contextMenuTexts.current) }
         showAssignee()
         showCopied()
         log.replay("selected")
@@ -429,6 +423,7 @@ internal class ContextMenuPage : DemoPage() {
         private val CUSTOM: ClassName = ClassName("custom")
         private val english: ContextMenuTexts =
             ContextMenuTexts(
+                i18nLang = Langs.EN,
                 rightClickHeading = "Open on right-click",
                 rightClickHint = "openOn defaults to contextmenu; listenOn points at the element that receives " +
                     "the event.",
@@ -496,6 +491,7 @@ internal class ContextMenuPage : DemoPage() {
             )
         private val chinese: ContextMenuTexts =
             ContextMenuTexts(
+                i18nLang = Langs.ZH_HANS,
                 rightClickHeading = "右键打开",
                 rightClickHint = "openOn 默认是 contextmenu；listenOn 指向接收事件的元素。",
                 surface = "在这个区域点击右键",
@@ -570,9 +566,9 @@ internal class ContextMenuPage : DemoPage() {
                 component = HTMLElementOrString(node)
                 this.children = children
             }
-        private val contextMenuTexts: Translations<ContextMenuTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val contextMenuTexts: Translations<ContextMenuTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

@@ -3,11 +3,8 @@ package demo.pages.selection
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -31,7 +28,6 @@ import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.checkboxgroup.CheckboxGroupVariants
 
 internal class CheckboxPage : DemoPage() {
-    private val texts = Binder(checkboxTexts)
 
     private val frame = PageFrame(ENTRY)
 
@@ -53,49 +49,49 @@ internal class CheckboxPage : DemoPage() {
         frame.mount(this)
 
         fun check(label: (CheckboxTexts) -> String): io.github.shijianjs.ktjs.vaadin.checkbox.CheckboxElement =
-            VaadinTagName.checkbox().also { node -> texts.bind(node, label) { node.label = it } }
+            VaadinTagName.checkbox().also { node -> checkboxTexts.bind(node) { node.label = label(it) } }
 
         val basic = SectionBlock.NAME { show() }
-        texts.bind(basic.heading) { it.basicHeading }
-        texts.bind(basic.hint) { it.basicHint }
-        texts.bind(terms, { it.acceptTerms }) { terms.label = it }
+        checkboxTexts.bind(basic.heading) { textContent = it.basicHeading }
+        checkboxTexts.bind(basic.hint) { textContent = it.basicHint }
+        checkboxTexts.bind(terms) { terms.label = it.acceptTerms }
         terms.dataset["test"] = "checkbox-basic"
         // `change` only fires for user interaction, so the event stream stays readable; the read-out
         // shows `checked-changed` working for programmatic updates as well.
         terms.listen(CheckboxEvents.change) {
             log.add(false to terms.checked) { (fromCode, value) ->
-                if (fromCode) texts.current.codeLine(value) else texts.current.changeLine(value)
+                if (fromCode) checkboxTexts.current.codeLine(value) else checkboxTexts.current.changeLine(value)
             }
         }
         terms.listen(CheckboxEvents.checkedChanged) { showChecked() }
         val toggleFromCode = VaadinTagName.button()
-        texts.bind(toggleFromCode) { it.toggleFromCode }
+        checkboxTexts.bind(toggleFromCode) { textContent = it.toggleFromCode }
         toggleFromCode.clickEvent.addHandler {
             terms.checked = !terms.checked
             log.add(true to terms.checked) { (fromCode, value) ->
-                if (fromCode) texts.current.codeLine(value) else texts.current.changeLine(value)
+                if (fromCode) checkboxTexts.current.codeLine(value) else checkboxTexts.current.changeLine(value)
             }
         }
         basic.body.append(ExampleBox.NAME { add(Col.NAME { add(terms, Row.NAME { add(toggleFromCode, stateReadout.root) }, log.root) }) })
         body.append(basic.root)
 
         val labeling = SectionBlock.NAME { show() }
-        texts.bind(labeling.heading) { it.labelingHeading }
-        texts.bind(labeling.hint) { it.labelingHint }
+        checkboxTexts.bind(labeling.heading) { textContent = it.labelingHeading }
+        checkboxTexts.bind(labeling.hint) { textContent = it.labelingHint }
         val agree = check { it.agree }
         val releases = check { it.releases }
-        texts.bind(releases, { it.oneEmail }) { releases.helperText = it }
+        checkboxTexts.bind(releases) { releases.helperText = it.oneEmail }
         labeling.body.append(ExampleBox.NAME { add(Col.NAME { add(agree, releases) }) })
         body.append(labeling.root)
 
         val required = SectionBlock.NAME { show() }
-        texts.bind(required.heading) { it.requiredHeading }
-        texts.bind(required.hint) { it.requiredHint }
+        checkboxTexts.bind(required.heading) { textContent = it.requiredHeading }
+        checkboxTexts.bind(required.hint) { textContent = it.requiredHint }
         val grant = check { it.grantView }
         grant.required = true
-        texts.bind(grant, { it.fieldRequired }) { grant.errorMessage = it }
+        checkboxTexts.bind(grant) { grant.errorMessage = it.fieldRequired }
         val submit = VaadinTagName.button()
-        texts.bind(submit) { it.validate }
+        checkboxTexts.bind(submit) { textContent = it.validate }
         submit.clickEvent.addHandler {
             lastValidation = grant.validate()
             showValidation()
@@ -104,12 +100,12 @@ internal class CheckboxPage : DemoPage() {
         body.append(required.root)
 
         val indeterminate = SectionBlock.NAME { show() }
-        texts.bind(indeterminate.heading) { it.indeterminateHeading }
-        texts.bind(indeterminate.hint) { it.indeterminateHint }
+        checkboxTexts.bind(indeterminate.heading) { textContent = it.indeterminateHeading }
+        checkboxTexts.bind(indeterminate.hint) { textContent = it.indeterminateHint }
         val users = people(3)
         val selectAll = check { it.notifyUsers }
         val userGroup = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
-        texts.bind(userGroup, { it.usersToNotify }) { userGroup.label = it }
+        checkboxTexts.bind(userGroup) { userGroup.label = it.usersToNotify }
         userGroup.append(
             *users.map { person ->
                 VaadinTagName.checkbox {
@@ -134,17 +130,17 @@ internal class CheckboxPage : DemoPage() {
         body.append(indeterminate.root)
 
         val orientation = SectionBlock.NAME { show() }
-        texts.bind(orientation.heading) { it.orientationHeading }
-        texts.bind(orientation.hint) { it.orientationHint }
+        checkboxTexts.bind(orientation.heading) { textContent = it.orientationHeading }
+        checkboxTexts.bind(orientation.hint) { textContent = it.orientationHint }
         val permissions = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.horizontal)
-        texts.bind(permissions, { it.permissions }) { permissions.label = it }
+        checkboxTexts.bind(permissions) { permissions.label = it.permissions }
         permissions.append(
             option("read") { it.read },
             option("edit") { it.edit },
             option("delete") { it.delete },
         )
         val days = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
-        texts.bind(days, { it.workingDays }) { days.label = it }
+        checkboxTexts.bind(days) { days.label = it.workingDays }
         listOf(
             "monday" to { copy: CheckboxTexts -> copy.monday },
             "tuesday" to { copy: CheckboxTexts -> copy.tuesday },
@@ -155,11 +151,11 @@ internal class CheckboxPage : DemoPage() {
             "sunday" to { copy: CheckboxTexts -> copy.sunday },
         ).forEach { (value, copy) ->
             val node = VaadinTagName.checkbox { this.value = value }
-            texts.bind(node, copy) { node.textContent = it }
+            checkboxTexts.bind(node) { node.textContent = copy(it) }
             days.append(node)
         }
         val manufacturers = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
-        texts.bind(manufacturers, { it.manufacturer }) { manufacturers.label = it }
+        checkboxTexts.bind(manufacturers) { manufacturers.label = it.manufacturer }
         manufacturers.append(
             *listOf("Akuchi", "Broek", "Wulf").mapIndexed { index, name ->
                 VaadinTagName.checkbox {
@@ -169,7 +165,7 @@ internal class CheckboxPage : DemoPage() {
             }.toTypedArray(),
         )
         val statuses = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
-        texts.bind(statuses, { it.status }) { statuses.label = it }
+        checkboxTexts.bind(statuses) { statuses.label = it.status }
         statuses.append(
             option("0") { it.inProgress },
             option("1") { it.done },
@@ -184,9 +180,9 @@ internal class CheckboxPage : DemoPage() {
         body.append(orientation.root)
 
         val preset = SectionBlock.NAME { show() }
-        texts.bind(preset.heading) { it.presetHeading }
-        texts.bind(preset.hint) { it.presetHint }
-        texts.bind(exportGroup, { it.exportData }) { exportGroup.label = it }
+        checkboxTexts.bind(preset.heading) { textContent = it.presetHeading }
+        checkboxTexts.bind(preset.hint) { textContent = it.presetHint }
+        checkboxTexts.bind(exportGroup) { exportGroup.label = it.exportData }
         exportGroup.value = arrayOf("0", "2")
         exportGroup.append(
             option("0") { it.orderId },
@@ -199,11 +195,11 @@ internal class CheckboxPage : DemoPage() {
         body.append(preset.root)
 
         val styles = SectionBlock.NAME { show() }
-        texts.bind(styles.heading) { it.stylesHeading }
-        texts.bind(styles.hint) { it.stylesHint }
+        checkboxTexts.bind(styles.heading) { textContent = it.stylesHeading }
+        checkboxTexts.bind(styles.hint) { textContent = it.stylesHint }
         val styled = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.helperAbove, CheckboxGroupVariants.vertical)
-        texts.bind(styled, { it.label }) { styled.label = it }
-        texts.bind(styled, { it.helperText }) { styled.helperText = it }
+        checkboxTexts.bind(styled) { styled.label = it.label }
+        checkboxTexts.bind(styled) { styled.helperText = it.helperText }
         styled.append(
             *listOf("Item 1", "Item 2", "Item 3").map { label ->
                 VaadinTagName.checkbox {
@@ -215,22 +211,22 @@ internal class CheckboxPage : DemoPage() {
         styles.body.append(ExampleBox.NAME { add(styled) })
         body.append(styles.root)
 
-        applyTranslation(Langs.EN)
+        checkboxTexts.bind(this) { showCopy(it) }
     }
 
     private fun option(
         value: String,
         copy: (CheckboxTexts) -> String,
     ) = VaadinTagName.checkbox { this.value = value }.also { node ->
-        texts.bind(node, copy) { node.textContent = it }
+        checkboxTexts.bind(node) { node.textContent = copy(it) }
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /** Writes the page's copy into the nodes that are not bound one by one. */
+    private fun showCopy(copy: CheckboxTexts) {
         val meta = ENTRY.meta
-        setTitle(meta.titleFor(lang))
-        setSummary(meta.summaryFor(lang))
-        texts.apply(lang)
-        frame.show(lang)
+        setTitle(meta.titleFor(copy.i18nLang))
+        setSummary(meta.summaryFor(copy.i18nLang))
+
         showChecked()
         showValidation()
         showExport()
@@ -238,11 +234,11 @@ internal class CheckboxPage : DemoPage() {
     }
 
     private fun showChecked() {
-        stateReadout.set(texts.current.checkedPrefix + terms.checked)
+        stateReadout.set(checkboxTexts.current.checkedPrefix + terms.checked)
     }
 
     private fun showValidation() {
-        val copy = texts.current
+        val copy = checkboxTexts.current
         val result = lastValidation
         requiredResult.set(
             if (result == null) copy.notValidated
@@ -251,7 +247,7 @@ internal class CheckboxPage : DemoPage() {
     }
 
     private fun showExport() {
-        exportReadout.set("value = ", joinValues(exportGroup.value).ifEmpty { texts.current.emptyValue })
+        exportReadout.set("value = ", joinValues(exportGroup.value).ifEmpty { checkboxTexts.current.emptyValue })
     }
 
     companion object : CheckboxPageDefaultReference() {
@@ -276,6 +272,7 @@ internal class CheckboxPage : DemoPage() {
 
         private val english: CheckboxTexts =
             CheckboxTexts(
+                i18nLang = Langs.EN,
                 basicHeading = "Basic usage",
                 basicHint = "checked reflects the tick state; change only fires for user interaction, while " +
                     "checked-changed also fires when code sets the property.",
@@ -340,6 +337,7 @@ internal class CheckboxPage : DemoPage() {
             )
         private val chinese: CheckboxTexts =
             CheckboxTexts(
+                i18nLang = Langs.ZH_HANS,
                 basicHeading = "基本用法",
                 basicHint = "checked 反映勾选状态；change 只在用户操作时触发，checked-changed 在属性被代码设置时也会触发。",
                 acceptTerms = "我接受条款与条件",
@@ -397,9 +395,9 @@ internal class CheckboxPage : DemoPage() {
                 label = "标签",
                 helperText = "辅助信息",
             )
-        private val checkboxTexts: Translations<CheckboxTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
+        private val checkboxTexts: Translations<CheckboxTexts> = Translations(
+            english,
+            chinese,
         )
     }
 }

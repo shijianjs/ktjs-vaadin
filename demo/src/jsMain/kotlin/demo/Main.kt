@@ -3,8 +3,8 @@ package demo
 import demo.site.Site
 import demo.site.siteMenu
 import demo.site.siteTexts
-import io.github.shijianjs.ktjs.demo.i18n.LanguageState as KitLanguageState
-import io.github.shijianjs.ktjs.demo.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.LanguageState
+import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.demo.layout.DemoLayout
 import io.github.shijianjs.ktjs.demo.layout.LayoutConfig
 import io.github.shijianjs.ktjs.demo.style.Theme
@@ -24,11 +24,14 @@ fun main() {
     // Registers the `lumo:*` icon names used by the docs menu and by the icon examples.
     registerLumoIcons()
 
-    val language = KitLanguageState(
+    val language = LanguageState(
         languages = listOf(Langs.EN, Langs.ZH_HANS),
         storageKey = "ktjs-vaadin-language",
         initial = detectedLang(),
     )
+
+    // Applies the stored language once: <html lang> and every node bound so far.
+    language.init()
 
     val theme = Theme(storageKey = "ktjs-vaadin-theme")
     theme.applyStored()

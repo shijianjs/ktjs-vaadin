@@ -16,8 +16,6 @@ import web.html.HTMLInputElement
 // library.
 // ---------------------------------------------------------------------------------------------
 
-
-
 internal fun pad2(value: Int): String = if (value < 10) "0$value" else "$value"
 
 internal fun todayAtMidnight(): Date {
