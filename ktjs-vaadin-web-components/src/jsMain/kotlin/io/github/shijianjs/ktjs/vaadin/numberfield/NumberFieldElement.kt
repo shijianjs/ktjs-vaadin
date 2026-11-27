@@ -119,10 +119,6 @@ private external object NumberFieldElementModule {
 /** Imports `@vaadin/number-field/src/vaadin-number-field.js`, registering `<vaadin-number-field>`, and returns the element class. */
 fun registerNumberField(): web.components.CustomElementConstructor<NumberFieldElement> = NumberFieldElementModule.NumberField
 
-/** Creates a `<vaadin-number-field>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createNumberField(configure: NumberFieldElement.() -> Unit = {}): NumberFieldElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.numberField).apply(configure)
-
 /** Typed attributes of `<vaadin-number-field>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * A space-separated list of IDs referencing the elements that

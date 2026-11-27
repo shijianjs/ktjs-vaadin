@@ -23,9 +23,8 @@ import demo.ui.PageMeta
 import demo.ui.Readout
 import demo.ui.RecordedLog
 import demo.ui.listen
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.confirmdialog.ConfirmDialogEvents
-import io.github.shijianjs.ktjs.vaadin.confirmdialog.createConfirmDialog
 import web.dom.clickEvent
 import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
@@ -57,7 +56,7 @@ internal class ConfirmDialogPage : DemoPage() {
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
         val log = EventLog(6)
-        val confirm = createConfirmDialog()
+        val confirm = VaadinTagName.confirmDialog()
         confirm.dataset["test"] = "confirm-dialog-basic"
         texts.bind(confirm, { it.deleteHeader }) { confirm.header = it }
         texts.bind(confirm, { it.deleteMessage }) { confirm.message = it }
@@ -77,7 +76,7 @@ internal class ConfirmDialogPage : DemoPage() {
         }
         confirm.listen(ConfirmDialogEvents.closed) { log.add("closed") }
 
-        val openButton = createButton().addTheme(ButtonVariants.error).apply {
+        val openButton = VaadinTagName.button().addTheme(ButtonVariants.error).apply {
             clickEvent.addHandler {
                 confirm.opened = true
                 lastStatus = null
@@ -91,7 +90,7 @@ internal class ConfirmDialogPage : DemoPage() {
         val threeWay = SectionBlock.NAME { show() }
         texts.bind(threeWay.heading) { it.threeHeading }
         texts.bind(threeWay.hint) { it.threeHint }
-        val threeWayDialog = createConfirmDialog()
+        val threeWayDialog = VaadinTagName.confirmDialog()
         texts.bind(threeWayDialog, { it.saveHeader }) { threeWayDialog.header = it }
         texts.bind(threeWayDialog, { it.saveMessage }) { threeWayDialog.message = it }
         texts.bind(threeWayDialog, { it.save }) { threeWayDialog.confirmText = it }
@@ -110,7 +109,7 @@ internal class ConfirmDialogPage : DemoPage() {
             threeLog.add(texts.current, { copy -> copy.logCancelBack })
         }
 
-        val openThree = createButton().addTheme(ButtonVariants.tertiary).apply {
+        val openThree = VaadinTagName.button().addTheme(ButtonVariants.tertiary).apply {
             clickEvent.addHandler { threeWayDialog.opened = true }
         }
         texts.bind(openThree) { it.openThree }
@@ -122,7 +121,7 @@ internal class ConfirmDialogPage : DemoPage() {
         val cancelSection = SectionBlock.NAME { show() }
         texts.bind(cancelSection.heading) { it.cancelHeading }
         texts.bind(cancelSection.hint) { it.cancelHint }
-        val deleteDialog = createConfirmDialog()
+        val deleteDialog = VaadinTagName.confirmDialog()
         texts.bind(deleteDialog, { it.deleteReportHeader }) { deleteDialog.header = it }
         texts.bind(deleteDialog, { it.deleteReportMessage }) { deleteDialog.message = it }
         texts.bind(deleteDialog, { it.delete }) { deleteDialog.confirmText = it }
@@ -138,7 +137,7 @@ internal class ConfirmDialogPage : DemoPage() {
             lastDeleteStatus = { copy -> copy.canceled }
             showDeleteStatus()
         }
-        val deleteReport = createButton().addTheme(ButtonVariants.error).apply {
+        val deleteReport = VaadinTagName.button().addTheme(ButtonVariants.error).apply {
             clickEvent.addHandler { deleteDialog.opened = true }
         }
         texts.bind(deleteReport) { it.deleteReport }
@@ -150,7 +149,7 @@ internal class ConfirmDialogPage : DemoPage() {
         val confirmOnlySection = SectionBlock.NAME { show() }
         texts.bind(confirmOnlySection.heading) { it.confirmOnlyHeading }
         texts.bind(confirmOnlySection.hint) { it.confirmOnlyHint }
-        val exportDialog = createConfirmDialog()
+        val exportDialog = VaadinTagName.confirmDialog()
         texts.bind(exportDialog, { it.exportHeader }) { exportDialog.header = it }
         texts.bind(exportDialog, { it.ok }) { exportDialog.confirmText = it }
         texts.bind(exportDialog, { it.cancelButton }) { exportDialog.cancelText = it }
@@ -163,7 +162,7 @@ internal class ConfirmDialogPage : DemoPage() {
         val exportMessage = paragraph()
         texts.bind(exportMessage) { it.exportMessage }
         exportDialog.append(exportMessage)
-        val exportReport = createButton().addTheme(ButtonVariants.tertiary).apply {
+        val exportReport = VaadinTagName.button().addTheme(ButtonVariants.tertiary).apply {
             clickEvent.addHandler { exportDialog.opened = true }
         }
         texts.bind(exportReport) { it.exportReport }

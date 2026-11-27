@@ -19,6 +19,8 @@ import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/breadcrumbs/test/breadcrumbs.test.js` and the public part of
@@ -45,7 +47,7 @@ class BreadcrumbsTest {
         attached.clear()
     }
 
-    private fun newBreadcrumbs(): BreadcrumbsElement = attach(createBreadcrumbs())
+    private fun newBreadcrumbs(): BreadcrumbsElement = attach(VaadinTagName.breadcrumbs())
 
     private fun items(host: BreadcrumbsElement): Array<HTMLElement> =
         queryAll(host, "vaadin-breadcrumbs-item")
@@ -74,7 +76,7 @@ class BreadcrumbsTest {
     @Test
     fun breadcrumbsItemIsDefinedInTheCustomElementRegistry() {
         val ctor = registerBreadcrumbsItem()
-        val item = attach(createBreadcrumbsItem())
+        val item = attach(VaadinTagName.breadcrumbsItem())
 
         assertEquals("vaadin-breadcrumbs-item", item.tagName.lowercase())
         assertEquals("vaadin-breadcrumbs-item", js("(ctor) => ctor.is")(ctor) as String)
@@ -110,7 +112,7 @@ class BreadcrumbsTest {
 
     @Test
     fun itemIsNotCurrentOnItsOwn(): Promise<Unit> {
-        val item = attach(createBreadcrumbsItem())
+        val item = attach(VaadinTagName.breadcrumbsItem())
 
         return nextRender(item).then {
             // `current` is read-only: the breadcrumbs container decides which item is current.
@@ -120,7 +122,7 @@ class BreadcrumbsTest {
 
     @Test
     fun reflectsThePathOfAnItem(): Promise<Unit> {
-        val item = attach(createBreadcrumbsItem())
+        val item = attach(VaadinTagName.breadcrumbsItem())
 
         return nextUpdate(item).then {
             item.path = "/docs"
@@ -130,7 +132,7 @@ class BreadcrumbsTest {
 
     @Test
     fun reflectsDisabledOnAnItem(): Promise<Unit> {
-        val item = attach(createBreadcrumbsItem())
+        val item = attach(VaadinTagName.breadcrumbsItem())
 
         return nextUpdate(item).then {
             item.disabled = true
@@ -142,7 +144,7 @@ class BreadcrumbsTest {
 
     @Test
     fun createBreadcrumbsAppliesTheConfigureBlock() {
-        val host = attach(createBreadcrumbs())
+        val host = attach(VaadinTagName.breadcrumbs())
         host.setAttribute("theme", "no-collapse")
 
         assertEquals("no-collapse", host.getAttribute("theme"))
@@ -150,7 +152,7 @@ class BreadcrumbsTest {
 
     @Test
     fun createBreadcrumbsItemAppliesTheConfigureBlock() {
-        val item = attach(createBreadcrumbsItem { path = "/docs" })
+        val item = attach(VaadinTagName.breadcrumbsItem { path = "/docs" })
 
         assertEquals("/docs", item.path)
     }
@@ -162,9 +164,9 @@ class BreadcrumbsTest {
             "vaadin-breadcrumbs-item",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.breadcrumbsItem).tagName.lowercase(),
         )
-        assertEquals("current", createBreadcrumbsItem().currentAttr.name)
-        assertEquals("path", createBreadcrumbsItem().pathAttr.name)
-        assertEquals("disabled", createBreadcrumbsItem().disabledAttr.name)
+        assertEquals("current", VaadinTagName.breadcrumbsItem().currentAttr.name)
+        assertEquals("path", VaadinTagName.breadcrumbsItem().pathAttr.name)
+        assertEquals("disabled", VaadinTagName.breadcrumbsItem().disabledAttr.name)
     }
 
     @Test

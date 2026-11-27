@@ -24,14 +24,9 @@ import demo.ui.PageMeta
 import demo.ui.jsArray
 import demo.ui.listen
 import kotlin.js.JsAny
-import io.github.shijianjs.ktjs.vaadin.avatar.createAvatar
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.details.DetailsEvents
-import io.github.shijianjs.ktjs.vaadin.details.createDetails
-import io.github.shijianjs.ktjs.vaadin.horizontallayout.createHorizontalLayout
-import io.github.shijianjs.ktjs.vaadin.verticallayout.createVerticalLayout
 import io.github.shijianjs.ktjs.vaadin.virtuallist.VirtualListElement
-import io.github.shijianjs.ktjs.vaadin.virtuallist.createVirtualList
 import web.dom.clickEvent
 import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.avatar.AvatarVariants
@@ -47,9 +42,9 @@ internal class VirtualListPage : DemoPage() {
      * Both lists re-run their renderer on a language switch: the rows are built from the copy, and the
      * visible ones are already on screen when the language changes.
      */
-    private val list: VirtualListElement = createVirtualList()
+    private val list: VirtualListElement = VaadinTagName.virtualList()
 
-    private val jumpList: VirtualListElement = createVirtualList()
+    private val jumpList: VirtualListElement = VaadinTagName.virtualList()
 
     /** Which rows are expanded; the renderer keeps that state, so it survives a re-render. */
     private val expanded = mutableSetOf<Int>()
@@ -71,7 +66,7 @@ internal class VirtualListPage : DemoPage() {
             val copy = texts.current
 
             val details =
-                createDetails {
+                VaadinTagName.details {
                     summary = copy.contactInfo
                     opened = expanded.contains(index)
                 }
@@ -79,7 +74,7 @@ internal class VirtualListPage : DemoPage() {
                 if (details.opened) expanded.add(index) else expanded.remove(index)
             }
             details.append(
-                createVerticalLayout().apply {
+                VaadinTagName.verticalLayout().apply {
                     append(HtmlTagName.span {
                         textContent = person.email
                     }, HtmlTagName.span {
@@ -90,7 +85,7 @@ internal class VirtualListPage : DemoPage() {
             )
 
             val text =
-                createVerticalLayout().apply {
+                VaadinTagName.verticalLayout().apply {
                     append(HtmlTagName.strong {
                         textContent = person.fullName
                     }, HtmlTagName.span {
@@ -99,9 +94,9 @@ internal class VirtualListPage : DemoPage() {
                     addTheme(VerticalLayoutVariants.spacing)
                 }
             val card =
-                createHorizontalLayout().apply {
+                VaadinTagName.horizontalLayout().apply {
                     append(
-                        createAvatar {
+                        VaadinTagName.avatar {
                             name = person.fullName
                             img = person.photo
                         }.addTheme(AvatarVariants.xlarge),
@@ -128,11 +123,11 @@ internal class VirtualListPage : DemoPage() {
         }
         jumpList.inlineStyle.height = 12.rem
         jump.body.append(
-            ExampleBox.NAME { add(Col.NAME { add(jumpList, Row.NAME { add(createButton {
+            ExampleBox.NAME { add(Col.NAME { add(jumpList, Row.NAME { add(VaadinTagName.button {
                             textContent = english.goToFirst
                             addTheme(ButtonVariants.tertiary)
                             clickEvent.addHandler { jumpList.scrollToIndex(0.0) }
-                        }, createButton {
+                        }, VaadinTagName.button {
                             textContent = english.goTo300
                             addTheme(ButtonVariants.tertiary)
                             clickEvent.addHandler { jumpList.scrollToIndex(299.0) }

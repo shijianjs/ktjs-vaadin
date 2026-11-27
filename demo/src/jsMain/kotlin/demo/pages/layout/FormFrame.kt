@@ -5,7 +5,7 @@ import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
-import io.github.shijianjs.ktjs.vaadin.splitlayout.createSplitLayout
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.cssom.`var`
 import web.cssom.pct
 import web.cssom.rem
@@ -19,7 +19,7 @@ import web.html.HtmlTagName
          */
 
 internal class FormFrame : CustomElementAdapter() {
-    private val split = createSplitLayout().apply {
+    private val split = VaadinTagName.splitLayout().apply {
         inlineStyle.height = 18.rem
     }
 

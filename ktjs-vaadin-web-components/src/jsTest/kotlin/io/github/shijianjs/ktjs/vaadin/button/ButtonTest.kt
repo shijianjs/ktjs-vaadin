@@ -17,6 +17,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/button/test/button.test.ts`.
@@ -40,7 +42,7 @@ class ButtonTest {
         attached.clear()
     }
 
-    private fun newButton(): ButtonElement = attach(createButton())
+    private fun newButton(): ButtonElement = attach(VaadinTagName.button())
 
     @Test
     fun isDefinedInTheCustomElementRegistry() {
@@ -126,7 +128,7 @@ class ButtonTest {
 
     @Test
     fun createButtonAppliesTheConfigureBlock() {
-        val button = attach(createButton { disabled = true })
+        val button = attach(VaadinTagName.button { disabled = true })
 
         assertTrue(button.disabled)
     }
@@ -134,12 +136,12 @@ class ButtonTest {
     @Test
     fun tagNameAndAttributeConstantsAreExposed() {
         assertEquals("vaadin-button", document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.button).tagName.lowercase())
-        assertEquals("disabled", createButton().disabledAttr.name)
+        assertEquals("disabled", VaadinTagName.button().disabledAttr.name)
     }
 
     @Test
     fun themeIsAppliedThroughTheAttribute() {
-        val button = attach(createButton())
+        val button = attach(VaadinTagName.button())
         button.setAttribute("theme", "primary")
 
         assertEquals("primary", button.getAttribute("theme"))

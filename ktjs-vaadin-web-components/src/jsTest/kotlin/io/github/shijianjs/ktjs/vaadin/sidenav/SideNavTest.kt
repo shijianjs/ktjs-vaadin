@@ -20,6 +20,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/side-nav/test/side-nav.test.js` and the public part of
@@ -46,7 +48,7 @@ class SideNavTest {
         attached.clear()
     }
 
-    private fun newSideNav(): SideNavElement = attach(createSideNav())
+    private fun newSideNav(): SideNavElement = attach(VaadinTagName.sideNav())
 
     private fun toggleButton(host: SideNavElement): HTMLElement =
         assertNotNull(shadowQuery(host, "[part~=toggle-button]"))
@@ -77,7 +79,7 @@ class SideNavTest {
     @Test
     fun sideNavItemIsDefinedInTheCustomElementRegistry() {
         val ctor = registerSideNavItem()
-        val item = attach(createSideNavItem())
+        val item = attach(VaadinTagName.sideNavItem())
 
         assertEquals("vaadin-side-nav-item", item.tagName.lowercase())
         assertEquals("vaadin-side-nav-item", js("(ctor) => ctor.is")(ctor) as String)
@@ -159,7 +161,7 @@ class SideNavTest {
 
     @Test
     fun reflectsExpandedOnAnItem(): Promise<Unit> {
-        val item = attach(createSideNavItem())
+        val item = attach(VaadinTagName.sideNavItem())
 
         return nextUpdate(item)
             .then {
@@ -171,14 +173,14 @@ class SideNavTest {
 
     @Test
     fun exposesThePathOfAnItem(): Promise<Unit> {
-        val item = attach(createSideNavItem { path = "/inbox" })
+        val item = attach(VaadinTagName.sideNavItem { path = "/inbox" })
 
         return nextRender(item).then { assertEquals("/inbox", item.path) }
     }
 
     @Test
     fun itemIsNotCurrentWithoutARouterMatch(): Promise<Unit> {
-        val item = attach(createSideNavItem { path = "/inbox" })
+        val item = attach(VaadinTagName.sideNavItem { path = "/inbox" })
 
         return nextRender(item).then {
             // `current` is read-only: it is set when the item matches the router location.
@@ -188,7 +190,7 @@ class SideNavTest {
 
     @Test
     fun exposesPathAliasesAndRouterIgnore(): Promise<Unit> {
-        val item = attach(createSideNavItem { path = "/inbox" })
+        val item = attach(VaadinTagName.sideNavItem { path = "/inbox" })
 
         return nextRender(item).then {
             item.pathAliases = js("['/inbox/1', '/inbox/2']")
@@ -202,7 +204,7 @@ class SideNavTest {
 
     @Test
     fun createSideNavAppliesTheConfigureBlock() {
-        val host = attach(createSideNav { collapsible = true; collapsed = true })
+        val host = attach(VaadinTagName.sideNav { collapsible = true; collapsed = true })
 
         assertTrue(host.collapsible)
         assertTrue(host.collapsed)
@@ -215,15 +217,15 @@ class SideNavTest {
             "vaadin-side-nav-item",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.sideNavItem).tagName.lowercase(),
         )
-        assertEquals("collapsed", createSideNav().collapsedAttr.name)
-        assertEquals("collapsible", createSideNav().collapsibleAttr.name)
-        assertEquals("no-auto-expand", createSideNav().noAutoExpandAttr.name)
-        assertEquals("path", createSideNavItem().pathAttr.name)
-        assertEquals("expanded", createSideNavItem().expandedAttr.name)
-        assertEquals("current", createSideNavItem().currentAttr.name)
-        assertEquals("match-nested", createSideNavItem().matchNestedAttr.name)
-        assertEquals("router-ignore", createSideNavItem().routerIgnoreAttr.name)
-        assertEquals("target", createSideNavItem().targetAttr.name)
+        assertEquals("collapsed", VaadinTagName.sideNav().collapsedAttr.name)
+        assertEquals("collapsible", VaadinTagName.sideNav().collapsibleAttr.name)
+        assertEquals("no-auto-expand", VaadinTagName.sideNav().noAutoExpandAttr.name)
+        assertEquals("path", VaadinTagName.sideNavItem().pathAttr.name)
+        assertEquals("expanded", VaadinTagName.sideNavItem().expandedAttr.name)
+        assertEquals("current", VaadinTagName.sideNavItem().currentAttr.name)
+        assertEquals("match-nested", VaadinTagName.sideNavItem().matchNestedAttr.name)
+        assertEquals("router-ignore", VaadinTagName.sideNavItem().routerIgnoreAttr.name)
+        assertEquals("target", VaadinTagName.sideNavItem().targetAttr.name)
     }
 
     @Test
@@ -233,7 +235,7 @@ class SideNavTest {
 
     @Test
     fun onNavigateCallbackIsAccepted() {
-        val host = attach(createSideNav())
+        val host = attach(VaadinTagName.sideNav())
 
         host.onNavigate = { true }
 

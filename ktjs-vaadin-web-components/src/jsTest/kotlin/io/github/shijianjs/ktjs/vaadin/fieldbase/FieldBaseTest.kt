@@ -11,13 +11,13 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import io.github.shijianjs.ktjs.vaadin.attach
 import io.github.shijianjs.ktjs.vaadin.checkbox.CheckboxElement
-import io.github.shijianjs.ktjs.vaadin.checkbox.createCheckbox
+import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.checkbox.registerCheckbox
 import io.github.shijianjs.ktjs.vaadin.detachAll
 import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldElement
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import io.github.shijianjs.ktjs.vaadin.textfield.registerTextField
 import io.github.shijianjs.ktjs.vaadin.typeInto
 import kotlin.js.unsafeCast
@@ -49,9 +49,9 @@ class FieldBaseTest {
         attached.clear()
     }
 
-    private fun textField(): TextFieldElement = attach(createTextField())
+    private fun textField(): TextFieldElement = attach(VaadinTagName.textField())
 
-    private fun checkbox(): CheckboxElement = attach(createCheckbox())
+    private fun checkbox(): CheckboxElement = attach(VaadinTagName.checkbox())
 
     // FieldMixin
 
@@ -90,7 +90,7 @@ class FieldBaseTest {
 
     @Test
     fun validateMixinValidatesOnDemand(): Promise<Unit> {
-        val field = attach(createTextField { required = true })
+        val field = attach(VaadinTagName.textField { required = true })
 
         return nextRender(field).then {
             assertFalse(field.validate())
@@ -100,7 +100,7 @@ class FieldBaseTest {
 
     @Test
     fun validateMixinClearsInvalidWhenValid(): Promise<Unit> {
-        val field = attach(createTextField { required = true })
+        val field = attach(VaadinTagName.textField { required = true })
 
         return nextRender(field)
             .then {
@@ -118,7 +118,7 @@ class FieldBaseTest {
 
     @Test
     fun labelMixinRendersTheLabel(): Promise<Unit> {
-        val field = attach(createTextField { label = "Name" })
+        val field = attach(VaadinTagName.textField { label = "Name" })
 
         return nextRender(field).then {
             val slot = query(field, "[slot=label]")
@@ -128,7 +128,7 @@ class FieldBaseTest {
 
     @Test
     fun patternMixinValidatesTheValue(): Promise<Unit> {
-        val field = attach(createTextField { pattern = "[0-9]+" })
+        val field = attach(VaadinTagName.textField { pattern = "[0-9]+" })
 
         return nextRender(field)
             .then {
@@ -159,7 +159,7 @@ class FieldBaseTest {
 
     @Test
     fun clearButtonMixinClearsTheValue(): Promise<Unit> {
-        val field = attach(createTextField { value = "Hello" })
+        val field = attach(VaadinTagName.textField { value = "Hello" })
 
         return nextRender(field).then {
             field.clear()
@@ -183,7 +183,7 @@ class FieldBaseTest {
 
     @Test
     fun inputMixinExposesTheControlledInput(): Promise<Unit> {
-        val field = attach(createTextField { value = "Hello" })
+        val field = attach(VaadinTagName.textField { value = "Hello" })
 
         return nextRender(field).then {
             val input = field.inputElement.unsafeCast<HTMLInputElement>()
@@ -198,7 +198,7 @@ class FieldBaseTest {
     @Test
     fun inputConstraintsMixinForwardsTheConstraints(): Promise<Unit> {
         val field = attach(
-            createTextField {
+            VaadinTagName.textField {
                 pattern = "[a-z]+"
                 minlength = 2.0
                 maxlength = 10.0

@@ -9,8 +9,9 @@ import io.github.shijianjs.ktjs.vaadin.notification.Notification
 import io.github.shijianjs.ktjs.vaadin.notification.NotificationShowOptions
 import io.github.shijianjs.ktjs.vaadin.upload.UploadElement
 import io.github.shijianjs.ktjs.vaadin.upload.UploadFile
-import io.github.shijianjs.ktjs.vaadin.upload.createUpload
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.events.Event
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Builds fake `UploadFile`s from a JSON array.
@@ -37,7 +38,7 @@ internal fun heldFiles(queued: String, vararg names: String): Array<UploadFile> 
 
 /** Creates an upload element whose requests are answered by the local mock instead of a backend. */
 internal fun mockedUpload(configure: UploadElement.() -> Unit = {}): UploadElement =
-    createUpload(configure).also { mockSuccessfulRequests(it) }
+    VaadinTagName.upload(configure).also { mockSuccessfulRequests(it) }
 
 /** Replaces `_createXhr` on an upload element or upload manager with a mock that transfers 5 MB and returns 200. */
 internal fun mockSuccessfulRequests(target: JsAny) {

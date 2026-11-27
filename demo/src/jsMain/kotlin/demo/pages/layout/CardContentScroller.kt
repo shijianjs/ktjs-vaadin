@@ -7,7 +7,7 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
 import io.github.shijianjs.ktjs.vaadin.scroller.ScrollerElement
-import io.github.shijianjs.ktjs.vaadin.scroller.createScroller
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import web.cssom.pct
 import web.cssom.px
@@ -24,7 +24,7 @@ internal class CardContentScroller : CustomElementAdapter(), CardTranslatable {
     private val text = HtmlTagName.div()
 
     private val scroller: ScrollerElement =
-        createScroller { addTheme(ScrollerVariants.overflowIndicators) }.apply {
+        VaadinTagName.scroller { addTheme(ScrollerVariants.overflowIndicators) }.apply {
             inlineStyle.maxHeight = 100.px
             inlineStyle.minHeight = 100.pct
             append(text)

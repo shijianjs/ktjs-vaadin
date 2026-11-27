@@ -29,15 +29,11 @@ import demo.ui.PageMeta
 import demo.ui.Readout
 import demo.ui.RecordedLog
 import demo.ui.listen
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
 import io.github.shijianjs.ktjs.vaadin.switch.SwitchEvents
-import io.github.shijianjs.ktjs.vaadin.switch.createSwitch
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldElement
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldEvents
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
-import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import web.dom.clickEvent
 import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
@@ -52,15 +48,15 @@ internal class TextFieldPage : DemoPage() {
 
     private val log = RecordedLog<String>(6)
 
-    private val nameField = createTextField()
+    private val nameField = VaadinTagName.textField()
 
-    private val phone = createTextField()
+    private val phone = VaadinTagName.textField()
 
     private val phoneResult = Readout("")
 
     private var phoneKind: String? = null
 
-    private val codeField = createTextField()
+    private val codeField = VaadinTagName.textField()
 
     private val result = Readout("")
 
@@ -73,7 +69,7 @@ internal class TextFieldPage : DemoPage() {
         registerVaadinIcons()
 
         fun field(copy: (TextFieldTexts) -> String): TextFieldElement =
-            createTextField().also { node -> texts.bind(node, copy) { node.label = it } }
+            VaadinTagName.textField().also { node -> texts.bind(node, copy) { node.label = it } }
 
         fun caption(copy: (TextFieldTexts) -> String): HTMLElement =
             HtmlTagName.p().apply {
@@ -90,7 +86,7 @@ internal class TextFieldPage : DemoPage() {
         val address = field { it.streetAddress }
         address.value = "Ruukinkatu 2"
         address.clearButtonVisible = true
-        address.append(createIcon { icon = "vaadin:map-map-marker" }.apply { slot = "prefix" })
+        address.append(VaadinTagName.icon { icon = "vaadin:map-map-marker" }.apply { slot = "prefix" })
         texts.bind(nameField, { it.name }) { nameField.label = it }
         texts.bind(nameField, { it.namePlaceholder }) { nameField.placeholder = it }
         texts.bind(nameField, { it.nameHelper }) { nameField.helperText = it }
@@ -119,16 +115,16 @@ internal class TextFieldPage : DemoPage() {
         val features = SectionBlock.NAME { show() }
         texts.bind(features.heading) { it.featuresHeading }
         texts.bind(features.hint) { it.featuresHint }
-        val featureField = createTextField()
+        val featureField = VaadinTagName.textField()
         texts.bind(featureField, { it.label }) { featureField.label = it }
         texts.bind(featureField, { it.helperText }) { featureField.helperText = it }
         texts.bind(featureField, { it.placeholder }) { featureField.placeholder = it }
         featureField.clearButtonVisible = true
-        val featureTooltip = createTooltip().apply { slot = "tooltip" }
+        val featureTooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
         texts.bind(featureTooltip, { it.tooltipText }) { featureTooltip.text = it }
         featureField.append(
             featureTooltip,
-            createIcon { icon = "vaadin:vaadin-h" }.apply { slot = "prefix" },
+            VaadinTagName.icon { icon = "vaadin:vaadin-h" }.apply { slot = "prefix" },
             HtmlTagName.span { textContent = ":)" }.apply { slot = "suffix" },
         )
         features.body.append(ExampleBox.NAME { add(featureField) })
@@ -163,13 +159,13 @@ internal class TextFieldPage : DemoPage() {
         codeField.pattern = "[a-z]{3,6}"
         texts.bind(codeField, { it.codeError }) { codeField.errorMessage = it }
         codeField.dataset["test"] = "text-field-validated"
-        val validateButton = createButton()
+        val validateButton = VaadinTagName.button()
         texts.bind(validateButton) { it.validate }
         validateButton.clickEvent.addHandler {
             manualStatus = if (codeField.validate()) "valid" else "invalid"
             showManual()
         }
-        val resetButton = createButton().addTheme(ButtonVariants.tertiary)
+        val resetButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
         texts.bind(resetButton) { it.reset }
         resetButton.clickEvent.addHandler {
             codeField.clear()
@@ -200,7 +196,7 @@ internal class TextFieldPage : DemoPage() {
         val autoselectField = field { it.value }
         autoselectField.value = "Ruukinkatu 2"
         autoselectField.autoselect = true
-        val autoselectSwitch = createSwitch { checked = true }
+        val autoselectSwitch = VaadinTagName.switch { checked = true }
         texts.bind(autoselectSwitch, { it.autoselect }) { autoselectSwitch.label = it }
         autoselectSwitch.listen(SwitchEvents.checkedChanged) {
             autoselectField.autoselect = autoselectSwitch.checked
@@ -213,13 +209,13 @@ internal class TextFieldPage : DemoPage() {
         texts.bind(inputMode.heading) { it.inputModeHeading }
         texts.bind(inputMode.hint) { it.inputModeHint }
         inputMode.body.append(
-            ExampleBox.NAME { add(Row.NAME { add(createTextField {
+            ExampleBox.NAME { add(Row.NAME { add(VaadinTagName.textField {
                         inputModeProperty = "url"
                         helperText = "inputmode=\"url\""
-                    }.also { node -> texts.bind(node, { it.url }) { node.label = it } }, createTextField {
+                    }.also { node -> texts.bind(node, { it.url }) { node.label = it } }, VaadinTagName.textField {
                         inputModeProperty = "email"
                         helperText = "inputmode=\"email\""
-                    }.also { node -> texts.bind(node, { it.email }) { node.label = it } }, createTextField {
+                    }.also { node -> texts.bind(node, { it.email }) { node.label = it } }, VaadinTagName.textField {
                         inputModeProperty = "search"
                         helperText = "inputmode=\"search\""
                     }.also { node -> texts.bind(node, { it.search }) { node.label = it } }) }) },
@@ -236,7 +232,7 @@ internal class TextFieldPage : DemoPage() {
         styledField.addTheme(TextFieldVariants.alignRight, TextFieldVariants.small, TextFieldVariants.helperAbove)
         styles.body.append(
             ExampleBox.NAME { add(caption { it.stylesCaption }, styledField) },
-            ExampleBox.NAME { add(caption { it.alignmentCaption }, Row.NAME { add(createTextField { label = "align-left"; value = "1234" }.addTheme(TextFieldVariants.alignLeft), createTextField { label = "align-center"; value = "1234" }.addTheme(TextFieldVariants.alignCenter), createTextField { label = "align-right"; value = "1234" }.addTheme(TextFieldVariants.alignRight)) }) },
+            ExampleBox.NAME { add(caption { it.alignmentCaption }, Row.NAME { add(VaadinTagName.textField { label = "align-left"; value = "1234" }.addTheme(TextFieldVariants.alignLeft), VaadinTagName.textField { label = "align-center"; value = "1234" }.addTheme(TextFieldVariants.alignCenter), VaadinTagName.textField { label = "align-right"; value = "1234" }.addTheme(TextFieldVariants.alignRight)) }) },
         )
         body.append(styles.root)
 

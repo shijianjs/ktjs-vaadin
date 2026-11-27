@@ -23,11 +23,9 @@ import demo.ui.listen
 import js.objects.unsafeJso
 import io.github.shijianjs.ktjs.vaadin.avatargroup.AvatarGroupElement
 import io.github.shijianjs.ktjs.vaadin.avatargroup.AvatarGroupItem
-import io.github.shijianjs.ktjs.vaadin.avatargroup.createAvatarGroup
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
-import io.github.shijianjs.ktjs.vaadin.button.createButton
 import io.github.shijianjs.ktjs.vaadin.slider.SliderEvents
-import io.github.shijianjs.ktjs.vaadin.slider.createSlider
 import web.dom.clickEvent
 import web.events.addHandler
 import kotlin.js.JsAny
@@ -39,10 +37,10 @@ internal class AvatarGroupPage : DemoPage() {
     private val frame = PageFrame(ENTRY)
 
     /** The localised group: its `i18n` is a property, rewritten on every language change. */
-    private val localised: AvatarGroupElement = createAvatarGroup()
+    private val localised: AvatarGroupElement = VaadinTagName.avatarGroup()
 
     /** The member toggle: its label depends on whether the extra member is in the group. */
-    private val memberToggle: ButtonElement = createButton()
+    private val memberToggle: ButtonElement = VaadinTagName.button()
 
     private val extraMember = groupItem(name = "Frances Allen")
 
@@ -56,7 +54,7 @@ internal class AvatarGroupPage : DemoPage() {
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
         val three = SIMULATED_PEOPLE.take(3).map { groupItem(name = it) }
-        val group = createAvatarGroup()
+        val group = VaadinTagName.avatarGroup()
         group.dataset["test"] = "avatar-group"
         group.items = three.toTypedArray()
         basic.body.append(ExampleBox.NAME { add(group) })
@@ -67,11 +65,11 @@ internal class AvatarGroupPage : DemoPage() {
         texts.bind(limit.heading) { it.limitHeading }
         texts.bind(limit.hint) { it.limitHint }
         val six = SIMULATED_PEOPLE.map { groupItem(name = it) }
-        val limited = createAvatarGroup { maxItemsVisible = 3.0 }
+        val limited = VaadinTagName.avatarGroup { maxItemsVisible = 3.0 }
         limited.items = six.toTypedArray()
         val limitReadout = Readout("maxItemsVisible = 3")
         val slider =
-            createSlider {
+            VaadinTagName.slider {
                 label = "maxItemsVisible"
                 min = 1.0
                 max = 6.0
@@ -91,7 +89,7 @@ internal class AvatarGroupPage : DemoPage() {
         val colours = SectionBlock.NAME { show() }
         texts.bind(colours.heading) { it.coloursHeading }
         texts.bind(colours.hint) { it.coloursHint }
-        val coloured = createAvatarGroup()
+        val coloured = VaadinTagName.avatarGroup()
         coloured.items =
             SIMULATED_PEOPLE.mapIndexed { index, name -> groupItem(name = name, colorIndex = index.toDouble()) }
                 .toTypedArray()

@@ -62,10 +62,6 @@ private external object DrawerToggleElementModule {
 /** Imports `@vaadin/app-layout/src/vaadin-drawer-toggle.js`, registering `<vaadin-drawer-toggle>`, and returns the element class. */
 fun registerDrawerToggle(): web.components.CustomElementConstructor<DrawerToggleElement> = DrawerToggleElementModule.DrawerToggle
 
-/** Creates a `<vaadin-drawer-toggle>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createDrawerToggle(configure: DrawerToggleElement.() -> Unit = {}): DrawerToggleElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.drawerToggle).apply(configure)
-
 /** Typed attributes of `<vaadin-drawer-toggle>`: read and write them through an `Attribute` instead of a name string. */
 
 val DrawerToggleElement.ariaLabelAttr: Attribute<String>

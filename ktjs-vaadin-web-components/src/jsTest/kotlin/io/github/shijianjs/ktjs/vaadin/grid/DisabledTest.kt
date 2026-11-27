@@ -13,6 +13,8 @@ import io.github.shijianjs.ktjs.vaadin.nextFrame
 import io.github.shijianjs.ktjs.vaadin.nextRender
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/grid/test/disabled.test.js`.
@@ -40,7 +42,7 @@ class DisabledTest {
     }
 
     private fun newGrid(): GridElement {
-        val grid = attach(createGrid())
+        val grid = attach(VaadinTagName.grid())
         grid.appendChild(document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.gridFilterColumn))
         grid.appendChild(document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.gridSortColumn))
         return grid

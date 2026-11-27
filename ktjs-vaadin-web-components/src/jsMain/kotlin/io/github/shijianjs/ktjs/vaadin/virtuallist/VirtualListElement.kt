@@ -59,7 +59,3 @@ private external object VirtualListElementModule {
 
 /** Imports `@vaadin/virtual-list/src/vaadin-virtual-list.js`, registering `<vaadin-virtual-list>`, and returns the element class. */
 fun registerVirtualList(): web.components.CustomElementConstructor<VirtualListElement> = VirtualListElementModule.VirtualList
-
-/** Creates a `<vaadin-virtual-list>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createVirtualList(configure: VirtualListElement.() -> Unit = {}): VirtualListElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.virtualList).apply(configure)

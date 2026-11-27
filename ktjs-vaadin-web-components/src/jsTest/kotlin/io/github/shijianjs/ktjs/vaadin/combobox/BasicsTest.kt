@@ -14,6 +14,8 @@ import io.github.shijianjs.ktjs.vaadin.detachAll
 import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from the public parts of `packages/combo-box/test/basic.test.js`.
@@ -42,7 +44,7 @@ class BasicsTest {
         attached.clear()
     }
 
-    private fun newComboBox(): ComboBoxElement = attach(createComboBox())
+    private fun newComboBox(): ComboBoxElement = attach(VaadinTagName.comboBox())
 
     private fun items(vararg values: String): Array<Any> = js("(values) => values")(arrayOf(*values)).unsafeCast<Array<Any>>()
 
@@ -192,7 +194,7 @@ class BasicsTest {
     @Test
     fun setsTheInputValueWhenAddedToTheDom(): Promise<Unit> {
         registerComboBox()
-        val comboBox = createComboBox()
+        val comboBox = VaadinTagName.comboBox()
         comboBox.items = items("a", "b")
         comboBox.value = "a"
         attach(comboBox)

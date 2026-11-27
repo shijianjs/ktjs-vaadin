@@ -18,18 +18,13 @@ import demo.ui.PageFrame
 import demo.ui.PageMeta
 import js.objects.unsafeJso
 import io.github.shijianjs.ktjs.vaadin.emailfield.EmailFieldElement
-import io.github.shijianjs.ktjs.vaadin.emailfield.createEmailField
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.formlayout.FormLayoutCustomProperties
 import io.github.shijianjs.ktjs.vaadin.formlayout.FormLayoutLabelsPositions
 import io.github.shijianjs.ktjs.vaadin.formlayout.FormLayoutResponsiveStep
 import io.github.shijianjs.ktjs.vaadin.formlayout.StringOrDouble
-import io.github.shijianjs.ktjs.vaadin.formlayout.createFormItem
-import io.github.shijianjs.ktjs.vaadin.formlayout.createFormLayout
-import io.github.shijianjs.ktjs.vaadin.formlayout.createFormRow
 import io.github.shijianjs.ktjs.vaadin.passwordfield.PasswordFieldElement
-import io.github.shijianjs.ktjs.vaadin.passwordfield.createPasswordField
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldElement
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import web.html.HTMLElement
 import web.cssom.px
 import web.html.HTMLParagraphElement
@@ -44,16 +39,16 @@ internal class FormLayoutPage : DemoPage() {
         frame.mount(this)
 
         fun field(copy: (FormLayoutTexts) -> String): TextFieldElement =
-            createTextField().also { node -> texts.bind(node, copy) { node.label = it } }
+            VaadinTagName.textField().also { node -> texts.bind(node, copy) { node.label = it } }
 
         fun mail(copy: (FormLayoutTexts) -> String): EmailFieldElement =
-            createEmailField().also { node -> texts.bind(node, copy) { node.label = it } }
+            VaadinTagName.emailField().also { node -> texts.bind(node, copy) { node.label = it } }
 
         fun secret(copy: (FormLayoutTexts) -> String): PasswordFieldElement =
-            createPasswordField().also { node -> texts.bind(node, copy) { node.label = it } }
+            VaadinTagName.passwordField().also { node -> texts.bind(node, copy) { node.label = it } }
 
         fun item(copy: (FormLayoutTexts) -> String, field: HTMLElement): HTMLElement {
-            val formItem = createFormItem()
+            val formItem = VaadinTagName.formItem()
             val labelNode = HtmlTagName.label().apply { slot = "label" }
             texts.bind(labelNode, copy) { labelNode.textContent = it }
             formItem.append(labelNode, field)
@@ -63,7 +58,7 @@ internal class FormLayoutPage : DemoPage() {
         val autoSection = SectionBlock.NAME { show() }
         texts.bind(autoSection.heading) { it.autoHeading }
         texts.bind(autoSection.hint) { it.autoHint }
-        val basicForm = createFormLayout { autoResponsive = true }
+        val basicForm = VaadinTagName.formLayout { autoResponsive = true }
         basicForm.dataset["test"] = "form-layout"
         basicForm.append(
             formRow(field { it.firstName }, field { it.lastName }),
@@ -76,15 +71,15 @@ internal class FormLayoutPage : DemoPage() {
         val labelsSection = SectionBlock.NAME { show() }
         texts.bind(labelsSection.heading) { it.labelsHeading }
         texts.bind(labelsSection.hint) { it.labelsHint }
-        val asideForm = createFormLayout {
+        val asideForm = VaadinTagName.formLayout {
             autoResponsive = true
             labelsAside = true
         }
         asideForm.dataset["test"] = "form-labels-aside"
         asideForm.append(
-            item({ it.firstName }, createTextField()),
-            item({ it.lastName }, createTextField()),
-            item({ it.emailAddress }, createEmailField()),
+            item({ it.firstName }, VaadinTagName.textField()),
+            item({ it.lastName }, VaadinTagName.textField()),
+            item({ it.emailAddress }, VaadinTagName.emailField()),
         )
         labelsSection.body.append(ExampleBox.NAME { add(FormFrame.NAME { show(asideForm) }) })
         body.append(labelsSection.root)
@@ -92,7 +87,7 @@ internal class FormLayoutPage : DemoPage() {
         val columnsSection = SectionBlock.NAME { show() }
         texts.bind(columnsSection.heading) { it.columnsHeading }
         texts.bind(columnsSection.hint) { it.columnsHint }
-        val expandColumnsForm = createFormLayout {
+        val expandColumnsForm = VaadinTagName.formLayout {
             autoResponsive = true
             columnWidth = "8em"
             expandColumns = true
@@ -102,7 +97,7 @@ internal class FormLayoutPage : DemoPage() {
             formRow(mail { it.emailAddress }),
             formRow(secret { it.password }, secret { it.confirmPassword }),
         )
-        val expandFieldsForm = createFormLayout {
+        val expandFieldsForm = VaadinTagName.formLayout {
             autoResponsive = true
             columnWidth = "8em"
             expandColumns = true
@@ -122,7 +117,7 @@ internal class FormLayoutPage : DemoPage() {
         val colspan = SectionBlock.NAME { show() }
         texts.bind(colspan.heading) { it.colspanHeading }
         texts.bind(colspan.hint) { it.colspanHint }
-        val spanForm = createFormLayout {
+        val spanForm = VaadinTagName.formLayout {
             autoResponsive = true
             columnWidth = "8em"
             expandFields = true
@@ -142,7 +137,7 @@ internal class FormLayoutPage : DemoPage() {
         val stepsSection = SectionBlock.NAME { show() }
         texts.bind(stepsSection.heading) { it.stepsHeading }
         texts.bind(stepsSection.hint) { it.stepsHint }
-        val stepsForm = createFormLayout()
+        val stepsForm = VaadinTagName.formLayout()
         stepsForm.responsiveSteps =
             arrayOf(
                 unsafeJso<FormLayoutResponsiveStep> {
@@ -165,12 +160,12 @@ internal class FormLayoutPage : DemoPage() {
             mail { it.emailAddress },
         )
 
-        val stepsAsideForm = createFormLayout()
+        val stepsAsideForm = VaadinTagName.formLayout()
         stepsAsideForm.setCustomProperty(FormLayoutCustomProperties.LABEL_WIDTH, 92.px)
         stepsAsideForm.append(
-            item({ it.firstName }, createTextField()),
-            item({ it.lastName }, createTextField()),
-            item({ it.emailAddress }, createEmailField()),
+            item({ it.firstName }, VaadinTagName.textField()),
+            item({ it.lastName }, VaadinTagName.textField()),
+            item({ it.emailAddress }, VaadinTagName.emailField()),
         )
         val asideCard = ExampleBox.NAME { add(FormFrame.NAME { show(stepsAsideForm) }) }
         texts.bind(asideCard.caption) { it.asideCaption }
@@ -271,13 +266,13 @@ internal class FormLayoutPage : DemoPage() {
         )
         /** A `<vaadin-form-row>` grouping fields into one row of an auto-responsive form layout. */
         private fun formRow(vararg fields: HTMLElement): HTMLElement {
-            val row = createFormRow()
+            val row = VaadinTagName.formRow()
             row.append(*fields)
             return row
         }
     }
 }
 
-internal fun textField(label: String): HTMLElement = createTextField { this.label = label }
+internal fun textField(label: String): HTMLElement = VaadinTagName.textField { this.label = label }
 
-internal fun passwordField(label: String): HTMLElement = createPasswordField { this.label = label }
+internal fun passwordField(label: String): HTMLElement = VaadinTagName.passwordField { this.label = label }

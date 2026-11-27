@@ -12,10 +12,8 @@ import web.components.HTMLTemplateElement
 import web.html.HTMLElement
 import io.github.shijianjs.ktjs.vaadin.a11ybase.DisabledMixin
 import io.github.shijianjs.ktjs.vaadin.aura.Aura
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.checkbox.createCheckbox
-import io.github.shijianjs.ktjs.vaadin.datepicker.createDatePicker
-import io.github.shijianjs.ktjs.vaadin.dialog.createDialog
+import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.fieldbase.InputFieldMixin
 import io.github.shijianjs.ktjs.vaadin.fieldhighlighter.AiFieldMarkerConfidences
 import io.github.shijianjs.ktjs.vaadin.fieldhighlighter.FieldHighlighter
@@ -23,25 +21,16 @@ import io.github.shijianjs.ktjs.vaadin.fieldhighlighter.createAiFieldMarker
 import io.github.shijianjs.ktjs.vaadin.fieldhighlighter.fieldHighlighterUser
 import io.github.shijianjs.ktjs.vaadin.grid.Grid
 import io.github.shijianjs.ktjs.vaadin.grid.GridMultiSortPriorities
-import io.github.shijianjs.ktjs.vaadin.grid.createGrid
-import io.github.shijianjs.ktjs.vaadin.grid.createGridColumn
 import io.github.shijianjs.ktjs.vaadin.icon.Iconset
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
 import io.github.shijianjs.ktjs.vaadin.icon.ensureSvgLiteral
 import io.github.shijianjs.ktjs.vaadin.icon.isValidSvg
 import io.github.shijianjs.ktjs.vaadin.icon.registerIconset
 import io.github.shijianjs.ktjs.vaadin.icon.unsafeSvgLiteral
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoThemes
 import io.github.shijianjs.ktjs.vaadin.notification.Notification
-import io.github.shijianjs.ktjs.vaadin.numberfield.createNumberField
 import io.github.shijianjs.ktjs.vaadin.overlay.OverlayMixin
-import io.github.shijianjs.ktjs.vaadin.overlay.createOverlay
 import io.github.shijianjs.ktjs.vaadin.popover.Popover
-import io.github.shijianjs.ktjs.vaadin.progressbar.createProgressBar
-import io.github.shijianjs.ktjs.vaadin.select.createSelect
-import io.github.shijianjs.ktjs.vaadin.tabs.createTabs
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldMixin
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import io.github.shijianjs.ktjs.vaadin.themablemixin.registerStyles
 import io.github.shijianjs.ktjs.vaadin.themablemixin.unsafeCSS
 import io.github.shijianjs.ktjs.vaadin.tooltip.Tooltip
@@ -67,7 +56,7 @@ class VaadinBehaviorTest {
 
     @Test
     fun textFieldRoundTripsProperties() {
-        val field = createTextField {
+        val field = VaadinTagName.textField {
             label = "Name"
             placeholder = "Type here"
             required = true
@@ -91,7 +80,7 @@ class VaadinBehaviorTest {
 
     @Test
     fun checkboxRoundTripsChecked() {
-        val checkbox = createCheckbox {
+        val checkbox = VaadinTagName.checkbox {
             label = "Remember me"
             checked = true
         }
@@ -106,7 +95,7 @@ class VaadinBehaviorTest {
 
     @Test
     fun buttonDispatchesClick() {
-        val button = attach(createButton { disabled = false })
+        val button = attach(VaadinTagName.button { disabled = false })
         var clicks = 0
         js("(button, handler) => button.addEventListener('click', handler)")(button, { clicks++ })
 
@@ -117,8 +106,8 @@ class VaadinBehaviorTest {
 
     @Test
     fun composedElementsKeepTheirChildren() {
-        val grid = attach(createGrid())
-        val column = createGridColumn()
+        val grid = attach(VaadinTagName.grid())
+        val column = VaadinTagName.gridColumn()
         grid.appendChild(column)
 
         assertEquals(1, grid.childElementCount)
@@ -127,7 +116,7 @@ class VaadinBehaviorTest {
 
     @Test
     fun gridAcceptsItems() {
-        val grid = attach(createGrid())
+        val grid = attach(VaadinTagName.grid())
         grid.items = js("([{ name: 'a' }, { name: 'b' }])")
 
         assertEquals(2, js("(grid) => grid.items.length")(grid) as Int)
@@ -135,7 +124,7 @@ class VaadinBehaviorTest {
 
     @Test
     fun dialogTogglesOpened() {
-        val dialog = attach(createDialog())
+        val dialog = attach(VaadinTagName.dialog())
         dialog.opened = true
 
         assertTrue(dialog.opened)
@@ -157,7 +146,7 @@ class VaadinBehaviorTest {
 
     @Test
     fun tabsRoundTripsSelectedIndex() {
-        val tabs = attach(createTabs())
+        val tabs = attach(VaadinTagName.tabs())
         tabs.selected = 1.0
 
         assertEquals(1.0, tabs.selected)
@@ -165,7 +154,7 @@ class VaadinBehaviorTest {
 
     @Test
     fun selectRoundTripsValue() {
-        val select = attach(createSelect())
+        val select = attach(VaadinTagName.select())
         select.value = "b"
 
         assertEquals("b", select.value)
@@ -173,18 +162,18 @@ class VaadinBehaviorTest {
 
     @Test
     fun dateAndNumberFieldsRoundTripValues() {
-        val datePicker = attach(createDatePicker())
+        val datePicker = attach(VaadinTagName.datePicker())
         datePicker.value = "2026-10-24"
         assertEquals("2026-10-24", datePicker.value)
 
-        val numberField = attach(createNumberField())
+        val numberField = attach(VaadinTagName.numberField())
         numberField.value = "42"
         assertEquals("42", numberField.value)
     }
 
     @Test
     fun progressBarRoundTripsValue() {
-        val progressBar = attach(createProgressBar())
+        val progressBar = attach(VaadinTagName.progressBar())
         progressBar.value = 0.75
 
         assertEquals(0.75, progressBar.value)
@@ -199,7 +188,7 @@ class VaadinBehaviorTest {
 
     @Test
     fun elementInterfacesExposeMixinTyping() {
-        val field = createTextField { label = "Name" }
+        val field = VaadinTagName.textField { label = "Name" }
 
         val disabled: DisabledMixin = field
         disabled.disabled = true
@@ -212,12 +201,12 @@ class VaadinBehaviorTest {
 
     @Test
     fun mixinMembersWithDomNameClashesMapToTheSameJsProperty() {
-        val field = createTextField()
+        val field = VaadinTagName.textField()
         val input: InputFieldMixin = field
         input.autocapitalizeProperty = "characters"
         assertEquals("characters", js("(element) => element.autocapitalize")(field) as String)
 
-        val overlay = attach(createOverlay())
+        val overlay = attach(VaadinTagName.overlay())
         val overlayMixin: OverlayMixin = overlay
         overlayMixin.hiddenProperty = true
         assertTrue(js("(element) => element.hidden")(overlay) as Boolean)
@@ -225,7 +214,7 @@ class VaadinBehaviorTest {
 
     @Test
     fun fieldHighlighterTracksUsersOnAField() {
-        val field = attach(createTextField())
+        val field = attach(VaadinTagName.textField())
         val ada = fieldHighlighterUser(1.0, "Ada", 2.0)
         val grace = fieldHighlighterUser(2.0, "Grace", 1.0)
 
@@ -259,7 +248,7 @@ class VaadinBehaviorTest {
         assertFalse(isValidSvg("plain text"))
         assertTrue(isValidSvg(ensureSvgLiteral(literal)))
 
-        val icon = createIcon()
+        val icon = VaadinTagName.icon()
         icon.svg = literal
     }
 

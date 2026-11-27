@@ -18,6 +18,8 @@ import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/combo-box/test/items.test.js`.
@@ -51,7 +53,7 @@ class ItemsTest {
         attached.clear()
     }
 
-    private fun newComboBox(): ComboBoxElement = attach(createComboBox())
+    private fun newComboBox(): ComboBoxElement = attach(VaadinTagName.comboBox())
 
     private fun stringComboBox(): ComboBoxElement = newComboBox().apply { items = stringItems("foo", "bar", "baz") }
 

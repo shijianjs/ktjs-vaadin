@@ -23,10 +23,8 @@ import demo.ui.PageMeta
 import demo.ui.Readout
 import demo.ui.listen
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.progressbar.createProgressBar
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.switch.SwitchEvents
-import io.github.shijianjs.ktjs.vaadin.switch.createSwitch
 import web.cssom.JustifyContent
 import web.cssom.`var`
 import web.cssom.Margin
@@ -53,7 +51,7 @@ internal class ProgressBarPage : DemoPage() {
     private val slowHint = HtmlTagName.span()
 
     /** The reset button of the determinate example; the `+10` button needs no copy. */
-    private val reset: ButtonElement = createButton()
+    private val reset: ButtonElement = VaadinTagName.button()
 
     init {
         frame.mount(this)
@@ -62,7 +60,7 @@ internal class ProgressBarPage : DemoPage() {
         val basic = SectionBlock.NAME { show() }
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
-        val half = createProgressBar { value = 0.5 }
+        val half = VaadinTagName.progressBar { value = 0.5 }
         basic.body.append(ExampleBox.NAME { add(half) })
         body.append(basic.root)
 
@@ -71,14 +69,14 @@ internal class ProgressBarPage : DemoPage() {
         texts.bind(determinate.heading) { it.determinateHeading }
         texts.bind(determinate.hint) { it.determinateHint }
         val progress =
-            createProgressBar {
+            VaadinTagName.progressBar {
                 min = 0.0
                 max = 100.0
                 value = 35.0
             }
         val readout = Readout("value = 35")
         val increase =
-            createButton { textContent = "+10" }.addTheme(ButtonVariants.tertiary).apply {
+            VaadinTagName.button { textContent = "+10" }.addTheme(ButtonVariants.tertiary).apply {
                 clickEvent.addHandler {
                     progress.value = (progress.value + 10.0).coerceAtMost(progress.max)
                     readout.set("value = ${progress.value}")
@@ -96,8 +94,8 @@ internal class ProgressBarPage : DemoPage() {
         val indeterminateSection = SectionBlock.NAME { show() }
         texts.bind(indeterminateSection.heading) { it.indeterminateHeading }
         texts.bind(indeterminateSection.hint) { it.indeterminateHint }
-        val indeterminateBar = createProgressBar { indeterminate = true }
-        val toggle = createSwitch { label = "indeterminate" }
+        val indeterminateBar = VaadinTagName.progressBar { indeterminate = true }
+        val toggle = VaadinTagName.switch { label = "indeterminate" }
         toggle.checked = true
         toggle.listen(SwitchEvents.checkedChanged) { indeterminateBar.indeterminate = toggle.checked }
         indeterminateSection.body.append(ExampleBox.NAME { add(Col.NAME { add(indeterminateBar, toggle) }) })
@@ -108,7 +106,7 @@ internal class ProgressBarPage : DemoPage() {
         texts.bind(range.heading) { it.rangeHeading }
         texts.bind(range.hint) { it.rangeHint }
         range.body.append(
-            ExampleBox.NAME { add(createProgressBar {
+            ExampleBox.NAME { add(VaadinTagName.progressBar {
                     min = 0.0
                     max = 100.0
                     value = 50.0
@@ -123,7 +121,7 @@ internal class ProgressBarPage : DemoPage() {
         val labelId = "progress-bar-label"
         texts.bind(barLabel) { it.processing }
         barLabel.id = ElementId(labelId)
-        val labelled = createProgressBar { value = 0.5 }
+        val labelled = VaadinTagName.progressBar { value = 0.5 }
         labelled.setAttribute("aria-labelledby", labelId)
         val labelledHeader = Row.NAME { add(barLabel, HtmlTagName.span { textContent = "50%" }) }
         labelledHeader.inlineStyle.justifyContent = JustifyContent.spaceBetween
@@ -139,7 +137,7 @@ internal class ProgressBarPage : DemoPage() {
         val hintId = "progress-bar-hint"
         texts.bind(titleLabel) { it.generating }
         titleLabel.id = ElementId(titleId)
-        val waiting = createProgressBar { indeterminate = true }
+        val waiting = VaadinTagName.progressBar { indeterminate = true }
         waiting.setAttribute("aria-labelledby", titleId)
         waiting.setAttribute("aria-describedby", hintId)
         waiting.inlineStyle.margin = Margin(`var`(LumoCustomProperties.SPACE_S), 0.px)

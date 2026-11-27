@@ -23,9 +23,7 @@ import js.objects.unsafeJso
 import io.github.shijianjs.ktjs.vaadin.breadcrumbs.BreadcrumbsElement
 import io.github.shijianjs.ktjs.vaadin.breadcrumbs.BreadcrumbsI18n
 import io.github.shijianjs.ktjs.vaadin.breadcrumbs.BreadcrumbsItemElement
-import io.github.shijianjs.ktjs.vaadin.breadcrumbs.createBreadcrumbs
-import io.github.shijianjs.ktjs.vaadin.breadcrumbs.createBreadcrumbsItem
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
 import web.cssom.px
 import web.cssom.rem
@@ -64,7 +62,7 @@ internal class BreadcrumbsPage : DemoPage() {
 
     private val localisedTrail: List<BreadcrumbsItemElement> = longPaths.map { crumb(it) }
 
-    private val localised: BreadcrumbsElement = createBreadcrumbs()
+    private val localised: BreadcrumbsElement = VaadinTagName.breadcrumbs()
 
     /** The four accessibility statements: a bullet list built empty, then bound item by item. */
     private val a11yList: HTMLElement = bulletList(List(4) { "" })
@@ -76,7 +74,7 @@ internal class BreadcrumbsPage : DemoPage() {
         val basic = SectionBlock.NAME { show() }
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
-        val crumbs = createBreadcrumbs()
+        val crumbs = VaadinTagName.breadcrumbs()
         crumbs.dataset["test"] = "breadcrumbs"
         crumbs.append(*basicTrail.toTypedArray())
         basic.body.append(ExampleBox.NAME { add(Col.NAME { add(crumbs, log.root) }) })
@@ -85,7 +83,7 @@ internal class BreadcrumbsPage : DemoPage() {
         val items = SectionBlock.NAME { show() }
         texts.bind(items.heading) { it.itemsHeading }
         texts.bind(items.hint) { it.itemsHint }
-        val iconCrumbs = createBreadcrumbs()
+        val iconCrumbs = VaadinTagName.breadcrumbs()
         iconCrumbs.dataset["test"] = "breadcrumbs-icons"
         iconCrumbs.append(*iconTrail.toTypedArray())
         items.body.append(ExampleBox.NAME { add(iconCrumbs) })
@@ -94,7 +92,7 @@ internal class BreadcrumbsPage : DemoPage() {
         val overflow = SectionBlock.NAME { show() }
         texts.bind(overflow.heading) { it.overflowHeading }
         texts.bind(overflow.hint) { it.overflowHint }
-        val many = createBreadcrumbs()
+        val many = VaadinTagName.breadcrumbs()
         many.dataset["test"] = "breadcrumbs-overflow"
         many.inlineStyle.width = 300.px
         many.append(*overflowTrail.toTypedArray())
@@ -246,7 +244,7 @@ internal class BreadcrumbsPage : DemoPage() {
             iconName: String? = null,
             onPath: ((String) -> Unit)? = null,
         ): BreadcrumbsItemElement =
-            createBreadcrumbsItem().apply {
+            VaadinTagName.breadcrumbsItem().apply {
                 if (path != null) {
                     this.path = path
                     clickEvent.addHandler {
@@ -254,7 +252,7 @@ internal class BreadcrumbsPage : DemoPage() {
                         onPath?.invoke(path)
                     }
                 }
-                if (iconName != null) append(createIcon { icon = iconName }.apply { slot = "prefix" })
+                if (iconName != null) append(VaadinTagName.icon { icon = iconName }.apply { slot = "prefix" })
             }
     }
 }

@@ -17,6 +17,8 @@ import io.github.shijianjs.ktjs.vaadin.shadowQuery
 import io.github.shijianjs.ktjs.vaadin.text
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/card/test/card.test.ts` and `packages/card/test/accessibility.test.js`.
@@ -36,7 +38,7 @@ class CardTest {
         attached.clear()
     }
 
-    private fun newCard(): CardElement = attach(createCard())
+    private fun newCard(): CardElement = attach(VaadinTagName.card())
 
     private fun stringTitleElement(card: CardElement): HTMLElement? =
         query(card, "[slot=\"title\"][role=\"heading\"]")
@@ -193,7 +195,7 @@ class CardTest {
 
     @Test
     fun createCardAppliesTheConfigureBlock() {
-        val card = attach(createCard { cardTitle = "Inbox" })
+        val card = attach(VaadinTagName.card { cardTitle = "Inbox" })
 
         assertEquals("Inbox", card.cardTitle)
     }
@@ -202,8 +204,8 @@ class CardTest {
     fun tagNameAndAttributeConstantsAreExposed() {
         val card = document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.card)
         assertEquals("vaadin-card", card.tagName.lowercase())
-        assertEquals("card-title", createCard().cardTitleAttr.name)
-        assertEquals("title-heading-level", createCard().titleHeadingLevelAttr.name)
+        assertEquals("card-title", VaadinTagName.card().cardTitleAttr.name)
+        assertEquals("title-heading-level", VaadinTagName.card().titleHeadingLevelAttr.name)
     }
 
     @Test

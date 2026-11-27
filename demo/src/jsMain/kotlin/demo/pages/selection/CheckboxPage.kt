@@ -23,11 +23,9 @@ import demo.ui.RecordedLog
 import demo.ui.Readout
 import demo.ui.joinValues
 import demo.ui.listen
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.checkbox.CheckboxEvents
-import io.github.shijianjs.ktjs.vaadin.checkbox.createCheckbox
 import io.github.shijianjs.ktjs.vaadin.checkboxgroup.CheckboxGroupEvents
-import io.github.shijianjs.ktjs.vaadin.checkboxgroup.createCheckboxGroup
 import web.dom.clickEvent
 import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.checkboxgroup.CheckboxGroupVariants
@@ -39,7 +37,7 @@ internal class CheckboxPage : DemoPage() {
 
     private val log = RecordedLog<Pair<Boolean, Boolean>>(6)
 
-    private val terms = createCheckbox()
+    private val terms = VaadinTagName.checkbox()
 
     private val stateReadout = Readout("")
 
@@ -47,7 +45,7 @@ internal class CheckboxPage : DemoPage() {
 
     private val requiredResult = Readout("")
 
-    private val exportGroup = createCheckboxGroup().addTheme(CheckboxGroupVariants.vertical)
+    private val exportGroup = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
 
     private val exportReadout = Readout("")
 
@@ -55,7 +53,7 @@ internal class CheckboxPage : DemoPage() {
         frame.mount(this)
 
         fun check(label: (CheckboxTexts) -> String): io.github.shijianjs.ktjs.vaadin.checkbox.CheckboxElement =
-            createCheckbox().also { node -> texts.bind(node, label) { node.label = it } }
+            VaadinTagName.checkbox().also { node -> texts.bind(node, label) { node.label = it } }
 
         val basic = SectionBlock.NAME { show() }
         texts.bind(basic.heading) { it.basicHeading }
@@ -70,7 +68,7 @@ internal class CheckboxPage : DemoPage() {
             }
         }
         terms.listen(CheckboxEvents.checkedChanged) { showChecked() }
-        val toggleFromCode = createButton()
+        val toggleFromCode = VaadinTagName.button()
         texts.bind(toggleFromCode) { it.toggleFromCode }
         toggleFromCode.clickEvent.addHandler {
             terms.checked = !terms.checked
@@ -96,7 +94,7 @@ internal class CheckboxPage : DemoPage() {
         val grant = check { it.grantView }
         grant.required = true
         texts.bind(grant, { it.fieldRequired }) { grant.errorMessage = it }
-        val submit = createButton()
+        val submit = VaadinTagName.button()
         texts.bind(submit) { it.validate }
         submit.clickEvent.addHandler {
             lastValidation = grant.validate()
@@ -110,11 +108,11 @@ internal class CheckboxPage : DemoPage() {
         texts.bind(indeterminate.hint) { it.indeterminateHint }
         val users = people(3)
         val selectAll = check { it.notifyUsers }
-        val userGroup = createCheckboxGroup().addTheme(CheckboxGroupVariants.vertical)
+        val userGroup = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
         texts.bind(userGroup, { it.usersToNotify }) { userGroup.label = it }
         userGroup.append(
             *users.map { person ->
-                createCheckbox {
+                VaadinTagName.checkbox {
                     value = person.displayName
                     textContent = person.displayName
                 }
@@ -138,14 +136,14 @@ internal class CheckboxPage : DemoPage() {
         val orientation = SectionBlock.NAME { show() }
         texts.bind(orientation.heading) { it.orientationHeading }
         texts.bind(orientation.hint) { it.orientationHint }
-        val permissions = createCheckboxGroup().addTheme(CheckboxGroupVariants.horizontal)
+        val permissions = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.horizontal)
         texts.bind(permissions, { it.permissions }) { permissions.label = it }
         permissions.append(
             option("read") { it.read },
             option("edit") { it.edit },
             option("delete") { it.delete },
         )
-        val days = createCheckboxGroup().addTheme(CheckboxGroupVariants.vertical)
+        val days = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
         texts.bind(days, { it.workingDays }) { days.label = it }
         listOf(
             "monday" to { copy: CheckboxTexts -> copy.monday },
@@ -156,21 +154,21 @@ internal class CheckboxPage : DemoPage() {
             "saturday" to { copy: CheckboxTexts -> copy.saturday },
             "sunday" to { copy: CheckboxTexts -> copy.sunday },
         ).forEach { (value, copy) ->
-            val node = createCheckbox { this.value = value }
+            val node = VaadinTagName.checkbox { this.value = value }
             texts.bind(node, copy) { node.textContent = it }
             days.append(node)
         }
-        val manufacturers = createCheckboxGroup().addTheme(CheckboxGroupVariants.vertical)
+        val manufacturers = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
         texts.bind(manufacturers, { it.manufacturer }) { manufacturers.label = it }
         manufacturers.append(
             *listOf("Akuchi", "Broek", "Wulf").mapIndexed { index, name ->
-                createCheckbox {
+                VaadinTagName.checkbox {
                     value = "$index"
                     textContent = name
                 }
             }.toTypedArray(),
         )
-        val statuses = createCheckboxGroup().addTheme(CheckboxGroupVariants.vertical)
+        val statuses = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
         texts.bind(statuses, { it.status }) { statuses.label = it }
         statuses.append(
             option("0") { it.inProgress },
@@ -203,12 +201,12 @@ internal class CheckboxPage : DemoPage() {
         val styles = SectionBlock.NAME { show() }
         texts.bind(styles.heading) { it.stylesHeading }
         texts.bind(styles.hint) { it.stylesHint }
-        val styled = createCheckboxGroup().addTheme(CheckboxGroupVariants.helperAbove, CheckboxGroupVariants.vertical)
+        val styled = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.helperAbove, CheckboxGroupVariants.vertical)
         texts.bind(styled, { it.label }) { styled.label = it }
         texts.bind(styled, { it.helperText }) { styled.helperText = it }
         styled.append(
             *listOf("Item 1", "Item 2", "Item 3").map { label ->
-                createCheckbox {
+                VaadinTagName.checkbox {
                     value = label
                     textContent = label
                 }
@@ -223,7 +221,7 @@ internal class CheckboxPage : DemoPage() {
     private fun option(
         value: String,
         copy: (CheckboxTexts) -> String,
-    ) = createCheckbox { this.value = value }.also { node ->
+    ) = VaadinTagName.checkbox { this.value = value }.also { node ->
         texts.bind(node, copy) { node.textContent = it }
     }
 

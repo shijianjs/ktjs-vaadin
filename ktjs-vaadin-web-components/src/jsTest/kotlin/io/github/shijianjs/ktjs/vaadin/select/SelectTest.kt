@@ -19,6 +19,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/select/test/select.test.js` and the public part of
@@ -45,7 +47,7 @@ class SelectTest {
         attached.clear()
     }
 
-    private fun newSelect(): SelectElement = attach(createSelect())
+    private fun newSelect(): SelectElement = attach(VaadinTagName.select())
 
     private fun items(): Array<SelectItemData> = js(
         "[{ label: 'Zero', value: '0' }, { label: 'One', value: '1' }, { label: 'Two', value: '2' }]",
@@ -167,7 +169,7 @@ class SelectTest {
 
     @Test
     fun isInvalidWhenRequiredAndEmpty(): Promise<Unit> {
-        val select = attach(createSelect { required = true })
+        val select = attach(VaadinTagName.select { required = true })
 
         return nextRender(select).then {
             assertFalse(select.checkValidity())
@@ -195,7 +197,7 @@ class SelectTest {
 
     @Test
     fun createSelectAppliesTheConfigureBlock() {
-        val select = attach(createSelect { label = "Choice" })
+        val select = attach(VaadinTagName.select { label = "Choice" })
 
         assertEquals("Choice", select.label)
     }
@@ -208,10 +210,10 @@ class SelectTest {
             "vaadin-select-list-box",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.selectListBox).tagName.lowercase(),
         )
-        assertEquals("placeholder", createSelect().placeholderAttr.name)
-        assertEquals("opened", createSelect().openedAttr.name)
-        assertEquals("readonly", createSelect().readonlyAttr.name)
-        assertEquals("value", createSelect().valueAttr.name)
+        assertEquals("placeholder", VaadinTagName.select().placeholderAttr.name)
+        assertEquals("opened", VaadinTagName.select().openedAttr.name)
+        assertEquals("readonly", VaadinTagName.select().readonlyAttr.name)
+        assertEquals("value", VaadinTagName.select().valueAttr.name)
     }
 
     @Test

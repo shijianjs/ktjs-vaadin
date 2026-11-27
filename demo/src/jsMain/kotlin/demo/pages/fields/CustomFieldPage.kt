@@ -24,14 +24,10 @@ import demo.ui.listen
 import js.objects.unsafeJso
 import kotlin.js.JsAny
 import kotlin.js.js
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.customfield.CustomFieldElement
 import io.github.shijianjs.ktjs.vaadin.customfield.CustomFieldEvents
-import io.github.shijianjs.ktjs.vaadin.customfield.createCustomField
-import io.github.shijianjs.ktjs.vaadin.datepicker.createDatePicker
 import io.github.shijianjs.ktjs.vaadin.select.SelectItemData
-import io.github.shijianjs.ktjs.vaadin.select.createSelect
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import web.cssom.em
 import web.cssom.rem
 import web.dom.clickEvent
@@ -49,20 +45,20 @@ internal class CustomFieldPage : DemoPage() {
 
     private val frame = PageFrame(ENTRY)
 
-    private val period: CustomFieldElement = createCustomField()
+    private val period: CustomFieldElement = VaadinTagName.customField()
 
     private val periodReadout = Readout("")
 
     /** The last verdict of the period's two validators; `null` while the value is incomplete. */
     private var periodError: ((CustomFieldTexts) -> String)? = null
 
-    private val fullName: CustomFieldElement = createCustomField()
+    private val fullName: CustomFieldElement = VaadinTagName.customField()
 
     private val nameReadout = Readout("")
 
     private val inputCount = Readout("inputs = 0")
 
-    private val payment: CustomFieldElement = createCustomField()
+    private val payment: CustomFieldElement = VaadinTagName.customField()
 
     private val paymentReadout = Readout("")
 
@@ -79,19 +75,19 @@ internal class CustomFieldPage : DemoPage() {
         texts.bind(period, { it.periodLabel }) { period.label = it }
         texts.bind(period, { it.periodHelper }) { period.helperText = it }
         period.dataset["test"] = "custom-field"
-        val startDate = createDatePicker()
+        val startDate = VaadinTagName.datePicker()
         texts.bind(startDate, { it.startDate }) { text ->
             startDate.accessibleName = text
             startDate.placeholder = text
         }
-        val endDate = createDatePicker()
+        val endDate = VaadinTagName.datePicker()
         texts.bind(endDate, { it.endDate }) { text ->
             endDate.accessibleName = text
             endDate.placeholder = text
         }
         period.append(startDate, HtmlTagName.span { textContent = "–" }, endDate)
         period.listen(CustomFieldEvents.valueChanged) { checkPeriod() }
-        val periodValidate = createButton()
+        val periodValidate = VaadinTagName.button()
         texts.bind(periodValidate) { it.validate }
         periodValidate.clickEvent.addHandler { checkPeriod() }
         basic.body.append(ExampleBox.NAME { add(Col.NAME { add(period, Row.NAME { add(periodValidate, periodReadout.root) }) }) })
@@ -101,9 +97,9 @@ internal class CustomFieldPage : DemoPage() {
         val formatting = SectionBlock.NAME { show() }
         texts.bind(formatting.heading) { it.formatHeading }
         texts.bind(formatting.hint) { it.formatHint }
-        val firstName = createTextField { placeholder = "Ada" }
+        val firstName = VaadinTagName.textField { placeholder = "Ada" }
         texts.bind(firstName, { it.firstName }) { firstName.label = it }
-        val lastName = createTextField { placeholder = "Lovelace" }
+        val lastName = VaadinTagName.textField { placeholder = "Lovelace" }
         texts.bind(lastName, { it.lastName }) { lastName.label = it }
         fullName.formatValue = { values -> joinInputs(values) }
         fullName.parseValue = { text -> splitInputs(text) }
@@ -136,14 +132,14 @@ internal class CustomFieldPage : DemoPage() {
         val styles = SectionBlock.NAME { show() }
         texts.bind(styles.heading) { it.stylesHeading }
         texts.bind(styles.hint) { it.stylesHint }
-        val price = createCustomField().addTheme(CustomFieldVariants.small, CustomFieldVariants.helperAbove)
+        val price = VaadinTagName.customField().addTheme(CustomFieldVariants.small, CustomFieldVariants.helperAbove)
         texts.bind(price, { it.price }) { price.label = it }
         texts.bind(price, { it.priceHelper }) { price.helperText = it }
         price.dataset["test"] = "custom-field-styles"
-        val amount = createTextField().addTheme(TextFieldVariants.small)
+        val amount = VaadinTagName.textField().addTheme(TextFieldVariants.small)
         texts.bind(amount, { it.amount }) { amount.accessibleName = it }
         val currency =
-            createSelect {
+            VaadinTagName.select {
                 items =
                     arrayOf(
                         unsafeJso<SelectItemData> { label = "AUD"; value = "aud" },

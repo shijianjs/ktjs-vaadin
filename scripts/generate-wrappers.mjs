@@ -1532,14 +1532,12 @@ function emitClass(declaration) {
         '}',
       );
     }
+    // No create… factory: the element's entry in `VaadinTagName` already creates and registers it,
+    // and a second creation path would only be a synonym of `VaadinTagName.xxx { … }`.
     lines.push(
       '',
       `/** Imports \`${declaration.pkg}/${declaration.module}\`, registering \`<${declaration.tagName}>\`, and returns the element class. */`,
       `fun register${baseName}(): ${constructorType} = ${moduleName}.${id(declaration.name)}`,
-      '',
-      `/** Creates a \`<${declaration.tagName}>\` element. Reading its tag registers the element, so no explicit \`register…\` call is needed here. */`,
-      `fun create${baseName}(configure: ${declaration.kotlinName}.() -> Unit = {}): ${declaration.kotlinName} =`,
-      `    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.${id(tagProperty)}).apply(configure)`,
     );
 
     const attributes = typedAttributes(declaration);

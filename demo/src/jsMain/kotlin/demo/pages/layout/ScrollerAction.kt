@@ -2,8 +2,7 @@ package demo.pages.layout
 
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
 import web.cssom.rem
@@ -14,7 +13,7 @@ import web.cssom.rem
          */
 
 internal class ScrollerAction : CustomElementAdapter() {
-    private val button = createButton { textContent = "" }
+    private val button = VaadinTagName.button { textContent = "" }
 
     init {
         button.inlineStyle.height = 6.25.rem
@@ -24,7 +23,7 @@ internal class ScrollerAction : CustomElementAdapter() {
     /** Sets the label and the prefix icon. */
     fun show(label: String, icon: String) {
         updateLabel(label)
-        button.append(createIcon { this.icon = icon }.apply { slot = "prefix" })
+        button.append(VaadinTagName.icon { this.icon = icon }.apply { slot = "prefix" })
     }
 
     /** Rewrites the label; the icon stays. */

@@ -20,6 +20,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/accordion/test/accordion.test.js` and
@@ -48,7 +50,7 @@ class AccordionTest {
         attached.clear()
     }
 
-    private fun newAccordion(): AccordionElement = attach(createAccordion())
+    private fun newAccordion(): AccordionElement = attach(VaadinTagName.accordion())
 
     private val markup = """
         <vaadin-accordion>
@@ -246,15 +248,15 @@ class AccordionTest {
 
     @Test
     fun createAccordionAppliesTheConfigureBlock() {
-        val accordion = attach(createAccordion { headingLevel = 4.0 })
+        val accordion = attach(VaadinTagName.accordion { headingLevel = 4.0 })
 
         assertEquals(4.0, accordion.headingLevel)
     }
 
     @Test
     fun createAccordionPanelAndHeadingAppliesTheConfigureBlock() {
-        val panel = attach(createAccordionPanel { summary = "Summary" })
-        val heading = attach(createAccordionHeading { opened = true })
+        val panel = attach(VaadinTagName.accordionPanel { summary = "Summary" })
+        val heading = attach(VaadinTagName.accordionHeading { opened = true })
 
         assertEquals("Summary", panel.summary)
         assertTrue(heading.opened)
@@ -271,14 +273,14 @@ class AccordionTest {
             "vaadin-accordion-heading",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.accordionHeading).tagName.lowercase(),
         )
-        assertEquals("heading-level", createAccordion().headingLevelAttr.name)
-        assertEquals("opened", createAccordion().openedAttr.name)
-        assertEquals("summary", createAccordionPanel().summaryAttr.name)
-        assertEquals("opened", createAccordionPanel().openedAttr.name)
-        assertEquals("disabled", createAccordionPanel().disabledAttr.name)
-        assertEquals("autofocus", createAccordionPanel().autofocusAttr.name)
-        assertEquals("opened", createAccordionHeading().openedAttr.name)
-        assertEquals("disabled", createAccordionHeading().disabledAttr.name)
+        assertEquals("heading-level", VaadinTagName.accordion().headingLevelAttr.name)
+        assertEquals("opened", VaadinTagName.accordion().openedAttr.name)
+        assertEquals("summary", VaadinTagName.accordionPanel().summaryAttr.name)
+        assertEquals("opened", VaadinTagName.accordionPanel().openedAttr.name)
+        assertEquals("disabled", VaadinTagName.accordionPanel().disabledAttr.name)
+        assertEquals("autofocus", VaadinTagName.accordionPanel().autofocusAttr.name)
+        assertEquals("opened", VaadinTagName.accordionHeading().openedAttr.name)
+        assertEquals("disabled", VaadinTagName.accordionHeading().disabledAttr.name)
     }
 
     @Test
@@ -290,7 +292,7 @@ class AccordionTest {
 
     @Test
     fun panelRendersTheSummaryProperty(): Promise<Unit> {
-        val panel = attach(createAccordionPanel())
+        val panel = attach(VaadinTagName.accordionPanel())
         panel.summary = "Summary"
 
         return nextRender(panel).then {

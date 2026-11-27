@@ -143,10 +143,6 @@ object AppLayout {
 /** Imports `@vaadin/app-layout/src/vaadin-app-layout.js`, registering `<vaadin-app-layout>`, and returns the element class. */
 fun registerAppLayout(): web.components.CustomElementConstructor<AppLayoutElement> = AppLayoutElementModule.AppLayout
 
-/** Creates a `<vaadin-app-layout>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createAppLayout(configure: AppLayoutElement.() -> Unit = {}): AppLayoutElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.appLayout).apply(configure)
-
 /** Typed attributes of `<vaadin-app-layout>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * A global event that causes the drawer to close (be hidden) when it is in overlay mode.

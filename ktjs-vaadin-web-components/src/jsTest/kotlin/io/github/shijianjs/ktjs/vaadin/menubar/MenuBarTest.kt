@@ -17,6 +17,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/menu-bar/test/menu-bar.test.js` and the public part of
@@ -42,7 +44,7 @@ class MenuBarTest {
         attached.clear()
     }
 
-    private fun newMenuBar(): MenuBarElement = attach(createMenuBar())
+    private fun newMenuBar(): MenuBarElement = attach(VaadinTagName.menuBar())
 
     private fun items(): Array<MenuBarItem> = js(
         """
@@ -170,7 +172,7 @@ class MenuBarTest {
 
     @Test
     fun createMenuBarAppliesTheConfigureBlock() {
-        val host = attach(createMenuBar { openOnHover = true })
+        val host = attach(VaadinTagName.menuBar { openOnHover = true })
 
         assertTrue(host.openOnHover)
     }
@@ -178,10 +180,10 @@ class MenuBarTest {
     @Test
     fun tagNameAndAttributeConstantsAreExposed() {
         assertEquals("vaadin-menu-bar", document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.menuBar).tagName.lowercase())
-        assertEquals("disabled", createMenuBar().disabledAttr.name)
-        assertEquals("open-on-hover", createMenuBar().openOnHoverAttr.name)
-        assertEquals("reverse-collapse", createMenuBar().reverseCollapseAttr.name)
-        assertEquals("tab-navigation", createMenuBar().tabNavigationAttr.name)
+        assertEquals("disabled", VaadinTagName.menuBar().disabledAttr.name)
+        assertEquals("open-on-hover", VaadinTagName.menuBar().openOnHoverAttr.name)
+        assertEquals("reverse-collapse", VaadinTagName.menuBar().reverseCollapseAttr.name)
+        assertEquals("tab-navigation", VaadinTagName.menuBar().tabNavigationAttr.name)
     }
 
     @Test

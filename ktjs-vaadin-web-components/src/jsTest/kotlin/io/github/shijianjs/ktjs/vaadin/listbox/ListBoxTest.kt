@@ -18,6 +18,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/list-box/test/list-box.test.js` and the public part of
@@ -43,7 +45,7 @@ class ListBoxTest {
         attached.clear()
     }
 
-    private fun newListBox(): ListBoxElement = attach(createListBox())
+    private fun newListBox(): ListBoxElement = attach(VaadinTagName.listBox())
 
     private fun items(host: ListBoxElement): Array<HTMLElement> =
         queryAll(host, "vaadin-item")
@@ -185,7 +187,7 @@ class ListBoxTest {
 
     @Test
     fun createListBoxAppliesTheConfigureBlock() {
-        val host = attach(createListBox { multiple = true })
+        val host = attach(VaadinTagName.listBox { multiple = true })
 
         assertTrue(js("(host) => host.multiple")(host) as Boolean)
     }
@@ -193,10 +195,10 @@ class ListBoxTest {
     @Test
     fun tagNameAndAttributeConstantsAreExposed() {
         assertEquals("vaadin-list-box", document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.listBox).tagName.lowercase())
-        assertEquals("multiple", createListBox().multipleAttr.name)
-        assertEquals("selected", createListBox().selectedAttr.name)
-        assertEquals("orientation", createListBox().orientationAttr.name)
-        assertEquals("disabled", createListBox().disabledAttr.name)
+        assertEquals("multiple", VaadinTagName.listBox().multipleAttr.name)
+        assertEquals("selected", VaadinTagName.listBox().selectedAttr.name)
+        assertEquals("orientation", VaadinTagName.listBox().orientationAttr.name)
+        assertEquals("disabled", VaadinTagName.listBox().disabledAttr.name)
     }
 
     @Test

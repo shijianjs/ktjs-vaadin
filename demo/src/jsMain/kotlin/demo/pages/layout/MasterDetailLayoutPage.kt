@@ -34,20 +34,13 @@ import demo.ui.Readout
 import demo.ui.listen
 import js.objects.unsafeJso
 import kotlin.js.unsafeCast
-import io.github.shijianjs.ktjs.vaadin.avatar.createAvatar
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.emailfield.createEmailField
-import io.github.shijianjs.ktjs.vaadin.formlayout.createFormLayout
 import io.github.shijianjs.ktjs.vaadin.masterdetaillayout.MasterDetailLayoutOrientations
 import io.github.shijianjs.ktjs.vaadin.masterdetaillayout.MasterDetailLayoutOverlayContainments
-import io.github.shijianjs.ktjs.vaadin.masterdetaillayout.createMasterDetailLayout
 import io.github.shijianjs.ktjs.vaadin.select.SelectEvents
 import io.github.shijianjs.ktjs.vaadin.select.SelectItemData
-import io.github.shijianjs.ktjs.vaadin.select.createSelect
 import io.github.shijianjs.ktjs.vaadin.switch.SwitchEvents
-import io.github.shijianjs.ktjs.vaadin.switch.createSwitch
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLElement
@@ -63,7 +56,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
     private val frame = PageFrame(ENTRY)
 
     /** The placeholder example's toggle, whose label follows the state as well as the language. */
-    private val detailToggle: ButtonElement = createButton()
+    private val detailToggle: ButtonElement = VaadinTagName.button()
 
     private var detailShown = false
 
@@ -76,22 +69,22 @@ internal class MasterDetailLayoutPage : DemoPage() {
         val basic = SectionBlock.NAME { show() }
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
-        val layout = createMasterDetailLayout {
+        val layout = VaadinTagName.masterDetailLayout {
             masterSize = "15rem"
             inlineStyle.height = 24.rem
         }
         layout.dataset["test"] = "master-detail-layout"
 
         val detailName = heading(3).apply { textContent = crew.first().displayName }
-        val firstName = createTextField()
+        val firstName = VaadinTagName.textField()
         texts.bind(firstName, { it.firstName }) { firstName.label = it }
-        val lastName = createTextField()
+        val lastName = VaadinTagName.textField()
         texts.bind(lastName, { it.lastName }) { lastName.label = it }
-        val emailField = createEmailField()
+        val emailField = VaadinTagName.emailField()
         texts.bind(emailField, { it.email }) { emailField.label = it }
-        val phoneField = createTextField()
+        val phoneField = VaadinTagName.textField()
         texts.bind(phoneField, { it.phone }) { phoneField.label = it }
-        val detailForm = createFormLayout { autoResponsive = true }
+        val detailForm = VaadinTagName.formLayout { autoResponsive = true }
         detailForm.append(firstName, lastName, emailField, phoneField)
         val detail = HtmlTagName.div().apply {
             slot = "detail"
@@ -118,7 +111,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         crew.forEach { person ->
             val row = HtmlTagName.div { className = MASTER_LIST_ITEM }
             row.append(
-                createAvatar {
+                VaadinTagName.avatar {
                     name = person.displayName
                     img = person.pictureUrl
                 }.addTheme(AvatarVariants.small),
@@ -143,7 +136,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         val sizes = SectionBlock.NAME { show() }
         texts.bind(sizes.heading) { it.sizesHeading }
         texts.bind(sizes.hint) { it.sizesHint }
-        val sized = createMasterDetailLayout {
+        val sized = VaadinTagName.masterDetailLayout {
             masterSize = "12rem"
             detailSize = "16rem"
             inlineStyle.height = 12.rem
@@ -157,8 +150,8 @@ internal class MasterDetailLayoutPage : DemoPage() {
         }
         texts.bind(sizedDetail) { it.detail16 }
         sized.append(sizedMaster, sizedDetail)
-        val expandMasterSwitch = createSwitch { label = "expandMaster" }
-        val expandDetailSwitch = createSwitch { label = "expandDetail" }
+        val expandMasterSwitch = VaadinTagName.switch { label = "expandMaster" }
+        val expandDetailSwitch = VaadinTagName.switch { label = "expandDetail" }
         val sizeReadout = Readout("expandMaster = false · expandDetail = false")
         fun describeSizes() {
             sizeReadout.set("expandMaster = ${sized.expandMaster} · expandDetail = ${sized.expandDetail}")
@@ -177,7 +170,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         val orientationSection = SectionBlock.NAME { show() }
         texts.bind(orientationSection.heading) { it.orientationHeading }
         texts.bind(orientationSection.hint) { it.orientationHint }
-        val oriented = createMasterDetailLayout {
+        val oriented = VaadinTagName.masterDetailLayout {
             masterSize = "10rem"
             detailSize = "8rem"
             inlineStyle.height = 16.rem
@@ -191,7 +184,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         texts.bind(orientedDetail) { it.detail }
         oriented.append(orientedMaster, orientedDetail)
         val orientationReadout = Readout("orientation = horizontal")
-        val orientationButton = createButton().addTheme(ButtonVariants.tertiary).apply {
+        val orientationButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary).apply {
             clickEvent.addHandler {
                 oriented.orientation =
                     if (oriented.orientation == MasterDetailLayoutOrientations.horizontal) {
@@ -210,7 +203,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         val overlaySection = SectionBlock.NAME { show() }
         texts.bind(overlaySection.heading) { it.overlayHeading }
         texts.bind(overlaySection.hint) { it.overlayHint }
-        val overlayLayout = createMasterDetailLayout {
+        val overlayLayout = VaadinTagName.masterDetailLayout {
             masterSize = "14rem"
             detailSize = "12rem"
             inlineStyle.height = 12.rem
@@ -224,10 +217,10 @@ internal class MasterDetailLayoutPage : DemoPage() {
         }
         texts.bind(overlayDetail) { it.detail }
         overlayLayout.append(overlayMaster, overlayDetail)
-        val forceOverlaySwitch = createSwitch { label = "forceOverlay" }
-        val fullOverlaySwitch = createSwitch { label = "overlaySize = 100%" }
+        val forceOverlaySwitch = VaadinTagName.switch { label = "forceOverlay" }
+        val fullOverlaySwitch = VaadinTagName.switch { label = "overlaySize = 100%" }
         val containmentSelect =
-            createSelect {
+            VaadinTagName.select {
                 label = "overlayContainment"
                 items =
                     arrayOf(
@@ -267,7 +260,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         val placeholderSection = SectionBlock.NAME { show() }
         texts.bind(placeholderSection.heading) { it.placeholderHeading }
         texts.bind(placeholderSection.hint) { it.placeholderHint }
-        val placeholderLayout = createMasterDetailLayout {
+        val placeholderLayout = VaadinTagName.masterDetailLayout {
             masterSize = "14rem"
             inlineStyle.height = 12.rem
         }
@@ -304,7 +297,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         val nestingSection = SectionBlock.NAME { show() }
         texts.bind(nestingSection.heading) { it.nestingHeading }
         texts.bind(nestingSection.hint) { it.nestingHint }
-        val inner = createMasterDetailLayout {
+        val inner = VaadinTagName.masterDetailLayout {
             masterSize = "8rem"
             inlineStyle.height = 100.pct
         }
@@ -316,7 +309,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         }
         texts.bind(innerDetail) { it.innerDetail }
         inner.append(innerMaster, innerDetail)
-        val outer = createMasterDetailLayout {
+        val outer = VaadinTagName.masterDetailLayout {
             masterSize = "10rem"
             detailSize = "1fr"
             inlineStyle.height = 16.rem

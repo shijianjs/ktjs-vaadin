@@ -31,7 +31,7 @@ import demo.Groups
 import demo.bi
 import demo.ui.PageFrame
 import demo.ui.PageMeta
-import io.github.shijianjs.ktjs.vaadin.horizontallayout.createHorizontalLayout
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.horizontallayout.HorizontalLayoutVariants
 
 internal class HorizontalLayoutPage : DemoPage() {
@@ -60,7 +60,7 @@ internal class HorizontalLayoutPage : DemoPage() {
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
         basic.body.append(
-            ExampleBox.NAME { show("theme=\"spacing padding\""); add(createHorizontalLayout().apply {
+            ExampleBox.NAME { show("theme=\"spacing padding\""); add(VaadinTagName.horizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                     append(item(1), item(2), item(3))
                 }) },
@@ -71,13 +71,13 @@ internal class HorizontalLayoutPage : DemoPage() {
         texts.bind(verticalAlignment.heading) { it.verticalHeading }
         texts.bind(verticalAlignment.hint) { it.verticalHint }
         verticalAlignment.body.append(
-            ExampleBox.NAME { show("align-items: center"); add(createHorizontalLayout().apply {
+            ExampleBox.NAME { show("align-items: center"); add(VaadinTagName.horizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                     inlineStyle.height = 7.rem
                     inlineStyle.alignItems = AlignItems.center
                     append(item(1, 2.5.rem), item(2), item(3, 4.rem))
                 }) },
-            ExampleBox.NAME { show("align-items: end"); add(createHorizontalLayout().apply {
+            ExampleBox.NAME { show("align-items: end"); add(VaadinTagName.horizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                     inlineStyle.height = 7.rem
                     inlineStyle.alignItems = AlignItems.end
@@ -90,7 +90,7 @@ internal class HorizontalLayoutPage : DemoPage() {
         texts.bind(individual.heading) { it.individualHeading }
         texts.bind(individual.hint) { it.individualHint }
         individual.body.append(
-            ExampleBox.NAME { add(createHorizontalLayout().apply {
+            ExampleBox.NAME { add(VaadinTagName.horizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                     inlineStyle.height = 8.rem
                     inlineStyle.alignItems = AlignItems.stretch
@@ -116,11 +116,11 @@ internal class HorizontalLayoutPage : DemoPage() {
             texts.bind(node, { it.end }) { copy -> node.textContent = copy }
         }
         horizontalAlignment.body.append(
-            ExampleBox.NAME { show("slot=\"middle\" / slot=\"end\""); add(createHorizontalLayout().apply {
+            ExampleBox.NAME { show("slot=\"middle\" / slot=\"end\""); add(VaadinTagName.horizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                     append(startBox, middleBox, endBox)
                 }) },
-            ExampleBox.NAME { show("justify-content: center"); add(createHorizontalLayout().apply {
+            ExampleBox.NAME { show("justify-content: center"); add(VaadinTagName.horizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                     inlineStyle.justifyContent = JustifyContent.center
                     append(item(1), item(2), item(3))
@@ -132,11 +132,11 @@ internal class HorizontalLayoutPage : DemoPage() {
         texts.bind(spacing.heading) { it.spacingHeading }
         texts.bind(spacing.hint) { it.spacingHint }
         spacing.body.append(
-            ExampleBox.NAME { add(label { it.withoutSpacing }, createHorizontalLayout().apply {
+            ExampleBox.NAME { add(label { it.withoutSpacing }, VaadinTagName.horizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.padding)
                     append(item(1), item(2), item(3))
                 }) },
-            ExampleBox.NAME { add(label { it.withSpacing }, createHorizontalLayout().apply {
+            ExampleBox.NAME { add(label { it.withSpacing }, VaadinTagName.horizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                     append(item(1), item(2), item(3))
                 }) },
@@ -147,11 +147,11 @@ internal class HorizontalLayoutPage : DemoPage() {
         texts.bind(padding.heading) { it.paddingHeading }
         texts.bind(padding.hint) { it.paddingHint }
         padding.body.append(
-            ExampleBox.NAME { add(label { it.withoutPadding }, createHorizontalLayout().apply {
+            ExampleBox.NAME { add(label { it.withoutPadding }, VaadinTagName.horizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing)
                     append(item(1), item(2), item(3))
                 }) },
-            ExampleBox.NAME { add(label { it.withPadding }, createHorizontalLayout().apply {
+            ExampleBox.NAME { add(label { it.withPadding }, VaadinTagName.horizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.padding, HorizontalLayoutVariants.spacing)
                     append(item(1), item(2), item(3))
                 }) },
@@ -165,7 +165,7 @@ internal class HorizontalLayoutPage : DemoPage() {
             ExampleBox.NAME { add(label { it.withoutMargin }, HtmlTagName.div().apply {
                     inlineStyle.border = Border(1.px, LineStyle.dashed, `var`(LumoCustomProperties.CONTRAST_30PCT))
                     append(
-                        createHorizontalLayout().apply {
+                        VaadinTagName.horizontalLayout().apply {
                             addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                             append(item(1), item(2), item(3))
                         },
@@ -174,7 +174,7 @@ internal class HorizontalLayoutPage : DemoPage() {
             ExampleBox.NAME { add(label { it.withMargin }, HtmlTagName.div().apply {
                     inlineStyle.border = Border(1.px, LineStyle.dashed, `var`(LumoCustomProperties.CONTRAST_30PCT))
                     append(
-                        createHorizontalLayout().apply {
+                        VaadinTagName.horizontalLayout().apply {
                             addTheme(HorizontalLayoutVariants.margin, HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                             append(item(1), item(2), item(3))
                         },
@@ -187,12 +187,12 @@ internal class HorizontalLayoutPage : DemoPage() {
         texts.bind(wrapping.heading) { it.wrappingHeading }
         texts.bind(wrapping.hint) { it.wrappingHint }
         wrapping.body.append(
-            ExampleBox.NAME { add(label { it.withoutWrap }, createHorizontalLayout().apply {
+            ExampleBox.NAME { add(label { it.withoutWrap }, VaadinTagName.horizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.margin, HorizontalLayoutVariants.padding)
                     inlineStyle.width = 22.rem
                     append(item(1), item(2), item(3), item(4), item(5))
                 }) },
-            ExampleBox.NAME { add(label { it.withWrap }, createHorizontalLayout().apply {
+            ExampleBox.NAME { add(label { it.withWrap }, VaadinTagName.horizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.wrap, HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.margin, HorizontalLayoutVariants.padding)
                     inlineStyle.width = 22.rem
                     append(item(1), item(2), item(3), item(4), item(5))
@@ -204,7 +204,7 @@ internal class HorizontalLayoutPage : DemoPage() {
         texts.bind(wrappingSlots.heading) { it.wrappingSlotsHeading }
         texts.bind(wrappingSlots.hint) { it.wrappingSlotsHint }
         fun group(slot: String?, copy: (HorizontalLayoutTexts) -> String, count: Int): HTMLElement =
-            createHorizontalLayout().apply {
+            VaadinTagName.horizontalLayout().apply {
                 if (slot != null) this.slot = slot
                 addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding)
                 repeat(count) {
@@ -214,7 +214,7 @@ internal class HorizontalLayoutPage : DemoPage() {
                 }
             }
         wrappingSlots.body.append(
-            ExampleBox.NAME { add(createHorizontalLayout().apply {
+            ExampleBox.NAME { add(VaadinTagName.horizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.padding, HorizontalLayoutVariants.wrap)
                     append(
                         group(null, { it.start }, 2),
@@ -229,7 +229,7 @@ internal class HorizontalLayoutPage : DemoPage() {
         texts.bind(expanding.heading) { it.expandingHeading }
         texts.bind(expanding.hint) { it.expandingHint }
         expanding.body.append(
-            ExampleBox.NAME { show("flex-grow: 1"); add(createHorizontalLayout().apply {
+            ExampleBox.NAME { show("flex-grow: 1"); add(VaadinTagName.horizontalLayout().apply {
                     addTheme(HorizontalLayoutVariants.padding, HorizontalLayoutVariants.spacing)
                     append(
                         item(1).apply { inlineStyle.flexGrow = number(1.0) },

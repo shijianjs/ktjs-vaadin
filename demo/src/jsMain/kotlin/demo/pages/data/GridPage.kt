@@ -31,13 +31,9 @@ import demo.ui.jsObject
 import demo.ui.listen
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.vaadin.badge.createBadge
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.checkbox.CheckboxEvents
-import io.github.shijianjs.ktjs.vaadin.checkbox.createCheckbox
-import io.github.shijianjs.ktjs.vaadin.combobox.createComboBox
 import io.github.shijianjs.ktjs.vaadin.contextmenu.ContextMenuEvents
-import io.github.shijianjs.ktjs.vaadin.contextmenu.createContextMenu
 import io.github.shijianjs.ktjs.vaadin.grid.ColumnRenderings
 import io.github.shijianjs.ktjs.vaadin.grid.GridColumnElement
 import io.github.shijianjs.ktjs.vaadin.grid.GridDropModes
@@ -46,21 +42,11 @@ import io.github.shijianjs.ktjs.vaadin.grid.GridEventSections
 import io.github.shijianjs.ktjs.vaadin.grid.GridEvents
 import io.github.shijianjs.ktjs.vaadin.grid.GridMultiSortPriorities
 import io.github.shijianjs.ktjs.vaadin.grid.GridSorterDirections
-import io.github.shijianjs.ktjs.vaadin.grid.createGridColumn
-import io.github.shijianjs.ktjs.vaadin.grid.createGridColumnGroup
-import io.github.shijianjs.ktjs.vaadin.grid.createGridFilterColumn
-import io.github.shijianjs.ktjs.vaadin.grid.createGridSelectionColumn
-import io.github.shijianjs.ktjs.vaadin.grid.createGridSortColumn
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.select.SelectEvents
 import io.github.shijianjs.ktjs.vaadin.select.SelectItemData
-import io.github.shijianjs.ktjs.vaadin.select.createSelect
-import io.github.shijianjs.ktjs.vaadin.textarea.createTextArea
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldEvents
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
-import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import kotlin.js.unsafeCast
 import web.cssom.FontVariantNumeric
 import web.cssom.Length
@@ -134,7 +120,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
 
     private var pageCount: Int = 1
 
-    private val focusInfo: io.github.shijianjs.ktjs.vaadin.textarea.TextAreaElement = createTextArea { readonly = true }
+    private val focusInfo: io.github.shijianjs.ktjs.vaadin.textarea.TextAreaElement = VaadinTagName.textArea { readonly = true }
 
     private var focusSectionName: String = ""
 
@@ -256,13 +242,13 @@ internal class GridPage : DemoPage(), GridTranslatable {
         val basicGrid = grid()
         basicGrid.dataset["test"] = "grid-basic"
         basicGrid.fill(people(8))
-        val nameColumn = createGridColumn { path = "displayName" }
+        val nameColumn = VaadinTagName.gridColumn { path = "displayName" }
         header(nameColumn) { it.columnName }
-        val roleColumn = createGridColumn { path = "profession" }
+        val roleColumn = VaadinTagName.gridColumn { path = "profession" }
         header(roleColumn) { it.columnRole }
-        val emailColumn = createGridColumn { path = "email" }
+        val emailColumn = VaadinTagName.gridColumn { path = "email" }
         header(emailColumn) { it.columnEmail }
-        basicGrid.append(createGridSelectionColumn(), nameColumn, roleColumn, emailColumn)
+        basicGrid.append(VaadinTagName.gridSelectionColumn(), nameColumn, roleColumn, emailColumn)
         basicGrid.listen(GridEvents.selectedItemsChanged) {
             selectedRows = basicGrid.selectedItems.size
             showSelection()
@@ -284,19 +270,19 @@ internal class GridPage : DemoPage(), GridTranslatable {
         // Column width: explicit width, auto width and flex-grow.
         val widths = grid(16.rem)
         widths.fill(people(6))
-        val firstColumn = createGridColumn {
+        val firstColumn = VaadinTagName.gridColumn {
             path = "firstName"
             width = "7rem"
             flexGrow = 0.0
         }
         header(firstColumn) { it.columnFirstName }
-        val professionColumn = createGridColumn {
+        val professionColumn = VaadinTagName.gridColumn {
             path = "profession"
             autoWidth = true
             flexGrow = 0.0
         }
         header(professionColumn) { it.columnProfession }
-        val subscriberColumn = createGridColumn {
+        val subscriberColumn = VaadinTagName.gridColumn {
             path = "subscriber"
             width = "6rem"
             flexGrow = 0.0
@@ -306,19 +292,19 @@ internal class GridPage : DemoPage(), GridTranslatable {
             }
         }
         header(subscriberColumn) { it.columnSubscriber }
-        widths.append(createGridSelectionColumn(), firstColumn, professionColumn, subscriberColumn)
+        widths.append(VaadinTagName.gridSelectionColumn(), firstColumn, professionColumn, subscriberColumn)
         columns.body.append(ExampleBox.NAME { add(caption { it.widthCaption }, widths) })
 
         // Column alignment: `text-align="end"` on the column plus tabular numbers.
         val aligned = grid(14.rem)
         aligned.fill(people(5))
-        val alignedName = createGridColumn { path = "displayName" }
+        val alignedName = VaadinTagName.gridColumn { path = "displayName" }
         header(alignedName) { it.columnName }
-        val dueColumn = createGridColumn {
+        val dueColumn = VaadinTagName.gridColumn {
             renderer = { root, _, model -> root.textContent = dueDate(itemId(model.item)) }
         }
         header(dueColumn) { it.columnDue }
-        val amountColumn = createGridColumn {
+        val amountColumn = VaadinTagName.gridColumn {
             textAlign = TextAlign.end
             renderer = { root, _, model ->
                 root.append(
@@ -335,33 +321,33 @@ internal class GridPage : DemoPage(), GridTranslatable {
         // Column freezing: a frozen first column and a frozen-to-end action column.
         val frozenGrid = grid(14.rem)
         frozenGrid.fill(people(6))
-        val frozenName = createGridColumn {
+        val frozenName = VaadinTagName.gridColumn {
             frozen = true
             autoWidth = true
             flexGrow = 0.0
             renderer = { root, _, model -> root.textContent = "${itemText(model.item, "firstName")} ${itemText(model.item, "lastName")}" }
         }
         header(frozenName) { it.columnName }
-        val phoneColumn = createGridColumn {
+        val phoneColumn = VaadinTagName.gridColumn {
             path = "address.phone"
             autoWidth = true
         }
         header(phoneColumn) { it.columnPhone }
-        val actionColumn = createGridColumn {
+        val actionColumn = VaadinTagName.gridColumn {
             frozenToEnd = true
             autoWidth = true
             flexGrow = 0.0
             renderer = { root, _, _ ->
                 val copy = texts.current
-                root.append(createButton { textContent = copy.edit }.addTheme(ButtonVariants.tertiaryInline))
+                root.append(VaadinTagName.button { textContent = copy.edit }.addTheme(ButtonVariants.tertiaryInline))
             }
         }
         frozenGrid.append(
             frozenName,
-            createGridColumn { path = "email"; autoWidth = true },
+            VaadinTagName.gridColumn { path = "email"; autoWidth = true },
             phoneColumn,
-            createGridColumn { path = "profession"; autoWidth = true },
-            createGridColumn { path = "address.street"; autoWidth = true },
+            VaadinTagName.gridColumn { path = "profession"; autoWidth = true },
+            VaadinTagName.gridColumn { path = "address.street"; autoWidth = true },
             actionColumn,
         )
         columns.body.append(ExampleBox.NAME { add(caption { it.frozenCaption }, frozenGrid) })
@@ -369,15 +355,15 @@ internal class GridPage : DemoPage(), GridTranslatable {
         // Column grouping.
         val grouped = grid(16.rem)
         grouped.fill(people(6))
-        val nameGroup = createGridColumnGroup()
-        nameGroup.append(createGridColumn { path = "firstName" }, createGridColumn { path = "lastName" })
+        val nameGroup = VaadinTagName.gridColumnGroup()
+        nameGroup.append(VaadinTagName.gridColumn { path = "firstName" }, VaadinTagName.gridColumn { path = "lastName" })
         texts.bind(nameGroup, { it.columnName }) { nameGroup.header = it }
-        val addressGroup = createGridColumnGroup()
+        val addressGroup = VaadinTagName.gridColumnGroup()
         addressGroup.append(
-            createGridColumn { path = "address.street" },
-            createGridColumn { path = "address.city" },
-            createGridColumn { path = "address.zip" },
-            createGridColumn { path = "address.state" },
+            VaadinTagName.gridColumn { path = "address.street" },
+            VaadinTagName.gridColumn { path = "address.city" },
+            VaadinTagName.gridColumn { path = "address.zip" },
+            VaadinTagName.gridColumn { path = "address.state" },
         )
         texts.bind(addressGroup, { it.columnAddress }) { addressGroup.header = it }
         grouped.append(nameGroup, addressGroup)
@@ -395,12 +381,12 @@ internal class GridPage : DemoPage(), GridTranslatable {
         texts.bind(membershipHeader, { it.membershipHeading }) { membershipHeader.label = it }
         texts.bind(membershipHeader, { it.membershipTooltip }) { membershipHeader.tooltip = it }
         val membershipBreakdown = textNode({ it.membershipBreakdown })
-        val headedName = createGridColumn {
+        val headedName = VaadinTagName.gridColumn {
             path = "displayName"
             footerRenderer = { root, _ -> root.replaceChildren(totalMembers) }
         }
         header(headedName) { it.columnName }
-        val subscriberColumnHeaded = createGridColumn {
+        val subscriberColumnHeaded = VaadinTagName.gridColumn {
             headerRenderer = { root, _ -> root.replaceChildren(subscriberHeader) }
             renderer = { root, _, model ->
                 val copy = texts.current
@@ -408,7 +394,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
             }
             footerRenderer = { root, _ -> root.replaceChildren(subscriberCount) }
         }
-        val membershipColumn = createGridColumn {
+        val membershipColumn = VaadinTagName.gridColumn {
             path = "membership"
             headerRenderer = { root, _ -> root.replaceChildren(membershipHeader) }
             footerRenderer = { root, _ -> root.replaceChildren(membershipBreakdown) }
@@ -420,18 +406,18 @@ internal class GridPage : DemoPage(), GridTranslatable {
         val rearrange = grid(16.rem)
         rearrange.fill(people(6))
         rearrange.columnReorderingAllowed = true
-        val rearrangeName = createGridColumnGroup()
+        val rearrangeName = VaadinTagName.gridColumnGroup()
         rearrangeName.append(
-            createGridColumn { path = "firstName"; resizable = true },
-            createGridColumn { path = "lastName"; resizable = true },
+            VaadinTagName.gridColumn { path = "firstName"; resizable = true },
+            VaadinTagName.gridColumn { path = "lastName"; resizable = true },
         )
         texts.bind(rearrangeName, { it.columnName }) { rearrangeName.header = it }
-        val rearrangeAddress = createGridColumnGroup()
+        val rearrangeAddress = VaadinTagName.gridColumnGroup()
         rearrangeAddress.append(
-            createGridColumn { path = "address.street"; resizable = true },
-            createGridColumn { path = "address.city"; resizable = true },
-            createGridColumn { path = "address.zip"; resizable = true },
-            createGridColumn { path = "address.state"; resizable = true },
+            VaadinTagName.gridColumn { path = "address.street"; resizable = true },
+            VaadinTagName.gridColumn { path = "address.city"; resizable = true },
+            VaadinTagName.gridColumn { path = "address.zip"; resizable = true },
+            VaadinTagName.gridColumn { path = "address.state"; resizable = true },
         )
         texts.bind(rearrangeAddress, { it.columnAddress }) { rearrangeAddress.header = it }
         rearrange.append(rearrangeName, rearrangeAddress)
@@ -440,18 +426,18 @@ internal class GridPage : DemoPage(), GridTranslatable {
         // Column visibility: the docs put the toggles in a popover; checkboxes keep it inline.
         val visibility = grid(14.rem)
         visibility.fill(people(6))
-        val visibleName = createGridColumn { path = "displayName" }
+        val visibleName = VaadinTagName.gridColumn { path = "displayName" }
         header(visibleName) { it.columnName }
-        val visibleEmail = createGridColumn { path = "email" }
+        val visibleEmail = VaadinTagName.gridColumn { path = "email" }
         header(visibleEmail) { it.columnEmail }
-        val visibleProfession = createGridColumn { path = "profession" }
+        val visibleProfession = VaadinTagName.gridColumn { path = "profession" }
         header(visibleProfession) { it.columnProfession }
-        val visibleStreet = createGridColumn { path = "address.street" }
+        val visibleStreet = VaadinTagName.gridColumn { path = "address.street" }
         header(visibleStreet) { it.columnStreet }
         visibility.append(visibleName, visibleEmail, visibleProfession, visibleStreet)
 
         fun toggle(column: GridColumnElement, field: (GridTexts) -> String) =
-            createCheckbox { checked = true }.also { box ->
+            VaadinTagName.checkbox { checked = true }.also { box ->
                 texts.bind(box, field) { box.label = it }
                 box.listen(CheckboxEvents.checkedChanged) { column.hiddenProperty = !box.checked }
             }
@@ -472,9 +458,9 @@ internal class GridPage : DemoPage(), GridTranslatable {
 
         // Lazy loading through a data provider, with a search term that clears the cache.
         val providerGrid = grid(16.rem)
-        val searchField = createTextField().also { field -> texts.bind(field, { it.search }) { field.placeholder = it } }
+        val searchField = VaadinTagName.textField().also { field -> texts.bind(field, { it.search }) { field.placeholder = it } }
         searchField.inlineStyle.width = 50.pct
-        searchField.append(createIcon { icon = "vaadin:search"; slot = "prefix" })
+        searchField.append(VaadinTagName.icon { icon = "vaadin:search"; slot = "prefix" })
         var searchTerm = ""
         val sourcePeople = people(24)
         providerGrid.dataProvider = { params, callback ->
@@ -485,9 +471,9 @@ internal class GridPage : DemoPage(), GridTranslatable {
             val pageItems = result.drop(offset).take(params.pageSize.toInt())
             callback(gridItemsNullable(pageItems), result.size.toDouble())
         }
-        val providerName = createGridSortColumn { path = "displayName" }
+        val providerName = VaadinTagName.gridSortColumn { path = "displayName" }
         header(providerName) { it.columnName }
-        val providerProfession = createGridSortColumn { path = "profession" }
+        val providerProfession = VaadinTagName.gridSortColumn { path = "profession" }
         header(providerProfession) { it.columnProfession }
         providerGrid.append(providerName, providerProfession)
         searchField.listen(TextFieldEvents.valueChanged) {
@@ -500,19 +486,19 @@ internal class GridPage : DemoPage(), GridTranslatable {
 
         // External filtering: the items array is replaced on every keystroke.
         val externalGrid = grid(16.rem)
-        val externalSearch = createTextField().also { field -> texts.bind(field, { it.search }) { field.placeholder = it } }
+        val externalSearch = VaadinTagName.textField().also { field -> texts.bind(field, { it.search }) { field.placeholder = it } }
         externalSearch.inlineStyle.width = 50.pct
-        externalSearch.append(createIcon { icon = "vaadin:search"; slot = "prefix" })
+        externalSearch.append(VaadinTagName.icon { icon = "vaadin:search"; slot = "prefix" })
         externalGrid.fill(sourcePeople)
-        val externalName = createGridColumn {
+        val externalName = VaadinTagName.gridColumn {
             width = "230px"
             flexGrow = 0.0
             renderer = { root, _, model -> root.append(PersonCell.NAME { show(model.item) }) }
         }
         header(externalName) { it.columnName }
-        val externalEmail = createGridColumn { path = "email" }
+        val externalEmail = VaadinTagName.gridColumn { path = "email" }
         header(externalEmail) { it.columnEmail }
-        val externalProfession = createGridColumn { path = "profession" }
+        val externalProfession = VaadinTagName.gridColumn { path = "profession" }
         header(externalProfession) { it.columnProfession }
         externalGrid.append(externalName, externalEmail, externalProfession)
         externalSearch.listen(TextFieldEvents.valueChanged) {
@@ -525,19 +511,19 @@ internal class GridPage : DemoPage(), GridTranslatable {
         // Filtering by column: the grid filters its own array items.
         val filterGrid = grid(16.rem)
         filterGrid.fill(sourcePeople)
-        val filterName = createGridFilterColumn {
+        val filterName = VaadinTagName.gridFilterColumn {
             path = "displayName"
             width = "230px"
             flexGrow = 0.0
         }
         header(filterName) { it.columnName }
-        filterGrid.append(filterName, createGridFilterColumn { path = "email" }, createGridFilterColumn { path = "profession" })
+        filterGrid.append(filterName, VaadinTagName.gridFilterColumn { path = "email" }, VaadinTagName.gridFilterColumn { path = "profession" })
         binding.body.append(ExampleBox.NAME { add(caption { it.filterCaption }, filterGrid) })
 
         // Manual pagination: a page-size select and navigation buttons.
         val allPeople = people(18)
         val pageSizeSelect =
-            createSelect {
+            VaadinTagName.select {
                 items =
                     jsObject(
                         """[{"label":"5","value":"5"},{"label":"10","value":"10"},{"label":"15","value":"15"}]""",
@@ -547,17 +533,17 @@ internal class GridPage : DemoPage(), GridTranslatable {
         pageSizeSelect.inlineStyle.width = 5.rem
         var pageSize = 5
         val pagedGrid = grid().apply { allRowsVisible = true }
-        val pagedName = createGridColumn {
+        val pagedName = VaadinTagName.gridColumn {
             width = "230px"
             flexGrow = 0.0
             renderer = { root, _, model -> root.append(PersonCell.NAME { show(model.item) }) }
         }
         header(pagedName) { it.columnName }
-        pagedGrid.append(pagedName, createGridColumn { path = "email" }, createGridColumn { path = "profession" })
-        val firstButton = createButton { textContent = "«" }.addTheme(ButtonVariants.small, ButtonVariants.icon)
-        val previousButton = createButton { textContent = "‹" }.addTheme(ButtonVariants.small, ButtonVariants.icon)
-        val nextButton = createButton { textContent = "›" }.addTheme(ButtonVariants.small, ButtonVariants.icon)
-        val lastButton = createButton { textContent = "»" }.addTheme(ButtonVariants.small, ButtonVariants.icon)
+        pagedGrid.append(pagedName, VaadinTagName.gridColumn { path = "email" }, VaadinTagName.gridColumn { path = "profession" })
+        val firstButton = VaadinTagName.button { textContent = "«" }.addTheme(ButtonVariants.small, ButtonVariants.icon)
+        val previousButton = VaadinTagName.button { textContent = "‹" }.addTheme(ButtonVariants.small, ButtonVariants.icon)
+        val nextButton = VaadinTagName.button { textContent = "›" }.addTheme(ButtonVariants.small, ButtonVariants.icon)
+        val lastButton = VaadinTagName.button { textContent = "»" }.addTheme(ButtonVariants.small, ButtonVariants.icon)
         val pageSizeLabel = textNode({ it.pageSize })
 
         fun slicePage() {
@@ -588,7 +574,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         // Dynamic height with a grid that grows with its invited people.
         val invited = mutableListOf<Person>()
         val invitedCombo =
-            createComboBox {
+            VaadinTagName.comboBox {
                 items = gridItems(people(8))
                 itemLabelPath = "displayName"
                 itemValuePath = "id"
@@ -601,16 +587,16 @@ internal class GridPage : DemoPage(), GridTranslatable {
                 node.className = MUTED
                 texts.bind(node, { it.noInvite }) { node.textContent = it }
             }
-        val inviteName = createGridColumn { path = "displayName"; autoWidth = true }
+        val inviteName = VaadinTagName.gridColumn { path = "displayName"; autoWidth = true }
         header(inviteName) { it.columnName }
-        val inviteManage = createGridColumn {
+        val inviteManage = VaadinTagName.gridColumn {
             renderer = { root, _, model ->
                 val copy = texts.current
                 val personId = itemId(model.item)
                 root.append(
-                    createButton { textContent = "" }.addTheme(ButtonVariants.error, ButtonVariants.tertiary, ButtonVariants.icon).apply {
+                    VaadinTagName.button { textContent = "" }.addTheme(ButtonVariants.error, ButtonVariants.tertiary, ButtonVariants.icon).apply {
                         ariaLabel = copy.remove
-                        append(createIcon { icon = "vaadin:trash" })
+                        append(VaadinTagName.icon { icon = "vaadin:trash" })
                         clickEvent.addHandler {
                             invited.removeAll { it.id == personId }
                             inviteGrid.fill(invited)
@@ -622,9 +608,9 @@ internal class GridPage : DemoPage(), GridTranslatable {
             }
         }
         header(inviteManage) { it.columnManage }
-        inviteGrid.append(inviteName, createGridColumn { path = "email" }, createGridColumn { path = "address.phone" }, inviteManage)
+        inviteGrid.append(inviteName, VaadinTagName.gridColumn { path = "email" }, VaadinTagName.gridColumn { path = "address.phone" }, inviteManage)
         inviteGrid.toggleAttribute("hidden", true)
-        val inviteButton = createButton().addTheme(ButtonVariants.primary)
+        val inviteButton = VaadinTagName.button().addTheme(ButtonVariants.primary)
         texts.bind(inviteButton, { it.sendInvite }) { inviteButton.textContent = it }
         inviteButton.clickEvent.addHandler {
             val id = invitedCombo.value.toIntOrNull() ?: return@addHandler
@@ -654,34 +640,34 @@ internal class GridPage : DemoPage(), GridTranslatable {
         val sorted = grid()
         sorted.dataset["test"] = "grid-sorted"
         sorted.fill(people(8))
-        val sortedName = createGridSortColumn {
+        val sortedName = VaadinTagName.gridSortColumn {
             path = "displayName"
             direction = GridSorterDirections.asc
         }
         header(sortedName) { it.columnName }
-        val sortedBirthday = createGridSortColumn { path = "birthday" }
+        val sortedBirthday = VaadinTagName.gridSortColumn { path = "birthday" }
         header(sortedBirthday) { it.columnBirthday }
-        sorted.append(sortedName, createGridSortColumn { path = "email" }, createGridSortColumn { path = "profession" }, sortedBirthday)
+        sorted.append(sortedName, VaadinTagName.gridSortColumn { path = "email" }, VaadinTagName.gridSortColumn { path = "profession" }, sortedBirthday)
         sorting.body.append(ExampleBox.NAME { add(caption { it.basicSortCaption }, sorted) })
 
         val multi = grid(16.rem)
         multi.fill(people(8))
         multi.multiSort = true
         multi.multiSortPriority = GridMultiSortPriorities.append
-        val multiId = createGridSortColumn { path = "id" }
+        val multiId = VaadinTagName.gridSortColumn { path = "id" }
         header(multiId) { it.columnId }
-        val multiName = createGridSortColumn { path = "displayName" }
+        val multiName = VaadinTagName.gridSortColumn { path = "displayName" }
         header(multiName) { it.columnName }
-        val multiBirthday = createGridSortColumn { path = "birthday" }
+        val multiBirthday = VaadinTagName.gridSortColumn { path = "birthday" }
         header(multiBirthday) { it.columnBirthday }
-        multi.append(multiId, multiName, createGridSortColumn { path = "profession" }, multiBirthday)
+        multi.append(multiId, multiName, VaadinTagName.gridSortColumn { path = "profession" }, multiBirthday)
         sorting.body.append(ExampleBox.NAME { add(caption { it.multiSortCaption }, multi) })
 
         val programmatic = grid(16.rem)
         programmatic.fill(people(8))
-        val programmaticName = createGridSortColumn { path = "displayName" }
+        val programmaticName = VaadinTagName.gridSortColumn { path = "displayName" }
         header(programmaticName) { it.columnName }
-        val programmaticProfession = createGridSortColumn { path = "profession" }
+        val programmaticProfession = VaadinTagName.gridSortColumn { path = "profession" }
         header(programmaticProfession) { it.columnProfession }
         programmatic.append(programmaticName, programmaticProfession)
 
@@ -696,13 +682,13 @@ internal class GridPage : DemoPage(), GridTranslatable {
             showSortState()
         }
 
-        val ascendingButton = createButton().addTheme(ButtonVariants.tertiary)
+        val ascendingButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
         texts.bind(ascendingButton, { it.ascending }) { ascendingButton.textContent = it }
         ascendingButton.clickEvent.addHandler { applyDirection(SortState.ASCENDING) }
-        val descendingButton = createButton().addTheme(ButtonVariants.tertiary)
+        val descendingButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
         texts.bind(descendingButton, { it.descending }) { descendingButton.textContent = it }
         descendingButton.clickEvent.addHandler { applyDirection(SortState.DESCENDING) }
-        val clearButton = createButton().addTheme(ButtonVariants.tertiary)
+        val clearButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
         texts.bind(clearButton, { it.clear }) { clearButton.textContent = it }
         clearButton.clickEvent.addHandler { applyDirection(SortState.NONE) }
 
@@ -735,9 +721,9 @@ internal class GridPage : DemoPage(), GridTranslatable {
         val clickGrid = grid()
         clickGrid.fill(people(5))
         clickGrid.addTheme(GridVariants.rowStripes)
-        val clickName = createGridColumn { path = "displayName" }
+        val clickName = VaadinTagName.gridColumn { path = "displayName" }
         header(clickName) { it.columnName }
-        clickGrid.append(clickName, createGridColumn { path = "profession" })
+        clickGrid.append(clickName, VaadinTagName.gridColumn { path = "profession" })
         clickGrid.rowDetailsRenderer = { root, _, model -> root.append(PersonDetails.NAME { show(model.item) }) }
         clickGrid.listen(GridEvents.activeItemChanged) { event ->
             val item = detailValue(event)
@@ -754,7 +740,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         toggleGrid.fill(people(5))
         toggleGrid.rowDetailsRenderer = { root, _, model -> root.append(PersonDetails.NAME { show(model.item) }) }
         val openedItems = mutableListOf<JsAny>()
-        val toggleColumn = createGridColumn {
+        val toggleColumn = VaadinTagName.gridColumn {
             width = "80px"
             flexGrow = 0.0
             frozen = true
@@ -762,10 +748,10 @@ internal class GridPage : DemoPage(), GridTranslatable {
                 val copy = texts.current
                 val open = model.detailsOpened == true
                 root.append(
-                    createButton { textContent = "" }.addTheme(ButtonVariants.tertiary, ButtonVariants.icon).apply {
+                    VaadinTagName.button { textContent = "" }.addTheme(ButtonVariants.tertiary, ButtonVariants.icon).apply {
                         ariaLabel = copy.toggleDetails
                         ariaExpanded = if (open) AriaExpanded.`true` else AriaExpanded.`false`
-                        append(createIcon { icon = if (open) "vaadin:angle-down" else "vaadin:angle-right" })
+                        append(VaadinTagName.icon { icon = if (open) "vaadin:angle-down" else "vaadin:angle-right" })
                         clickEvent.addHandler {
                             val item = model.item ?: return@addHandler
                             if (open) openedItems.remove(item) else openedItems.add(item)
@@ -775,9 +761,9 @@ internal class GridPage : DemoPage(), GridTranslatable {
                 )
             }
         }
-        val toggleName = createGridColumn { path = "displayName" }
+        val toggleName = VaadinTagName.gridColumn { path = "displayName" }
         header(toggleName) { it.columnName }
-        toggleGrid.append(toggleColumn, toggleName, createGridColumn { path = "profession" })
+        toggleGrid.append(toggleColumn, toggleName, VaadinTagName.gridColumn { path = "profession" })
         details.body.append(ExampleBox.NAME { add(caption { it.toggleCaption }, toggleGrid) })
 
         body.append(details.root)
@@ -792,10 +778,10 @@ internal class GridPage : DemoPage(), GridTranslatable {
                 texts.bind(node, { it.noEmployees }) { node.textContent = it }
             }
         grid.append(
-            createGridColumn { path = "firstName" },
-            createGridColumn { path = "lastName" },
-            createGridColumn { path = "email" },
-            createGridColumn { path = "profession" },
+            VaadinTagName.gridColumn { path = "firstName" },
+            VaadinTagName.gridColumn { path = "lastName" },
+            VaadinTagName.gridColumn { path = "email" },
+            VaadinTagName.gridColumn { path = "profession" },
             noEmployees,
         )
         empty.body.append(ExampleBox.NAME { add(grid) })
@@ -808,12 +794,12 @@ internal class GridPage : DemoPage(), GridTranslatable {
         val menuGrid = grid(16.rem)
         menuGrid.fill(people(6))
         menuGrid.append(
-            createGridColumn { path = "firstName" },
-            createGridColumn { path = "lastName" },
-            createGridColumn { path = "email" },
-            createGridColumn { path = "profession" },
+            VaadinTagName.gridColumn { path = "firstName" },
+            VaadinTagName.gridColumn { path = "lastName" },
+            VaadinTagName.gridColumn { path = "email" },
+            VaadinTagName.gridColumn { path = "profession" },
         )
-        val menu = createContextMenu()
+        val menu = VaadinTagName.contextMenu()
         var personName = ""
         menu.listen(ContextMenuEvents.itemSelected) { event ->
             menuPerson = personName
@@ -837,29 +823,29 @@ internal class GridPage : DemoPage(), GridTranslatable {
 
         val tooltipGrid = grid(16.rem)
         tooltipGrid.fill(people(6))
-        val birthdayColumn = createGridColumn {
+        val birthdayColumn = VaadinTagName.gridColumn {
             path = "birthday"
             renderer = { root, _, model -> root.textContent = birthdayText(itemText(model.item, "birthday")) }
         }
         header(birthdayColumn) { it.columnBirthday }
-        val statusColumn = createGridColumn {
+        val statusColumn = VaadinTagName.gridColumn {
             path = "status"
             renderer = { root, _, model ->
                 val status = itemText(model.item, "status")
                 root.append(
-                    createBadge { textContent = status }
+                    VaadinTagName.badge { textContent = status }
                         .addTheme(if (status == "Available") BadgeVariants.success else BadgeVariants.error),
                 )
             }
         }
         header(statusColumn) { it.columnStatus }
         tooltipGrid.append(
-            createGridColumn { path = "firstName" },
-            createGridColumn { path = "lastName" },
+            VaadinTagName.gridColumn { path = "firstName" },
+            VaadinTagName.gridColumn { path = "lastName" },
             birthdayColumn,
             statusColumn,
         )
-        val tooltip = createTooltip().apply { slot = "tooltip" }
+        val tooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
         // The generator runs for every cell the pointer enters; the column path decides the text.
         tooltip.generator = { context ->
             val copy = texts.current
@@ -883,10 +869,10 @@ internal class GridPage : DemoPage(), GridTranslatable {
         val focusGrid = grid(16.rem)
         focusGrid.fill(people(8))
         focusGrid.append(
-            createGridColumn { path = "firstName" },
-            createGridColumn { path = "lastName" },
-            createGridColumn { path = "email" },
-            createGridColumn { path = "profession" },
+            VaadinTagName.gridColumn { path = "firstName" },
+            VaadinTagName.gridColumn { path = "lastName" },
+            VaadinTagName.gridColumn { path = "email" },
+            VaadinTagName.gridColumn { path = "profession" },
         )
         texts.bind(focusInfo, { it.focusInfoLabel }) { focusInfo.label = it }
         focusInfo.inlineStyle.width = 100.pct
@@ -905,24 +891,24 @@ internal class GridPage : DemoPage(), GridTranslatable {
         val scrollGrid = grid(14.rem)
         val rows = (1..200).map { """{"name": "Row $it"}""" }
         scrollGrid.items = jsArray<JsAny>("[${rows.joinToString(", ")}]")
-        val scrollName = createGridColumn { path = "name" }
+        val scrollName = VaadinTagName.gridColumn { path = "name" }
         header(scrollName) { it.rowName }
         scrollGrid.append(scrollName)
         val scrollLog = EventLog(4)
 
-        val goFirst = createButton().addTheme(ButtonVariants.tertiary)
+        val goFirst = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
         texts.bind(goFirst, { it.goRow1 }) { goFirst.textContent = it }
         goFirst.clickEvent.addHandler {
             scrollGrid.scrollToIndex(0.0)
             scrollLog.add("scrollToIndex(0)")
         }
-        val goFiftieth = createButton().addTheme(ButtonVariants.tertiary)
+        val goFiftieth = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
         texts.bind(goFiftieth, { it.goRow50 }) { goFiftieth.textContent = it }
         goFiftieth.clickEvent.addHandler {
             scrollGrid.scrollToIndex(49.0)
             scrollLog.add("scrollToIndex(49)")
         }
-        val goLast = createButton().addTheme(ButtonVariants.tertiary)
+        val goLast = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
         texts.bind(goLast, { it.goRow200 }) { goLast.textContent = it }
         goLast.clickEvent.addHandler {
             scrollGrid.scrollToIndex(199.0)
@@ -949,9 +935,9 @@ internal class GridPage : DemoPage(), GridTranslatable {
         reorderGrid.fill(reorderItems)
         reorderGrid.rowsDraggable = true
         var draggedId = -1
-        val reorderName = createGridColumn { path = "displayName" }
+        val reorderName = VaadinTagName.gridColumn { path = "displayName" }
         header(reorderName) { it.columnName }
-        reorderGrid.append(reorderName, createGridColumn { path = "profession" })
+        reorderGrid.append(reorderName, VaadinTagName.gridColumn { path = "profession" })
         reorderGrid.listen(GridEvents.gridDragstart) { event ->
             draggedId = itemId(detailItems(event, "draggedItems").firstOrNull())
             reorderGrid.dropMode = GridDropModes.between
@@ -1001,9 +987,9 @@ internal class GridPage : DemoPage(), GridTranslatable {
         filterGrid.rowsDraggable = true
         filterGrid.dragFilter = { model -> itemId(model.item) % 2 == 1 }
         filterGrid.dropFilter = { model -> itemFlag(model.item, "subscriber") }
-        val filterDragName = createGridColumn { path = "displayName" }
+        val filterDragName = VaadinTagName.gridColumn { path = "displayName" }
         header(filterDragName) { it.columnName }
-        val filterDragSubscriber = createGridColumn { path = "subscriber" }
+        val filterDragSubscriber = VaadinTagName.gridColumn { path = "subscriber" }
         header(filterDragSubscriber) { it.columnSubscriber }
         filterGrid.append(filterDragName, filterDragSubscriber)
         drag.body.append(ExampleBox.NAME { add(caption { it.dragFilterCaption }, filterGrid) })
@@ -1021,9 +1007,9 @@ internal class GridPage : DemoPage(), GridTranslatable {
         val singleGrid = grid(14.rem)
         singleGrid.fill(people(6))
         singleGrid.append(
-            createGridColumn { path = "firstName" },
-            createGridColumn { path = "lastName" },
-            createGridColumn { path = "email" },
+            VaadinTagName.gridColumn { path = "firstName" },
+            VaadinTagName.gridColumn { path = "lastName" },
+            VaadinTagName.gridColumn { path = "email" },
         )
         singleGrid.listen(GridEvents.activeItemChanged) { event ->
             val item = detailValue(event)
@@ -1041,10 +1027,10 @@ internal class GridPage : DemoPage(), GridTranslatable {
         val multiGrid = grid(14.rem)
         multiGrid.fill(people(6))
         multiGrid.append(
-            createGridSelectionColumn(),
-            createGridColumn { path = "firstName" },
-            createGridColumn { path = "lastName" },
-            createGridColumn { path = "email" },
+            VaadinTagName.gridSelectionColumn(),
+            VaadinTagName.gridColumn { path = "firstName" },
+            VaadinTagName.gridColumn { path = "lastName" },
+            VaadinTagName.gridColumn { path = "email" },
         )
         multiGrid.listen(GridEvents.selectedItemsChanged) {
             multiNames = multiGrid.selectedItems.map { itemText(it, "displayName") }
@@ -1056,10 +1042,10 @@ internal class GridPage : DemoPage(), GridTranslatable {
         rangeGrid.itemIdPath = "id"
         rangeGrid.fill(people(8))
         rangeGrid.append(
-            createGridSelectionColumn(),
-            createGridColumn { path = "firstName" },
-            createGridColumn { path = "lastName" },
-            createGridColumn { path = "email" },
+            VaadinTagName.gridSelectionColumn(),
+            VaadinTagName.gridColumn { path = "firstName" },
+            VaadinTagName.gridColumn { path = "lastName" },
+            VaadinTagName.gridColumn { path = "email" },
         )
         var anchorId = -1
         rangeGrid.listen(GridEvents.itemToggle) { event ->
@@ -1108,23 +1094,23 @@ internal class GridPage : DemoPage(), GridTranslatable {
         val wrapped = grid(12.rem)
         wrapped.fill(people(5))
         wrapped.addTheme(GridVariants.wrapCellContent)
-        val wrappedAddress = createGridColumn {
+        val wrappedAddress = VaadinTagName.gridColumn {
             renderer = { root, _, model ->
                 root.textContent =
                     listOf("street", "city", "zip", "state").joinToString(" ") { itemPathText(model.item, "address.$it") }
             }
         }
         header(wrappedAddress) { it.columnAddress }
-        wrapped.append(createGridColumn { path = "firstName" }, createGridColumn { path = "lastName" }, wrappedAddress)
+        wrapped.append(VaadinTagName.gridColumn { path = "firstName" }, VaadinTagName.gridColumn { path = "lastName" }, wrappedAddress)
         styling.body.append(ExampleBox.NAME { add(caption { it.wrapCaption }, wrapped) })
 
         val partGrid = grid(14.rem)
         partGrid.items = gridItems(people(6), withRating = true)
-        val ratingColumn = createGridColumn {
+        val ratingColumn = VaadinTagName.gridColumn {
             renderer = { root, _, model -> root.textContent = fixed2(itemRating(model.item)) }
         }
         header(ratingColumn) { it.columnRating }
-        partGrid.append(createGridColumn { path = "lastName" }, createGridColumn { path = "profession" }, ratingColumn)
+        partGrid.append(VaadinTagName.gridColumn { path = "lastName" }, VaadinTagName.gridColumn { path = "profession" }, ratingColumn)
         partGrid.cellPartNameGenerator = { column, model ->
             var parts = ""
             if (headerStartsWith(column, texts.current.columnRating)) parts += " font-weight-bold"
@@ -1142,7 +1128,7 @@ internal class GridPage : DemoPage(), GridTranslatable {
         val headerGrid = grid(12.rem)
         headerGrid.fill(people(6))
         val avgRating = textNode({ it.avgRating })
-        val headerRating = createGridColumn {
+        val headerRating = VaadinTagName.gridColumn {
             headerPartName = "rating-header"
             footerPartName = "rating-footer"
             renderer = { root, _, model -> root.textContent = fixed2(itemRating(model.item)) }
@@ -1150,9 +1136,9 @@ internal class GridPage : DemoPage(), GridTranslatable {
         }
         header(headerRating) { it.columnRating }
         headerGrid.append(
-            createGridColumn { path = "firstName" },
-            createGridColumn { path = "lastName" },
-            createGridColumn { path = "profession" },
+            VaadinTagName.gridColumn { path = "firstName" },
+            VaadinTagName.gridColumn { path = "lastName" },
+            VaadinTagName.gridColumn { path = "profession" },
             headerRating,
         )
         styling.body.append(ExampleBox.NAME { add(caption { it.headerFooterCaption }, headerGrid) })
@@ -1167,13 +1153,13 @@ internal class GridPage : DemoPage(), GridTranslatable {
         grid.fill(people(6))
         val columns = mutableListOf<HTMLElement>()
         columns +=
-            createGridColumn {
+            VaadinTagName.gridColumn {
                 frozen = true
                 renderer = { root, _, model -> root.textContent = "Row ${model.index.toInt()}" }
             }
         for (index in 0 until 100) {
             columns +=
-                createGridColumn {
+                VaadinTagName.gridColumn {
                     header = "Col $index"
                     dataset["index"] = "$index"
                     renderer = { root, column, model -> root.textContent = "${column.dataset["index"]} - ${model.index.toInt()}" }

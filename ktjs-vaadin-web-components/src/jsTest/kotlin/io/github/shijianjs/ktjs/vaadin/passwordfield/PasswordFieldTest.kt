@@ -17,6 +17,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.shadowQuery
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/password-field/test/password-field.test.js`.
@@ -40,7 +42,7 @@ class PasswordFieldTest {
         attached.clear()
     }
 
-    private fun newField(): PasswordFieldElement = attach(createPasswordField())
+    private fun newField(): PasswordFieldElement = attach(VaadinTagName.passwordField())
 
     @Test
     fun isDefinedInTheCustomElementRegistry() {
@@ -120,7 +122,7 @@ class PasswordFieldTest {
 
     @Test
     fun hidesTheRevealButtonWhenConfigured(): Promise<Unit> {
-        val field = attach(createPasswordField { revealButtonHidden = true })
+        val field = attach(VaadinTagName.passwordField { revealButtonHidden = true })
 
         return nextRender(field).then {
             assertTrue(field.revealButtonHidden)
@@ -146,7 +148,7 @@ class PasswordFieldTest {
 
     @Test
     fun createPasswordFieldAppliesTheConfigureBlock() {
-        val field = attach(createPasswordField { label = "Password" })
+        val field = attach(VaadinTagName.passwordField { label = "Password" })
 
         assertEquals("Password", field.label)
     }
@@ -157,9 +159,9 @@ class PasswordFieldTest {
             "vaadin-password-field",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.passwordField).tagName.lowercase(),
         )
-        assertEquals("password-visible", createPasswordField().passwordVisibleAttr.name)
-        assertEquals("reveal-button-hidden", createPasswordField().revealButtonHiddenAttr.name)
-        assertEquals("value", createPasswordField().valueAttr.name)
+        assertEquals("password-visible", VaadinTagName.passwordField().passwordVisibleAttr.name)
+        assertEquals("reveal-button-hidden", VaadinTagName.passwordField().revealButtonHiddenAttr.name)
+        assertEquals("value", VaadinTagName.passwordField().valueAttr.name)
     }
 
     @Test

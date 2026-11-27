@@ -23,6 +23,8 @@ import io.github.shijianjs.ktjs.vaadin.on
 import io.github.shijianjs.ktjs.vaadin.typeInto
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/text-field/test/text-field.test.js` and the public part of
@@ -47,7 +49,7 @@ class TextFieldTest {
         attached.clear()
     }
 
-    private fun newTextField(): TextFieldElement = attach(createTextField())
+    private fun newTextField(): TextFieldElement = attach(VaadinTagName.textField())
 
     @Test
     fun isDefinedInTheCustomElementRegistry() {
@@ -124,7 +126,7 @@ class TextFieldTest {
 
     @Test
     fun clearsTheValueWithClear(): Promise<Unit> {
-        val field = attach(createTextField { value = "Hello" })
+        val field = attach(VaadinTagName.textField { value = "Hello" })
 
         return nextRender(field).then {
             field.clear()
@@ -169,14 +171,14 @@ class TextFieldTest {
 
     @Test
     fun hidesTheClearButtonByDefault(): Promise<Unit> {
-        val field = attach(createTextField { value = "Hello" })
+        val field = attach(VaadinTagName.textField { value = "Hello" })
 
         return nextRender(field).then { assertFalse(field.clearButtonVisible) }
     }
 
     @Test
     fun showsTheClearButtonWhenEnabled(): Promise<Unit> {
-        val field = attach(createTextField { value = "Hello"; clearButtonVisible = true })
+        val field = attach(VaadinTagName.textField { value = "Hello"; clearButtonVisible = true })
 
         return nextRender(field).then {
             val button = shadowQuery(field, "[part~=clear-button]")
@@ -206,7 +208,7 @@ class TextFieldTest {
 
     @Test
     fun isInvalidWhenRequiredAndEmpty(): Promise<Unit> {
-        val field = attach(createTextField { required = true })
+        val field = attach(VaadinTagName.textField { required = true })
 
         return nextRender(field).then {
             assertFalse(field.checkValidity())
@@ -217,7 +219,7 @@ class TextFieldTest {
 
     @Test
     fun becomesValidWhenFilled(): Promise<Unit> {
-        val field = attach(createTextField { required = true })
+        val field = attach(VaadinTagName.textField { required = true })
 
         return nextRender(field)
             .then {
@@ -229,7 +231,7 @@ class TextFieldTest {
 
     @Test
     fun validatesThePattern(): Promise<Unit> {
-        val field = attach(createTextField { pattern = "[0-9]+" })
+        val field = attach(VaadinTagName.textField { pattern = "[0-9]+" })
 
         return nextRender(field)
             .then {
@@ -241,7 +243,7 @@ class TextFieldTest {
 
     @Test
     fun forwardsTheLengthConstraintsToTheInput(): Promise<Unit> {
-        val field = attach(createTextField { minlength = 3.0; maxlength = 8.0 })
+        val field = attach(VaadinTagName.textField { minlength = 3.0; maxlength = 8.0 })
 
         return nextRender(field).then {
             // `tooShort` / `tooLong` only apply to user-typed values, so the wrapper guarantees the
@@ -254,7 +256,7 @@ class TextFieldTest {
 
     @Test
     fun reportsTheErrorMessage(): Promise<Unit> {
-        val field = attach(createTextField { required = true; errorMessage = "Required" })
+        val field = attach(VaadinTagName.textField { required = true; errorMessage = "Required" })
 
         return nextRender(field).then {
             field.validate()
@@ -266,7 +268,7 @@ class TextFieldTest {
 
     @Test
     fun createTextFieldAppliesTheConfigureBlock() {
-        val field = attach(createTextField { value = "Hello" })
+        val field = attach(VaadinTagName.textField { value = "Hello" })
 
         assertEquals("Hello", field.value)
     }
@@ -281,13 +283,13 @@ class TextFieldTest {
     @Test
     fun tagNameAndAttributeConstantsAreExposed() {
         assertEquals("vaadin-text-field", document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.textField).tagName.lowercase())
-        assertEquals("value", createTextField().valueAttr.name)
-        assertEquals("label", createTextField().labelAttr.name)
-        assertEquals("placeholder", createTextField().placeholderAttr.name)
-        assertEquals("pattern", createTextField().patternAttr.name)
-        assertEquals("minlength", createTextField().minlengthAttr.name)
-        assertEquals("maxlength", createTextField().maxlengthAttr.name)
-        assertEquals("clear-button-visible", createTextField().clearButtonVisibleAttr.name)
+        assertEquals("value", VaadinTagName.textField().valueAttr.name)
+        assertEquals("label", VaadinTagName.textField().labelAttr.name)
+        assertEquals("placeholder", VaadinTagName.textField().placeholderAttr.name)
+        assertEquals("pattern", VaadinTagName.textField().patternAttr.name)
+        assertEquals("minlength", VaadinTagName.textField().minlengthAttr.name)
+        assertEquals("maxlength", VaadinTagName.textField().maxlengthAttr.name)
+        assertEquals("clear-button-visible", VaadinTagName.textField().clearButtonVisibleAttr.name)
     }
 
     @Test
@@ -301,7 +303,7 @@ class TextFieldTest {
 
     @Test
     fun clickOnTheHostDoesNotChangeTheValue(): Promise<Unit> {
-        val field = attach(createTextField { value = "Hello" })
+        val field = attach(VaadinTagName.textField { value = "Hello" })
 
         return nextRender(field).then {
             click(field)

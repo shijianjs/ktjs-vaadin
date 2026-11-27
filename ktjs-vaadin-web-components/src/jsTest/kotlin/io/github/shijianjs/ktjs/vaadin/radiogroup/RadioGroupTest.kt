@@ -20,6 +20,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/radio-group/test/radio-group.test.js` and
@@ -45,7 +47,7 @@ class RadioGroupTest {
         attached.clear()
     }
 
-    private fun newGroup(): RadioGroupElement = attach(createRadioGroup())
+    private fun newGroup(): RadioGroupElement = attach(VaadinTagName.radioGroup())
 
     private fun buttons(group: RadioGroupElement): Array<HTMLElement> =
         queryAll(group, "vaadin-radio-button")
@@ -74,7 +76,7 @@ class RadioGroupTest {
     @Test
     fun radioButtonIsDefinedInTheCustomElementRegistry() {
         val ctor = registerRadioButton()
-        val button = attach(createRadioButton())
+        val button = attach(VaadinTagName.radioButton())
 
         assertEquals("vaadin-radio-button", button.tagName.lowercase())
         assertEquals("vaadin-radio-button", js("(ctor) => ctor.is")(ctor) as String)
@@ -245,8 +247,8 @@ class RadioGroupTest {
 
     @Test
     fun createRadioGroupAndButtonApplyTheConfigureBlock() {
-        val group = attach(createRadioGroup { label = "Choice" })
-        val button = attach(createRadioButton { value = "0" })
+        val group = attach(VaadinTagName.radioGroup { label = "Choice" })
+        val button = attach(VaadinTagName.radioButton { value = "0" })
 
         assertEquals("Choice", group.label)
         assertEquals("0", button.value)
@@ -259,14 +261,14 @@ class RadioGroupTest {
             "vaadin-radio-button",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.radioButton).tagName.lowercase(),
         )
-        assertEquals("value", createRadioGroup().valueAttr.name)
-        assertEquals("name", createRadioGroup().nameAttr.name)
-        assertEquals("readonly", createRadioGroup().readonlyAttr.name)
-        assertEquals("required", createRadioGroup().requiredAttr.name)
-        assertEquals("value", createRadioButton().valueAttr.name)
-        assertEquals("checked", createRadioButton().checkedAttr.name)
-        assertEquals("label", createRadioButton().labelAttr.name)
-        assertEquals("name", createRadioButton().nameAttr.name)
+        assertEquals("value", VaadinTagName.radioGroup().valueAttr.name)
+        assertEquals("name", VaadinTagName.radioGroup().nameAttr.name)
+        assertEquals("readonly", VaadinTagName.radioGroup().readonlyAttr.name)
+        assertEquals("required", VaadinTagName.radioGroup().requiredAttr.name)
+        assertEquals("value", VaadinTagName.radioButton().valueAttr.name)
+        assertEquals("checked", VaadinTagName.radioButton().checkedAttr.name)
+        assertEquals("label", VaadinTagName.radioButton().labelAttr.name)
+        assertEquals("name", VaadinTagName.radioButton().nameAttr.name)
     }
 
     @Test

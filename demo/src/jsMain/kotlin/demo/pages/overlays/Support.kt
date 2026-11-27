@@ -8,10 +8,8 @@ import demo.pages.fixtures.people
 import demo.pages.fixtures.personItems
 import io.github.shijianjs.ktjs.vaadin.contextmenu.ContextMenuItemData
 import io.github.shijianjs.ktjs.vaadin.grid.GridElement
-import io.github.shijianjs.ktjs.vaadin.grid.createGrid
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.grid.GridColumnElement
-import io.github.shijianjs.ktjs.vaadin.grid.createGridColumn
-import io.github.shijianjs.ktjs.vaadin.grid.createGridSelectionColumn
 import web.events.EventType
 import web.html.HTMLElement
 import web.keyboard.KeyboardEvent
@@ -32,14 +30,14 @@ internal class PersonGrid(
 
 /** Creates the grid of the overlay examples, with its four data columns left to the page to label. */
 internal fun personGrid(list: List<Person> = people(5), withSelection: Boolean = false): PersonGrid {
-    val table = createGrid()
+    val table = VaadinTagName.grid()
     table.items = personItems(list, withDisplayName = true)
     table.allRowsVisible = true
-    if (withSelection) table.append(createGridSelectionColumn())
-    val firstName = createGridColumn { path = "firstName" }
-    val lastName = createGridColumn { path = "lastName" }
-    val email = createGridColumn { path = "email" }
-    val profession = createGridColumn { path = "profession" }
+    if (withSelection) table.append(VaadinTagName.gridSelectionColumn())
+    val firstName = VaadinTagName.gridColumn { path = "firstName" }
+    val lastName = VaadinTagName.gridColumn { path = "lastName" }
+    val email = VaadinTagName.gridColumn { path = "email" }
+    val profession = VaadinTagName.gridColumn { path = "profession" }
     table.append(firstName, lastName, email, profession)
     return PersonGrid(table, firstName, lastName, email, profession)
 }

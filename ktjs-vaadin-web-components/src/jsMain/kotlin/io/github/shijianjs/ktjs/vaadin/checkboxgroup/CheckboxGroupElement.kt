@@ -76,10 +76,6 @@ private external object CheckboxGroupElementModule {
 /** Imports `@vaadin/checkbox-group/src/vaadin-checkbox-group.js`, registering `<vaadin-checkbox-group>`, and returns the element class. */
 fun registerCheckboxGroup(): web.components.CustomElementConstructor<CheckboxGroupElement> = CheckboxGroupElementModule.CheckboxGroup
 
-/** Creates a `<vaadin-checkbox-group>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createCheckboxGroup(configure: CheckboxGroupElement.() -> Unit = {}): CheckboxGroupElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.checkboxGroup).apply(configure)
-
 /** Typed attributes of `<vaadin-checkbox-group>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * A space-separated list of IDs referencing the elements that

@@ -35,18 +35,14 @@ import demo.ui.listen
 import js.objects.unsafeJso
 import kotlin.js.js
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.integerfield.createIntegerField
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.login.LoginFormEvents
 import io.github.shijianjs.ktjs.vaadin.login.LoginI18n
 import io.github.shijianjs.ktjs.vaadin.login.LoginI18nErrorMessage
 import io.github.shijianjs.ktjs.vaadin.login.LoginI18nForm
 import io.github.shijianjs.ktjs.vaadin.login.LoginI18nHeader
 import io.github.shijianjs.ktjs.vaadin.login.LoginOverlayElement
-import io.github.shijianjs.ktjs.vaadin.login.createLoginForm
-import io.github.shijianjs.ktjs.vaadin.login.createLoginOverlay
 import io.github.shijianjs.ktjs.vaadin.switch.SwitchEvents
-import io.github.shijianjs.ktjs.vaadin.switch.createSwitch
 import web.dom.clickEvent
 import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
@@ -63,7 +59,7 @@ internal class LoginPage : DemoPage() {
     private var slowState: (LoginTexts) -> String = { it.ready }
 
     /** Carries a localizable `additionalInformation`, so a switch has to rebuild its bundle. */
-    private val infoOverlay: LoginOverlayElement = createLoginOverlay { opened = false }
+    private val infoOverlay: LoginOverlayElement = VaadinTagName.loginOverlay { opened = false }
 
     init {
         frame.mount(this)
@@ -72,7 +68,7 @@ internal class LoginPage : DemoPage() {
         texts.bind(formSection.heading) { it.formHeading }
         texts.bind(formSection.hint) { it.formHint }
         val log = EventLog(5)
-        val loginForm = createLoginForm()
+        val loginForm = VaadinTagName.loginForm()
         loginForm.dataset["test"] = "login-form"
         loginForm.noAutofocus = true
         loginForm.listen(LoginFormEvents.login) { log.add("login") }
@@ -80,10 +76,10 @@ internal class LoginPage : DemoPage() {
         // `error` starts as `false`, so only the transitions to the error state are interesting.
         loginForm.listen(LoginFormEvents.errorChanged) { if (loginForm.error) log.add("error-changed · true") }
 
-        val errorSwitch = createSwitch()
+        val errorSwitch = VaadinTagName.switch()
         texts.bind(errorSwitch, { it.showError }) { errorSwitch.label = it }
         errorSwitch.listen(SwitchEvents.checkedChanged) { loginForm.error = errorSwitch.checked }
-        val disabledSwitch = createSwitch()
+        val disabledSwitch = VaadinTagName.switch()
         texts.bind(disabledSwitch, { it.disableForm }) { disabledSwitch.label = it }
         disabledSwitch.listen(SwitchEvents.checkedChanged) { loginForm.disabled = disabledSwitch.checked }
 
@@ -93,7 +89,7 @@ internal class LoginPage : DemoPage() {
         val eventSection = SectionBlock.NAME { show() }
         texts.bind(eventSection.heading) { it.disableHeading }
         texts.bind(eventSection.hint) { it.disableHint }
-        val slowForm = createLoginForm()
+        val slowForm = VaadinTagName.loginForm()
         slowForm.noAutofocus = true
         slowForm.listen(LoginFormEvents.login) {
             slowForm.disabled = true
@@ -114,7 +110,7 @@ internal class LoginPage : DemoPage() {
         val i18nSection = SectionBlock.NAME { show() }
         texts.bind(i18nSection.heading) { it.i18nHeading }
         texts.bind(i18nSection.hint) { it.i18nHint }
-        val finnishForm = createLoginForm()
+        val finnishForm = VaadinTagName.loginForm()
         finnishForm.noAutofocus = true
         finnishForm.i18nProperty =
             unsafeJso<LoginI18n> {
@@ -140,12 +136,12 @@ internal class LoginPage : DemoPage() {
         val overlay = SectionBlock.NAME { show() }
         texts.bind(overlay.heading) { it.overlayHeading }
         texts.bind(overlay.hint) { it.overlayHint }
-        val loginOverlay = createLoginOverlay { opened = false }
+        val loginOverlay = VaadinTagName.loginOverlay { opened = false }
         loginOverlay.dataset["test"] = "login-overlay"
         texts.bind(loginOverlay, { it.overlayDescription }) { loginOverlay.description = it }
         loginOverlay.noAutofocus = true
         loginOverlay.listen(LoginFormEvents.login) { loginOverlay.opened = false }
-        val openLogin = createButton { }.addTheme(ButtonVariants.primary).apply {
+        val openLogin = VaadinTagName.button { }.addTheme(ButtonVariants.primary).apply {
             clickEvent.addHandler { loginOverlay.opened = true }
         }
         texts.bind(openLogin) { it.openOverlay }
@@ -155,12 +151,12 @@ internal class LoginPage : DemoPage() {
         val overlayParts = SectionBlock.NAME { show() }
         texts.bind(overlayParts.heading) { it.partsHeading }
         texts.bind(overlayParts.hint) { it.partsHint }
-        val codeOverlay = createLoginOverlay { opened = false }
+        val codeOverlay = VaadinTagName.loginOverlay { opened = false }
         codeOverlay.noAutofocus = true
-        val codeField = createIntegerField { slot = "custom-form-area" }
+        val codeField = VaadinTagName.integerField { slot = "custom-form-area" }
         texts.bind(codeField, { it.oneTimeCode }) { codeField.label = it }
         codeOverlay.append(codeField)
-        val footerOverlay = createLoginOverlay { opened = false }
+        val footerOverlay = VaadinTagName.loginOverlay { opened = false }
         footerOverlay.noAutofocus = true
         val footerNote = paragraph()
         texts.bind(footerNote) { it.privacyNote }
@@ -179,12 +175,12 @@ internal class LoginPage : DemoPage() {
         val overlayHeader = SectionBlock.NAME { show() }
         texts.bind(overlayHeader.heading) { it.headerHeading }
         texts.bind(overlayHeader.hint) { it.headerHint }
-        val brandedOverlay = createLoginOverlay { opened = false }
+        val brandedOverlay = VaadinTagName.loginOverlay { opened = false }
         brandedOverlay.noAutofocus = true
         brandedOverlay.title = "TaskMob"
         texts.bind(brandedOverlay, { it.brandedDescription }) { brandedOverlay.description = it }
 
-        val localizedOverlay = createLoginOverlay { opened = false }
+        val localizedOverlay = VaadinTagName.loginOverlay { opened = false }
         localizedOverlay.noAutofocus = true
         localizedOverlay.i18nProperty =
             unsafeJso<LoginI18n> {
@@ -212,7 +208,7 @@ internal class LoginPage : DemoPage() {
         val states = SectionBlock.NAME { show() }
         texts.bind(states.heading) { it.statesHeading }
         texts.bind(states.hint) { it.statesHint }
-        val errorOverlay = createLoginOverlay { opened = false }
+        val errorOverlay = VaadinTagName.loginOverlay { opened = false }
         errorOverlay.noAutofocus = true
         errorOverlay.error = true
         infoOverlay.noAutofocus = true
@@ -228,7 +224,7 @@ internal class LoginPage : DemoPage() {
         val rich = SectionBlock.NAME { show() }
         texts.bind(rich.heading) { it.richHeading }
         texts.bind(rich.hint) { it.richHint }
-        val richForm = createLoginForm()
+        val richForm = VaadinTagName.loginForm()
         richForm.noAutofocus = true
         richForm.addTheme(ThemeVariant("dark"))
         // A full-bleed gradient behind the form: the login page's own backdrop, nothing else uses it.
@@ -273,7 +269,7 @@ internal class LoginPage : DemoPage() {
      * a successful submit closes it again because `LoginOverlay` has no close control of its own.
      */
     private fun openOverlay(overlay: LoginOverlayElement): ButtonElement =
-        createButton { }.addTheme(ButtonVariants.tertiary).apply {
+        VaadinTagName.button { }.addTheme(ButtonVariants.tertiary).apply {
             overlay.listen(LoginFormEvents.login) { overlay.opened = false }
             clickEvent.addHandler { overlay.opened = true }
         }

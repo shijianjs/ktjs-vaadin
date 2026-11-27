@@ -29,12 +29,10 @@ import demo.ui.PageFrame
 import demo.ui.PageMeta
 import demo.ui.Readout
 import demo.ui.listen
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
 import io.github.shijianjs.ktjs.vaadin.passwordfield.PasswordFieldElement
 import io.github.shijianjs.ktjs.vaadin.passwordfield.PasswordFieldEvents
-import io.github.shijianjs.ktjs.vaadin.passwordfield.createPasswordField
-import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import web.dom.clickEvent
 import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldVariants
@@ -44,24 +42,24 @@ internal class PasswordFieldPage : DemoPage() {
 
     private val frame = PageFrame(ENTRY)
 
-    private val passwordField = createPasswordField()
+    private val passwordField = VaadinTagName.passwordField()
 
     private val readout = Readout("")
 
-    private val password = createPasswordField()
+    private val password = VaadinTagName.passwordField()
 
     private val passwordResult = Readout("")
 
     /** The kind of the last validation, so a language switch can write it again. */
     private var lastCheck: String? = null
 
-    private val requirements = createPasswordField()
+    private val requirements = VaadinTagName.passwordField()
 
-    private val advanced = createPasswordField()
+    private val advanced = VaadinTagName.passwordField()
 
     private val strengthText = HtmlTagName.span()
 
-    private val strengthCheck = createIcon { icon = "vaadin:check" }
+    private val strengthCheck = VaadinTagName.icon { icon = "vaadin:check" }
 
     private var modes: ValueChangeSection? = null
 
@@ -70,7 +68,7 @@ internal class PasswordFieldPage : DemoPage() {
         registerVaadinIcons()
 
         fun field(copy: (PasswordFieldTexts) -> String): PasswordFieldElement =
-            createPasswordField().also { node -> texts.bind(node, copy) { node.label = it } }
+            VaadinTagName.passwordField().also { node -> texts.bind(node, copy) { node.label = it } }
 
         // --- Basic usage (password-field-basic.ts) --------------------------------------------------
         val basic = SectionBlock.NAME { show() }
@@ -108,14 +106,14 @@ internal class PasswordFieldPage : DemoPage() {
         val features = SectionBlock.NAME { show() }
         texts.bind(features.heading) { it.featuresHeading }
         texts.bind(features.hint) { it.featuresHint }
-        val featureField = createPasswordField()
+        val featureField = VaadinTagName.passwordField()
         texts.bind(featureField, { it.label }) { featureField.label = it }
         texts.bind(featureField, { it.helperText }) { featureField.helperText = it }
         texts.bind(featureField, { it.placeholder }) { featureField.placeholder = it }
         featureField.clearButtonVisible = true
-        val tooltip = createTooltip().apply { slot = "tooltip" }
+        val tooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
         texts.bind(tooltip, { it.tooltipText }) { tooltip.text = it }
-        featureField.append(tooltip, createIcon { icon = "vaadin:lock" }.apply { slot = "prefix" })
+        featureField.append(tooltip, VaadinTagName.icon { icon = "vaadin:lock" }.apply { slot = "prefix" })
         features.body.append(ExampleBox.NAME { add(featureField) })
         body.append(features.root)
 

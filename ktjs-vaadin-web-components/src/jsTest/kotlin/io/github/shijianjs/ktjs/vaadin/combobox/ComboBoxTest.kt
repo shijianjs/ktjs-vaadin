@@ -17,6 +17,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/combo-box/test/combo-box.test.js` and the public part of
@@ -41,7 +43,7 @@ class ComboBoxTest {
         attached.clear()
     }
 
-    private fun newComboBox(): ComboBoxElement = attach(createComboBox())
+    private fun newComboBox(): ComboBoxElement = attach(VaadinTagName.comboBox())
 
     private fun items(): Array<Any> = js(
         "[{ label: 'Zero', value: '0' }, { label: 'One', value: '1' }]",
@@ -170,7 +172,7 @@ class ComboBoxTest {
 
     @Test
     fun isInvalidWhenRequiredAndEmpty(): Promise<Unit> {
-        val comboBox = attach(createComboBox { required = true })
+        val comboBox = attach(VaadinTagName.comboBox { required = true })
 
         return nextRender(comboBox).then {
             assertFalse(comboBox.checkValidity())
@@ -183,7 +185,7 @@ class ComboBoxTest {
 
     @Test
     fun createComboBoxAppliesTheConfigureBlock() {
-        val comboBox = attach(createComboBox { label = "Choice" })
+        val comboBox = attach(VaadinTagName.comboBox { label = "Choice" })
 
         assertEquals("Choice", comboBox.label)
     }
@@ -191,11 +193,11 @@ class ComboBoxTest {
     @Test
     fun tagNameAndAttributeConstantsAreExposed() {
         assertEquals("vaadin-combo-box", document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.comboBox).tagName.lowercase())
-        assertEquals("allow-custom-value", createComboBox().allowCustomValueAttr.name)
-        assertEquals("auto-open-disabled", createComboBox().autoOpenDisabledAttr.name)
-        assertEquals("opened", createComboBox().openedAttr.name)
-        assertEquals("page-size", createComboBox().pageSizeAttr.name)
-        assertEquals("filter", createComboBox().filterAttr.name)
+        assertEquals("allow-custom-value", VaadinTagName.comboBox().allowCustomValueAttr.name)
+        assertEquals("auto-open-disabled", VaadinTagName.comboBox().autoOpenDisabledAttr.name)
+        assertEquals("opened", VaadinTagName.comboBox().openedAttr.name)
+        assertEquals("page-size", VaadinTagName.comboBox().pageSizeAttr.name)
+        assertEquals("filter", VaadinTagName.comboBox().filterAttr.name)
     }
 
     @Test

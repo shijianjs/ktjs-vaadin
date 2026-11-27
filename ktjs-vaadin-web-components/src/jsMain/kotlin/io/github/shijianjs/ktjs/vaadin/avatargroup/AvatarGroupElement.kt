@@ -64,10 +64,6 @@ private external object AvatarGroupElementModule {
 /** Imports `@vaadin/avatar-group/src/vaadin-avatar-group.js`, registering `<vaadin-avatar-group>`, and returns the element class. */
 fun registerAvatarGroup(): web.components.CustomElementConstructor<AvatarGroupElement> = AvatarGroupElementModule.AvatarGroup
 
-/** Creates a `<vaadin-avatar-group>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createAvatarGroup(configure: AvatarGroupElement.() -> Unit = {}): AvatarGroupElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.avatarGroup).apply(configure)
-
 /** Typed attributes of `<vaadin-avatar-group>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * The maximum number of avatars to display. By default, all the avatars are displayed.

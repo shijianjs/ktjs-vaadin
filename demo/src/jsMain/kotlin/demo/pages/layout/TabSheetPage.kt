@@ -21,13 +21,9 @@ import demo.ui.PageMeta
 import demo.ui.Readout
 import demo.ui.listen
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
-import io.github.shijianjs.ktjs.vaadin.tabs.createTab
-import io.github.shijianjs.ktjs.vaadin.tabs.createTabs
 import io.github.shijianjs.ktjs.vaadin.tabsheet.TabSheetEvents
-import io.github.shijianjs.ktjs.vaadin.tabsheet.createTabSheet
 import web.dom.ElementId
 import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 import io.github.shijianjs.ktjs.vaadin.theme.ThemeVariant
@@ -44,10 +40,10 @@ internal class TabSheetPage : DemoPage() {
     private val adornedParts = demoTabSheet("tabsheet-adorned")
     private val borderedParts = demoTabSheet("tabsheet-bordered", theme = TabSheetVariants.bordered)
 
-    private val closeAll: ButtonElement = createButton()
+    private val closeAll: ButtonElement = VaadinTagName.button()
 
     /** The icon-only suffix button: its `aria-label` is an attribute, not text. */
-    private val addTab: ButtonElement = createButton()
+    private val addTab: ButtonElement = VaadinTagName.button()
 
     init {
         frame.mount(this)
@@ -89,7 +85,7 @@ internal class TabSheetPage : DemoPage() {
         adornedParts.sheet.append(closeAll)
         addTab.slot = "suffix"
         addTab.addTheme(ButtonVariants.icon)
-        addTab.append(createIcon { icon = "vaadin:plus" })
+        addTab.append(VaadinTagName.icon { icon = "vaadin:plus" })
         adornedParts.sheet.append(addTab)
         prefixSuffix.body.append(ExampleBox.NAME { add(adornedParts.sheet) })
         body.append(prefixSuffix.root)
@@ -196,11 +192,11 @@ internal class TabSheetPage : DemoPage() {
             theme: ThemeVariant? = null,
             mountPanels: Boolean = true,
         ): SheetParts {
-            val sheet = createTabSheet()
+            val sheet = VaadinTagName.tabsheet()
             if (theme != null) sheet.addTheme(theme)
             val ids = listOf("$key-dashboard", "$key-payment", "$key-shipping")
-            val tabs = ids.map { id -> createTab().apply { this.id = ElementId(id) } }
-            val tabsBar = createTabs { slot = "tabs" }
+            val tabs = ids.map { id -> VaadinTagName.tab().apply { this.id = ElementId(id) } }
+            val tabsBar = VaadinTagName.tabs { slot = "tabs" }
             tabs.forEach { tabsBar.append(it) }
             sheet.append(tabsBar)
             val panels =

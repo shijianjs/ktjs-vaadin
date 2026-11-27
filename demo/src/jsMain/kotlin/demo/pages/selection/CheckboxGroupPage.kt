@@ -21,12 +21,9 @@ import demo.ui.PageMeta
 import demo.ui.Readout
 import demo.ui.joinValues
 import demo.ui.listen
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.checkbox.createCheckbox
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.checkboxgroup.CheckboxGroupElement
 import io.github.shijianjs.ktjs.vaadin.checkboxgroup.CheckboxGroupEvents
-import io.github.shijianjs.ktjs.vaadin.checkboxgroup.createCheckboxGroup
-import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import web.dom.clickEvent
 import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.checkboxgroup.CheckboxGroupVariants
@@ -39,7 +36,7 @@ internal class CheckboxGroupPage : DemoPage() {
     /** The last line put in the shared result readout, so a language switch rewrites it in place. */
     private var lastResult: ((CheckboxGroupTexts) -> Pair<String, String>)? = null
 
-    private val skills: CheckboxGroupElement = createCheckboxGroup()
+    private val skills: CheckboxGroupElement = VaadinTagName.checkboxGroup()
 
     private val result = Readout("value = css, html")
 
@@ -49,20 +46,20 @@ internal class CheckboxGroupPage : DemoPage() {
         val basic = SectionBlock.NAME { show() }
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
-        val group = createCheckboxGroup().addTheme(CheckboxGroupVariants.vertical)
+        val group = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
         texts.bind(group, { it.groupLabel }) { group.label = it }
         texts.bind(group, { it.groupHelper }) { group.helperText = it }
         group.dataset["test"] = "checkbox-group"
         group.append(
-            createCheckbox {
+            VaadinTagName.checkbox {
                 value = "kotlin"
                 textContent = "Kotlin"
             },
-            createCheckbox {
+            VaadinTagName.checkbox {
                 value = "java"
                 textContent = "Java"
             },
-            createCheckbox {
+            VaadinTagName.checkbox {
                 value = "js"
                 textContent = "JavaScript"
             },
@@ -82,20 +79,20 @@ internal class CheckboxGroupPage : DemoPage() {
         texts.bind(skills, { it.skillsError }) { skills.errorMessage = it }
         skills.value = arrayOf("css", "html")
         skills.append(
-            createCheckbox {
+            VaadinTagName.checkbox {
                 value = "css"
                 textContent = "CSS"
             },
-            createCheckbox {
+            VaadinTagName.checkbox {
                 value = "html"
                 textContent = "HTML"
             },
-            createCheckbox {
+            VaadinTagName.checkbox {
                 value = "kotlin"
                 textContent = "Kotlin"
             },
         )
-        val validateButton = createButton()
+        val validateButton = VaadinTagName.button()
         texts.bind(validateButton) { it.validate }
         validateButton.also {
             clickEvent.addHandler {
@@ -115,19 +112,19 @@ internal class CheckboxGroupPage : DemoPage() {
         val features = SectionBlock.NAME { show() }
         texts.bind(features.heading) { it.featuresHeading }
         texts.bind(features.hint) { it.featuresHint }
-        val plain = createCheckboxGroup()
+        val plain = VaadinTagName.checkboxGroup()
         texts.bind(plain, { it.label }) { plain.label = it }
         texts.bind(plain, { it.helper }) { plain.helperText = it }
-        val languages = createCheckboxGroup().addTheme(CheckboxGroupVariants.vertical)
+        val languages = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
         texts.bind(languages, { it.label }) { languages.label = it }
         texts.bind(languages, { it.helper }) { languages.helperText = it }
-        val tooltip = createTooltip().apply { slot = "tooltip" }
+        val tooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
         texts.bind(tooltip, { it.tooltipText }) { tooltip.text = it }
-        val item1 = createCheckbox { value = "1" }
+        val item1 = VaadinTagName.checkbox { value = "1" }
         texts.bind(item1) { it.item1 }
-        val item2 = createCheckbox { value = "2" }
+        val item2 = VaadinTagName.checkbox { value = "2" }
         texts.bind(item2) { it.item2 }
-        val item3 = createCheckbox { value = "3" }
+        val item3 = VaadinTagName.checkbox { value = "3" }
         texts.bind(item3) { it.item3 }
         languages.append(tooltip, item1, item2, item3)
         features.body.append(ExampleBox.NAME { add(Col.NAME { add(plain, languages) }) })
@@ -135,23 +132,23 @@ internal class CheckboxGroupPage : DemoPage() {
 
         val states = SectionBlock.NAME { show() }
         texts.bind(states.heading) { it.statesHeading }
-        val readonlyGroup = createCheckboxGroup().addTheme(CheckboxGroupVariants.vertical)
+        val readonlyGroup = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
         texts.bind(readonlyGroup, { it.readonly }) { readonlyGroup.label = it }
         readonlyGroup.readonly = true
         readonlyGroup.value = arrayOf("a")
-        val optionA = createCheckbox { value = "a" }
+        val optionA = VaadinTagName.checkbox { value = "a" }
         texts.bind(optionA) { it.optionA }
-        val optionB = createCheckbox { value = "b" }
+        val optionB = VaadinTagName.checkbox { value = "b" }
         texts.bind(optionB) { it.optionB }
         readonlyGroup.append(optionA, optionB)
-        val disabledGroup = createCheckboxGroup().addTheme(CheckboxGroupVariants.vertical)
+        val disabledGroup = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
         texts.bind(disabledGroup, { it.disabled }) { disabledGroup.label = it }
         disabledGroup.disabled = true
-        val engineering = createCheckbox { value = "engineering" }
+        val engineering = VaadinTagName.checkbox { value = "engineering" }
         texts.bind(engineering) { it.engineering }
-        val humanResources = createCheckbox { value = "hr" }
+        val humanResources = VaadinTagName.checkbox { value = "hr" }
         texts.bind(humanResources) { it.humanResources }
-        val marketing = createCheckbox { value = "marketing" }
+        val marketing = VaadinTagName.checkbox { value = "marketing" }
         texts.bind(marketing) { it.marketing }
         disabledGroup.append(engineering, humanResources, marketing)
         states.body.append(ExampleBox.NAME { add(Row.NAME { add(readonlyGroup, disabledGroup) }) })

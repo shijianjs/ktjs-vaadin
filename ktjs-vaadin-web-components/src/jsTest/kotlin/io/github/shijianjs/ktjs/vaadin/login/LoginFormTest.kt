@@ -22,6 +22,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/login/test/login-form.test.js` and the public part of
@@ -47,7 +49,7 @@ class LoginFormTest {
         attached.clear()
     }
 
-    private fun newForm(): LoginFormElement = attach(createLoginForm())
+    private fun newForm(): LoginFormElement = attach(VaadinTagName.loginForm())
 
     private fun wrapper(form: HTMLElement): HTMLElement =
         shadowQuery(form, "[part=form]") as HTMLElement
@@ -70,7 +72,7 @@ class LoginFormTest {
     @Test
     fun loginOverlayIsDefinedInTheCustomElementRegistry() {
         val ctor = registerLoginOverlay()
-        val overlay = attach(createLoginOverlay())
+        val overlay = attach(VaadinTagName.loginOverlay())
 
         assertEquals("vaadin-login-overlay", overlay.tagName.lowercase())
         assertEquals("vaadin-login-overlay", js("(ctor) => ctor.is")(ctor) as String)
@@ -168,7 +170,7 @@ class LoginFormTest {
 
     @Test
     fun submitsTheInnerFormWhenAnActionIsSet(): Promise<Unit> {
-        val form = attach(createLoginForm { action = "login" })
+        val form = attach(VaadinTagName.loginForm { action = "login" })
 
         return nextRender(form)
             .then { nextFrame() }
@@ -199,7 +201,7 @@ class LoginFormTest {
 
     @Test
     fun overlayIsClosedByDefault(): Promise<Unit> {
-        val overlay = attach(createLoginOverlay())
+        val overlay = attach(VaadinTagName.loginOverlay())
 
         return nextRender(overlay).then {
             assertFalse(overlay.opened)
@@ -210,7 +212,7 @@ class LoginFormTest {
 
     @Test
     fun overlayReflectsOpened(): Promise<Unit> {
-        val overlay = attach(createLoginOverlay())
+        val overlay = attach(VaadinTagName.loginOverlay())
 
         return nextUpdate(overlay)
             .then {
@@ -224,14 +226,14 @@ class LoginFormTest {
 
     @Test
     fun createLoginFormAppliesTheConfigureBlock() {
-        val form = attach(createLoginForm { error = true })
+        val form = attach(VaadinTagName.loginForm { error = true })
 
         assertTrue(form.error)
     }
 
     @Test
     fun createLoginOverlayAppliesTheConfigureBlock() {
-        val overlay = attach(createLoginOverlay { description = "Sign in" })
+        val overlay = attach(VaadinTagName.loginOverlay { description = "Sign in" })
 
         assertEquals("Sign in", overlay.description)
     }
@@ -243,14 +245,14 @@ class LoginFormTest {
             "vaadin-login-overlay",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.loginOverlay).tagName.lowercase(),
         )
-        assertEquals("action", createLoginForm().actionAttr.name)
-        assertEquals("error", createLoginForm().errorAttr.name)
-        assertEquals("disabled", createLoginForm().disabledAttr.name)
-        assertEquals("no-forgot-password", createLoginForm().noForgotPasswordAttr.name)
-        assertEquals("no-autofocus", createLoginForm().noAutofocusAttr.name)
-        assertEquals("heading-level", createLoginForm().headingLevelAttr.name)
-        assertEquals("description", createLoginOverlay().descriptionAttr.name)
-        assertEquals("opened", createLoginOverlay().openedAttr.name)
+        assertEquals("action", VaadinTagName.loginForm().actionAttr.name)
+        assertEquals("error", VaadinTagName.loginForm().errorAttr.name)
+        assertEquals("disabled", VaadinTagName.loginForm().disabledAttr.name)
+        assertEquals("no-forgot-password", VaadinTagName.loginForm().noForgotPasswordAttr.name)
+        assertEquals("no-autofocus", VaadinTagName.loginForm().noAutofocusAttr.name)
+        assertEquals("heading-level", VaadinTagName.loginForm().headingLevelAttr.name)
+        assertEquals("description", VaadinTagName.loginOverlay().descriptionAttr.name)
+        assertEquals("opened", VaadinTagName.loginOverlay().openedAttr.name)
     }
 
     @Test
@@ -287,7 +289,7 @@ class LoginFormTest {
 
     @Test
     fun overlayExposesTypedI18n() {
-        val overlay = attach(createLoginOverlay())
+        val overlay = attach(VaadinTagName.loginOverlay())
         overlay.i18nProperty = unsafeJso<LoginI18n> {
             additionalInformation = "Contact admin@company.com"
         }

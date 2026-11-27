@@ -18,6 +18,8 @@ import io.github.shijianjs.ktjs.vaadin.shadowQuery
 import io.github.shijianjs.ktjs.vaadin.shadowQueryNode
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/avatar/test/avatar.test.js`.
@@ -33,7 +35,7 @@ class AvatarTest {
 
     @BeforeTest
     fun register() {
-        // Markup fixtures need the definition; `createAvatar` registers it as a side effect.
+        // Markup fixtures need the definition; `VaadinTagName.avatar` registers it as a side effect.
         registerAvatar()
     }
 
@@ -43,7 +45,7 @@ class AvatarTest {
         attached.clear()
     }
 
-    private fun newAvatar(): AvatarElement = attach(createAvatar())
+    private fun newAvatar(): AvatarElement = attach(VaadinTagName.avatar())
 
     private fun icon(avatar: AvatarElement): HTMLElement = assertNotNull(shadowQuery(avatar, "[part=\"icon\"]"))
 
@@ -211,7 +213,7 @@ class AvatarTest {
 
     @Test
     fun createAvatarAppliesTheConfigureBlock() {
-        val avatar = attach(createAvatar { name = "Jane Doe" })
+        val avatar = attach(VaadinTagName.avatar { name = "Jane Doe" })
 
         assertEquals("Jane Doe", avatar.name)
         assertEquals("JD", avatar.abbr)
@@ -220,16 +222,16 @@ class AvatarTest {
     @Test
     fun tagNameAndAttributeConstantsAreExposed() {
         assertEquals("vaadin-avatar", document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.avatar).tagName.lowercase())
-        assertEquals("abbr", createAvatar().abbrAttr.name)
-        assertEquals("img", createAvatar().imgAttr.name)
-        assertEquals("name", createAvatar().nameAttr.name)
-        assertEquals("color-index", createAvatar().colorIndexAttr.name)
-        assertEquals("with-tooltip", createAvatar().withTooltipAttr.name)
+        assertEquals("abbr", VaadinTagName.avatar().abbrAttr.name)
+        assertEquals("img", VaadinTagName.avatar().imgAttr.name)
+        assertEquals("name", VaadinTagName.avatar().nameAttr.name)
+        assertEquals("color-index", VaadinTagName.avatar().colorIndexAttr.name)
+        assertEquals("with-tooltip", VaadinTagName.avatar().withTooltipAttr.name)
     }
 
     @Test
     fun withTooltipRoundTripsThroughTheProperty() {
-        val avatar = attach(createAvatar())
+        val avatar = attach(VaadinTagName.avatar())
 
         avatar.withTooltip = true
 
@@ -238,7 +240,7 @@ class AvatarTest {
 
     @Test
     fun i18nObjectIsExposed() {
-        val avatar = attach(createAvatar())
+        val avatar = attach(VaadinTagName.avatar())
 
         assertNotNull(js("(element) => element.i18n")(avatar))
     }

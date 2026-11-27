@@ -15,6 +15,8 @@ import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.query
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/combo-box/test/overlay-opening.test.js`.
@@ -42,7 +44,7 @@ class OverlayOpeningTest {
         attached.clear()
     }
 
-    private fun newComboBox(): ComboBoxElement = attach(createComboBox())
+    private fun newComboBox(): ComboBoxElement = attach(VaadinTagName.comboBox())
 
     private fun withItems(): ComboBoxElement = newComboBox().apply { items = stringItems("foo", "bar", "baz") }
 

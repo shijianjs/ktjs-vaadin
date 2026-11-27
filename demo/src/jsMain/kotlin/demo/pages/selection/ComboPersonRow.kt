@@ -9,7 +9,7 @@ import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import demo.pages.fixtures.Person
 import kotlin.js.js
-import io.github.shijianjs.ktjs.vaadin.avatar.createAvatar
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 
         /**
          * `<vaadin-demo-combo-person>`: one combo box item — avatar, name and profession.
@@ -23,7 +23,7 @@ internal class ComboPersonRow : CustomElementAdapter() {
     fun show(person: Person) {
         inlineStyle.display = Display.block
         replaceChildren(
-            Row.NAME { add(createAvatar {
+            Row.NAME { add(VaadinTagName.avatar {
                     name = person.displayName
                     img = person.pictureUrl
                 }, Col.NAME { add(HtmlTagName.span { textContent = person.displayName }, HtmlTagName.span { textContent = person.profession }) }) },

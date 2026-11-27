@@ -13,6 +13,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import web.dom.document
 import web.html.HTMLInputElement
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/custom-field/test/custom-field.test.js`.
@@ -36,7 +38,7 @@ class CustomFieldTest {
         document.createElement("input").unsafeCast<HTMLInputElement>().also { it.setAttribute("type", type) }
 
     private fun fixture(): CustomFieldElement {
-        val field = attach(createCustomField())
+        val field = attach(VaadinTagName.customField())
         field.appendChild(input())
         field.appendChild(input("number"))
         return field
@@ -92,7 +94,7 @@ class CustomFieldTest {
 
     @Test
     fun slottedInputsAreIgnored(): Promise<Unit> {
-        val field = attach(createCustomField())
+        val field = attach(VaadinTagName.customField())
         val wrapper = document.createElement("div")
         val input = input()
         input.setAttribute("slot", "input")
@@ -199,7 +201,7 @@ class CustomFieldTest {
 
     @Test
     fun valueSetWithTheAttributeIsNotReset(): Promise<Unit> {
-        val field = attach(createCustomField())
+        val field = attach(VaadinTagName.customField())
         field.setAttribute("value", "01\t25")
         field.appendChild(input("number"))
         field.appendChild(input("number"))
@@ -209,7 +211,7 @@ class CustomFieldTest {
 
     @Test
     fun valueSetWithTheAttributeIsAppliedToTheInputs(): Promise<Unit> {
-        val field = attach(createCustomField())
+        val field = attach(VaadinTagName.customField())
         field.setAttribute("value", "01\t25")
         field.appendChild(input("number"))
         field.appendChild(input("number"))

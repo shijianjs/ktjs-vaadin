@@ -11,7 +11,8 @@ import io.github.shijianjs.ktjs.vaadin.attach
 import io.github.shijianjs.ktjs.vaadin.detachAll
 import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
+import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.textfield.registerTextField
 import web.dom.document
 import web.html.HTMLElement
@@ -37,7 +38,7 @@ class FieldHighlighterTest {
 
     private fun newField(): HTMLElement {
         registerTextField()
-        return attach(createTextField { label = "Field" })
+        return attach(VaadinTagName.textField { label = "Field" })
     }
 
     @Test

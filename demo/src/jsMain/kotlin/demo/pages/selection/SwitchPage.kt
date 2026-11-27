@@ -20,12 +20,10 @@ import demo.ui.PageMeta
 import demo.ui.Readout
 import demo.ui.listen
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.switch.SwitchElement
 import io.github.shijianjs.ktjs.vaadin.switch.SwitchEvents
-import io.github.shijianjs.ktjs.vaadin.switch.createSwitch
 import io.github.shijianjs.ktjs.vaadin.tooltip.TooltipElement
-import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import web.dom.clickEvent
 import web.events.addHandler
 
@@ -34,19 +32,19 @@ internal class SwitchPage : DemoPage() {
 
     private val frame = PageFrame(ENTRY)
 
-    private val notifications: SwitchElement = createSwitch()
+    private val notifications: SwitchElement = VaadinTagName.switch()
 
-    private val autosave: SwitchElement = createSwitch()
+    private val autosave: SwitchElement = VaadinTagName.switch()
 
-    private val autosaveTooltip: TooltipElement = createTooltip()
+    private val autosaveTooltip: TooltipElement = VaadinTagName.tooltip()
 
-    private val twoFactor: SwitchElement = createSwitch()
+    private val twoFactor: SwitchElement = VaadinTagName.switch()
 
-    private val auditLog: SwitchElement = createSwitch()
+    private val auditLog: SwitchElement = VaadinTagName.switch()
 
-    private val dailyDigest: SwitchElement = createSwitch()
+    private val dailyDigest: SwitchElement = VaadinTagName.switch()
 
-    private val validateButton: ButtonElement = createButton()
+    private val validateButton: ButtonElement = VaadinTagName.button()
 
     private val readout = Readout(english.on)
 

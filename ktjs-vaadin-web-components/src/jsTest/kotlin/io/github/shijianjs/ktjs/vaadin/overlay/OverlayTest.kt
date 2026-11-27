@@ -17,6 +17,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/overlay/test/overlay.test.js`.
@@ -40,7 +42,7 @@ class OverlayTest {
         attached.clear()
     }
 
-    private fun newOverlay(): OverlayElement = attach(createOverlay())
+    private fun newOverlay(): OverlayElement = attach(VaadinTagName.overlay())
 
     @Test
     fun isDefinedInTheCustomElementRegistry() {
@@ -143,7 +145,7 @@ class OverlayTest {
 
     @Test
     fun createOverlayAppliesTheConfigureBlock() {
-        val overlay = attach(createOverlay { opened = true })
+        val overlay = attach(VaadinTagName.overlay { opened = true })
 
         assertTrue(overlay.opened)
     }
@@ -151,10 +153,10 @@ class OverlayTest {
     @Test
     fun tagNameAndAttributeConstantsAreExposed() {
         assertEquals("vaadin-overlay", document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.overlay).tagName.lowercase())
-        assertEquals("opened", createOverlay().openedAttr.name)
-        assertEquals("modeless", createOverlay().modelessAttr.name)
-        assertEquals("with-backdrop", createOverlay().withBackdropAttr.name)
-        assertEquals("focus-trap", createOverlay().focusTrapAttr.name)
+        assertEquals("opened", VaadinTagName.overlay().openedAttr.name)
+        assertEquals("modeless", VaadinTagName.overlay().modelessAttr.name)
+        assertEquals("with-backdrop", VaadinTagName.overlay().withBackdropAttr.name)
+        assertEquals("focus-trap", VaadinTagName.overlay().focusTrapAttr.name)
     }
 
     @Test

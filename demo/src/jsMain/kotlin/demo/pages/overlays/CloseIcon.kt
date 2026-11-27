@@ -4,8 +4,7 @@ import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.dom.clickEvent
 import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
@@ -18,8 +17,8 @@ import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
          */
 
 internal class CloseIcon : CustomElementAdapter() {
-    private val button = createButton { textContent = "" }.addTheme(ButtonVariants.icon)
-    private val icon = createIcon { icon = "lumo:cross" }
+    private val button = VaadinTagName.button { textContent = "" }.addTheme(ButtonVariants.icon)
+    private val icon = VaadinTagName.icon { icon = "lumo:cross" }
 
     init {
         button.append(icon)

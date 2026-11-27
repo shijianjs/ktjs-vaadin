@@ -21,15 +21,13 @@ import demo.ui.Images
 import demo.ui.PageFrame
 import demo.ui.PageMeta
 import demo.ui.Readout
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.vaadin.icon.IconCustomProperties
 import io.github.shijianjs.ktjs.vaadin.icon.Iconset
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
 import io.github.shijianjs.ktjs.vaadin.icon.unsafeSvgLiteral
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
 import io.github.shijianjs.ktjs.vaadin.lumostyles.registerLumoIcons
-import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import web.cssom.Color
 import web.cssom.Length
@@ -50,11 +48,11 @@ internal class IconPage : DemoPage() {
     private val frame = PageFrame(ENTRY)
 
     /** The icon the picker cycles through; the readout names it, so it moves with the copy. */
-    private val picker = createIcon { icon = "lumo:user" }
+    private val picker = VaadinTagName.icon { icon = "lumo:user" }
 
     private val iconReadout = Readout("icon = lumo:user")
 
-    private val nextIcon = createButton().addTheme(ButtonVariants.tertiary)
+    private val nextIcon = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
 
     private val iconNames = listOf("lumo:user", "lumo:bell", "vaadin:user", "vaadin:bell")
 
@@ -70,7 +68,7 @@ internal class IconPage : DemoPage() {
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
         val gallery =
-            Row.NAME { add(createIcon { icon = "lumo:checkmark" }, createIcon { icon = "lumo:photo" }, createIcon { icon = "lumo:calendar" }, createIcon { icon = "vaadin:phone" }) }
+            Row.NAME { add(VaadinTagName.icon { icon = "lumo:checkmark" }, VaadinTagName.icon { icon = "lumo:photo" }, VaadinTagName.icon { icon = "lumo:calendar" }, VaadinTagName.icon { icon = "vaadin:phone" }) }
         picker.setCustomProperty(IconCustomProperties.SIZE, 2.rem)
         texts.bind(nextIcon) { it.nextIcon }
         nextIcon.clickEvent.addHandler {
@@ -86,7 +84,7 @@ internal class IconPage : DemoPage() {
         texts.bind(sizing.heading) { it.sizingHeading }
         texts.bind(sizing.hint) { it.sizingHint }
         fun sizedIcon(size: Length): HTMLElement =
-            createIcon { src = Images.codeBranchIcon }.apply {
+            VaadinTagName.icon { src = Images.codeBranchIcon }.apply {
                 setCustomProperty(IconCustomProperties.SIZE, size)
             }
         sizing.body.append(
@@ -98,14 +96,14 @@ internal class IconPage : DemoPage() {
         val colours = SectionBlock.NAME { show() }
         texts.bind(colours.heading) { it.colourHeading }
         texts.bind(colours.hint) { it.colourHint }
-        val redSvg = createIcon { src = Images.codeBranchIcon }.apply { style.color = "red" }
+        val redSvg = VaadinTagName.icon { src = Images.codeBranchIcon }.apply { style.color = "red" }
         val redFont =
-            createIcon {
+            VaadinTagName.icon {
                 fontFamily = "lumo-icons"
                 char = "ea26"
             }.apply { style.color = "red" }
         fun tintedIcon(fill: Color): HTMLElement =
-            createIcon { icon = "lumo:bell" }.apply { setCustomProperty(IconCustomProperties.COLOR, fill) }
+            VaadinTagName.icon { icon = "lumo:bell" }.apply { setCustomProperty(IconCustomProperties.COLOR, fill) }
         colours.body.append(
             ExampleBox.NAME { add(Row.NAME { add(redSvg, redFont, tintedIcon(Color("green")), tintedIcon(Color("rgb(0 102 240)"))) }) },
         )
@@ -116,7 +114,7 @@ internal class IconPage : DemoPage() {
         texts.bind(fonts.heading) { it.fontsHeading }
         texts.bind(fonts.hint) { it.fontsHint }
         fun fontIcon(char: String, size: Length = 1.5.rem): HTMLElement =
-            createIcon {
+            VaadinTagName.icon {
                 fontFamily = "lumo-icons"
                 this.char = char
             }.apply { setCustomProperty(IconCustomProperties.SIZE, size) }
@@ -129,14 +127,14 @@ internal class IconPage : DemoPage() {
         val literals = SectionBlock.NAME { show() }
         texts.bind(literals.heading) { it.literalsHeading }
         texts.bind(literals.hint) { it.literalsHint }
-        val star = createIcon {
+        val star = VaadinTagName.icon {
             svg = unsafeSvgLiteral(STAR_SVG_FRAGMENT)
             size = 24.0
         }
         star.setCustomProperty(IconCustomProperties.SIZE, 2.rem)
         star.inlineStyle.color = `var`(LumoCustomProperties.PRIMARY_COLOR)
         val fromSet = Iconset.getIconSvg("lumo:photo", null)
-        val reused = createIcon {
+        val reused = VaadinTagName.icon {
             svg = fromSet.svg
             size = fromSet.size ?: 24.0
         }

@@ -40,10 +40,6 @@ private external object AccordionPanelElementModule {
 /** Imports `@vaadin/accordion/src/vaadin-accordion-panel.js`, registering `<vaadin-accordion-panel>`, and returns the element class. */
 fun registerAccordionPanel(): web.components.CustomElementConstructor<AccordionPanelElement> = AccordionPanelElementModule.AccordionPanel
 
-/** Creates a `<vaadin-accordion-panel>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createAccordionPanel(configure: AccordionPanelElement.() -> Unit = {}): AccordionPanelElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.accordionPanel).apply(configure)
-
 /** Typed attributes of `<vaadin-accordion-panel>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * Specify that this control should have input focus when the page loads.

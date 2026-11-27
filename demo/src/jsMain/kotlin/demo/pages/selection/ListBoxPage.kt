@@ -22,11 +22,9 @@ import demo.ui.Readout
 import demo.ui.joinValues
 import demo.ui.listen
 import io.github.shijianjs.ktjs.vaadin.a11ybase.ListOrientations
-import io.github.shijianjs.ktjs.vaadin.avatar.createAvatar
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.item.ItemElement
-import io.github.shijianjs.ktjs.vaadin.item.createItem
 import io.github.shijianjs.ktjs.vaadin.listbox.ListBoxEvents
-import io.github.shijianjs.ktjs.vaadin.listbox.createListBox
 import web.html.HTMLSpanElement
 import web.html.HtmlTagName
 
@@ -36,20 +34,20 @@ internal class ListBoxPage : DemoPage() {
     private val frame = PageFrame(ENTRY)
 
     /** The five toggle items of the first example, in list order. */
-    private val toggleItems: List<ItemElement> = List(5) { createItem() }
+    private val toggleItems: List<ItemElement> = List(5) { VaadinTagName.item() }
 
     /** The three status items of the second example, in list order. */
-    private val statusItems: List<ItemElement> = List(3) { createItem() }
+    private val statusItems: List<ItemElement> = List(3) { VaadinTagName.item() }
 
     /** The three status items of the third example, in list order. */
-    private val singleItems: List<ItemElement> = List(3) { createItem() }
+    private val singleItems: List<ItemElement> = List(3) { VaadinTagName.item() }
 
     /** The profession spans of the rich example: the only part of those items that is copy. */
     private val professionSpans: List<HTMLSpanElement> = List(5) { HtmlTagName.span() }
 
-    private val horizontalItems: List<ItemElement> = List(3) { createItem() }
+    private val horizontalItems: List<ItemElement> = List(3) { VaadinTagName.item() }
 
-    private val disabledItems: List<ItemElement> = List(2) { createItem() }
+    private val disabledItems: List<ItemElement> = List(2) { VaadinTagName.item() }
 
     init {
         frame.mount(this)
@@ -57,7 +55,7 @@ internal class ListBoxPage : DemoPage() {
         val dividers = SectionBlock.NAME { show() }
         texts.bind(dividers.heading) { it.dividersHeading }
         texts.bind(dividers.hint) { it.dividersHint }
-        val separated = createListBox { multiple = true }
+        val separated = VaadinTagName.listBox { multiple = true }
         separated.selectedValues = arrayOf(0.0, 2.0, 3.0)
         texts.bind(toggleItems[0]) { it.assignee }
         texts.bind(toggleItems[1]) { it.dueDate }
@@ -82,7 +80,7 @@ internal class ListBoxPage : DemoPage() {
         val disabledItemsSection = SectionBlock.NAME { show() }
         texts.bind(disabledItemsSection.heading) { it.disabledHeading }
         texts.bind(disabledItemsSection.hint) { it.disabledHint }
-        val withDisabled = createListBox()
+        val withDisabled = VaadinTagName.listBox()
         withDisabled.selected = 0.0
         texts.bind(statusItems[0]) { it.inProgressWithCount }
         texts.bind(statusItems[1]) { it.doneWithCount }
@@ -95,7 +93,7 @@ internal class ListBoxPage : DemoPage() {
         val single = SectionBlock.NAME { show() }
         texts.bind(single.heading) { it.singleHeading }
         texts.bind(single.hint) { it.singleHint }
-        val singleBox = createListBox()
+        val singleBox = VaadinTagName.listBox()
         singleBox.dataset["test"] = "list-box-single"
         singleBox.selected = 0.0
         texts.bind(singleItems[0]) { it.inProgress }
@@ -112,11 +110,11 @@ internal class ListBoxPage : DemoPage() {
         val multipleSection = SectionBlock.NAME { show() }
         texts.bind(multipleSection.heading) { it.multipleHeading }
         texts.bind(multipleSection.hint) { it.multipleHint }
-        val multiBox = createListBox { multiple = true }
+        val multiBox = VaadinTagName.listBox { multiple = true }
         multiBox.selectedValues = arrayOf(0.0, 3.0)
         multiBox.style.height = "200px"
         multiBox.append(
-            *people(20).map { person -> createItem { textContent = person.displayName } }.toTypedArray(),
+            *people(20).map { person -> VaadinTagName.item { textContent = person.displayName } }.toTypedArray(),
         )
         val multiReadout = Readout("selectedValues = 0, 3")
         multiBox.listen(ListBoxEvents.selectedValuesChanged) {
@@ -128,14 +126,14 @@ internal class ListBoxPage : DemoPage() {
         val presentation = SectionBlock.NAME { show() }
         texts.bind(presentation.heading) { it.presentationHeading }
         texts.bind(presentation.hint) { it.presentationHint }
-        val rich = createListBox { multiple = true }
+        val rich = VaadinTagName.listBox { multiple = true }
         rich.selectedValues = arrayOf(0.0, 2.0)
         val people = people(5)
         rich.append(
             *people.mapIndexed { index, person ->
-                createItem {
+                VaadinTagName.item {
                     append(
-                        Row.NAME { add(createAvatar {
+                        Row.NAME { add(VaadinTagName.avatar {
                                 name = person.displayName
                                 img = person.pictureUrl
                             }, Col.NAME { add(HtmlTagName.span { textContent = person.displayName }, professionSpans[index]) }) },
@@ -152,12 +150,12 @@ internal class ListBoxPage : DemoPage() {
         val orientationSection = SectionBlock.NAME { show() }
         texts.bind(orientationSection.heading) { it.orientationHeading }
         texts.bind(orientationSection.hint) { it.orientationHint }
-        val horizontal = createListBox { orientation = ListOrientations.horizontal }
+        val horizontal = VaadinTagName.listBox { orientation = ListOrientations.horizontal }
         texts.bind(horizontalItems[0]) { it.one }
         texts.bind(horizontalItems[1]) { it.two }
         texts.bind(horizontalItems[2]) { it.three }
         horizontal.append(*horizontalItems.toTypedArray())
-        val disabledBox = createListBox()
+        val disabledBox = VaadinTagName.listBox()
         disabledBox.disabled = true
         texts.bind(disabledItems[0]) { it.disabledItemOne }
         texts.bind(disabledItems[1]) { it.disabledItemTwo }

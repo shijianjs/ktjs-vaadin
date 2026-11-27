@@ -18,6 +18,8 @@ import io.github.shijianjs.ktjs.vaadin.nextResize
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/scroller/test/scroller.test.js`.
@@ -38,7 +40,7 @@ class ScrollerTest {
         attached.clear()
     }
 
-    private fun newScroller(): ScrollerElement = attach(createScroller())
+    private fun newScroller(): ScrollerElement = attach(VaadinTagName.scroller())
 
     @Test
     fun isDefinedInTheCustomElementRegistry() {
@@ -246,7 +248,7 @@ class ScrollerTest {
 
     @Test
     fun createScrollerAppliesTheConfigureBlock() {
-        val scroller = attach(createScroller { scrollDirection = ScrollerScrollDirections.vertical })
+        val scroller = attach(VaadinTagName.scroller { scrollDirection = ScrollerScrollDirections.vertical })
 
         assertEquals("vertical", scroller.scrollDirection.unsafeCast<String>())
     }
@@ -255,6 +257,6 @@ class ScrollerTest {
     fun tagNameAndAttributeConstantsAreExposed() {
         val scroller = document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.scroller)
         assertEquals("vaadin-scroller", scroller.tagName.lowercase())
-        assertEquals("scroll-direction", createScroller().scrollDirectionAttr.name)
+        assertEquals("scroll-direction", VaadinTagName.scroller().scrollDirectionAttr.name)
     }
 }

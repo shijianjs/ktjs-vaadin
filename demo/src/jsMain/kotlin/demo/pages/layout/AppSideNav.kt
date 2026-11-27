@@ -9,12 +9,10 @@ import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.sidenav.SideNavElement
 import io.github.shijianjs.ktjs.vaadin.sidenav.SideNavItemElement
-import io.github.shijianjs.ktjs.vaadin.sidenav.createSideNav
-import io.github.shijianjs.ktjs.vaadin.sidenav.createSideNavItem
 import web.cssom.`var`
 import web.html.HtmlTagName
 
@@ -30,7 +28,7 @@ internal class AppSideNav : CustomElementAdapter() {
     private val texts = Binder(appSideNavTexts)
 
     private val nav: SideNavElement =
-        createSideNav().apply {
+        VaadinTagName.sideNav().apply {
             inlineStyle.margin = `var`(LumoCustomProperties.SPACE_S)
             append(
                 item("vaadin:dashboard") { it.dashboard },
@@ -49,10 +47,10 @@ internal class AppSideNav : CustomElementAdapter() {
     }
 
     private fun item(iconName: String, copy: (AppSideNavTexts) -> String): SideNavItemElement =
-        createSideNavItem().apply {
+        VaadinTagName.sideNavItem().apply {
             val label = HtmlTagName.span()
             texts.bind(label, copy) { label.textContent = it }
-            append(createIcon { icon = iconName }.apply { slot = "prefix" }, label)
+            append(VaadinTagName.icon { icon = iconName }.apply { slot = "prefix" }, label)
         }
 
     /** Writes the destinations in [lang]. */

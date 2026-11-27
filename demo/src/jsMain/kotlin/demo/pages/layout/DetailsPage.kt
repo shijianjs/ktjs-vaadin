@@ -26,20 +26,13 @@ import demo.ui.jsArray
 import js.objects.unsafeJso
 import kotlin.js.JsAny
 import io.github.shijianjs.ktjs.vaadin.badge.BadgeElement
-import io.github.shijianjs.ktjs.vaadin.badge.createBadge
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.combobox.ComboBoxElement
-import io.github.shijianjs.ktjs.vaadin.combobox.createComboBox
 import io.github.shijianjs.ktjs.vaadin.details.DetailsElement
-import io.github.shijianjs.ktjs.vaadin.details.createDetails
-import io.github.shijianjs.ktjs.vaadin.details.createDetailsSummary
 import io.github.shijianjs.ktjs.vaadin.formlayout.FormLayoutResponsiveStep
 import io.github.shijianjs.ktjs.vaadin.formlayout.StringOrDouble
-import io.github.shijianjs.ktjs.vaadin.formlayout.createFormLayout
-import io.github.shijianjs.ktjs.vaadin.horizontallayout.createHorizontalLayout
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldElement
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import web.html.HTMLSpanElement
 import io.github.shijianjs.ktjs.vaadin.badge.BadgeVariants
 import io.github.shijianjs.ktjs.vaadin.horizontallayout.HorizontalLayoutVariants
@@ -47,7 +40,7 @@ import io.github.shijianjs.ktjs.vaadin.details.DetailsVariants
 
 /** A combo box over a fixed list of countries, labelled through `item-label-path`. */
 internal fun countryComboBox(label: String): ComboBoxElement =
-    createComboBox {
+    VaadinTagName.comboBox {
         this.label = label
         itemLabelPath = "name"
         itemValuePath = "name"
@@ -65,7 +58,7 @@ internal class DetailsPage : DemoPage() {
 
     private val frame = PageFrame(ENTRY)
 
-    private val basicDetails: DetailsElement = createDetails()
+    private val basicDetails: DetailsElement = VaadinTagName.details()
 
     private val analytics = linkGroup(3)
 
@@ -74,26 +67,26 @@ internal class DetailsPage : DemoPage() {
     private val finances = linkGroup(3)
 
     /** The custom-summary example: its heading text and the badge suffix. */
-    private val customDetails: DetailsElement = createDetails { opened = true }
+    private val customDetails: DetailsElement = VaadinTagName.details { opened = true }
 
     private val summaryHeading: HTMLSpanElement = HtmlTagName.span()
 
     private val errorsSuffix: HTMLSpanElement = HtmlTagName.span()
 
-    private val errorBadge: BadgeElement = createBadge { number = 2.0 }
+    private val errorBadge: BadgeElement = VaadinTagName.badge { number = 2.0 }
 
-    private val addressField: TextFieldElement = createTextField()
+    private val addressField: TextFieldElement = VaadinTagName.textField()
 
-    private val zipField: TextFieldElement = createTextField()
+    private val zipField: TextFieldElement = VaadinTagName.textField()
 
-    private val cityField: TextFieldElement = createTextField()
+    private val cityField: TextFieldElement = VaadinTagName.textField()
 
     private val countryField: ComboBoxElement = countryComboBox("Country")
 
-    private val disabledDetails: DetailsElement = createDetails()
+    private val disabledDetails: DetailsElement = VaadinTagName.details()
 
     /** The three themed blocks; their only copy is the summary. */
-    private val themedDetails: List<DetailsElement> = listOf(createDetails(), createDetails(), createDetails())
+    private val themedDetails: List<DetailsElement> = listOf(VaadinTagName.details(), VaadinTagName.details(), VaadinTagName.details())
 
     init {
         frame.mount(this)
@@ -123,12 +116,12 @@ internal class DetailsPage : DemoPage() {
         texts.bind(summarySection.heading) { it.summaryHeading }
         texts.bind(summarySection.hint) { it.summaryHint }
         customDetails.dataset["test"] = "details-custom-summary"
-        val summaryNode = createDetailsSummary()
+        val summaryNode = VaadinTagName.detailsSummary()
         summaryNode.slot = "summary"
         errorBadge.addTheme(BadgeVariants.error)
-        errorBadge.append(createIcon { icon = "vaadin:exclamation-circle" }.apply { slot = "icon" }, errorsSuffix)
+        errorBadge.append(VaadinTagName.icon { icon = "vaadin:exclamation-circle" }.apply { slot = "icon" }, errorsSuffix)
         summaryNode.append(
-            createHorizontalLayout { addTheme(HorizontalLayoutVariants.spacing) }.apply {
+            VaadinTagName.horizontalLayout { addTheme(HorizontalLayoutVariants.spacing) }.apply {
                 inlineStyle.alignItems = AlignItems.center
                 append(summaryHeading, errorBadge)
             },
@@ -137,7 +130,7 @@ internal class DetailsPage : DemoPage() {
         addressField.setAttribute("colspan", "2")
         zipField.required = true
         cityField.required = true
-        val form = createFormLayout()
+        val form = VaadinTagName.formLayout()
         form.responsiveSteps =
             arrayOf(
                 unsafeJso<FormLayoutResponsiveStep> {
@@ -294,7 +287,7 @@ internal class DetailsPage : DemoPage() {
         )
         private fun linkGroup(itemCount: Int): LinkGroup {
             val anchors = List(itemCount) { kitAnchor("", "#/details") }
-            val details = createDetails { opened = true }
+            val details = VaadinTagName.details { opened = true }
             details.append(Col.NAME { add(*anchors.toTypedArray()) })
             return LinkGroup(details, anchors)
         }

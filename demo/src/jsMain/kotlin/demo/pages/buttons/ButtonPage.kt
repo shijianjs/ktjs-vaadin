@@ -25,16 +25,11 @@ import demo.pages.overlays.ariaLabel
 import demo.ui.Images
 import demo.ui.PageMeta
 import js.objects.unsafeJso
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.emailfield.createEmailField
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.formlayout.FormLayoutLabelsPositions
 import io.github.shijianjs.ktjs.vaadin.formlayout.FormLayoutResponsiveStep
 import io.github.shijianjs.ktjs.vaadin.formlayout.StringOrDouble
-import io.github.shijianjs.ktjs.vaadin.formlayout.createFormLayout
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
-import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import web.html.HTMLElement
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
@@ -71,41 +66,41 @@ internal class ButtonPage : DemoPage() {
 
     // --- single components whose text is translated, in examples without state ----------------------
 
-    private val addItemButton = createButton()
+    private val addItemButton = VaadinTagName.button()
 
-    private val closeButton = createButton()
+    private val closeButton = VaadinTagName.button()
 
-    private val closeTooltip = createTooltip()
+    private val closeTooltip = VaadinTagName.tooltip()
 
-    private val leftButton = createButton()
+    private val leftButton = VaadinTagName.button()
 
-    private val rightButton = createButton()
+    private val rightButton = VaadinTagName.button()
 
-    private val logoButton = createButton()
+    private val logoButton = VaadinTagName.button()
 
     private val logo = HtmlTagName.img { src = Images.vaadinLogo; width = 100 }
 
-    private val focusButton = createButton().apply { setAttribute("focus-ring", "") }
+    private val focusButton = VaadinTagName.button().apply { setAttribute("focus-ring", "") }
 
-    private val plainFocusButton = createButton()
+    private val plainFocusButton = VaadinTagName.button()
 
-    private val emailField = createEmailField { value = "john.smith@example.com" }.apply {
+    private val emailField = VaadinTagName.emailField { value = "john.smith@example.com" }.apply {
         setAttribute("colspan", "2")
     }
 
-    private val firstNameField = createTextField { value = "John" }
+    private val firstNameField = VaadinTagName.textField { value = "John" }
 
-    private val lastNameField = createTextField { value = "Smith" }
+    private val lastNameField = VaadinTagName.textField { value = "Smith" }
 
-    private val createAccountButton = createButton().addTheme(ButtonVariants.primary)
+    private val createAccountButton = VaadinTagName.button().addTheme(ButtonVariants.primary)
 
-    private val cancelButton = createButton()
+    private val cancelButton = VaadinTagName.button()
 
-    private val dialogDeleteButton = createButton().addTheme(ButtonVariants.error)
+    private val dialogDeleteButton = VaadinTagName.button().addTheme(ButtonVariants.error)
 
-    private val dialogCancelButton = createButton().apply { slot = "end" }
+    private val dialogCancelButton = VaadinTagName.button().apply { slot = "end" }
 
-    private val dialogCreateButton = createButton().addTheme(ButtonVariants.primary).apply { slot = "end" }
+    private val dialogCreateButton = VaadinTagName.button().addTheme(ButtonVariants.primary).apply { slot = "end" }
 
     private val variantCaption = texts.bind(exampleCaption(), { it.variantsHintCaption })
 
@@ -154,12 +149,12 @@ internal class ButtonPage : DemoPage() {
         texts.bind(section.heading, { it.iconsTitle })
         texts.bind(section.hint, { it.iconsHint })
         if (addItemButton.childElementCount == 0) {
-            addItemButton.append(createIcon { icon = "vaadin:plus" })
-            closeButton.append(createIcon { icon = "vaadin:close" })
+            addItemButton.append(VaadinTagName.icon { icon = "vaadin:plus" })
+            closeButton.append(VaadinTagName.icon { icon = "vaadin:close" })
             closeTooltip.slot = "tooltip"
             closeButton.append(closeTooltip)
-            leftButton.append(createIcon { icon = "vaadin:arrow-left" }.apply { slot = "prefix" })
-            rightButton.append(createIcon { icon = "vaadin:arrow-right" }.apply { slot = "suffix" })
+            leftButton.append(VaadinTagName.icon { icon = "vaadin:arrow-left" }.apply { slot = "prefix" })
+            rightButton.append(VaadinTagName.icon { icon = "vaadin:arrow-right" }.apply { slot = "suffix" })
         }
         section.body.append(ExampleBox.NAME { add(Row.NAME { add(addItemButton, closeButton, leftButton, rightButton) }) })
         return section.root
@@ -180,7 +175,7 @@ internal class ButtonPage : DemoPage() {
         texts.bind(section.heading, { it.disabledTitle })
         texts.bind(section.hint, { it.disabledHint })
         // The three disabled variants carry the variant names themselves — those are the values, not copy.
-        val disabledVariants = Row.NAME { add(createButton { textContent = "primary" }.addTheme(ButtonVariants.primary).apply { disabled = true }, createButton { textContent = "secondary" }.apply { disabled = true }, createButton { textContent = "tertiary" }.addTheme(ButtonVariants.tertiary).apply { disabled = true }) }
+        val disabledVariants = Row.NAME { add(VaadinTagName.button { textContent = "primary" }.addTheme(ButtonVariants.primary).apply { disabled = true }, VaadinTagName.button { textContent = "secondary" }.apply { disabled = true }, VaadinTagName.button { textContent = "tertiary" }.addTheme(ButtonVariants.tertiary).apply { disabled = true }) }
         section.body.append(ExampleBox.NAME { add(Col.NAME { add(disabledVariants, enabledToggle) }) })
         return section.root
     }
@@ -197,7 +192,7 @@ internal class ButtonPage : DemoPage() {
         val section = SectionBlock.NAME { show() }
         texts.bind(section.heading, { it.formsTitle })
         texts.bind(section.hint, { it.formsHint })
-        val form = createFormLayout().apply {
+        val form = VaadinTagName.formLayout().apply {
             responsiveSteps =
                 arrayOf(
                     unsafeJso<FormLayoutResponsiveStep> {
@@ -228,7 +223,7 @@ internal class ButtonPage : DemoPage() {
         texts.bind(section.heading, { it.sizesTitle })
         texts.bind(section.hint, { it.sizesHint })
         section.body.append(
-            ExampleBox.NAME { add(Row.NAME { add(createButton { textContent = "Large" }.addTheme(ButtonVariants.large), createButton { textContent = "Normal" }, createButton { textContent = "Small" }.addTheme(ButtonVariants.small)) }) },
+            ExampleBox.NAME { add(Row.NAME { add(VaadinTagName.button { textContent = "Large" }.addTheme(ButtonVariants.large), VaadinTagName.button { textContent = "Normal" }, VaadinTagName.button { textContent = "Small" }.addTheme(ButtonVariants.small)) }) },
         )
         return section.root
     }
@@ -237,7 +232,7 @@ internal class ButtonPage : DemoPage() {
         val section = SectionBlock.NAME { show() }
         texts.bind(section.heading, { it.stylesTitle })
         texts.bind(section.hint, { it.stylesHint })
-        val variants = Row.NAME { add(createButton { textContent = "Primary" }.addTheme(ButtonVariants.primary), createButton { textContent = "Secondary" }, createButton { textContent = "Tertiary" }.addTheme(ButtonVariants.tertiary), createButton { textContent = "Tertiary inline" }.addTheme(ButtonVariants.tertiaryInline), createButton { textContent = "Contrast" }.addTheme(ButtonVariants.contrast)) }
+        val variants = Row.NAME { add(VaadinTagName.button { textContent = "Primary" }.addTheme(ButtonVariants.primary), VaadinTagName.button { textContent = "Secondary" }, VaadinTagName.button { textContent = "Tertiary" }.addTheme(ButtonVariants.tertiary), VaadinTagName.button { textContent = "Tertiary inline" }.addTheme(ButtonVariants.tertiaryInline), VaadinTagName.button { textContent = "Contrast" }.addTheme(ButtonVariants.contrast)) }
         section.body.append(
             ExampleBox.NAME { add(variants) },
             ExampleBox.NAME { add(variantCaption, variantLog) },
@@ -252,7 +247,7 @@ internal class ButtonPage : DemoPage() {
         // The variant names are the captions here; they are the same word in both languages.
         for (variant in listOf(ButtonVariants.success, ButtonVariants.warning, ButtonVariants.error)) {
             section.body.append(
-                ExampleBox.NAME { show(variant.name); add(Row.NAME { add(createButton { textContent = "Primary" }.addTheme(ButtonVariants.primary, variant), createButton { textContent = "Secondary" }.addTheme(variant), createButton { textContent = "Tertiary" }.addTheme(ButtonVariants.tertiary, variant)) }) },
+                ExampleBox.NAME { show(variant.name); add(Row.NAME { add(VaadinTagName.button { textContent = "Primary" }.addTheme(ButtonVariants.primary, variant), VaadinTagName.button { textContent = "Secondary" }.addTheme(variant), VaadinTagName.button { textContent = "Tertiary" }.addTheme(ButtonVariants.tertiary, variant)) }) },
             )
         }
         return section.root

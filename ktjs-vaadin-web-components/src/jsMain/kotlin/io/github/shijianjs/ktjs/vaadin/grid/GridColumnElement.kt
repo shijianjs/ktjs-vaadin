@@ -25,10 +25,6 @@ private external object GridColumnElementModule {
 /** Imports `@vaadin/grid/src/vaadin-grid-column.js`, registering `<vaadin-grid-column>`, and returns the element class. */
 fun registerGridColumn(): web.components.CustomElementConstructor<GridColumnElement> = GridColumnElementModule.GridColumn
 
-/** Creates a `<vaadin-grid-column>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createGridColumn(configure: GridColumnElement.() -> Unit = {}): GridColumnElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.gridColumn).apply(configure)
-
 /** Typed attributes of `<vaadin-grid-column>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * Automatically sets the width of the column based on the column contents when this is set to `true`.

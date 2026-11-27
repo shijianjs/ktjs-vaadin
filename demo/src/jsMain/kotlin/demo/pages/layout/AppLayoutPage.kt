@@ -31,15 +31,9 @@ import io.github.shijianjs.ktjs.vaadin.applayout.AppLayoutCustomProperties
 import io.github.shijianjs.ktjs.vaadin.applayout.AppLayoutElement
 import io.github.shijianjs.ktjs.vaadin.applayout.AppLayoutEvents
 import io.github.shijianjs.ktjs.vaadin.applayout.AppLayoutPrimarySections
-import io.github.shijianjs.ktjs.vaadin.applayout.createAppLayout
-import io.github.shijianjs.ktjs.vaadin.applayout.createDrawerToggle
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.grid.GridElement
-import io.github.shijianjs.ktjs.vaadin.grid.createGrid
-import io.github.shijianjs.ktjs.vaadin.grid.createGridColumn
-import io.github.shijianjs.ktjs.vaadin.horizontallayout.createHorizontalLayout
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
-import io.github.shijianjs.ktjs.vaadin.verticallayout.createVerticalLayout
 import web.cssom.AlignItems
 import web.cssom.Border
 import web.cssom.Contain
@@ -192,7 +186,7 @@ internal class AppLayoutPage : DemoPage() {
         texts.bind(navbarSection.hint) { it.navbarHint }
         val navbarLayout = boxedAppLayout(12.rem)
         navbarLayout.dataset["test"] = "app-layout-navbar"
-        val navLinks = createHorizontalLayout().apply {
+        val navLinks = VaadinTagName.horizontalLayout().apply {
             slot = "navbar"
             inlineStyle.flex = number(1.0)
             inlineStyle.height = 2.25.rem
@@ -218,7 +212,7 @@ internal class AppLayoutPage : DemoPage() {
         texts.bind(sideNavbar.captionNode) { it.dashboard }
         sideLayout.append(sideNavbar, drawer(), content { it.dashboardContent })
         val placementReadout = Readout("primarySection = drawer")
-        val placementButton = createButton().addTheme(ButtonVariants.tertiary).apply {
+        val placementButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary).apply {
             clickEvent.addHandler {
                 val next =
                     if (sideLayout.primarySection == AppLayoutPrimarySections.drawer) {
@@ -278,7 +272,7 @@ internal class AppLayoutPage : DemoPage() {
         val bottomLayout = boxedAppLayout(18.rem)
         bottomLayout.dataset["test"] = "app-layout-bottom"
         bottomLayout.setCustomProperty(AppLayoutCustomProperties.TOUCH_OPTIMIZED, "true")
-        val bottomNav = createHorizontalLayout().apply {
+        val bottomNav = VaadinTagName.horizontalLayout().apply {
             slot = "navbar touch-optimized"
             inlineStyle.width = 100.pct
             inlineStyle.justifyContent = JustifyContent.spaceEvenly
@@ -306,7 +300,7 @@ internal class AppLayoutPage : DemoPage() {
         texts.bind(drawerTitle) { it.myApp }
         drawerTitle.slot = "drawer"
         drawerTitle.inlineStyle.margin = `var`(LumoCustomProperties.SPACE_M)
-        val secondaryNavbar = createVerticalLayout().apply {
+        val secondaryNavbar = VaadinTagName.verticalLayout().apply {
             slot = "navbar"
             inlineStyle.padding = Padding(`var`(LumoCustomProperties.SPACE_S), `var`(LumoCustomProperties.SPACE_M))
         }
@@ -314,14 +308,14 @@ internal class AppLayoutPage : DemoPage() {
         texts.bind(orderHeading) { it.orders }
         orderHeading.inlineStyle.margin = Margin(0.px, 0.px)
         secondaryNavbar.append(
-            createHorizontalLayout().apply {
+            VaadinTagName.horizontalLayout().apply {
                 inlineStyle.alignItems = AlignItems.center
                 append(
-                    createDrawerToggle().apply { inlineStyle.marginInlineEnd = `var`(LumoCustomProperties.SPACE_S) },
+                    VaadinTagName.drawerToggle().apply { inlineStyle.marginInlineEnd = `var`(LumoCustomProperties.SPACE_S) },
                     orderHeading,
                 )
             },
-            createHorizontalLayout().apply {
+            VaadinTagName.horizontalLayout().apply {
                 inlineStyle.height = 2.25.rem
                 inlineStyle.justifyContent = JustifyContent.center
                 inlineStyle.gap = 0.5.rem
@@ -385,21 +379,21 @@ private fun boxedAppLayout(
     height: Length? = null,
     configure: AppLayoutElement.() -> Unit = {},
 ): AppLayoutElement {
-    val layout = createAppLayout(configure)
+    val layout = VaadinTagName.appLayout(configure)
     if (height != null) layout.inlineStyle.height = height
     layout.inlineStyle.contain = Contain.paint
     return layout
 }
 
 /** A grid of demo people used by the scrolling examples of the app layout page. */private fun appPeopleGrid(rows: Int, allRowsVisible: Boolean): GridElement {
-    val grid = createGrid()
+    val grid = VaadinTagName.grid()
     grid.items = gridItems(people(rows))
     grid.allRowsVisible = allRowsVisible
     grid.append(
-        createGridColumn { path = "firstName" },
-        createGridColumn { path = "lastName" },
-        createGridColumn { path = "email" },
-        createGridColumn { path = "profession" },
+        VaadinTagName.gridColumn { path = "firstName" },
+        VaadinTagName.gridColumn { path = "lastName" },
+        VaadinTagName.gridColumn { path = "email" },
+        VaadinTagName.gridColumn { path = "profession" },
     )
     return grid
 

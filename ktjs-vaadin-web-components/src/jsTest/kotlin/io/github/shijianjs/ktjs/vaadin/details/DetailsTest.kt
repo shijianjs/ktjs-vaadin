@@ -21,6 +21,8 @@ import io.github.shijianjs.ktjs.vaadin.on
 import io.github.shijianjs.ktjs.vaadin.shadowQuery
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/details/test/details.test.js`.
@@ -37,7 +39,7 @@ class DetailsTest {
 
     @BeforeTest
     fun register() {
-        // Markup fixtures need the element definitions; `createDetails` registers them as a side
+        // Markup fixtures need the element definitions; `VaadinTagName.details` registers them as a side
         // effect, but the translated tests build their fixtures from HTML like upstream does.
         registerDetails()
         registerDetailsSummary()
@@ -49,7 +51,7 @@ class DetailsTest {
         attached.clear()
     }
 
-    private fun newDetails(): DetailsElement = attach(createDetails())
+    private fun newDetails(): DetailsElement = attach(VaadinTagName.details())
 
     @Test
     fun isDefinedInTheCustomElementRegistry() {
@@ -230,14 +232,14 @@ class DetailsTest {
 
     @Test
     fun createDetailsAppliesTheConfigureBlock() {
-        val details = attach(createDetails { summary = "Summary" })
+        val details = attach(VaadinTagName.details { summary = "Summary" })
 
         assertEquals("Summary", details.summary)
     }
 
     @Test
     fun createDetailsSummaryAppliesTheConfigureBlock() {
-        val summary = attach(createDetailsSummary { opened = true })
+        val summary = attach(VaadinTagName.detailsSummary { opened = true })
 
         assertTrue(summary.opened)
     }
@@ -249,12 +251,12 @@ class DetailsTest {
             "vaadin-details-summary",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.detailsSummary).tagName.lowercase(),
         )
-        assertEquals("opened", createDetails().openedAttr.name)
-        assertEquals("summary", createDetails().summaryAttr.name)
-        assertEquals("disabled", createDetails().disabledAttr.name)
-        assertEquals("autofocus", createDetails().autofocusAttr.name)
-        assertEquals("opened", createDetailsSummary().openedAttr.name)
-        assertEquals("disabled", createDetailsSummary().disabledAttr.name)
+        assertEquals("opened", VaadinTagName.details().openedAttr.name)
+        assertEquals("summary", VaadinTagName.details().summaryAttr.name)
+        assertEquals("disabled", VaadinTagName.details().disabledAttr.name)
+        assertEquals("autofocus", VaadinTagName.details().autofocusAttr.name)
+        assertEquals("opened", VaadinTagName.detailsSummary().openedAttr.name)
+        assertEquals("disabled", VaadinTagName.detailsSummary().disabledAttr.name)
     }
 
     @Test

@@ -65,10 +65,6 @@ private external object TabSheetElementModule {
 /** Imports `@vaadin/tabsheet/src/vaadin-tabsheet.js`, registering `<vaadin-tabsheet>`, and returns the element class. */
 fun registerTabSheet(): web.components.CustomElementConstructor<TabSheetElement> = TabSheetElementModule.TabSheet
 
-/** Creates a `<vaadin-tabsheet>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createTabSheet(configure: TabSheetElement.() -> Unit = {}): TabSheetElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.tabsheet).apply(configure)
-
 /** Typed attributes of `<vaadin-tabsheet>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * The index of the selected tab.

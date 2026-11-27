@@ -17,6 +17,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/context-menu/test/context-menu.test.js` and the public part of
@@ -41,7 +43,7 @@ class ContextMenuTest {
         attached.clear()
     }
 
-    private fun newMenu(): ContextMenuElement = attach(createContextMenu())
+    private fun newMenu(): ContextMenuElement = attach(VaadinTagName.contextMenu())
 
     private fun items(): Array<ContextMenuItemData> = js(
         "[{ text: 'Edit' }, { text: 'Delete' }, { component: 'separator' }]",
@@ -113,7 +115,7 @@ class ContextMenuTest {
 
     @Test
     fun createContextMenuAppliesTheConfigureBlock() {
-        val menu = attach(createContextMenu())
+        val menu = attach(VaadinTagName.contextMenu())
         menu.items = items()
 
         assertEquals(3, menu.items?.size)
@@ -125,11 +127,11 @@ class ContextMenuTest {
             "vaadin-context-menu",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.contextMenu).tagName.lowercase(),
         )
-        assertEquals("open-on", createContextMenu().openOnAttr.name)
-        assertEquals("close-on", createContextMenu().closeOnAttr.name)
-        assertEquals("selector", createContextMenu().selectorAttr.name)
-        assertEquals("opened", createContextMenu().openedAttr.name)
-        assertEquals("position", createContextMenu().positionAttr.name)
+        assertEquals("open-on", VaadinTagName.contextMenu().openOnAttr.name)
+        assertEquals("close-on", VaadinTagName.contextMenu().closeOnAttr.name)
+        assertEquals("selector", VaadinTagName.contextMenu().selectorAttr.name)
+        assertEquals("opened", VaadinTagName.contextMenu().openedAttr.name)
+        assertEquals("position", VaadinTagName.contextMenu().positionAttr.name)
     }
 
     @Test

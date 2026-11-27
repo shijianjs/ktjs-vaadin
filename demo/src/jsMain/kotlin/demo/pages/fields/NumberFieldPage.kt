@@ -20,17 +20,11 @@ import demo.ui.PageFrame
 import demo.ui.PageMeta
 import demo.ui.Readout
 import demo.ui.listen
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.formlayout.createFormItem
-import io.github.shijianjs.ktjs.vaadin.formlayout.createFormLayout
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.integerfield.IntegerFieldElement
 import io.github.shijianjs.ktjs.vaadin.integerfield.IntegerFieldEvents
-import io.github.shijianjs.ktjs.vaadin.integerfield.createIntegerField
 import io.github.shijianjs.ktjs.vaadin.numberfield.NumberFieldElement
 import io.github.shijianjs.ktjs.vaadin.numberfield.NumberFieldEvents
-import io.github.shijianjs.ktjs.vaadin.numberfield.createNumberField
-import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLElement
@@ -44,19 +38,19 @@ internal class NumberFieldPage : DemoPage() {
 
     private val frame = PageFrame(ENTRY)
 
-    private val balance = createNumberField()
+    private val balance = VaadinTagName.numberField()
 
     private val balanceReadout = Readout("")
 
-    private val adults = createIntegerField { value = "2"; min = 0.0; max = 9.0; stepButtonsVisible = true }
+    private val adults = VaadinTagName.integerField { value = "2"; min = 0.0; max = 9.0; stepButtonsVisible = true }
 
-    private val childrenField = createIntegerField { value = "2"; min = 0.0; max = 9.0; stepButtonsVisible = true }
+    private val childrenField = VaadinTagName.integerField { value = "2"; min = 0.0; max = 9.0; stepButtonsVisible = true }
 
-    private val infants = createIntegerField { value = "1"; min = 0.0; max = 9.0; stepButtonsVisible = true }
+    private val infants = VaadinTagName.integerField { value = "1"; min = 0.0; max = 9.0; stepButtonsVisible = true }
 
     private val guestsReadout = Readout("")
 
-    private val quantity = createIntegerField { value = "2"; min = 1.0; max = 10.0; stepButtonsVisible = true }
+    private val quantity = VaadinTagName.integerField { value = "2"; min = 1.0; max = 10.0; stepButtonsVisible = true }
 
     private val validationReadout = Readout("")
 
@@ -64,7 +58,7 @@ internal class NumberFieldPage : DemoPage() {
 
     private var validationValid: Boolean? = null
 
-    private val duration = createNumberField { step = 0.5; value = "12.5"; stepButtonsVisible = true }
+    private val duration = VaadinTagName.numberField { step = 0.5; value = "12.5"; stepButtonsVisible = true }
 
     private val stepReadout = Readout("")
 
@@ -72,15 +66,15 @@ internal class NumberFieldPage : DemoPage() {
 
     private var stepValid: Boolean? = null
 
-    private val price = createNumberField { value = "9.5"; step = 0.5; min = 0.0; max = 100.0 }
+    private val price = VaadinTagName.numberField { value = "9.5"; step = 0.5; min = 0.0; max = 100.0 }
 
     private val priceResult = Readout("")
 
     private var priceValid: Boolean? = null
 
-    private val onChange = createNumberField { value = "0" }
+    private val onChange = VaadinTagName.numberField { value = "0" }
 
-    private val onInput = createNumberField { value = "0" }
+    private val onInput = VaadinTagName.numberField { value = "0" }
 
     private val changeReadout = Readout("")
 
@@ -94,10 +88,10 @@ internal class NumberFieldPage : DemoPage() {
         frame.mount(this)
 
         fun number(copy: (NumberFieldTexts) -> String): NumberFieldElement =
-            createNumberField().also { node -> texts.bind(node, copy) { node.label = it } }
+            VaadinTagName.numberField().also { node -> texts.bind(node, copy) { node.label = it } }
 
         fun integer(copy: (NumberFieldTexts) -> String): IntegerFieldElement =
-            createIntegerField().also { node -> texts.bind(node, copy) { node.label = it } }
+            VaadinTagName.integerField().also { node -> texts.bind(node, copy) { node.label = it } }
 
         fun labelNode(copy: (NumberFieldTexts) -> String): HTMLElement =
             HtmlTagName.label().apply {
@@ -118,7 +112,7 @@ internal class NumberFieldPage : DemoPage() {
         balanceEur.append(HtmlTagName.span { textContent = "€" }.apply { slot = "suffix" })
         balance.listen(NumberFieldEvents.valueChanged) { showBalance() }
         val basicLayout =
-            createFormLayout {
+            VaadinTagName.formLayout {
                 autoResponsive = true
                 autoRows = true
             }
@@ -133,9 +127,9 @@ internal class NumberFieldPage : DemoPage() {
         listOf(adults, childrenField, infants).forEach { field ->
             field.listen(IntegerFieldEvents.valueChanged) { showGuests() }
         }
-        val adultsItem = createFormItem()
+        val adultsItem = VaadinTagName.formItem()
         adultsItem.append(labelNode { it.adults }, adults)
-        val childrenItem = createFormItem()
+        val childrenItem = VaadinTagName.formItem()
         val childrenLabel = HtmlTagName.label().apply { slot = "label" }
         val childrenTitle = HtmlTagName.span()
         texts.bind(childrenTitle, { it.children }) { childrenTitle.textContent = it }
@@ -146,10 +140,10 @@ internal class NumberFieldPage : DemoPage() {
             HtmlTagName.div({ className = MUTED_SMALL }).also { it.append(childrenAge) },
         )
         childrenItem.append(childrenLabel, childrenField)
-        val infantsItem = createFormItem()
+        val infantsItem = VaadinTagName.formItem()
         infantsItem.append(labelNode { it.infants }, infants)
         val guestLayout =
-            createFormLayout {
+            VaadinTagName.formLayout {
                 labelsAside = true
                 autoResponsive = true
             }
@@ -206,13 +200,13 @@ internal class NumberFieldPage : DemoPage() {
         texts.bind(variants.heading) { it.variantsHeading }
         texts.bind(variants.hint) { it.variantsHint }
         val variantLayout =
-            createFormLayout {
+            VaadinTagName.formLayout {
                 autoResponsive = true
                 autoRows = true
             }
         variantLayout.append(
-            createIntegerField { label = "X"; value = "-1284" },
-            createIntegerField { label = "Y"; value = "3910" },
+            VaadinTagName.integerField { label = "X"; value = "-1284" },
+            VaadinTagName.integerField { label = "Y"; value = "3910" },
         )
         variants.body.append(ExampleBox.NAME { add(variantLayout) })
         body.append(variants.root)
@@ -226,12 +220,12 @@ internal class NumberFieldPage : DemoPage() {
         texts.bind(featured, { it.placeholder }) { featured.placeholder = it }
         featured.clearButtonVisible = true
         featured.dataset["test"] = "number-field-features"
-        val featuredTooltip = createTooltip().apply { slot = "tooltip" }
+        val featuredTooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
         texts.bind(featuredTooltip, { it.tooltipText }) { featuredTooltip.text = it }
         featured.append(
             featuredTooltip,
             HtmlTagName.span { textContent = "$" }.apply { slot = "prefix" },
-            createIcon { icon = "vaadin:dollar" }.apply { slot = "suffix" },
+            VaadinTagName.icon { icon = "vaadin:dollar" }.apply { slot = "suffix" },
         )
         features.body.append(ExampleBox.NAME { add(featured) })
         body.append(features.root)
@@ -246,7 +240,7 @@ internal class NumberFieldPage : DemoPage() {
         val disabledField = number { it.disabled }
         disabledField.disabled = true
         val statesLayout =
-            createFormLayout {
+            VaadinTagName.formLayout {
                 autoResponsive = true
                 autoRows = true
             }
@@ -262,7 +256,7 @@ internal class NumberFieldPage : DemoPage() {
         texts.bind(price, { it.unitPriceError }) { price.errorMessage = it }
         price.stepButtonsVisible = true
         price.dataset["test"] = "number-field-range"
-        val validateButton = createButton()
+        val validateButton = VaadinTagName.button()
         texts.bind(validateButton) { it.validate }
         validateButton.clickEvent.addHandler {
             val parsed = price.value.toDoubleOrNull()

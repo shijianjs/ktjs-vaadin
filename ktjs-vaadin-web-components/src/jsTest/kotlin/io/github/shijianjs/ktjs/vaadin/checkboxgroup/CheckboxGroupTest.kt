@@ -20,6 +20,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/checkbox-group/test/checkbox-group.test.js`.
@@ -46,7 +48,7 @@ class CheckboxGroupTest {
         attached.clear()
     }
 
-    private fun newGroup(): CheckboxGroupElement = attach(createCheckboxGroup())
+    private fun newGroup(): CheckboxGroupElement = attach(VaadinTagName.checkboxGroup())
 
     private fun checkboxes(group: CheckboxGroupElement): Array<HTMLElement> =
         queryAll(group, "vaadin-checkbox")
@@ -225,7 +227,7 @@ class CheckboxGroupTest {
 
     @Test
     fun createCheckboxGroupAppliesTheConfigureBlock() {
-        val group = attach(createCheckboxGroup { label = "Choices" })
+        val group = attach(VaadinTagName.checkboxGroup { label = "Choices" })
 
         assertEquals("Choices", group.label)
     }
@@ -236,10 +238,10 @@ class CheckboxGroupTest {
             "vaadin-checkbox-group",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.checkboxGroup).tagName.lowercase(),
         )
-        assertEquals("label", createCheckboxGroup().labelAttr.name)
-        assertEquals("disabled", createCheckboxGroup().disabledAttr.name)
-        assertEquals("readonly", createCheckboxGroup().readonlyAttr.name)
-        assertEquals("required", createCheckboxGroup().requiredAttr.name)
+        assertEquals("label", VaadinTagName.checkboxGroup().labelAttr.name)
+        assertEquals("disabled", VaadinTagName.checkboxGroup().disabledAttr.name)
+        assertEquals("readonly", VaadinTagName.checkboxGroup().readonlyAttr.name)
+        assertEquals("required", VaadinTagName.checkboxGroup().requiredAttr.name)
     }
 
     @Test

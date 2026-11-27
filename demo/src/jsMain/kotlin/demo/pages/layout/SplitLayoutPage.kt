@@ -23,10 +23,8 @@ import demo.Groups
 import demo.bi
 import demo.ui.PageFrame
 import demo.ui.PageMeta
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.splitlayout.SplitLayoutOrientations
-import io.github.shijianjs.ktjs.vaadin.splitlayout.createSplitLayout
 import web.dom.clickEvent
 import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
@@ -38,7 +36,7 @@ internal class SplitLayoutPage : DemoPage() {
     private val frame = PageFrame(ENTRY)
 
     /** The sidebar toggle: its label is an attribute, so it is written here rather than bound. */
-    private val collapseButton = createButton()
+    private val collapseButton = VaadinTagName.button()
 
     init {
         frame.mount(this)
@@ -46,7 +44,7 @@ internal class SplitLayoutPage : DemoPage() {
         val basic = SectionBlock.NAME { show() }
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
-        val horizontal = createSplitLayout()
+        val horizontal = VaadinTagName.splitLayout()
         horizontal.inlineStyle.maxHeight = 17.rem
         horizontal.append(SplitMaster.NAME(), SplitDetail.NAME())
         basic.body.append(ExampleBox.NAME { add(horizontal) })
@@ -55,7 +53,7 @@ internal class SplitLayoutPage : DemoPage() {
         val position = SectionBlock.NAME { show() }
         texts.bind(position.heading) { it.positionHeading }
         texts.bind(position.hint) { it.positionHint }
-        val positioned = createSplitLayout()
+        val positioned = VaadinTagName.splitLayout()
         positioned.inlineStyle.maxHeight = 17.rem
         positioned.append(
             SplitMaster.NAME().apply { inlineStyle.width = 70.pct },
@@ -67,7 +65,7 @@ internal class SplitLayoutPage : DemoPage() {
         val minMax = SectionBlock.NAME { show() }
         texts.bind(minMax.heading) { it.minMaxHeading }
         texts.bind(minMax.hint) { it.minMaxHint }
-        val bounded = createSplitLayout()
+        val bounded = VaadinTagName.splitLayout()
         bounded.inlineStyle.maxHeight = 17.rem
         bounded.append(
             SplitMaster.NAME().apply {
@@ -82,7 +80,7 @@ internal class SplitLayoutPage : DemoPage() {
         val orientation = SectionBlock.NAME { show() }
         texts.bind(orientation.heading) { it.orientationHeading }
         texts.bind(orientation.hint) { it.orientationHint }
-        val vertical = createSplitLayout { this.orientation = SplitLayoutOrientations.vertical }
+        val vertical = VaadinTagName.splitLayout { this.orientation = SplitLayoutOrientations.vertical }
         vertical.inlineStyle.maxHeight = 22.rem
         vertical.append(SplitMaster.NAME(), SplitDetail.NAME())
         orientation.body.append(ExampleBox.NAME { add(vertical) })
@@ -91,12 +89,12 @@ internal class SplitLayoutPage : DemoPage() {
         val themes = SectionBlock.NAME { show() }
         texts.bind(themes.heading) { it.themesHeading }
         texts.bind(themes.hint) { it.themesHint }
-        val minimal = createSplitLayout().apply {
+        val minimal = VaadinTagName.splitLayout().apply {
             addTheme(SplitLayoutVariants.minimal)
             inlineStyle.maxHeight = 17.rem
             append(SplitMaster.NAME(), SplitDetail.NAME())
         }
-        val small = createSplitLayout().apply {
+        val small = VaadinTagName.splitLayout().apply {
             addTheme(SplitLayoutVariants.small)
             inlineStyle.maxHeight = 17.rem
             append(SplitMaster.NAME(), SplitDetail.NAME())
@@ -107,7 +105,7 @@ internal class SplitLayoutPage : DemoPage() {
         val toggle = SectionBlock.NAME { show() }
         texts.bind(toggle.heading) { it.toggleHeading }
         texts.bind(toggle.hint) { it.toggleHint }
-        val layout = createSplitLayout()
+        val layout = VaadinTagName.splitLayout()
         layout.dataset["test"] = "split-collapse"
         layout.inlineStyle.maxHeight = 17.rem
         val sidebar = HtmlTagName.div().apply {
@@ -125,7 +123,7 @@ internal class SplitLayoutPage : DemoPage() {
             sidebar.inlineStyle.width = sidebarWidth.pct
             detail.inlineStyle.width = (100 - sidebarWidth).pct
             collapseButton.replaceChildren(
-                createIcon { icon = if (collapsed) "vaadin:arrow-right" else "vaadin:arrow-left" },
+                VaadinTagName.icon { icon = if (collapsed) "vaadin:arrow-right" else "vaadin:arrow-left" },
             )
         }
         collapseButton.clickEvent.addHandler {

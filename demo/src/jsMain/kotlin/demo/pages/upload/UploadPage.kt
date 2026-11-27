@@ -38,8 +38,7 @@ import web.cssom.JustifyContent
 import web.cssom.px
 import js.objects.unsafeJso
 import kotlin.js.unsafeCast
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.notification.Notification
 import io.github.shijianjs.ktjs.vaadin.notification.NotificationShowOptions
 import io.github.shijianjs.ktjs.vaadin.upload.UploadElement
@@ -48,9 +47,6 @@ import io.github.shijianjs.ktjs.vaadin.upload.UploadFile
 import io.github.shijianjs.ktjs.vaadin.upload.UploadI18n
 import io.github.shijianjs.ktjs.vaadin.upload.UploadManager
 import io.github.shijianjs.ktjs.vaadin.upload.UploadManagerOptions
-import io.github.shijianjs.ktjs.vaadin.upload.createUploadButton
-import io.github.shijianjs.ktjs.vaadin.upload.createUploadDropZone
-import io.github.shijianjs.ktjs.vaadin.upload.createUploadFileList
 import io.github.shijianjs.ktjs.vaadin.upload.createUploadManager
 import web.dom.clickEvent
 import web.events.Event
@@ -182,7 +178,7 @@ internal class UploadPage : DemoPage() {
         uploadAll.listen(UploadEvents.uploadStart) { refreshReadout() }
         uploadAll.listen(UploadEvents.uploadProgress) { refreshReadout() }
         uploadAll.listen(UploadEvents.uploadSuccess) { refreshReadout() }
-        val startAll = createButton { textContent = "" }
+        val startAll = VaadinTagName.button { textContent = "" }
         texts.bind(startAll) { it.uploadAllFiles }
         startAll.addTheme(ButtonVariants.primary)
         startAll.clickEvent.addHandler { uploadAll.uploadFiles() }
@@ -319,7 +315,7 @@ internal class UploadPage : DemoPage() {
         texts.bind(customization.heading) { it.customHeading }
         texts.bind(customization.hint) { it.customHint }
 
-        val primaryButton = createButton { textContent = "" }
+        val primaryButton = VaadinTagName.button { textContent = "" }
         texts.bind(primaryButton) { it.uploadPdf }
         primaryButton.addTheme(ButtonVariants.primary)
         primaryButton.slot = "add-button"
@@ -360,7 +356,7 @@ internal class UploadPage : DemoPage() {
             append(dropLabelText, privacy)
         }
         dropLabel.append(
-            createIcon { icon = "vaadin:cloud-upload" }.apply { slot = "drop-label-icon" },
+            VaadinTagName.icon { icon = "vaadin:cloud-upload" }.apply { slot = "drop-label-icon" },
             dropLabelHolder,
         )
         val dropCaption = HtmlTagName.p()
@@ -383,7 +379,7 @@ internal class UploadPage : DemoPage() {
         }
         upload.listen(UploadEvents.uploadSuccess) { log.add("upload-success") }
         upload.listen(UploadEvents.uploadError) { log.add("upload-error") }
-        val start = createButton { textContent = "" }
+        val start = VaadinTagName.button { textContent = "" }
         texts.bind(start) { it.startUpload }
         start.addTheme(ButtonVariants.primary)
         start.clickEvent.addHandler { upload.uploadFiles() }
@@ -504,10 +500,10 @@ internal class UploadPage : DemoPage() {
                 ]
                 """.trimIndent(),
             )
-        val basicButton = createUploadButton { textContent = "" }
+        val basicButton = VaadinTagName.uploadButton { textContent = "" }
         texts.bind(basicButton) { it.selectFilesOne }
         basicButton.manager = basicManager
-        val basicList = createUploadFileList()
+        val basicList = VaadinTagName.uploadFileList()
         basicList.manager = basicManager
         fullWidth(basicList)
         val basicCaption = HtmlTagName.p()
@@ -517,10 +513,10 @@ internal class UploadPage : DemoPage() {
         val zoneManager = createUploadManager(unsafeJso<UploadManagerOptions> { target = "/api/fileupload"; maxFiles = 10.0 })
         mockSuccessfulRequests(zoneManager)
         files(zoneManager) { copy -> heldFiles(copy.queued, "Quarterly budget.pdf") }
-        val browseButton = createUploadButton { textContent = "" }
+        val browseButton = VaadinTagName.uploadButton { textContent = "" }
         texts.bind(browseButton) { it.browse }
         browseButton.manager = zoneManager
-        val dropZone = createUploadDropZone()
+        val dropZone = VaadinTagName.uploadDropZone()
         dropZone.manager = zoneManager
         dropZone.inlineStyle.boxSizing = BoxSizing.borderBox
         dropZone.inlineStyle.width = 100.pct
@@ -538,13 +534,13 @@ internal class UploadPage : DemoPage() {
                     columnGap = 8.px
                 }
                 append(
-                    createIcon { icon = "vaadin:upload" },
+                    VaadinTagName.icon { icon = "vaadin:upload" },
                     dropHint,
                     browseButton,
                 )
             },
         )
-        val zoneList = createUploadFileList()
+        val zoneList = VaadinTagName.uploadFileList()
         zoneList.manager = zoneManager
         fullWidth(zoneList)
         val zoneCaption = HtmlTagName.p()
@@ -563,10 +559,10 @@ internal class UploadPage : DemoPage() {
                 """.trimIndent(),
             )
         }
-        val thumbnailsButton = createUploadButton { textContent = "" }
+        val thumbnailsButton = VaadinTagName.uploadButton { textContent = "" }
         texts.bind(thumbnailsButton) { it.selectFilesOne }
         thumbnailsButton.manager = thumbnailsManager
-        val thumbnailsList = createUploadFileList()
+        val thumbnailsList = VaadinTagName.uploadFileList()
         thumbnailsList.manager = thumbnailsManager
         thumbnailsList.addTheme(UploadFileListVariants.thumbnails)
         fullWidth(thumbnailsList)
@@ -589,10 +585,10 @@ internal class UploadPage : DemoPage() {
 
         val lockedManager = createUploadManager(unsafeJso<UploadManagerOptions> { target = "/api/fileupload" })
         lockedManager.disabled = true
-        val lockedButton = createUploadButton { textContent = "" }
+        val lockedButton = VaadinTagName.uploadButton { textContent = "" }
         texts.bind(lockedButton) { it.uploadDisabled }
         lockedButton.manager = lockedManager
-        val lockedList = createUploadFileList()
+        val lockedList = VaadinTagName.uploadFileList()
         lockedList.manager = lockedManager
         lockedList.disabled = true
         fullWidth(lockedList)

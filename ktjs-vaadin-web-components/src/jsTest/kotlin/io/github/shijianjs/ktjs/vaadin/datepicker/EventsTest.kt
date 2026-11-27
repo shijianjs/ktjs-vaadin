@@ -10,6 +10,8 @@ import io.github.shijianjs.ktjs.vaadin.detachAll
 import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.on
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/date-picker/test/events.test.js`.
@@ -34,7 +36,7 @@ class EventsTest {
         attached.clear()
     }
 
-    private fun newDatePicker(): DatePickerElement = attach(createDatePicker())
+    private fun newDatePicker(): DatePickerElement = attach(VaadinTagName.datePicker())
 
     @Test
     fun doesNotFireChangeOnAProgrammaticValueChangeWhileOpened(): Promise<Unit> {

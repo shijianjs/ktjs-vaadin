@@ -5,8 +5,7 @@ import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.demo.page.Blocks.heading
-import io.github.shijianjs.ktjs.vaadin.applayout.createDrawerToggle
-import io.github.shijianjs.ktjs.vaadin.horizontallayout.createHorizontalLayout
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import web.cssom.AlignItems
 import web.cssom.Margin
@@ -21,7 +20,7 @@ import web.html.HTMLElement
  */
 
 internal class AppNavbar : CustomElementAdapter() {
-    private val toggle = createDrawerToggle().apply { inlineStyle.color = `var`(LumoCustomProperties.BODY_TEXT_COLOR) }
+    private val toggle = VaadinTagName.drawerToggle().apply { inlineStyle.color = `var`(LumoCustomProperties.BODY_TEXT_COLOR) }
 
     private val caption = heading(3).apply {
         inlineStyle.margin = Margin(0.px, 0.px)
@@ -33,7 +32,7 @@ internal class AppNavbar : CustomElementAdapter() {
 
     init {
         attachShadowRoot().append(
-            createHorizontalLayout().apply {
+            VaadinTagName.horizontalLayout().apply {
                 inlineStyle.alignItems = AlignItems.center
                 inlineStyle.gap = `var`(LumoCustomProperties.SPACE_S)
                 append(toggle, caption)

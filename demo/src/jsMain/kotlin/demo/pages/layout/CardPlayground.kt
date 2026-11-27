@@ -7,15 +7,10 @@ import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
-import io.github.shijianjs.ktjs.vaadin.avatar.createAvatar
-import io.github.shijianjs.ktjs.vaadin.badge.createBadge
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.card.CardElement
-import io.github.shijianjs.ktjs.vaadin.card.createCard
 import io.github.shijianjs.ktjs.vaadin.checkboxgroup.CheckboxGroupEvents
-import io.github.shijianjs.ktjs.vaadin.checkboxgroup.createCheckboxGroup
 import io.github.shijianjs.ktjs.vaadin.select.SelectEvents
-import io.github.shijianjs.ktjs.vaadin.select.createSelect
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import web.cssom.rem
 import web.html.HTMLElement
@@ -37,7 +32,7 @@ import io.github.shijianjs.ktjs.vaadin.card.CardVariant
 internal class CardPlayground : CustomElementAdapter(), CardTranslatable {
     private val preview: HTMLElement = HtmlTagName.div()
 
-    private val playground: CardElement = createCard().apply {
+    private val playground: CardElement = VaadinTagName.card().apply {
         dataset["test"] = "card-playground"
         addTheme(CardVariants.outlined, CardVariants.elevated, CardVariants.coverMedia)
         inlineStyle.maxWidth = 24.rem
@@ -58,9 +53,9 @@ internal class CardPlayground : CustomElementAdapter(), CardTranslatable {
 
     private val subtitleNode = CardSlotText.NAME { show("subtitle", "") }
 
-    private val suffixBadge = createBadge().addTheme(BadgeVariants.success).apply { slot = "header-suffix" }
+    private val suffixBadge = VaadinTagName.badge().addTheme(BadgeVariants.success).apply { slot = "header-suffix" }
 
-    private val footerButton = createButton().apply { slot = "footer" }
+    private val footerButton = VaadinTagName.button().apply { slot = "footer" }
 
     init {
         preview.style.apply {
@@ -100,7 +95,7 @@ internal class CardPlayground : CustomElementAdapter(), CardTranslatable {
         val nodes =
             linkedMapOf(
                 "media" to mediaNode,
-                "header-prefix" to createAvatar { abbr = "L" }.apply { slot = "header-prefix" },
+                "header-prefix" to VaadinTagName.avatar { abbr = "L" }.apply { slot = "header-prefix" },
                 "header" to header,
                 "title" to titleNode,
                 "subtitle" to subtitleNode,
@@ -110,7 +105,7 @@ internal class CardPlayground : CustomElementAdapter(), CardTranslatable {
             )
         playground.append(*nodes.values.toTypedArray())
 
-        val slotGroup = createCheckboxGroup().addTheme(CheckboxGroupVariants.vertical)
+        val slotGroup = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
         cardTexts.bind(slotGroup, { it.slotsLabel }) { slotGroup.label = it }
         val mediaSlotBox = playgroundCheckbox("media", "")
         cardTexts.bind(mediaSlotBox, { it.mediaSlot }) { mediaSlotBox.label = it }
@@ -128,19 +123,19 @@ internal class CardPlayground : CustomElementAdapter(), CardTranslatable {
         )
 
         val mediaSelect =
-            createSelect {
+            VaadinTagName.select {
                 items = selectOptions("Image", "Icon", "Avatar")
                 value = "0"
             }
         cardTexts.bind(mediaSelect, { it.mediaLabel }) { mediaSelect.label = it }
         val contentSelect =
-            createSelect {
+            VaadinTagName.select {
                 items = selectOptions("Text", "Scroller", "Image & Text")
                 value = "0"
             }
         cardTexts.bind(contentSelect, { it.contentLabel }) { contentSelect.label = it }
 
-        val themeGroup = createCheckboxGroup().addTheme(CheckboxGroupVariants.vertical)
+        val themeGroup = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
         cardTexts.bind(themeGroup, { it.themeLabel }) { themeGroup.label = it }
         themeGroup.append(
             playgroundCheckbox("outlined", "Outlined"),

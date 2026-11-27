@@ -14,6 +14,8 @@ import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/date-picker/test/validation.test.js`.
@@ -42,7 +44,7 @@ class ValidationTest {
     }
 
     private fun newDatePicker(configure: DatePickerElement.() -> Unit = {}): DatePickerElement =
-        attach(createDatePicker(configure))
+        attach(VaadinTagName.datePicker(configure))
 
     // basic
 

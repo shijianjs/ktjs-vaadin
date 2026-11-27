@@ -10,7 +10,7 @@ import demo.bi
 import demo.ui.PageMeta
 import demo.ui.Readout
 import demo.ui.REPO_SOURCE_ROOT
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.fieldhighlighter.AiFieldMarkerConfidences
 import io.github.shijianjs.ktjs.vaadin.fieldhighlighter.FieldHighlighter
 import io.github.shijianjs.ktjs.vaadin.fieldhighlighter.FieldHighlighterUser
@@ -29,7 +29,6 @@ import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
 import io.github.shijianjs.ktjs.vaadin.fieldhighlighter.AiFieldMarkerElement
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldElement
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import web.cssom.pct
 import web.html.HTMLAnchorElement
@@ -59,7 +58,7 @@ internal class FieldHighlighterPage : DemoPage() {
     /** The copy of [language]; readers below take their strings from here, never from the binder. */
     private val copy: FieldHighlighterTexts get() = fieldHighlighterTexts[language]
 
-    private val field: TextFieldElement = createTextField().apply {
+    private val field: TextFieldElement = VaadinTagName.textField().apply {
         dataset["test"] = "highlighted-field"
         inlineStyle.width = 100.pct
     }
@@ -70,19 +69,19 @@ internal class FieldHighlighterPage : DemoPage() {
 
     private val bob: FieldHighlighterUser = fieldHighlighterUser(2.0, "Bob", 1.0)
 
-    private val addAlice: ButtonElement = createButton()
+    private val addAlice: ButtonElement = VaadinTagName.button()
 
-    private val addBob: ButtonElement = createButton().addTheme(ButtonVariants.tertiary)
+    private val addBob: ButtonElement = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
 
-    private val removeAll: ButtonElement = createButton().addTheme(ButtonVariants.tertiary)
+    private val removeAll: ButtonElement = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
 
-    private val aiField: TextFieldElement = createTextField().apply { inlineStyle.width = 100.pct }
+    private val aiField: TextFieldElement = VaadinTagName.textField().apply { inlineStyle.width = 100.pct }
 
     private val marker: AiFieldMarkerElement = createAiFieldMarker { working = true }.apply {
         confidence = AiFieldMarkerConfidences.high
     }
 
-    private val toggleGeneration: ButtonElement = createButton()
+    private val toggleGeneration: ButtonElement = VaadinTagName.button()
 
     private val links = mutableListOf<HTMLAnchorElement>()
 

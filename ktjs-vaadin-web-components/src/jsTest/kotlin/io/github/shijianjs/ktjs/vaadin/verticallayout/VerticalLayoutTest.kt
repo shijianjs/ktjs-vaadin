@@ -12,6 +12,8 @@ import io.github.shijianjs.ktjs.vaadin.themablemixin.themeAttr
 import io.github.shijianjs.ktjs.vaadin.nextFrame
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/vertical-layout/test/vertical-layout.test.js`.
@@ -33,7 +35,7 @@ class VerticalLayoutTest {
     @Test
     fun isDefinedInTheCustomElementRegistry() {
         val ctor = registerVerticalLayout()
-        val layout = attach(createVerticalLayout())
+        val layout = attach(VaadinTagName.verticalLayout())
 
         assertEquals("vaadin-vertical-layout", layout.tagName.lowercase())
         assertEquals("vaadin-vertical-layout", js("(ctor) => ctor.is")(ctor) as String)
@@ -41,14 +43,14 @@ class VerticalLayoutTest {
 
     @Test
     fun boxSizingIsBorderBox() {
-        val layout = attach(createVerticalLayout())
+        val layout = attach(VaadinTagName.verticalLayout())
         assertEquals("border-box", js("(element) => getComputedStyle(element).boxSizing")(layout) as String)
     }
 
     @Test
     fun spacingThemeDoesNotOccupySpaceOutside() {
         val wrapper = attach(document.createElement("div"))
-        val layout = createVerticalLayout()
+        val layout = VaadinTagName.verticalLayout()
         layout.appendChild(document.createElement("div"))
         wrapper.appendChild(layout)
 
@@ -61,7 +63,7 @@ class VerticalLayoutTest {
 
     @Test
     fun childrenDoNotGetFlexOrMinHeight(): Promise<Unit> {
-        val layout = attach(createVerticalLayout())
+        val layout = attach(VaadinTagName.verticalLayout())
         val plain = document.createElement("div")
         val fullHeight = document.createElement("div")
         fullHeight.setAttribute("data-height-full", "")
@@ -78,7 +80,7 @@ class VerticalLayoutTest {
 
     @Test
     fun themeAttributeIsATokenListOfTheMixin() {
-        val layout = attach(createVerticalLayout())
+        val layout = attach(VaadinTagName.verticalLayout())
         layout.themeAttr.add(VerticalLayoutVariants.spacing)
         assertEquals("spacing", layout.getAttribute("theme"))
         assertTrue(layout.themeAttr.contains(VerticalLayoutVariants.spacing))

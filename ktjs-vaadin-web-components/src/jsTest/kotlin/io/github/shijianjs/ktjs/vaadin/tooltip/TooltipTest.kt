@@ -16,6 +16,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/tooltip/test/tooltip.test.js` and the public part of
@@ -40,7 +42,7 @@ class TooltipTest {
         attached.clear()
     }
 
-    private fun newTooltip(): TooltipElement = attach(createTooltip())
+    private fun newTooltip(): TooltipElement = attach(VaadinTagName.tooltip())
 
     @Test
     fun isDefinedInTheCustomElementRegistry() {
@@ -60,7 +62,7 @@ class TooltipTest {
 
     @Test
     fun exposesTheText(): Promise<Unit> {
-        val tooltip = attach(createTooltip { text = "Help" })
+        val tooltip = attach(VaadinTagName.tooltip { text = "Help" })
 
         return nextRender(tooltip).then { assertEquals("Help", tooltip.text) }
     }
@@ -96,7 +98,7 @@ class TooltipTest {
 
     @Test
     fun appliesThePosition(): Promise<Unit> {
-        val tooltip = attach(createTooltip { position = "bottom-start" })
+        val tooltip = attach(VaadinTagName.tooltip { position = "bottom-start" })
 
         return nextRender(tooltip).then { assertEquals("bottom-start", tooltip.position) }
     }
@@ -104,7 +106,7 @@ class TooltipTest {
     @Test
     fun appliesTheDelays(): Promise<Unit> {
         val tooltip = attach(
-            createTooltip {
+            VaadinTagName.tooltip {
                 hoverDelay = 100.0
                 focusDelay = 200.0
                 hideDelay = 300.0
@@ -138,7 +140,7 @@ class TooltipTest {
         Tooltip.setDefaultFocusDelay(250.0)
         Tooltip.setDefaultHideDelay(50.0)
 
-        val tooltip = attach(createTooltip { hoverDelay = 42.0 })
+        val tooltip = attach(VaadinTagName.tooltip { hoverDelay = 42.0 })
         assertEquals(42.0, tooltip.hoverDelay)
     }
 
@@ -146,7 +148,7 @@ class TooltipTest {
 
     @Test
     fun createTooltipAppliesTheConfigureBlock() {
-        val tooltip = attach(createTooltip { text = "Help" })
+        val tooltip = attach(VaadinTagName.tooltip { text = "Help" })
 
         assertEquals("Help", tooltip.text)
     }
@@ -154,15 +156,15 @@ class TooltipTest {
     @Test
     fun tagNameAndAttributeConstantsAreExposed() {
         assertEquals("vaadin-tooltip", document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.tooltip).tagName.lowercase())
-        assertEquals("for", createTooltip().forAttr.name)
-        assertEquals("text", createTooltip().textAttr.name)
-        assertEquals("opened", createTooltip().openedAttr.name)
-        assertEquals("position", createTooltip().positionAttr.name)
-        assertEquals("manual", createTooltip().manualAttr.name)
-        assertEquals("markdown", createTooltip().markdownAttr.name)
-        assertEquals("hover-delay", createTooltip().hoverDelayAttr.name)
-        assertEquals("focus-delay", createTooltip().focusDelayAttr.name)
-        assertEquals("hide-delay", createTooltip().hideDelayAttr.name)
+        assertEquals("for", VaadinTagName.tooltip().forAttr.name)
+        assertEquals("text", VaadinTagName.tooltip().textAttr.name)
+        assertEquals("opened", VaadinTagName.tooltip().openedAttr.name)
+        assertEquals("position", VaadinTagName.tooltip().positionAttr.name)
+        assertEquals("manual", VaadinTagName.tooltip().manualAttr.name)
+        assertEquals("markdown", VaadinTagName.tooltip().markdownAttr.name)
+        assertEquals("hover-delay", VaadinTagName.tooltip().hoverDelayAttr.name)
+        assertEquals("focus-delay", VaadinTagName.tooltip().focusDelayAttr.name)
+        assertEquals("hide-delay", VaadinTagName.tooltip().hideDelayAttr.name)
     }
 
     @Test

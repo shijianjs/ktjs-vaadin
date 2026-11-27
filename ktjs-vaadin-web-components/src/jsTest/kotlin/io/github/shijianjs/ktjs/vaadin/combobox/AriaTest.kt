@@ -13,6 +13,8 @@ import io.github.shijianjs.ktjs.vaadin.detachAll
 import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.query
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from the public parts of `packages/combo-box/test/aria.test.js`.
@@ -40,7 +42,7 @@ class AriaTest {
         attached.clear()
     }
 
-    private fun newComboBox(): ComboBoxElement = attach(createComboBox { items = stringItems("foo", "bar", "baz") })
+    private fun newComboBox(): ComboBoxElement = attach(VaadinTagName.comboBox { items = stringItems("foo", "bar", "baz") })
 
     private fun input(comboBox: ComboBoxElement): HTMLElement = assertNotNull(query(comboBox, "input"))
 

@@ -18,6 +18,8 @@ import io.github.shijianjs.ktjs.vaadin.shadowQuery
 import io.github.shijianjs.ktjs.vaadin.typeInto
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/number-field/test/number-field.test.js` and the public part of
@@ -42,7 +44,7 @@ class NumberFieldTest {
         attached.clear()
     }
 
-    private fun newField(): NumberFieldElement = attach(createNumberField())
+    private fun newField(): NumberFieldElement = attach(VaadinTagName.numberField())
 
     private fun clickPart(field: NumberFieldElement, part: String) {
         val button = assertNotNull(shadowQuery(field, "[part~=\"$part\"]"))
@@ -79,7 +81,7 @@ class NumberFieldTest {
 
     @Test
     fun appliesMinMaxAndStep(): Promise<Unit> {
-        val field = attach(createNumberField { min = 0.0; max = 10.0; step = 2.0 })
+        val field = attach(VaadinTagName.numberField { min = 0.0; max = 10.0; step = 2.0 })
 
         return nextRender(field).then {
             assertEquals(0.0, field.min)
@@ -90,7 +92,7 @@ class NumberFieldTest {
 
     @Test
     fun increasesTheValueWithTheStepButton(): Promise<Unit> {
-        val field = attach(createNumberField { value = "2"; step = 1.0; stepButtonsVisible = true })
+        val field = attach(VaadinTagName.numberField { value = "2"; step = 1.0; stepButtonsVisible = true })
 
         return nextRender(field)
             .then {
@@ -102,7 +104,7 @@ class NumberFieldTest {
 
     @Test
     fun decreasesTheValueWithTheStepButton(): Promise<Unit> {
-        val field = attach(createNumberField { value = "2"; step = 1.0; stepButtonsVisible = true })
+        val field = attach(VaadinTagName.numberField { value = "2"; step = 1.0; stepButtonsVisible = true })
 
         return nextRender(field)
             .then {
@@ -140,7 +142,7 @@ class NumberFieldTest {
 
     @Test
     fun isInvalidWhenRequiredAndEmpty(): Promise<Unit> {
-        val field = attach(createNumberField { required = true })
+        val field = attach(VaadinTagName.numberField { required = true })
 
         return nextRender(field).then {
             assertFalse(field.checkValidity())
@@ -153,7 +155,7 @@ class NumberFieldTest {
 
     @Test
     fun createNumberFieldAppliesTheConfigureBlock() {
-        val field = attach(createNumberField { value = "42" })
+        val field = attach(VaadinTagName.numberField { value = "42" })
 
         assertEquals("42", field.value)
     }
@@ -161,11 +163,11 @@ class NumberFieldTest {
     @Test
     fun tagNameAndAttributeConstantsAreExposed() {
         assertEquals("vaadin-number-field", document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.numberField).tagName.lowercase())
-        assertEquals("min", createNumberField().minAttr.name)
-        assertEquals("max", createNumberField().maxAttr.name)
-        assertEquals("step", createNumberField().stepAttr.name)
-        assertEquals("step-buttons-visible", createNumberField().stepButtonsVisibleAttr.name)
-        assertEquals("value", createNumberField().valueAttr.name)
+        assertEquals("min", VaadinTagName.numberField().minAttr.name)
+        assertEquals("max", VaadinTagName.numberField().maxAttr.name)
+        assertEquals("step", VaadinTagName.numberField().stepAttr.name)
+        assertEquals("step-buttons-visible", VaadinTagName.numberField().stepButtonsVisibleAttr.name)
+        assertEquals("value", VaadinTagName.numberField().valueAttr.name)
     }
 
     @Test

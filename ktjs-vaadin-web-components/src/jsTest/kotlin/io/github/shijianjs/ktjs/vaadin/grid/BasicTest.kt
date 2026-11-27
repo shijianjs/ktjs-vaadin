@@ -20,6 +20,8 @@ import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.typedStyle
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/grid/test/basic.test.js`.
@@ -52,7 +54,7 @@ class BasicTest {
     }
 
     private fun newGrid(height: Length = 300.px): GridElement {
-        val grid = attach(createGrid())
+        val grid = attach(VaadinTagName.grid())
         grid.typedStyle.width = 200.px
         grid.typedStyle.height = height
         grid.size = 1000.0
@@ -611,7 +613,7 @@ class BasicTest {
     // region empty state
 
     private fun emptyStateGrid(): GridElement {
-        val grid = attach(createGrid())
+        val grid = attach(VaadinTagName.grid())
         val column = document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.gridColumn)
         column.setAttribute("path", "name")
         grid.appendChild(column)

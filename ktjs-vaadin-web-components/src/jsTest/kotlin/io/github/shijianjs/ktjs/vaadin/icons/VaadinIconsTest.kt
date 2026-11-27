@@ -9,7 +9,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import io.github.shijianjs.ktjs.vaadin.attach
 import io.github.shijianjs.ktjs.vaadin.detachAll
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.icon.registerIcon
 import io.github.shijianjs.ktjs.vaadin.icon.registerIconset
 import io.github.shijianjs.ktjs.vaadin.nextRender
@@ -53,7 +54,7 @@ class VaadinIconsTest {
     @Test
     fun registersTheVaadinIconset(): Promise<Unit> {
         registerVaadinIcons()
-        val icon = attach(createIcon { icon = "vaadin:home" })
+        val icon = attach(VaadinTagName.icon { icon = "vaadin:home" })
 
         return nextRender(icon).then {
             assertEquals(true, hasSvgContent(icon), "expected vaadin:home to render SVG content")
@@ -63,8 +64,8 @@ class VaadinIconsTest {
     @Test
     fun resolvesSeveralIconsFromTheSet(): Promise<Unit> {
         registerVaadinIcons()
-        val bell = attach(createIcon { icon = "vaadin:bell" })
-        val user = attach(createIcon { icon = "vaadin:user" })
+        val bell = attach(VaadinTagName.icon { icon = "vaadin:bell" })
+        val user = attach(VaadinTagName.icon { icon = "vaadin:user" })
 
         return nextRender(bell)
             .then {
@@ -77,7 +78,7 @@ class VaadinIconsTest {
     @Test
     fun iconsOfTheSetKeepTheDefaultSize(): Promise<Unit> {
         registerVaadinIcons()
-        val icon = attach(createIcon { icon = "vaadin:home" })
+        val icon = attach(VaadinTagName.icon { icon = "vaadin:home" })
 
         return nextRender(icon).then {
             // The set registers its icons at 16px, which is the default icon size.
@@ -88,7 +89,7 @@ class VaadinIconsTest {
     @Test
     fun acceptsAnSvgLiteralDirectly(): Promise<Unit> {
         registerVaadinIcons()
-        val icon = attach(createIcon())
+        val icon = attach(VaadinTagName.icon())
 
         return nextRender(icon)
             .then {

@@ -15,6 +15,8 @@ import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from the public parts of `packages/combo-box/test/validation.test.js`.
@@ -39,7 +41,7 @@ class ValidationTest {
         attached.clear()
     }
 
-    private fun newComboBox(): ComboBoxElement = attach(createComboBox())
+    private fun newComboBox(): ComboBoxElement = attach(VaadinTagName.comboBox())
 
     @Test
     fun passesValidationByDefault(): Promise<Unit> {
@@ -121,7 +123,7 @@ class ValidationTest {
     @Test
     fun doesNotValidateOnAttach(): Promise<Unit> {
         registerComboBox()
-        val comboBox = createComboBox()
+        val comboBox = VaadinTagName.comboBox()
         var validated = 0
         on(comboBox, "validated") { validated++ }
         attach(comboBox)
@@ -132,7 +134,7 @@ class ValidationTest {
     @Test
     fun doesNotValidateOnAttachWithAnInitialValue(): Promise<Unit> {
         registerComboBox()
-        val comboBox = createComboBox()
+        val comboBox = VaadinTagName.comboBox()
         comboBox.allowCustomValue = true
         comboBox.value = "foo"
         var validated = 0

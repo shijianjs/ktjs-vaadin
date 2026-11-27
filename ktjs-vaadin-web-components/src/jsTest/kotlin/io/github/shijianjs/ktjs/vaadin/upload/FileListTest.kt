@@ -13,6 +13,8 @@ import io.github.shijianjs.ktjs.vaadin.detachAll
 import io.github.shijianjs.ktjs.vaadin.nextFrame
 import io.github.shijianjs.ktjs.vaadin.nextRender
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/upload/test/file-list.test.js`.
@@ -39,7 +41,7 @@ class FileListTest {
         attached.clear()
     }
 
-    private fun newUpload(): UploadElement = attach(createUpload()).also { it.noAuto = true }
+    private fun newUpload(): UploadElement = attach(VaadinTagName.upload()).also { it.noAuto = true }
 
     @Test
     fun rendersFiles(): Promise<Unit> {

@@ -46,7 +46,3 @@ private external object VerticalLayoutElementModule {
 
 /** Imports `@vaadin/vertical-layout/src/vaadin-vertical-layout.js`, registering `<vaadin-vertical-layout>`, and returns the element class. */
 fun registerVerticalLayout(): web.components.CustomElementConstructor<VerticalLayoutElement> = VerticalLayoutElementModule.VerticalLayout
-
-/** Creates a `<vaadin-vertical-layout>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createVerticalLayout(configure: VerticalLayoutElement.() -> Unit = {}): VerticalLayoutElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.verticalLayout).apply(configure)

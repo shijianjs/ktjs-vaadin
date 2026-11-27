@@ -22,16 +22,13 @@ import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.Readout
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
 import io.github.shijianjs.ktjs.vaadin.timepicker.TimePickerEvents
 import io.github.shijianjs.ktjs.vaadin.timepicker.TimePickerI18n
 import io.github.shijianjs.ktjs.vaadin.timepicker.TimePickerTime
-import io.github.shijianjs.ktjs.vaadin.timepicker.createTimePicker
 import io.github.shijianjs.ktjs.vaadin.timepicker.formatISOTime
 import io.github.shijianjs.ktjs.vaadin.timepicker.parseISOTime
-import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLAnchorElement
@@ -51,21 +48,21 @@ internal class TimePickerPage : DemoPage() {
 
     private val texts = Binder(timePickerTexts)
 
-    private val basicPicker = createTimePicker { value = "07:00" }.apply { dataset["test"] = "time-picker-basic" }
+    private val basicPicker = VaadinTagName.timePicker { value = "07:00" }.apply { dataset["test"] = "time-picker-basic" }
 
     private val basicReadout = Readout.NAME { show("") }
 
-    private val minutesPicker = createTimePicker {
+    private val minutesPicker = VaadinTagName.timePicker {
         value = "12:30"
         step = 1800.0
     }
 
-    private val secondsPicker = createTimePicker {
+    private val secondsPicker = VaadinTagName.timePicker {
         value = "15:45:08"
         step = 1.0
     }
 
-    private val autoPicker = createTimePicker {
+    private val autoPicker = VaadinTagName.timePicker {
         value = "05:30"
         step = 1800.0
         autoOpenDisabled = true
@@ -73,11 +70,11 @@ internal class TimePickerPage : DemoPage() {
 
     private val openedReadout = Readout.NAME { show("opened = false") }
 
-    private val openButton = createButton().addTheme(ButtonVariants.tertiary)
+    private val openButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
 
-    private val closeButton = createButton().addTheme(ButtonVariants.tertiary)
+    private val closeButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
 
-    private val validatedPicker = createTimePicker {
+    private val validatedPicker = VaadinTagName.timePicker {
         value = "08:30"
         required = true
         min = "08:00"
@@ -87,9 +84,9 @@ internal class TimePickerPage : DemoPage() {
 
     private val validatedError = Readout.NAME { show("") }
 
-    private val validateButton = createButton()
+    private val validateButton = VaadinTagName.button()
 
-    private val customPicker = createTimePicker {
+    private val customPicker = VaadinTagName.timePicker {
         min = "08:00"
         max = "16:00"
         step = 1800.0
@@ -97,26 +94,26 @@ internal class TimePickerPage : DemoPage() {
 
     private val customError = Readout.NAME { show("") }
 
-    private val customValidateButton = createButton()
+    private val customValidateButton = VaadinTagName.button()
 
-    private val featuredPicker = createTimePicker { clearButtonVisible = true }
+    private val featuredPicker = VaadinTagName.timePicker { clearButtonVisible = true }
 
-    private val featuredTooltip = createTooltip()
+    private val featuredTooltip = VaadinTagName.tooltip()
 
-    private val readonlyPicker = createTimePicker {
+    private val readonlyPicker = VaadinTagName.timePicker {
         value = "07:00"
         readonly = true
     }
 
-    private val disabledPicker = createTimePicker().apply { disabled = true }
+    private val disabledPicker = VaadinTagName.timePicker().apply { disabled = true }
 
-    private val styledPicker = createTimePicker { value = "07:00" }.apply {
+    private val styledPicker = VaadinTagName.timePicker { value = "07:00" }.apply {
         addTheme(TimePickerVariants.alignRight, TimePickerVariants.small, TimePickerVariants.helperAbove)
     }
 
-    private val plainPicker = createTimePicker()
+    private val plainPicker = VaadinTagName.timePicker()
 
-    private val loosePicker = createTimePicker {
+    private val loosePicker = VaadinTagName.timePicker {
         value = "07:30"
     }.apply {
         i18n =
@@ -274,7 +271,7 @@ internal class TimePickerPage : DemoPage() {
         texts.bind(featuredTooltip, { it.tooltip }) { text -> featuredTooltip.text = text }
         featuredTooltip.slot = "tooltip"
         featuredPicker.append(featuredTooltip)
-        featuredPicker.append(createIcon { icon = "vaadin:vaadin-h" }.apply { slot = "prefix" })
+        featuredPicker.append(VaadinTagName.icon { icon = "vaadin:vaadin-h" }.apply { slot = "prefix" })
         section.body.append(ExampleBox.NAME { add(featuredPicker) })
         body.append(section.root)
     }

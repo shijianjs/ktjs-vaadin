@@ -12,7 +12,7 @@ import io.github.shijianjs.ktjs.demo.page.Blocks.exampleCaption
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.avatar.AvatarElement
-import io.github.shijianjs.ktjs.vaadin.avatar.createAvatar
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.CatalogEntry
 import demo.Catalog
@@ -31,7 +31,7 @@ internal class AvatarPage : DemoPage() {
     /** The colour row, kept so a language switch rewrites the names the tooltips read. */
     private val colourAvatars: List<AvatarElement> =
         (0..6).map { index ->
-            createAvatar {
+            VaadinTagName.avatar {
                 name = english.user(index)
                 abbr = "U$index"
                 colorIndex = index.toDouble()
@@ -45,10 +45,10 @@ internal class AvatarPage : DemoPage() {
         val basic = SectionBlock.NAME { show() }
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
-        val anonymous = createAvatar()
+        val anonymous = VaadinTagName.avatar()
         anonymous.dataset["test"] = "avatar-anonymous"
         basic.body.append(
-            ExampleBox.NAME { add(Row.NAME { add(anonymous, createAvatar { name = "Ada Lovelace" }, createAvatar {
+            ExampleBox.NAME { add(Row.NAME { add(anonymous, VaadinTagName.avatar { name = "Ada Lovelace" }, VaadinTagName.avatar {
                         name = "Grace Hopper"
                         img = Images.portrait(3)
                     }) }) },
@@ -61,10 +61,10 @@ internal class AvatarPage : DemoPage() {
         texts.bind(naming.hint) { it.namingHint }
         val namingCaption = texts.bind(exampleCaption(), { it.namingCaption })
         naming.body.append(
-            ExampleBox.NAME { add(namingCaption, Row.NAME { add(createAvatar {
+            ExampleBox.NAME { add(namingCaption, Row.NAME { add(VaadinTagName.avatar {
                         name = "Augusta Ada King"
                         withTooltip = true
-                    }, createAvatar {
+                    }, VaadinTagName.avatar {
                         name = "Augusta Ada King"
                         abbr = "AK"
                         withTooltip = true
@@ -77,10 +77,10 @@ internal class AvatarPage : DemoPage() {
         texts.bind(image.heading) { it.imageHeading }
         texts.bind(image.hint) { it.imageHint }
         image.body.append(
-            ExampleBox.NAME { add(Row.NAME { add(createAvatar {
+            ExampleBox.NAME { add(Row.NAME { add(VaadinTagName.avatar {
                         name = "Ada Lovelace"
                         img = Images.portrait(1)
-                    }, createAvatar {
+                    }, VaadinTagName.avatar {
                         name = "Company Inc."
                         img = Images.companyLogo
                     }) }) },
@@ -92,7 +92,7 @@ internal class AvatarPage : DemoPage() {
         texts.bind(sizes.heading) { it.sizesHeading }
         texts.bind(sizes.hint) { it.sizesHint }
         sizes.body.append(
-            ExampleBox.NAME { add(Row.NAME { add(createAvatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.xlarge), createAvatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.large), createAvatar { name = "Ada Lovelace" }, createAvatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.small), createAvatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.xsmall)) }) },
+            ExampleBox.NAME { add(Row.NAME { add(VaadinTagName.avatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.xlarge), VaadinTagName.avatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.large), VaadinTagName.avatar { name = "Ada Lovelace" }, VaadinTagName.avatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.small), VaadinTagName.avatar { name = "Ada Lovelace" }.addTheme(AvatarVariants.xsmall)) }) },
         )
         body.append(sizes.root)
 

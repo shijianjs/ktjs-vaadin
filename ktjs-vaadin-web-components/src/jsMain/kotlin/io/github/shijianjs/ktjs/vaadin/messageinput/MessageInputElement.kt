@@ -67,10 +67,6 @@ private external object MessageInputElementModule {
 /** Imports `@vaadin/message-input/src/vaadin-message-input.js`, registering `<vaadin-message-input>`, and returns the element class. */
 fun registerMessageInput(): web.components.CustomElementConstructor<MessageInputElement> = MessageInputElementModule.MessageInput
 
-/** Creates a `<vaadin-message-input>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createMessageInput(configure: MessageInputElement.() -> Unit = {}): MessageInputElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.messageInput).apply(configure)
-
 /** Typed attributes of `<vaadin-message-input>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * Set to true to disable this element.

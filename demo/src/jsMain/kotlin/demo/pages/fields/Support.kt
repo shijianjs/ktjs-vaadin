@@ -15,7 +15,7 @@ import kotlin.js.unsafeCast
 import io.github.shijianjs.ktjs.vaadin.fieldbase.InputMixin
 import io.github.shijianjs.ktjs.vaadin.select.SelectEvents
 import io.github.shijianjs.ktjs.vaadin.select.SelectItemData
-import io.github.shijianjs.ktjs.vaadin.select.createSelect
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.events.Event
 import web.events.EventType
 import web.html.HTMLElement
@@ -146,7 +146,7 @@ internal fun valueChangeModesSection(
         )
 
     val modes =
-        createSelect {
+        VaadinTagName.select {
             label = ""
             items = modeItems(valueChangeEnglish)
             value = VALUE_CHANGE_ON_CHANGE

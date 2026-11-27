@@ -42,10 +42,6 @@ private external object MarkdownElementModule {
 /** Imports `@vaadin/markdown/src/vaadin-markdown.js`, registering `<vaadin-markdown>`, and returns the element class. */
 fun registerMarkdown(): web.components.CustomElementConstructor<MarkdownElement> = MarkdownElementModule.Markdown
 
-/** Creates a `<vaadin-markdown>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createMarkdown(configure: MarkdownElement.() -> Unit = {}): MarkdownElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.markdown).apply(configure)
-
 /** Typed attributes of `<vaadin-markdown>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * The Markdown content.

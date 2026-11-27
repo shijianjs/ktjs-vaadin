@@ -130,10 +130,6 @@ private external object TimePickerElementModule {
 /** Imports `@vaadin/time-picker/src/vaadin-time-picker.js`, registering `<vaadin-time-picker>`, and returns the element class. */
 fun registerTimePicker(): web.components.CustomElementConstructor<TimePickerElement> = TimePickerElementModule.TimePicker
 
-/** Creates a `<vaadin-time-picker>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createTimePicker(configure: TimePickerElement.() -> Unit = {}): TimePickerElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.timePicker).apply(configure)
-
 /** Typed attributes of `<vaadin-time-picker>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * A space-separated list of IDs referencing the elements that

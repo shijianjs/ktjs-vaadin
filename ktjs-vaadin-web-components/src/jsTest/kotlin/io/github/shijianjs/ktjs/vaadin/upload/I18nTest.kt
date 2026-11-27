@@ -16,6 +16,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.query
 import io.github.shijianjs.ktjs.vaadin.shadowQuery
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/upload/test/i18n.test.js`.
@@ -51,7 +53,7 @@ class I18nTest {
         dropMany: String,
         dropOne: String,
     ): Promise<Unit> {
-        val upload = attach(createUpload())
+        val upload = attach(VaadinTagName.upload())
         if (i18n != null) upload.i18n = i18n
 
         return nextRender(upload)
@@ -113,7 +115,7 @@ class I18nTest {
      */
     @Test
     fun typedI18nPropertyDrivesTheSlottedLabels(): Promise<Unit> {
-        val upload = attach(createUpload())
+        val upload = attach(VaadinTagName.upload())
         upload.i18nProperty = unsafeJso { addFiles = unsafeJso { many = "Pick files" } }
 
         return nextRender(upload).then {
@@ -122,7 +124,7 @@ class I18nTest {
     }
 
     @Test
-    fun translatesFileButtonAriaLabelsForAQueuedFile(): Promise<Unit> {        val upload = attach(createUpload())
+    fun translatesFileButtonAriaLabelsForAQueuedFile(): Promise<Unit> {        val upload = attach(VaadinTagName.upload())
         js("(u) => { u.i18n = { file: { start: 'Start', retry: 'Retry', remove: 'Remove' } }; }")(upload)
         upload.noAuto = true
 

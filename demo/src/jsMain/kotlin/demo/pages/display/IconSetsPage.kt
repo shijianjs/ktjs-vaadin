@@ -27,12 +27,10 @@ import demo.ui.Images
 import demo.ui.PageFrame
 import demo.ui.PageMeta
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.icon.IconElement
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.vaadin.icon.IconCustomProperties
-import io.github.shijianjs.ktjs.vaadin.icon.createIconset
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
 import io.github.shijianjs.ktjs.vaadin.lumostyles.registerLumoIcons
 import web.dom.document
@@ -56,10 +54,10 @@ internal class IconSetsPage : DemoPage() {
     private val frame = PageFrame(ENTRY)
 
     /** The two icon-only buttons and the standalone icon: their names are accessible-name attributes. */
-    private val vaadinButton: ButtonElement = createButton()
-    private val lumoButton: ButtonElement = createButton()
-    private val closeButton: ButtonElement = createButton()
-    private val favourite: IconElement = createIcon()
+    private val vaadinButton: ButtonElement = VaadinTagName.button()
+    private val lumoButton: ButtonElement = VaadinTagName.button()
+    private val closeButton: ButtonElement = VaadinTagName.button()
+    private val favourite: IconElement = VaadinTagName.icon()
 
     /** The note under the favourite icon and the caption of the generator example. */
     private val favouriteNote: HTMLParagraphElement = HtmlTagName.p()
@@ -76,9 +74,9 @@ internal class IconSetsPage : DemoPage() {
         texts.bind(vaadinSet.heading) { it.vaadinHeading }
         texts.bind(vaadinSet.hint) { it.vaadinHint }
         vaadinButton.addTheme(ButtonVariants.icon)
-        vaadinButton.append(createIcon { icon = "vaadin:bell" })
+        vaadinButton.append(VaadinTagName.icon { icon = "vaadin:bell" })
         vaadinSet.body.append(
-            ExampleBox.NAME { add(Row.NAME { add(createIcon { icon = "vaadin:phone" }, createIcon { icon = "vaadin:calendar" }, createIcon { icon = "vaadin:alarm" }, vaadinButton) }) },
+            ExampleBox.NAME { add(Row.NAME { add(VaadinTagName.icon { icon = "vaadin:phone" }, VaadinTagName.icon { icon = "vaadin:calendar" }, VaadinTagName.icon { icon = "vaadin:alarm" }, vaadinButton) }) },
         )
         body.append(vaadinSet.root)
 
@@ -87,9 +85,9 @@ internal class IconSetsPage : DemoPage() {
         texts.bind(lumoSet.heading) { it.lumoHeading }
         texts.bind(lumoSet.hint) { it.lumoHint }
         lumoButton.addTheme(ButtonVariants.icon)
-        lumoButton.append(createIcon { icon = "lumo:bell" })
+        lumoButton.append(VaadinTagName.icon { icon = "lumo:bell" })
         lumoSet.body.append(
-            ExampleBox.NAME { add(Row.NAME { add(createIcon { icon = "lumo:photo" }, createIcon { icon = "lumo:calendar" }, createIcon { icon = "lumo:clock" }, lumoButton) }) },
+            ExampleBox.NAME { add(Row.NAME { add(VaadinTagName.icon { icon = "lumo:photo" }, VaadinTagName.icon { icon = "lumo:calendar" }, VaadinTagName.icon { icon = "lumo:clock" }, lumoButton) }) },
         )
         body.append(lumoSet.root)
 
@@ -98,7 +96,7 @@ internal class IconSetsPage : DemoPage() {
         texts.bind(mixing.heading) { it.mixingHeading }
         texts.bind(mixing.hint) { it.mixingHint }
         mixing.body.append(
-            ExampleBox.NAME { add(Row.NAME { add(createIcon { icon = "lumo:checkmark" }, createIcon { icon = "vaadin:check" }, createIcon { icon = "lumo:bell" }, createIcon { icon = "vaadin:bell" }) }) },
+            ExampleBox.NAME { add(Row.NAME { add(VaadinTagName.icon { icon = "lumo:checkmark" }, VaadinTagName.icon { icon = "vaadin:check" }, VaadinTagName.icon { icon = "lumo:bell" }, VaadinTagName.icon { icon = "vaadin:bell" }) }) },
         )
         body.append(mixing.root)
 
@@ -107,7 +105,7 @@ internal class IconSetsPage : DemoPage() {
         texts.bind(accessibility.heading) { it.a11yHeading }
         texts.bind(accessibility.hint) { it.a11yHint }
         closeButton.addTheme(ButtonVariants.icon)
-        closeButton.append(createIcon { icon = "vaadin:close" })
+        closeButton.append(VaadinTagName.icon { icon = "vaadin:close" })
         favourite.icon = "vaadin:star"
         favourite.role = AriaRole.img
         favouriteNote.className = MUTED_SMALL
@@ -123,7 +121,7 @@ internal class IconSetsPage : DemoPage() {
         val standalone = SectionBlock.NAME { show() }
         texts.bind(standalone.heading) { it.standaloneHeading }
         texts.bind(standalone.hint) { it.standaloneHint }
-        standalone.body.append(ExampleBox.NAME { add(createIcon { src = Images.codeBranchIcon }) })
+        standalone.body.append(ExampleBox.NAME { add(VaadinTagName.icon { src = Images.codeBranchIcon }) })
         body.append(standalone.root)
 
         // --- SVG sprites (icons/svg-sprites.ts) -------------------------------------------------
@@ -131,10 +129,10 @@ internal class IconSetsPage : DemoPage() {
         texts.bind(sprites.heading) { it.spritesHeading }
         texts.bind(sprites.hint) { it.spritesHint }
         sprites.body.append(
-            ExampleBox.NAME { add(Row.NAME { add(createIcon {
+            ExampleBox.NAME { add(Row.NAME { add(VaadinTagName.icon {
                         src = Images.solidSprite
                         symbol = "code-branch"
-                    }, createIcon {
+                    }, VaadinTagName.icon {
                         src = Images.solidSprite
                         symbol = "user"
                     }) }) },
@@ -146,7 +144,7 @@ internal class IconSetsPage : DemoPage() {
         texts.bind(padding.heading) { it.paddingHeading }
         texts.bind(padding.hint) { it.paddingHint }
         fun paddedIcon(visualSize: Length?): HTMLElement =
-            createIcon { src = Images.codeBranchIcon }.apply {
+            VaadinTagName.icon { src = Images.codeBranchIcon }.apply {
                 setCustomProperty(IconCustomProperties.SIZE, 3.rem)
                 if (visualSize != null) setCustomProperty(IconCustomProperties.VISUAL_SIZE, visualSize)
             }
@@ -159,7 +157,7 @@ internal class IconSetsPage : DemoPage() {
         val generator = SectionBlock.NAME { show() }
         texts.bind(generator.heading) { it.generatorHeading }
         texts.bind(generator.hint) { it.generatorHint }
-        val iconset = createIconset()
+        val iconset = VaadinTagName.iconset()
         val iconsetSvg = document.createElementNS(SVG_NAMESPACE, SvgTagName.svg)
         val defs = document.createElementNS(SVG_NAMESPACE, SvgTagName.defs)
         defs.append(
@@ -177,7 +175,7 @@ internal class IconSetsPage : DemoPage() {
         iconset.size = 24.0
         // Setting the name last registers the set: the element collects every `[id]` child at that point.
         iconset.name = "demo"
-        val generatorCard = ExampleBox.NAME { add(Col.NAME { add(codeText("<vaadin-iconset name=\"demo\" size=\"24\">…</vaadin-iconset>"), Row.NAME { add(createIcon { icon = "demo:heart" }.apply { style.color = "crimson" }, createIcon { icon = "demo:star" }.apply { style.color = "goldenrod" }, iconset) }) }) }
+        val generatorCard = ExampleBox.NAME { add(Col.NAME { add(codeText("<vaadin-iconset name=\"demo\" size=\"24\">…</vaadin-iconset>"), Row.NAME { add(VaadinTagName.icon { icon = "demo:heart" }.apply { style.color = "crimson" }, VaadinTagName.icon { icon = "demo:star" }.apply { style.color = "goldenrod" }, iconset) }) }) }
         texts.bind(generatorCard.caption) { it.generatorCaption }
         generator.body.append(generatorCard)
         body.append(generator.root)

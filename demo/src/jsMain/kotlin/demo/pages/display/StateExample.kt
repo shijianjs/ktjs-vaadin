@@ -2,7 +2,7 @@ package demo.pages.display
 
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
-import io.github.shijianjs.ktjs.vaadin.inputcontainer.createInputContainer
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.cssom.rem
 import web.html.HTMLElement
 import web.html.HtmlTagName
@@ -11,7 +11,7 @@ import web.html.HtmlTagName
 internal class StateExample(readOnly: Boolean = false, invalid: Boolean = false, disabled: Boolean = false) {
     val input = containerInput()
 
-    val container: HTMLElement = createInputContainer().apply {
+    val container: HTMLElement = VaadinTagName.inputContainer().apply {
         this.readonly = readOnly
         this.invalid = invalid
         this.disabled = disabled

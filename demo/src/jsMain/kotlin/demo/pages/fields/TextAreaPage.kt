@@ -29,13 +29,10 @@ import demo.ui.PageFrame
 import demo.ui.PageMeta
 import demo.ui.Readout
 import demo.ui.listen
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
 import io.github.shijianjs.ktjs.vaadin.textarea.TextAreaElement
 import io.github.shijianjs.ktjs.vaadin.textarea.TextAreaEvents
-import io.github.shijianjs.ktjs.vaadin.textarea.createTextArea
-import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import web.dom.clickEvent
 import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.textarea.TextAreaVariants
@@ -45,17 +42,17 @@ internal class TextAreaPage : DemoPage() {
 
     private val frame = PageFrame(ENTRY)
 
-    private val messageField = createTextArea()
+    private val messageField = VaadinTagName.textArea()
 
     private val counter = Readout("")
 
-    private val sentence = createTextArea()
+    private val sentence = VaadinTagName.textArea()
 
     private val sentenceResult = Readout("")
 
     private var sentenceCheck: String? = null
 
-    private val requiredArea = createTextArea()
+    private val requiredArea = VaadinTagName.textArea()
 
     private val result = Readout("")
 
@@ -90,7 +87,7 @@ internal class TextAreaPage : DemoPage() {
         texts.bind(height.heading) { it.heightHeading }
         texts.bind(height.hint) { it.heightHint }
         fun area(copy: (TextAreaTexts) -> String): TextAreaElement =
-            createTextArea().also { node -> texts.bind(node, copy) { node.label = it } }
+            VaadinTagName.textArea().also { node -> texts.bind(node, copy) { node.label = it } }
         val autoHeight = area { it.description }
         autoHeight.value = LOREM_IPSUM
         autoHeight.inlineStyle.width = 100.pct
@@ -117,17 +114,17 @@ internal class TextAreaPage : DemoPage() {
         val features = SectionBlock.NAME { show() }
         texts.bind(features.heading) { it.featuresHeading }
         texts.bind(features.hint) { it.featuresHint }
-        val featureField = createTextArea()
+        val featureField = VaadinTagName.textArea()
         texts.bind(featureField, { it.label }) { featureField.label = it }
         texts.bind(featureField, { it.helperText }) { featureField.helperText = it }
         texts.bind(featureField, { it.placeholder }) { featureField.placeholder = it }
         featureField.clearButtonVisible = true
         featureField.inlineStyle.width = 100.pct
-        val tooltip = createTooltip().apply { slot = "tooltip" }
+        val tooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
         texts.bind(tooltip, { it.tooltipText }) { tooltip.text = it }
         featureField.append(
             tooltip,
-            createIcon { icon = "vaadin:vaadin-h" }.apply { slot = "prefix" },
+            VaadinTagName.icon { icon = "vaadin:vaadin-h" }.apply { slot = "prefix" },
             HtmlTagName.span { textContent = ":)" }.apply { slot = "suffix" },
         )
         features.body.append(ExampleBox.NAME { add(featureField) })
@@ -161,7 +158,7 @@ internal class TextAreaPage : DemoPage() {
         texts.bind(requiredArea, { it.requiredError }) { requiredArea.errorMessage = it }
         requiredArea.required = true
         requiredArea.dataset["test"] = "text-area-required"
-        val validateButton = createButton()
+        val validateButton = VaadinTagName.button()
         texts.bind(validateButton) { it.validate }
         validateButton.clickEvent.addHandler {
             manualResult = requiredArea.validate()

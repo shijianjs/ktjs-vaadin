@@ -12,11 +12,8 @@ import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachStyledShadow
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.grid.GridEvents
-import io.github.shijianjs.ktjs.vaadin.grid.createGrid
-import io.github.shijianjs.ktjs.vaadin.grid.createGridColumn
-import io.github.shijianjs.ktjs.vaadin.grid.createGridSelectionColumn
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import kotlin.js.JsAny
 import web.cssom.rem
@@ -35,17 +32,17 @@ import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 class GridToolbar : CustomElementAdapter() {
     private val heading = HtmlTagName.h3 { className = SMALL }
 
-    private val addUser = createButton()
+    private val addUser = VaadinTagName.button()
 
-    private val grid = createGrid()
+    private val grid = VaadinTagName.grid()
 
-    private val editProfile = createButton()
+    private val editProfile = VaadinTagName.button()
 
-    private val managePermissions = createButton()
+    private val managePermissions = VaadinTagName.button()
 
-    private val resetPassword = createButton()
+    private val resetPassword = VaadinTagName.button()
 
-    private val deleteUser = createButton().addTheme(ButtonVariants.error)
+    private val deleteUser = VaadinTagName.button().addTheme(ButtonVariants.error)
 
     private val readout = Readout("")
 
@@ -112,9 +109,9 @@ class GridToolbar : CustomElementAdapter() {
         grid.dataset["test"] = "button-grid"
         grid.inlineStyle.height = 14.rem
         grid.items = jsArray<JsAny>(GRID_USERS)
-        grid.append(createGridSelectionColumn { autoSelect = true })
+        grid.append(VaadinTagName.gridSelectionColumn { autoSelect = true })
         for (path in listOf("firstName", "lastName", "email")) {
-            val column = createGridColumn { this.path = path }
+            val column = VaadinTagName.gridColumn { this.path = path }
             headers[path] = { text -> column.header = text }
             grid.append(column)
         }

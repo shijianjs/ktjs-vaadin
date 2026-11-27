@@ -67,10 +67,6 @@ private external object OverlayElementModule {
 /** Imports `@vaadin/overlay/src/vaadin-overlay.js`, registering `<vaadin-overlay>`, and returns the element class. */
 fun registerOverlay(): web.components.CustomElementConstructor<OverlayElement> = OverlayElementModule.Overlay
 
-/** Creates a `<vaadin-overlay>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createOverlay(configure: OverlayElement.() -> Unit = {}): OverlayElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.overlay).apply(configure)
-
 /** Typed attributes of `<vaadin-overlay>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * Set to true to move focus into the overlay automatically on open.

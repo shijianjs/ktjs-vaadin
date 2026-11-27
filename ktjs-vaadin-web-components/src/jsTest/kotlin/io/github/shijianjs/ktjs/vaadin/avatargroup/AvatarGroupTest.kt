@@ -26,6 +26,8 @@ import io.github.shijianjs.ktjs.vaadin.timeout
 import io.github.shijianjs.ktjs.vaadin.typedStyle
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/avatar-group/test/avatar-group.test.js`.
@@ -61,7 +63,7 @@ class AvatarGroupTest {
         attached.clear()
     }
 
-    private fun newGroup(): AvatarGroupElement = attach(createAvatarGroup())
+    private fun newGroup(): AvatarGroupElement = attach(VaadinTagName.avatarGroup())
 
     private fun items(json: String): Array<AvatarGroupItem> =
         // The fixtures below are JS object literals (`{ abbr: 'PM' }`), which JSON.parse rejects
@@ -671,7 +673,7 @@ class AvatarGroupTest {
 
     @Test
     fun createAvatarGroupAppliesTheConfigureBlock() {
-        val group = attach(createAvatarGroup { maxItemsVisible = 3.0 })
+        val group = attach(VaadinTagName.avatarGroup { maxItemsVisible = 3.0 })
 
         assertEquals(3.0, group.maxItemsVisible)
     }
@@ -682,7 +684,7 @@ class AvatarGroupTest {
             "vaadin-avatar-group",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.avatarGroup).tagName.lowercase(),
         )
-        assertEquals("max-items-visible", createAvatarGroup().maxItemsVisibleAttr.name)
+        assertEquals("max-items-visible", VaadinTagName.avatarGroup().maxItemsVisibleAttr.name)
     }
 
     @Test

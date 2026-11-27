@@ -21,7 +21,3 @@ private external object FormRowElementModule {
 
 /** Imports `@vaadin/form-layout/src/vaadin-form-row.js`, registering `<vaadin-form-row>`, and returns the element class. */
 fun registerFormRow(): web.components.CustomElementConstructor<FormRowElement> = FormRowElementModule.FormRow
-
-/** Creates a `<vaadin-form-row>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createFormRow(configure: FormRowElement.() -> Unit = {}): FormRowElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.formRow).apply(configure)

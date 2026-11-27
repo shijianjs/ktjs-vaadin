@@ -22,10 +22,8 @@ import demo.ui.Readout
 import demo.ui.listen
 import io.github.shijianjs.ktjs.vaadin.emailfield.EmailFieldElement
 import io.github.shijianjs.ktjs.vaadin.emailfield.EmailFieldEvents
-import io.github.shijianjs.ktjs.vaadin.emailfield.createEmailField
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
-import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import web.html.HTMLParagraphElement
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldVariants
 
@@ -35,12 +33,12 @@ internal class EmailFieldPage : DemoPage() {
     private val frame = PageFrame(ENTRY)
 
     /** The field whose value the validity readout follows, so a switch can rewrite that line. */
-    private val emailField: EmailFieldElement = createEmailField()
+    private val emailField: EmailFieldElement = VaadinTagName.emailField()
 
     private val validityReadout = Readout("")
 
     /** The validation example: the error message and the verdict the last validated event left. */
-    private val restricted: EmailFieldElement = createEmailField()
+    private val restricted: EmailFieldElement = VaadinTagName.emailField()
 
     private val restrictedResult = Readout("")
 
@@ -59,7 +57,7 @@ internal class EmailFieldPage : DemoPage() {
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
         val validEmail =
-            createEmailField {
+            VaadinTagName.emailField {
                 name = "email"
                 value = "julia.scheider@email.com"
                 clearButtonVisible = true
@@ -67,7 +65,7 @@ internal class EmailFieldPage : DemoPage() {
         texts.bind(validEmail, { it.emailAddress }) { validEmail.label = it }
         texts.bind(validEmail, { it.invalidMessage }) { validEmail.errorMessage = it }
         val invalidEmail =
-            createEmailField {
+            VaadinTagName.emailField {
                 name = "email"
                 value = "This is not an email"
                 clearButtonVisible = true
@@ -82,7 +80,7 @@ internal class EmailFieldPage : DemoPage() {
         texts.bind(emailField, { it.helper }) { emailField.helperText = it }
         texts.bind(emailField, { it.invalidMessage }) { emailField.errorMessage = it }
         emailField.dataset["test"] = "email-field"
-        emailField.append(createIcon { icon = "lumo:user" }.apply { slot = "prefix" })
+        emailField.append(VaadinTagName.icon { icon = "lumo:user" }.apply { slot = "prefix" })
         fun syncValidity() {
             showValidity()
         }
@@ -99,15 +97,15 @@ internal class EmailFieldPage : DemoPage() {
         val features = SectionBlock.NAME { show() }
         texts.bind(features.heading) { it.featuresHeading }
         texts.bind(features.hint) { it.featuresHint }
-        val featureField = createEmailField { clearButtonVisible = true }
+        val featureField = VaadinTagName.emailField { clearButtonVisible = true }
         texts.bind(featureField, { it.label }) { featureField.label = it }
         texts.bind(featureField, { it.helperText }) { featureField.helperText = it }
         texts.bind(featureField, { it.placeholder }) { featureField.placeholder = it }
-        val featureTooltip = createTooltip().apply { slot = "tooltip" }
+        val featureTooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
         texts.bind(featureTooltip, { it.tooltipText }) { featureTooltip.text = it }
         featureField.append(
             featureTooltip,
-            createIcon { icon = "vaadin:envelope" }.apply { slot = "prefix" },
+            VaadinTagName.icon { icon = "vaadin:envelope" }.apply { slot = "prefix" },
         )
         features.body.append(ExampleBox.NAME { add(featureField) })
         body.append(features.root)
@@ -139,12 +137,12 @@ internal class EmailFieldPage : DemoPage() {
         val states = SectionBlock.NAME { show() }
         texts.bind(states.heading) { it.statesHeading }
         texts.bind(states.hint) { it.statesHint }
-        val readonlyField = createEmailField {
+        val readonlyField = VaadinTagName.emailField {
             value = "example@example.com"
             readonly = true
         }
         texts.bind(readonlyField, { it.readonly }) { readonlyField.label = it }
-        val disabledField = createEmailField()
+        val disabledField = VaadinTagName.emailField()
         texts.bind(disabledField, { it.disabled }) { disabledField.label = it }
         states.body.append(ExampleBox.NAME { add(Row.NAME { add(readonlyField, disabledField) }) })
         body.append(states.root)
@@ -154,14 +152,14 @@ internal class EmailFieldPage : DemoPage() {
         texts.bind(styles.heading) { it.stylesHeading }
         texts.bind(styles.hint) { it.stylesHint }
         val styledField =
-            createEmailField { value = "foo@bar.com" }.addTheme(TextFieldVariants.alignRight, TextFieldVariants.small, TextFieldVariants.helperAbove)
+            VaadinTagName.emailField { value = "foo@bar.com" }.addTheme(TextFieldVariants.alignRight, TextFieldVariants.small, TextFieldVariants.helperAbove)
         texts.bind(styledField, { it.label }) { styledField.label = it }
         texts.bind(styledField, { it.helperText }) { styledField.helperText = it }
         styles.body.append(ExampleBox.NAME { add(styledField) })
         body.append(styles.root)
 
         // --- Value change modes (email-field-value-change-mode.ts, Flow-only example) ---------------
-        val modeField = createEmailField { placeholder = "ada@example.com" }
+        val modeField = VaadinTagName.emailField { placeholder = "ada@example.com" }
         texts.bind(modeField, { it.emailAddress }) { modeField.label = it }
         val section = valueChangeModesSection(modeField, EmailFieldEvents.valueChanged, EmailFieldEvents.change) {
             modeField.value

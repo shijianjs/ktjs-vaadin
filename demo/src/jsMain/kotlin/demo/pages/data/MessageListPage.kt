@@ -34,11 +34,9 @@ import io.github.shijianjs.ktjs.dom.css.cssSheet
 import web.cssom.CSSStyleSheet
 import web.cssom.FontWeight
 import io.github.shijianjs.ktjs.vaadin.messageinput.MessageInputEvents
-import io.github.shijianjs.ktjs.vaadin.messageinput.createMessageInput
 import io.github.shijianjs.ktjs.vaadin.messagelist.MessageListElement
 import io.github.shijianjs.ktjs.vaadin.messagelist.MessageListEvents
 import io.github.shijianjs.ktjs.vaadin.messagelist.MessageListItem
-import io.github.shijianjs.ktjs.vaadin.messagelist.createMessageList
 import io.github.shijianjs.ktjs.dom.css.dsl.className
 import io.github.shijianjs.ktjs.dom.css.dsl.compound
 import io.github.shijianjs.ktjs.dom.css.dsl.invoke
@@ -63,9 +61,9 @@ internal class MessageListPage : DemoPage() {
 
     private var lastAttachment: String? = null
 
-    private val chat = createMessageList().apply { markdown = true }
+    private val chat = VaadinTagName.messageList().apply { markdown = true }
 
-    private val chatInput = createMessageInput()
+    private val chatInput = VaadinTagName.messageInput()
 
     private val announcement = HtmlTagName.div()
 
@@ -84,7 +82,7 @@ internal class MessageListPage : DemoPage() {
         fun list(
             configure: MessageListElement.() -> Unit = {},
             fill: (MessageTexts) -> Array<MessageListItem>,
-        ): MessageListElement = createMessageList(configure).also { lists += it to fill }
+        ): MessageListElement = VaadinTagName.messageList(configure).also { lists += it to fill }
 
         val basic = SectionBlock.NAME { show() }
         texts.bind(basic.heading) { it.basicHeading }

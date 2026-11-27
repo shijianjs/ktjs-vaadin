@@ -12,19 +12,18 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import io.github.shijianjs.ktjs.vaadin.attach
 import io.github.shijianjs.ktjs.vaadin.avatar.AvatarElement
-import io.github.shijianjs.ktjs.vaadin.avatar.createAvatar
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.avatar.registerAvatar
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
-import io.github.shijianjs.ktjs.vaadin.button.createButton
 import io.github.shijianjs.ktjs.vaadin.button.registerButton
 import io.github.shijianjs.ktjs.vaadin.detachAll
 import io.github.shijianjs.ktjs.vaadin.details.DetailsSummaryElement
-import io.github.shijianjs.ktjs.vaadin.details.createDetailsSummary
 import io.github.shijianjs.ktjs.vaadin.details.registerDetailsSummary
 import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.typedStyle
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/component-base/test suites`.
@@ -56,7 +55,7 @@ class ComponentBaseTest {
 
     @Test
     fun dirMixinReflectsTheDirection(): Promise<Unit> {
-        val summary: DetailsSummaryElement = attach(createDetailsSummary())
+        val summary: DetailsSummaryElement = attach(VaadinTagName.detailsSummary())
 
         return nextRender(summary).then {
             summary.setAttribute("dir", "rtl")
@@ -66,7 +65,7 @@ class ComponentBaseTest {
 
     @Test
     fun dirMixinKeepsTheAttributeOnTheHost(): Promise<Unit> {
-        val summary: DetailsSummaryElement = attach(createDetailsSummary())
+        val summary: DetailsSummaryElement = attach(VaadinTagName.detailsSummary())
 
         return nextRender(summary).then {
             val observed = js("(element) => element.getAttribute('dir')")(summary)
@@ -78,7 +77,7 @@ class ComponentBaseTest {
 
     @Test
     fun i18nMixinExposesTheBundle(): Promise<Unit> {
-        val avatar: AvatarElement = attach(createAvatar())
+        val avatar: AvatarElement = attach(VaadinTagName.avatar())
 
         return nextRender(avatar).then {
             assertNotNull(js("(avatar) => avatar.i18n")(avatar))
@@ -87,7 +86,7 @@ class ComponentBaseTest {
 
     @Test
     fun i18nMixinAcceptsACustomBundle(): Promise<Unit> {
-        val avatar: AvatarElement = attach(createAvatar())
+        val avatar: AvatarElement = attach(VaadinTagName.avatar())
 
         return nextRender(avatar).then {
             avatar.i18n = js("({ anonymous: 'Anonyme' })")
@@ -99,7 +98,7 @@ class ComponentBaseTest {
 
     @Test
     fun elementMixinProvidesTheUpdateCycle(): Promise<Unit> {
-        val button: ButtonElement = attach(createButton())
+        val button: ButtonElement = attach(VaadinTagName.button())
 
         return nextRender(button).then {
             // `updateComplete` comes from the Lit element that `ElementMixin` is applied to.
@@ -109,7 +108,7 @@ class ComponentBaseTest {
 
     @Test
     fun elementMixinExposesTheVersion(): Promise<Unit> {
-        val button: ButtonElement = attach(createButton())
+        val button: ButtonElement = attach(VaadinTagName.button())
 
         return nextRender(button).then {
             assertEquals(true, js("(button) => typeof button.constructor.version === 'string'")(button) as Boolean)
@@ -121,7 +120,7 @@ class ComponentBaseTest {
     @Test
     fun slotStylesMixinIsImplementedByTheCheckbox(): Promise<Unit> {
         io.github.shijianjs.ktjs.vaadin.checkbox.registerCheckbox()
-        val checkbox = attach(io.github.shijianjs.ktjs.vaadin.checkbox.createCheckbox())
+        val checkbox = attach(VaadinTagName.checkbox())
 
         return nextRender(checkbox).then {
             assertTrue(js("(checkbox) => Array.isArray(checkbox.slotStyles)")(checkbox) as Boolean)
@@ -133,7 +132,7 @@ class ComponentBaseTest {
     @Test
     fun resizeMixinNotifiesOnResize(): Promise<Unit> {
         io.github.shijianjs.ktjs.vaadin.avatargroup.registerAvatarGroup()
-        val group = attach(io.github.shijianjs.ktjs.vaadin.avatargroup.createAvatarGroup())
+        val group = attach(VaadinTagName.avatarGroup())
 
         return nextRender(group).then {
             // The mixin installs a ResizeObserver; a size change must not throw.
@@ -147,7 +146,7 @@ class ComponentBaseTest {
     @Test
     fun overlayClassMixinIsImplementedByTheOverlay(): Promise<Unit> {
         io.github.shijianjs.ktjs.vaadin.overlay.registerOverlay()
-        val overlay = attach(io.github.shijianjs.ktjs.vaadin.overlay.createOverlay())
+        val overlay = attach(VaadinTagName.overlay())
 
         return nextRender(overlay).then {
             // `overlayClass` is contributed by `OverlayClassMixin` and forwarded to the overlay part.
@@ -160,7 +159,7 @@ class ComponentBaseTest {
 
     @Test
     fun polylitMixinRendersTheShadowRoot(): Promise<Unit> {
-        val button: ButtonElement = attach(createButton())
+        val button: ButtonElement = attach(VaadinTagName.button())
 
         return nextRender(button).then {
             assertNotNull(button.shadowRoot)

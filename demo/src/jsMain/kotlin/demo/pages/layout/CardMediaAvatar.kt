@@ -4,7 +4,7 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
 import io.github.shijianjs.ktjs.vaadin.avatar.AvatarElement
-import io.github.shijianjs.ktjs.vaadin.avatar.createAvatar
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.vaadin.avatar.AvatarVariants
 
@@ -15,7 +15,7 @@ import io.github.shijianjs.ktjs.vaadin.avatar.AvatarVariants
  * child, so the element hides which component the slot was filled with.
  */
 internal class CardMediaAvatar : CustomElementAdapter() {
-    private val avatar: AvatarElement = createAvatar().addTheme(AvatarVariants.large)
+    private val avatar: AvatarElement = VaadinTagName.avatar().addTheme(AvatarVariants.large)
 
     init {
         attachShadowRoot().append(avatar)

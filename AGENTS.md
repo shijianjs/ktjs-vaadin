@@ -221,7 +221,9 @@ val CardElement.titleHeadingLevelAttr: Attribute<Int>
 
 - DOM 元素：`web.html.HTMLElement`
 - 全局 document：`web.dom.document`
-- 创建元素：`document.createElement(VaadinTagName.xxx)`，无需 `unsafeCast`
+- 创建元素：`VaadinTagName.xxx { … }`（`import io.github.shijianjs.ktjs.dom.element.invoke`），无需
+  `unsafeCast`；需要自己传 `Document` 或调用点已叫 `createElement` 时才写
+  `document.createElement(VaadinTagName.xxx)`
 - 所有自定义元素标签名集中在根包 `io.github.shijianjs.ktjs.vaadin.VaadinTagName`：每个元素一个
   `inline val xxx: TagName<XxxElement>`，由生成器统一写出。不要在组件包里另建 `XxxTagName` 之类的对象，
   同一标签名只能有一处声明。
@@ -297,8 +299,8 @@ Gradle 9 / JDK 25。升级时注意 2.0 的插件 ID 是 `dev.detekt`，规则�
 - **强转到生成的元素类也会做运行时校验**：`js("(el) => el.firstElementChild")(x) as AvatarGroupElement`
   会生成 `instanceof` 检查，而 Kotlin 类名在产物里被重命名，运行时报
   `ReferenceError: XxxElement is not defined`。拿到 JS 对象后要转成元素类时用 `unsafeCast<XxxElement>()`。
-- **上游没覆盖、或 wrapper 独有的部分必须补测**：`registerXxx()`、`createXxx {}`、`VaadinTagName`、
-  typed attribute 扩展属性（`createXxx().yyyAttr.name` 为 token 转写断言；不是属性的
+- **上游没覆盖、或 wrapper 独有的部分必须补测**：`registerXxx()`、`VaadinTagName`、
+  typed attribute 扩展属性（`VaadinTagName.xxx().yyyAttr.name` 为 token 转写断言；不是属性的
   `Object` / 回调成员没有对应断言，不要硬造）、`XxxEvents` 常量、静态入口对象、mixin 类型归属、
   `...Property` 改名映射、`JsAny` / 联合类型边界、模块级导出与手写包。数量不少于上游同类用例。
 - **`js(...)` 的边界**：能用 Kotlin 类型安全表达的写法一律用类型安全写法；确实没有类型包装的（私有成员

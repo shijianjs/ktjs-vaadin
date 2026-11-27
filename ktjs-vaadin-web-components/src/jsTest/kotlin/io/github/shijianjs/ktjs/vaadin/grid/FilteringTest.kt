@@ -17,6 +17,8 @@ import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.typeInto
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/grid/test/filtering.test.js`.
@@ -54,7 +56,7 @@ class FilteringTest {
 
     // `_filterChanged` bails out while `path` is undefined, so every fixture sets one; upstream does
     // the same with `path="foo"` in the Lit wrapper.
-    private fun newFilter(): GridFilterElement = attach(createGridFilter { path = "foo" })
+    private fun newFilter(): GridFilterElement = attach(VaadinTagName.gridFilter { path = "foo" })
 
     @Test
     fun firesFilterChangedOnAValueChange(): Promise<Unit> {
@@ -163,7 +165,7 @@ class FilteringTest {
     // region the `filtering` group
 
     private fun filtersFixture(): GridElement {
-        val grid = attach(createGrid())
+        val grid = attach(VaadinTagName.grid())
         val first = document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.gridColumn)
         first.setAttribute("path", "first")
         val last = document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.gridColumn)

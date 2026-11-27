@@ -10,6 +10,8 @@ import io.github.shijianjs.ktjs.vaadin.attach
 import io.github.shijianjs.ktjs.vaadin.detachAll
 import io.github.shijianjs.ktjs.vaadin.nextRender
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from the value-commit parts of `packages/combo-box/test/partial-match-mode.test.js`.
@@ -40,7 +42,7 @@ class PartialMatchModeTest {
     }
 
     private fun comboBox(configure: ComboBoxElement.() -> Unit = {}): ComboBoxElement =
-        attach(createComboBox(configure)).apply { items = stringItems("apple", "banana", "grapefruit", "grape") }
+        attach(VaadinTagName.comboBox(configure)).apply { items = stringItems("apple", "banana", "grapefruit", "grape") }
 
     // none (default)
 

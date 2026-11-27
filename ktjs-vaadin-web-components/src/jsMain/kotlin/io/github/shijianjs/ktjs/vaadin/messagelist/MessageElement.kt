@@ -101,10 +101,6 @@ private external object MessageElementModule {
 /** Imports `@vaadin/message-list/src/vaadin-message.js`, registering `<vaadin-message>`, and returns the element class. */
 fun registerMessage(): web.components.CustomElementConstructor<MessageElement> = MessageElementModule.Message
 
-/** Creates a `<vaadin-message>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createMessage(configure: MessageElement.() -> Unit = {}): MessageElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.message).apply(configure)
-
 /** Typed attributes of `<vaadin-message>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * Time of sending the message. It is rendered as-is to the part='time' slot,

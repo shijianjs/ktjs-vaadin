@@ -19,8 +19,7 @@ import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.Readout
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.item.createItem
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLAnchorElement
@@ -38,16 +37,16 @@ internal class ItemPage : DemoPage() {
 
     private val readout = Readout.NAME { show("selected = true") }
 
-    private val itemOne = createItem { value = "one" }.apply {
+    private val itemOne = VaadinTagName.item { value = "one" }.apply {
         dataset["test"] = "item-one"
         texts.bind(this) { it.itemLabel }
     }
 
-    private val itemTwo = createItem()
+    private val itemTwo = VaadinTagName.item()
 
-    private val itemThree = createItem { disabled = true }
+    private val itemThree = VaadinTagName.item { disabled = true }
 
-    private val selectedItem = createItem { selected = true }
+    private val selectedItem = VaadinTagName.item { selected = true }
 
     private val links = mutableListOf<HTMLAnchorElement>()
 
@@ -74,7 +73,7 @@ internal class ItemPage : DemoPage() {
         texts.bind(selection.heading, { it.selectedTitle })
         texts.bind(selection.hint, { it.selectedHint })
         texts.bind(selectedItem, { it.selectedItem })
-        val toggle = createButton()
+        val toggle = VaadinTagName.button()
         texts.bind(toggle, { it.toggle })
         toggle.clickEvent.addHandler {
             selectedItem.selected = !selectedItem.selected

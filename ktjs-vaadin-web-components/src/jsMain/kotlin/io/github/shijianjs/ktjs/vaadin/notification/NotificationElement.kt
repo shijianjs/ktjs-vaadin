@@ -126,10 +126,6 @@ object Notification {
 /** Imports `@vaadin/notification/src/vaadin-notification.js`, registering `<vaadin-notification>`, and returns the element class. */
 fun registerNotification(): web.components.CustomElementConstructor<NotificationElement> = NotificationElementModule.Notification
 
-/** Creates a `<vaadin-notification>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createNotification(configure: NotificationElement.() -> Unit = {}): NotificationElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.notification).apply(configure)
-
 /** Typed attributes of `<vaadin-notification>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * When true, the notification card has `aria-live` attribute set to

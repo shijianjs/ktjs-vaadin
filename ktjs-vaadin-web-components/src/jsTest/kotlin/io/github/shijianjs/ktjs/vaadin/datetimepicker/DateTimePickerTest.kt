@@ -17,6 +17,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/date-time-picker/test/date-time-picker.test.js`.
@@ -40,7 +42,7 @@ class DateTimePickerTest {
         attached.clear()
     }
 
-    private fun newPicker(): DateTimePickerElement = attach(createDateTimePicker())
+    private fun newPicker(): DateTimePickerElement = attach(VaadinTagName.dateTimePicker())
 
     @Test
     fun isDefinedInTheCustomElementRegistry() {
@@ -104,7 +106,7 @@ class DateTimePickerTest {
     @Test
     fun appliesThePlaceholdersAndDefaultTime(): Promise<Unit> {
         val picker = attach(
-            createDateTimePicker {
+            VaadinTagName.dateTimePicker {
                 datePlaceholder = "Date"
                 timePlaceholder = "Time"
                 defaultTime = "00:00"
@@ -121,7 +123,7 @@ class DateTimePickerTest {
     @Test
     fun appliesTheBounds(): Promise<Unit> {
         val picker = attach(
-            createDateTimePicker {
+            VaadinTagName.dateTimePicker {
                 min = "2024-01-01T00:00"
                 max = "2024-12-31T23:59"
             },
@@ -147,7 +149,7 @@ class DateTimePickerTest {
 
     @Test
     fun isInvalidWhenRequiredAndEmpty(): Promise<Unit> {
-        val picker = attach(createDateTimePicker { required = true })
+        val picker = attach(VaadinTagName.dateTimePicker { required = true })
 
         return nextRender(picker).then {
             assertFalse(picker.checkValidity())
@@ -160,7 +162,7 @@ class DateTimePickerTest {
 
     @Test
     fun createDateTimePickerAppliesTheConfigureBlock() {
-        val picker = attach(createDateTimePicker { label = "Meeting" })
+        val picker = attach(VaadinTagName.dateTimePicker { label = "Meeting" })
 
         assertEquals("Meeting", picker.label)
     }
@@ -171,11 +173,11 @@ class DateTimePickerTest {
             "vaadin-date-time-picker",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.dateTimePicker).tagName.lowercase(),
         )
-        assertEquals("date-placeholder", createDateTimePicker().datePlaceholderAttr.name)
-        assertEquals("time-placeholder", createDateTimePicker().timePlaceholderAttr.name)
-        assertEquals("default-time", createDateTimePicker().defaultTimeAttr.name)
-        assertEquals("min", createDateTimePicker().minAttr.name)
-        assertEquals("max", createDateTimePicker().maxAttr.name)
+        assertEquals("date-placeholder", VaadinTagName.dateTimePicker().datePlaceholderAttr.name)
+        assertEquals("time-placeholder", VaadinTagName.dateTimePicker().timePlaceholderAttr.name)
+        assertEquals("default-time", VaadinTagName.dateTimePicker().defaultTimeAttr.name)
+        assertEquals("min", VaadinTagName.dateTimePicker().minAttr.name)
+        assertEquals("max", VaadinTagName.dateTimePicker().maxAttr.name)
     }
 
     @Test

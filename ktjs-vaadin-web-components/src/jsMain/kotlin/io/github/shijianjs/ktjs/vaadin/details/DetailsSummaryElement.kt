@@ -58,10 +58,6 @@ private external object DetailsSummaryElementModule {
 /** Imports `@vaadin/details/src/vaadin-details-summary.js`, registering `<vaadin-details-summary>`, and returns the element class. */
 fun registerDetailsSummary(): web.components.CustomElementConstructor<DetailsSummaryElement> = DetailsSummaryElementModule.DetailsSummary
 
-/** Creates a `<vaadin-details-summary>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createDetailsSummary(configure: DetailsSummaryElement.() -> Unit = {}): DetailsSummaryElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.detailsSummary).apply(configure)
-
 /** Typed attributes of `<vaadin-details-summary>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * If true, the user cannot interact with this element.

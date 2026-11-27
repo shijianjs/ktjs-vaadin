@@ -65,10 +65,6 @@ private external object MessageListElementModule {
 /** Imports `@vaadin/message-list/src/vaadin-message-list.js`, registering `<vaadin-message-list>`, and returns the element class. */
 fun registerMessageList(): web.components.CustomElementConstructor<MessageListElement> = MessageListElementModule.MessageList
 
-/** Creates a `<vaadin-message-list>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createMessageList(configure: MessageListElement.() -> Unit = {}): MessageListElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.messageList).apply(configure)
-
 /** Typed attributes of `<vaadin-message-list>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * When set to `true`, new messages are announced to assistive technologies using ARIA live regions.

@@ -19,6 +19,8 @@ import io.github.shijianjs.ktjs.vaadin.on
 import io.github.shijianjs.ktjs.vaadin.shadowQuery
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/upload/test/upload.test.js` and the public part of
@@ -46,7 +48,7 @@ class UploadTest {
         attached.clear()
     }
 
-    private fun newUpload(): UploadElement = attach(createUpload())
+    private fun newUpload(): UploadElement = attach(VaadinTagName.upload())
 
     @Test
     fun isDefinedInTheCustomElementRegistry() {
@@ -68,7 +70,7 @@ class UploadTest {
 
     @Test
     fun appliesTheAcceptAndMaxFiles(): Promise<Unit> {
-        val upload = attach(createUpload { accept = "image/*"; maxFiles = 2.0 })
+        val upload = attach(VaadinTagName.upload { accept = "image/*"; maxFiles = 2.0 })
 
         return nextRender(upload).then {
             assertEquals("image/*", upload.accept)
@@ -115,7 +117,7 @@ class UploadTest {
 
     @Test
     fun firesFileRejectForAFileOverTheLimit(): Promise<Unit> {
-        val upload = attach(createUpload { maxFiles = 1.0 })
+        val upload = attach(VaadinTagName.upload { maxFiles = 1.0 })
         var rejected = 0
         on(upload, "file-reject") { rejected++ }
 
@@ -132,7 +134,7 @@ class UploadTest {
 
     @Test
     fun createUploadAppliesTheConfigureBlock() {
-        val upload = attach(createUpload { accept = "image/*" })
+        val upload = attach(VaadinTagName.upload { accept = "image/*" })
 
         assertEquals("image/*", upload.accept)
     }
@@ -148,10 +150,10 @@ class UploadTest {
             "vaadin-upload-drop-zone",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.uploadDropZone).tagName.lowercase(),
         )
-        assertEquals("accept", createUpload().acceptAttr.name)
-        assertEquals("max-files", createUpload().maxFilesAttr.name)
-        assertEquals("max-files-reached", createUpload().maxFilesReachedAttr.name)
-        assertEquals("capture", createUpload().captureAttr.name)
+        assertEquals("accept", VaadinTagName.upload().acceptAttr.name)
+        assertEquals("max-files", VaadinTagName.upload().maxFilesAttr.name)
+        assertEquals("max-files-reached", VaadinTagName.upload().maxFilesReachedAttr.name)
+        assertEquals("capture", VaadinTagName.upload().captureAttr.name)
     }
 
     @Test
@@ -163,14 +165,14 @@ class UploadTest {
 
     @Test
     fun uploadButtonAppliesTheConfigureBlock() {
-        val button = attach(createUploadButton { disabled = true })
+        val button = attach(VaadinTagName.uploadButton { disabled = true })
 
         assertTrue(button.disabled)
     }
 
     @Test
     fun uploadDropZoneAppliesTheCapture(): Promise<Unit> {
-        val dropZone = attach(createUploadDropZone())
+        val dropZone = attach(VaadinTagName.uploadDropZone())
 
         return nextRender(dropZone).then {
             dropZone.setAttribute("capture", "user")

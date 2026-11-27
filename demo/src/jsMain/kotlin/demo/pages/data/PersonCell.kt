@@ -8,7 +8,7 @@ import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.demo.style.Palette
 import kotlin.js.JsAny
 import kotlin.js.js
-import io.github.shijianjs.ktjs.vaadin.avatar.createAvatar
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.cssom.AlignItems
 import web.cssom.Display
 import web.cssom.FlexDirection
@@ -22,7 +22,7 @@ import web.cssom.px
  */
 
 internal class PersonCell : CustomElementAdapter() {
-    private val avatar = createAvatar { }
+    private val avatar = VaadinTagName.avatar { }
     private val displayName = HtmlTagName.span().apply { inlineStyle.fontWeight = integer(600) }
     private val email = HtmlTagName.span().apply {
         inlineStyle.apply {

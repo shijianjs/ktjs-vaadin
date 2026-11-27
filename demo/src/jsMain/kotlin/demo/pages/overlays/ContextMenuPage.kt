@@ -41,20 +41,11 @@ import js.objects.unsafeJso
 import kotlin.js.JsAny
 import kotlin.js.js
 import kotlin.js.unsafeCast
-import io.github.shijianjs.ktjs.vaadin.avatar.createAvatar
-import io.github.shijianjs.ktjs.vaadin.button.createButton
 import io.github.shijianjs.ktjs.vaadin.contextmenu.ContextMenuElement
 import io.github.shijianjs.ktjs.vaadin.contextmenu.ContextMenuEvents
 import io.github.shijianjs.ktjs.vaadin.contextmenu.ContextMenuItemData
 import io.github.shijianjs.ktjs.vaadin.contextmenu.HTMLElementOrString
-import io.github.shijianjs.ktjs.vaadin.contextmenu.createContextMenu
-import io.github.shijianjs.ktjs.vaadin.contextmenu.createContextMenuItem
-import io.github.shijianjs.ktjs.vaadin.grid.createGrid
-import io.github.shijianjs.ktjs.vaadin.grid.createGridColumn
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
 import io.github.shijianjs.ktjs.vaadin.menubar.MenuBarItem
-import io.github.shijianjs.ktjs.vaadin.menubar.createMenuBar
-import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import io.github.shijianjs.ktjs.dom.css.dsl.className
 import io.github.shijianjs.ktjs.dom.css.dsl.compound
 import io.github.shijianjs.ktjs.dom.css.dsl.invoke
@@ -93,15 +84,15 @@ internal class ContextMenuPage : DemoPage() {
 
     private val log = RecordedLog<String>(5)
 
-    private val menu = createContextMenu()
+    private val menu = VaadinTagName.contextMenu()
 
-    private val clickMenu = createContextMenu()
+    private val clickMenu = VaadinTagName.contextMenu()
 
-    private val classMenu = createContextMenu()
+    private val classMenu = VaadinTagName.contextMenu()
 
-    private val copyMenu = createContextMenu()
+    private val copyMenu = VaadinTagName.contextMenu()
 
-    private val tooltipMenu = createContextMenu()
+    private val tooltipMenu = VaadinTagName.contextMenu()
 
     /** Each menu plus how to fill its `items` in any language; component menus are filled once. */
     private val menus: MutableList<Pair<ContextMenuElement, (ContextMenuTexts) -> Array<ContextMenuItemData>>> =
@@ -115,9 +106,9 @@ internal class ContextMenuPage : DemoPage() {
 
     private var copied: String? = null
 
-    private val fileColumn = createGridColumn { path = "name" }
+    private val fileColumn = VaadinTagName.gridColumn { path = "name" }
 
-    private val sizeColumn = createGridColumn { path = "size"; width = "6rem" }
+    private val sizeColumn = VaadinTagName.gridColumn { path = "size"; width = "6rem" }
 
     private val fileItemsBuilder = { copy: ContextMenuTexts ->
         arrayOf(entry(copy.view), entry(copy.edit), entry(copy.delete))
@@ -167,7 +158,7 @@ internal class ContextMenuPage : DemoPage() {
         val gridSection = SectionBlock.NAME { show() }
         texts.bind(gridSection.heading) { it.gridRowsHeading }
         texts.bind(gridSection.hint) { it.gridRowsHint }
-        val rowMenu = createContextMenu()
+        val rowMenu = VaadinTagName.contextMenu()
         menus += rowMenu to { copy -> arrayOf(entry(copy.view), entry(copy.edit), entry(copy.delete)) }
         val rowTable = personGrid(people(5))
         rowTable.bindHeaders(texts, { it.firstNameHeader }, { it.lastNameHeader }, { it.emailHeader }, { it.professionHeader })
@@ -185,7 +176,7 @@ internal class ContextMenuPage : DemoPage() {
                 unsafeJso<ContextMenuItemData> { text = "Anna Myers"; checked = false },
                 unsafeJso<ContextMenuItemData> { text = "Lauren Wright"; checked = false },
             )
-        val assigneeMenu = createContextMenu()
+        val assigneeMenu = VaadinTagName.contextMenu()
         assigneeMenu.items = assignees.toTypedArray()
         val assigneeLabel = HtmlTagName.span()
         texts.bind(assigneeLabel, { it.assigneePrefix }) { assigneeLabel.textContent = it }
@@ -211,7 +202,7 @@ internal class ContextMenuPage : DemoPage() {
                 entry(copy.delete, className = "custom"),
             )
         }
-        val actionsButton = createButton().addTheme(ButtonVariants.tertiary)
+        val actionsButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
         texts.bind(actionsButton) { it.actions }
         classMenu.append(actionsButton)
         classNames.body.append(ExampleBox.NAME { add(classMenu) })
@@ -240,7 +231,7 @@ internal class ContextMenuPage : DemoPage() {
         val dividers = SectionBlock.NAME { show() }
         texts.bind(dividers.heading) { it.dividersHeading }
         texts.bind(dividers.hint) { it.dividersHint }
-        val dividerMenu = createContextMenu()
+        val dividerMenu = VaadinTagName.contextMenu()
         menus += dividerMenu to { copy ->
             arrayOf(
                 entry(copy.preview),
@@ -269,7 +260,7 @@ internal class ContextMenuPage : DemoPage() {
         val leftClick = SectionBlock.NAME { show() }
         texts.bind(leftClick.heading) { it.leftClickHeading }
         texts.bind(leftClick.hint) { it.leftClickHint }
-        val clickActions = createButton().addTheme(ButtonVariants.tertiary)
+        val clickActions = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
         texts.bind(clickActions) { it.actions }
         clickMenu.openOn = "click"
         clickMenu.listenOn = clickActions
@@ -281,9 +272,9 @@ internal class ContextMenuPage : DemoPage() {
         texts.bind(customItems.heading) { it.customItemsHeading }
         texts.bind(customItems.hint) { it.customItemsHint }
         fun menuItem(iconName: String, copy: (ContextMenuTexts) -> String): ContextMenuItemData {
-            val row = createContextMenuItem()
+            val row = VaadinTagName.contextMenuItem()
             row.append(
-                createIcon { icon = iconName }.also { iconElement ->
+                VaadinTagName.icon { icon = iconName }.also { iconElement ->
                     iconElement.inlineStyle.color = `var`(VaadinSharedCustomProperties.TEXT_COLOR_SECONDARY)
                     iconElement.inlineStyle.marginInlineEnd = `var`(VaadinSharedCustomProperties.GAP_S)
                 },
@@ -296,19 +287,19 @@ internal class ContextMenuPage : DemoPage() {
         val assignChildren =
             people(3)
                 .map { person ->
-                    val row = createContextMenuItem()
-                    row.append(createAvatar { img = person.pictureUrl; name = person.displayName })
+                    val row = VaadinTagName.contextMenuItem()
+                    row.append(VaadinTagName.avatar { img = person.pictureUrl; name = person.displayName })
                     row.append(HtmlTagName.span { textContent = person.displayName })
                     componentEntry(row)
                 }
                 .toTypedArray()
-        val presentMenu = createContextMenu()
+        val presentMenu = VaadinTagName.contextMenu()
         presentMenu.items =
             arrayOf(
                 menuItem("vaadin:file-search") { it.open },
                 componentEntry(
-                    createContextMenuItem().apply {
-                        append(createIcon { icon = "vaadin:user-check" })
+                    VaadinTagName.contextMenuItem().apply {
+                        append(VaadinTagName.icon { icon = "vaadin:user-check" })
                         val assignLabel = HtmlTagName.span()
                         texts.bind(assignLabel, { it.assign }) { assignLabel.textContent = it }
                         append(assignLabel)
@@ -340,7 +331,7 @@ internal class ContextMenuPage : DemoPage() {
                 ),
             )
         }
-        tooltipMenu.append(createTooltip().also { it.slot = "tooltip" })
+        tooltipMenu.append(VaadinTagName.tooltip().also { it.slot = "tooltip" })
         val tooltipTable = personGrid(people(4))
         tooltipTable.bindHeaders(texts, { it.firstNameHeader }, { it.lastNameHeader }, { it.emailHeader }, { it.professionHeader })
         tooltipMenu.append(tooltipTable.grid)
@@ -350,11 +341,11 @@ internal class ContextMenuPage : DemoPage() {
         val bestPractice = SectionBlock.NAME { show() }
         texts.bind(bestPractice.heading) { it.bestPracticeHeading }
         texts.bind(bestPractice.hint) { it.bestPracticeHint }
-        val filesMenu = createContextMenu()
+        val filesMenu = VaadinTagName.contextMenu()
         menus += filesMenu to fileItemsBuilder
         texts.bind(fileColumn, { it.fileHeader }) { fileColumn.header = it }
         texts.bind(sizeColumn, { it.sizeHeader }) { sizeColumn.header = it }
-        val filesGrid = createGrid()
+        val filesGrid = VaadinTagName.grid()
         filesGrid.allRowsVisible = true
         filesGrid.items =
             jsArray<JsAny>(
@@ -368,11 +359,11 @@ internal class ContextMenuPage : DemoPage() {
         filesGrid.append(
             fileColumn,
             sizeColumn,
-            createGridColumn {
+            VaadinTagName.gridColumn {
                 width = "4rem"
                 flexGrow = 0.0
                 renderer = { container, _, _ ->
-                    val menuBar = createMenuBar { addTheme(MenuBarVariants.tertiary) }
+                    val menuBar = VaadinTagName.menuBar { addTheme(MenuBarVariants.tertiary) }
                     menuBar.items = fileItemsBuilder(texts.current).unsafeCast<Array<MenuBarItem>>()
                     container.append(menuBar)
                 }

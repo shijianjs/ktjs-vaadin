@@ -7,7 +7,7 @@ import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.style.RESET
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachStyledShadow
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import web.dom.clickEvent
 import web.events.addHandler
@@ -20,9 +20,9 @@ import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
  * so every label is a named setter that re-renders the two nodes it owns, never the whole tree.
  */
 class EnabledToggle : CustomElementAdapter() {
-    private val target = createButton().addTheme(ButtonVariants.primary)
+    private val target = VaadinTagName.button().addTheme(ButtonVariants.primary)
 
-    private val toggle = createButton()
+    private val toggle = VaadinTagName.button()
 
     private val readout = Readout("")
 

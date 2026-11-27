@@ -16,6 +16,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/popover/test/popover.test.js`.
@@ -39,7 +41,7 @@ class PopoverTest {
         attached.clear()
     }
 
-    private fun newPopover(): PopoverElement = attach(createPopover())
+    private fun newPopover(): PopoverElement = attach(VaadinTagName.popover())
 
     @Test
     fun isDefinedInTheCustomElementRegistry() {
@@ -85,7 +87,7 @@ class PopoverTest {
 
     @Test
     fun appliesThePosition(): Promise<Unit> {
-        val popover = attach(createPopover { position = "end-top" })
+        val popover = attach(VaadinTagName.popover { position = "end-top" })
 
         return nextRender(popover).then { assertEquals("end-top", popover.position) }
     }
@@ -104,7 +106,7 @@ class PopoverTest {
 
     @Test
     fun supportsTheModalMode(): Promise<Unit> {
-        val popover = attach(createPopover { modal = true })
+        val popover = attach(VaadinTagName.popover { modal = true })
 
         return nextRender(popover).then { assertTrue(popover.modal) }
     }
@@ -143,7 +145,7 @@ class PopoverTest {
 
     @Test
     fun createPopoverAppliesTheConfigureBlock() {
-        val popover = attach(createPopover { opened = true })
+        val popover = attach(VaadinTagName.popover { opened = true })
 
         assertTrue(popover.opened)
     }
@@ -151,12 +153,12 @@ class PopoverTest {
     @Test
     fun tagNameAndAttributeConstantsAreExposed() {
         assertEquals("vaadin-popover", document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.popover).tagName.lowercase())
-        assertEquals("opened", createPopover().openedAttr.name)
-        assertEquals("position", createPopover().positionAttr.name)
-        assertEquals("modal", createPopover().modalAttr.name)
-        assertEquals("for", createPopover().forAttr.name)
-        assertEquals("no-close-on-esc", createPopover().noCloseOnEscAttr.name)
-        assertEquals("no-close-on-outside-click", createPopover().noCloseOnOutsideClickAttr.name)
+        assertEquals("opened", VaadinTagName.popover().openedAttr.name)
+        assertEquals("position", VaadinTagName.popover().positionAttr.name)
+        assertEquals("modal", VaadinTagName.popover().modalAttr.name)
+        assertEquals("for", VaadinTagName.popover().forAttr.name)
+        assertEquals("no-close-on-esc", VaadinTagName.popover().noCloseOnEscAttr.name)
+        assertEquals("no-close-on-outside-click", VaadinTagName.popover().noCloseOnOutsideClickAttr.name)
     }
 
     @Test

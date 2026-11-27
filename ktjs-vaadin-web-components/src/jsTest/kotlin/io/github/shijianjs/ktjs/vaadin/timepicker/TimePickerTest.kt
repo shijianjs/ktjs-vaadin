@@ -16,6 +16,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/time-picker/test/time-picker.test.js`.
@@ -39,7 +41,7 @@ class TimePickerTest {
         attached.clear()
     }
 
-    private fun newTimePicker(): TimePickerElement = attach(createTimePicker())
+    private fun newTimePicker(): TimePickerElement = attach(VaadinTagName.timePicker())
 
     @Test
     fun isDefinedInTheCustomElementRegistry() {
@@ -85,7 +87,7 @@ class TimePickerTest {
 
     @Test
     fun appliesTheBoundsAndStep(): Promise<Unit> {
-        val picker = attach(createTimePicker { min = "08:00"; max = "17:00"; step = 900.0 })
+        val picker = attach(VaadinTagName.timePicker { min = "08:00"; max = "17:00"; step = 900.0 })
 
         return nextRender(picker).then {
             assertEquals("08:00", picker.min)
@@ -96,7 +98,7 @@ class TimePickerTest {
 
     @Test
     fun rejectsAnOutOfRangeTime(): Promise<Unit> {
-        val picker = attach(createTimePicker { min = "08:00"; max = "17:00" })
+        val picker = attach(VaadinTagName.timePicker { min = "08:00"; max = "17:00" })
 
         return nextRender(picker)
             .then {
@@ -108,7 +110,7 @@ class TimePickerTest {
 
     @Test
     fun keepsAValueInsideTheStep(): Promise<Unit> {
-        val picker = attach(createTimePicker { step = 900.0 })
+        val picker = attach(VaadinTagName.timePicker { step = 900.0 })
 
         return nextRender(picker)
             .then {
@@ -133,7 +135,7 @@ class TimePickerTest {
 
     @Test
     fun createTimePickerAppliesTheConfigureBlock() {
-        val picker = attach(createTimePicker { label = "Start" })
+        val picker = attach(VaadinTagName.timePicker { label = "Start" })
 
         assertEquals("Start", picker.label)
     }
@@ -144,10 +146,10 @@ class TimePickerTest {
             "vaadin-time-picker",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.timePicker).tagName.lowercase(),
         )
-        assertEquals("min", createTimePicker().minAttr.name)
-        assertEquals("max", createTimePicker().maxAttr.name)
-        assertEquals("step", createTimePicker().stepAttr.name)
-        assertEquals("opened", createTimePicker().openedAttr.name)
+        assertEquals("min", VaadinTagName.timePicker().minAttr.name)
+        assertEquals("max", VaadinTagName.timePicker().maxAttr.name)
+        assertEquals("step", VaadinTagName.timePicker().stepAttr.name)
+        assertEquals("opened", VaadinTagName.timePicker().openedAttr.name)
     }
 
     @Test

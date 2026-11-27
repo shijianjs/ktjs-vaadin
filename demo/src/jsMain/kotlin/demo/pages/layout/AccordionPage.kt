@@ -21,16 +21,10 @@ import demo.ui.PageFrame
 import demo.ui.PageMeta
 import io.github.shijianjs.ktjs.vaadin.accordion.AccordionElement
 import io.github.shijianjs.ktjs.vaadin.accordion.AccordionPanelElement
-import io.github.shijianjs.ktjs.vaadin.accordion.createAccordion
-import io.github.shijianjs.ktjs.vaadin.accordion.createAccordionHeading
-import io.github.shijianjs.ktjs.vaadin.accordion.createAccordionPanel
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.horizontallayout.createHorizontalLayout
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
-import io.github.shijianjs.ktjs.vaadin.verticallayout.createVerticalLayout
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldElement
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLElement
@@ -61,7 +55,7 @@ internal class AccordionPage : DemoPage() {
         val summarySection = SectionBlock.NAME { show() }
         texts.bind(summarySection.heading) { it.summaryHeading }
         texts.bind(summarySection.hint) { it.summaryHint }
-        val wizard = createAccordion { opened = 0.0 }
+        val wizard = VaadinTagName.accordion { opened = 0.0 }
         wizard.dataset["test"] = "accordion-wizard"
         val customerIcon = CompletionIcon.NAME()
         val billingIcon = CompletionIcon.NAME()
@@ -74,20 +68,20 @@ internal class AccordionPage : DemoPage() {
             form: HTMLElement,
             onAction: () -> Unit,
         ): AccordionPanelElement {
-            val panel = createAccordionPanel()
-            val headingNode = createAccordionHeading()
+            val panel = VaadinTagName.accordionPanel()
+            val headingNode = VaadinTagName.accordionHeading()
             headingNode.slot = "summary"
             val titleNode = HtmlTagName.span()
             texts.bind(titleNode, copy) { titleNode.textContent = it }
-            headingNode.append(createHorizontalLayout { addTheme(HorizontalLayoutVariants.spacing) }.apply { append(titleNode, icon) })
-            val button: ButtonElement = createButton { }.addTheme(ButtonVariants.primary)
+            headingNode.append(VaadinTagName.horizontalLayout { addTheme(HorizontalLayoutVariants.spacing) }.apply { append(titleNode, icon) })
+            val button: ButtonElement = VaadinTagName.button { }.addTheme(ButtonVariants.primary)
             texts.bind(button, action) { button.textContent = it }
             button.clickEvent.addHandler { onAction() }
-            panel.append(headingNode, createVerticalLayout { addTheme(VerticalLayoutVariants.spacing) }.apply { append(form, button) })
+            panel.append(headingNode, VaadinTagName.verticalLayout { addTheme(VerticalLayoutVariants.spacing) }.apply { append(form, button) })
             return panel
         }
 
-        fun field(label: (AccordionTexts) -> String): TextFieldElement = createTextField().also { field ->
+        fun field(label: (AccordionTexts) -> String): TextFieldElement = VaadinTagName.textField().also { field ->
             texts.bind(field, label) { field.label = it }
         }
 
@@ -160,9 +154,9 @@ internal class AccordionPage : DemoPage() {
 
     /** Three information panels with the content of the upstream basic example. */
     private fun infoAccordion(theme: ThemeVariant? = null, disabledIndexes: IntArray = intArrayOf()): AccordionElement =
-        createAccordion().apply {
+        VaadinTagName.accordion().apply {
             for (index in 0..2) {
-                val panel = createAccordionPanel()
+                val panel = VaadinTagName.accordionPanel()
                 val summary = when (index) {
                     0 -> { copy: AccordionTexts -> copy.personalInfo }
                     1 -> { copy: AccordionTexts -> copy.billingAddressSummary }
@@ -189,7 +183,7 @@ internal class AccordionPage : DemoPage() {
 
     /** Three panels whose content is a list of links, as in the upstream content example. */
     private fun linksAccordion(): AccordionElement =
-        createAccordion().apply {
+        VaadinTagName.accordion().apply {
             val entries =
                 listOf(
                     ({ copy: AccordionTexts -> copy.analytics }) to
@@ -211,7 +205,7 @@ internal class AccordionPage : DemoPage() {
                         ),
                 )
             for ((summary, links) in entries) {
-                val panel = createAccordionPanel()
+                val panel = VaadinTagName.accordionPanel()
                 texts.bind(panel, summary) { panel.summary = it }
                 val column = Col.NAME { }
                 links.forEach { link ->

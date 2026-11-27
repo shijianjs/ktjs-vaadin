@@ -88,7 +88,3 @@ private external object FormItemElementModule {
 
 /** Imports `@vaadin/form-layout/src/vaadin-form-item.js`, registering `<vaadin-form-item>`, and returns the element class. */
 fun registerFormItem(): web.components.CustomElementConstructor<FormItemElement> = FormItemElementModule.FormItem
-
-/** Creates a `<vaadin-form-item>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createFormItem(configure: FormItemElement.() -> Unit = {}): FormItemElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.formItem).apply(configure)

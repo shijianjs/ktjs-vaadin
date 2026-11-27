@@ -14,6 +14,8 @@ import io.github.shijianjs.ktjs.vaadin.detachAll
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /** Translated from `packages/tabs/test/tabs.test.js` and `packages/tabs/test/tab.test.js`. */
 class TabsTest {
@@ -28,11 +30,11 @@ class TabsTest {
     }
 
     private fun tabsFixture(): TabsElement {
-        val tabs = attach(createTabs())
-        listOf("Foo", "Bar", "Some").forEach { tabs.appendChild(createTab { textContent = it }) }
+        val tabs = attach(VaadinTagName.tabs())
+        listOf("Foo", "Bar", "Some").forEach { tabs.appendChild(VaadinTagName.tab { textContent = it }) }
         tabs.appendChild(document.createElement("span"))
-        tabs.appendChild(createTab { textContent = "Baz"; disabled = true })
-        tabs.appendChild(createTab { textContent = "Baz" })
+        tabs.appendChild(VaadinTagName.tab { textContent = "Baz"; disabled = true })
+        tabs.appendChild(VaadinTagName.tab { textContent = "Baz" })
         return tabs
     }
 
@@ -86,7 +88,7 @@ class TabsTest {
 
     @Test
     fun tabIsSelectedByDefaultFalse() {
-        val tab = attach(createTab { textContent = "Foo" })
+        val tab = attach(VaadinTagName.tab { textContent = "Foo" })
         assertFalse(tab.selected)
         assertFalse(tab.disabled)
         assertEquals("tab", tab.getAttribute("role"))
@@ -94,14 +96,14 @@ class TabsTest {
 
     @Test
     fun tabSelectedReflectsToTheAttribute(): Promise<Unit> {
-        val tab = attach(createTab { textContent = "Foo" })
+        val tab = attach(VaadinTagName.tab { textContent = "Foo" })
         tab.selected = true
         return nextUpdate(tab).then { assertTrue(tab.hasAttribute("selected")) }
     }
 
     @Test
     fun tabDisabledReflectsToTheAttribute(): Promise<Unit> {
-        val tab = attach(createTab { textContent = "Foo" })
+        val tab = attach(VaadinTagName.tab { textContent = "Foo" })
         tab.disabled = true
         return nextUpdate(tab).then { assertTrue(tab.hasAttribute("disabled")) }
     }

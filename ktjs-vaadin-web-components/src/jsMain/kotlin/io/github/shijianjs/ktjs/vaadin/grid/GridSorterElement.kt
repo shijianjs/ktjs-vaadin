@@ -52,10 +52,6 @@ private external object GridSorterElementModule {
 /** Imports `@vaadin/grid/src/vaadin-grid-sorter.js`, registering `<vaadin-grid-sorter>`, and returns the element class. */
 fun registerGridSorter(): web.components.CustomElementConstructor<GridSorterElement> = GridSorterElementModule.GridSorter
 
-/** Creates a `<vaadin-grid-sorter>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createGridSorter(configure: GridSorterElement.() -> Unit = {}): GridSorterElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.gridSorter).apply(configure)
-
 /** Typed attributes of `<vaadin-grid-sorter>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * How to sort the data.

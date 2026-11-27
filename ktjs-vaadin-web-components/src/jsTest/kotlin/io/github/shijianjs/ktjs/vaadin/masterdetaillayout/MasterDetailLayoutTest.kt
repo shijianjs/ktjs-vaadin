@@ -16,6 +16,8 @@ import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/master-detail-layout/test/master-detail-layout.test.js`.
@@ -39,7 +41,7 @@ class MasterDetailLayoutTest {
         attached.clear()
     }
 
-    private fun newLayout(): MasterDetailLayoutElement = attach(createMasterDetailLayout())
+    private fun newLayout(): MasterDetailLayoutElement = attach(VaadinTagName.masterDetailLayout())
 
     @Test
     fun isDefinedInTheCustomElementRegistry() {
@@ -61,7 +63,7 @@ class MasterDetailLayoutTest {
 
     @Test
     fun appliesTheSizes(): Promise<Unit> {
-        val layout = attach(createMasterDetailLayout { masterSize = "300px"; detailSize = "1fr" })
+        val layout = attach(VaadinTagName.masterDetailLayout { masterSize = "300px"; detailSize = "1fr" })
 
         return nextRender(layout).then {
             assertEquals("300px", layout.masterSize)
@@ -87,7 +89,7 @@ class MasterDetailLayoutTest {
 
     @Test
     fun appliesTheOrientation(): Promise<Unit> {
-        val layout = attach(createMasterDetailLayout { orientation = MasterDetailLayoutOrientations.vertical })
+        val layout = attach(VaadinTagName.masterDetailLayout { orientation = MasterDetailLayoutOrientations.vertical })
 
         return nextRender(layout).then { assertEquals("vertical", layout.orientation.unsafeCast<String>()) }
     }
@@ -109,7 +111,7 @@ class MasterDetailLayoutTest {
 
     @Test
     fun supportsTheOverlayConfiguration(): Promise<Unit> {
-        val layout = attach(createMasterDetailLayout { forceOverlay = true; overlaySize = "100%" })
+        val layout = attach(VaadinTagName.masterDetailLayout { forceOverlay = true; overlaySize = "100%" })
 
         return nextRender(layout).then {
             assertTrue(layout.forceOverlay)
@@ -119,7 +121,7 @@ class MasterDetailLayoutTest {
 
     @Test
     fun supportsDisablingTheAnimation(): Promise<Unit> {
-        val layout = attach(createMasterDetailLayout { noAnimation = true })
+        val layout = attach(VaadinTagName.masterDetailLayout { noAnimation = true })
 
         return nextRender(layout).then { assertTrue(layout.noAnimation) }
     }
@@ -128,7 +130,7 @@ class MasterDetailLayoutTest {
 
     @Test
     fun createMasterDetailLayoutAppliesTheConfigureBlock() {
-        val layout = attach(createMasterDetailLayout { masterSize = "250px" })
+        val layout = attach(VaadinTagName.masterDetailLayout { masterSize = "250px" })
 
         assertEquals("250px", layout.masterSize)
     }
@@ -139,11 +141,11 @@ class MasterDetailLayoutTest {
             "vaadin-master-detail-layout",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.masterDetailLayout).tagName.lowercase(),
         )
-        assertEquals("master-size", createMasterDetailLayout().masterSizeAttr.name)
-        assertEquals("detail-size", createMasterDetailLayout().detailSizeAttr.name)
-        assertEquals("expand-master", createMasterDetailLayout().expandMasterAttr.name)
-        assertEquals("expand-detail", createMasterDetailLayout().expandDetailAttr.name)
-        assertEquals("force-overlay", createMasterDetailLayout().forceOverlayAttr.name)
-        assertEquals("overlay-size", createMasterDetailLayout().overlaySizeAttr.name)
+        assertEquals("master-size", VaadinTagName.masterDetailLayout().masterSizeAttr.name)
+        assertEquals("detail-size", VaadinTagName.masterDetailLayout().detailSizeAttr.name)
+        assertEquals("expand-master", VaadinTagName.masterDetailLayout().expandMasterAttr.name)
+        assertEquals("expand-detail", VaadinTagName.masterDetailLayout().expandDetailAttr.name)
+        assertEquals("force-overlay", VaadinTagName.masterDetailLayout().forceOverlayAttr.name)
+        assertEquals("overlay-size", VaadinTagName.masterDetailLayout().overlaySizeAttr.name)
     }
 }

@@ -39,36 +39,41 @@ Every npm package maps to one Kotlin package, so imports stay close to the upstr
 | `@vaadin/vaadin-themable-mixin` | `io.github.shijianjs.ktjs.vaadin.themablemixin` |
 
 Each element package provides an element type (`ButtonElement`), a registration function
-(`registerButton()`), a factory (`createButton {}`), attribute names (`ButtonAttributes`) and, when
+(`registerButton()`), attribute names (`ButtonAttributes`) and, when
 the upstream manifest declares events, typed event names (`NotificationEvents.closed`). Every tag
-name is collected in one place, `io.github.shijianjs.ktjs.vaadin.VaadinTagName`.
+name is collected in one place, `io.github.shijianjs.ktjs.vaadin.VaadinTagName` — reading it registers
+the element, and calling it creates one.
 
 ## Usage
 
-Factories register the element on first use:
+`VaadinTagName.xxx { … }` is the one way to create an element — it registers the element on first use
+and hands the block the element as its receiver:
 
 ```kotlin
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.notification.Notification
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import web.dom.document
 
 fun main() {
-    val name = createTextField {
+    val name = VaadinTagName.textField {
         label = "Name"
         placeholder = "Ada Lovelace"
     }
 
-    val button = createButton { textContent = "Say hello" }
+    val button = VaadinTagName.button { textContent = "Say hello" }
 
     document.body.append(name, button)
     Notification.show("Hello from ktjs-vaadin!")
 }
 ```
 
-Creating the element through the factory is the usual path. If you create elements yourself (for
-example from a server-rendered page), call the matching `registerXxx()` function first so the custom
-element is defined:
+There is no second creation path: a `createXxx {}` factory would be a synonym of the call above, with
+its own import and its own name for the same tag, so the generator emits none.
+
+If you build the element yourself (for example while upgrading markup that a server rendered), call
+the matching `registerXxx()` first — reading `VaadinTagName.xxx` does it for you, an explicit call
+makes it visible that this is where the definition happens:
 
 ```kotlin
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
@@ -102,11 +107,12 @@ they apply. A component instance can therefore be used through the capability it
 provides, the same way a Kotlin class implements several interfaces:
 
 ```kotlin
+import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.fieldbase.DisabledMixin
 import io.github.shijianjs.ktjs.vaadin.fieldbase.InputFieldMixin
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 
-val field = createTextField { label = "Name" }
+val field = VaadinTagName.textField { label = "Name" }
 
 val disabled: DisabledMixin = field
 disabled.disabled = true
@@ -135,12 +141,12 @@ receives the container element to fill, so content is built with DOM APIs and th
 across calls:
 
 ```kotlin
-import io.github.shijianjs.ktjs.vaadin.grid.createGrid
-import io.github.shijianjs.ktjs.vaadin.grid.createGridColumn
+import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.dom.document
 
-val grid = createGrid()
-val nameColumn = createGridColumn { path = "name" }
+val grid = VaadinTagName.grid()
+val nameColumn = VaadinTagName.gridColumn { path = "name" }
 nameColumn.renderer = { root, _, _ ->
     val label = root.firstElementChild ?: document.createElement("span").also(root::append)
     label.textContent = "Cell content"
@@ -160,11 +166,12 @@ The only Lit value left in the public API is the SVG literal accepted by `<vaadi
 modelled as the opaque `IconSvgLiteral`, and `unsafeSvgLiteral()` turns SVG markup into one:
 
 ```kotlin
+import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.icon.Iconset
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
 import io.github.shijianjs.ktjs.vaadin.icon.unsafeSvgLiteral
 
-val icon = createIcon()
+val icon = VaadinTagName.icon()
 icon.svg = unsafeSvgLiteral("""<path d="M12 2 2 22h20z"></path>""")
 
 // Icons resolved from a registered iconset have the same type.
@@ -258,11 +265,12 @@ registerStyles(
 The `@vaadin/icons` package only registers the icon set; load it before using `vaadin:` icon names:
 
 ```kotlin
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
 
 registerVaadinIcons()
-val icon = createIcon { this.icon = "vaadin:home" }
+val icon = VaadinTagName.icon { this.icon = "vaadin:home" }
 ```
 
 ## Packages

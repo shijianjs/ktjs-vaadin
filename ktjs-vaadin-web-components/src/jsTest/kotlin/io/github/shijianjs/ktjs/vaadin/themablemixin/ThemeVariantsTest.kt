@@ -43,11 +43,12 @@ import io.github.shijianjs.ktjs.vaadin.verticallayout.VerticalLayoutVariants
 import io.github.shijianjs.ktjs.vaadin.virtuallist.VirtualListVariants
 import io.github.shijianjs.ktjs.vaadin.theme.ThemeVariant
 import io.github.shijianjs.ktjs.vaadin.theme.name
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * The tokens are generated from Vaadin Flow's Java enums; these assertions are the transcription
@@ -57,7 +58,7 @@ class ThemeVariantsTest {
 
     @Test
     fun `theMixinAttributeIsTheThemeAttribute`() {
-        assertEquals("theme", createButton().themeAttr.name)
+        assertEquals("theme", VaadinTagName.button().themeAttr.name)
     }
 
     @Test
@@ -448,7 +449,7 @@ class ThemeVariantsTest {
 
     @Test
     fun `typed and raw tokens share one attribute`() {
-        val button = createButton()
+        val button = VaadinTagName.button()
         button.addTheme(ButtonVariants.primary)
         button.addTheme(custom("acme-brand"))
 
@@ -461,7 +462,7 @@ class ThemeVariantsTest {
 
     @Test
     fun `a custom token set from the attribute survives a typed write`() {
-        val button = createButton()
+        val button = VaadinTagName.button()
         button.themeAttr.addTokens("acme-brand")
         button.addTheme(ButtonVariants.primary, ButtonVariants.small)
 
@@ -471,7 +472,7 @@ class ThemeVariantsTest {
 
     @Test
     fun `setting typed variants replaces the whole theme`() {
-        val button = createButton().apply { themeAttr.addTokens("acme-brand") }
+        val button = VaadinTagName.button().apply { themeAttr.addTokens("acme-brand") }
         button.setTheme(ButtonVariants.primary, ButtonVariants.small)
 
         assertEquals("primary small", button.getAttribute("theme"))
@@ -480,7 +481,7 @@ class ThemeVariantsTest {
 
     @Test
     fun `writing raw tokens normalises the text`() {
-        val button = createButton().apply { themeAttr.addTokens("acme-brand") }
+        val button = VaadinTagName.button().apply { themeAttr.addTokens("acme-brand") }
         button.themeAttr.tokens = listOf("primary  small", "primary")
 
         assertEquals("primary small", button.getAttribute("theme"))
@@ -489,7 +490,7 @@ class ThemeVariantsTest {
 
     @Test
     fun `removing a typed variant leaves the other tokens`() {
-        val button = createButton().apply {
+        val button = VaadinTagName.button().apply {
             addTheme(ButtonVariants.primary)
             addTheme(custom("acme-brand"))
         }
@@ -502,7 +503,7 @@ class ThemeVariantsTest {
 
     @Test
     fun `setting no variants removes the attribute`() {
-        val button = createButton().apply { addTheme(ButtonVariants.primary) }
+        val button = VaadinTagName.button().apply { addTheme(ButtonVariants.primary) }
         button.setTheme()
 
         assertEquals(null, button.getAttribute("theme"))

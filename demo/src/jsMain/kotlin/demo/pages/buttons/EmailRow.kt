@@ -6,8 +6,7 @@ import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.style.RESET
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachStyledShadow
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.emailfield.createEmailField
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.dom.clickEvent
 import web.events.addHandler
 
@@ -18,9 +17,9 @@ import web.events.addHandler
  * name is built from both labels — so the row keeps the two consistent instead of the page doing it.
  */
 class EmailRow : CustomElementAdapter() {
-    private val emailField = createEmailField()
+    private val emailField = VaadinTagName.emailField()
 
-    private val remove = createButton()
+    private val remove = VaadinTagName.button()
 
     /** Text on the clearing button. */
     var removeLabel: String = ""

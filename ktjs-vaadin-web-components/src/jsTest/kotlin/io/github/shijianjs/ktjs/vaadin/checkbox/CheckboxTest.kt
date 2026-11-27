@@ -17,6 +17,8 @@ import io.github.shijianjs.ktjs.vaadin.on
 import io.github.shijianjs.ktjs.vaadin.shadowQuery
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/checkbox/test/checkbox.test.js` and the public part of
@@ -42,7 +44,7 @@ class CheckboxTest {
         attached.clear()
     }
 
-    private fun newCheckbox(): CheckboxElement = attach(createCheckbox())
+    private fun newCheckbox(): CheckboxElement = attach(VaadinTagName.checkbox())
 
     private fun toggle(checkbox: CheckboxElement) {
         js("(element) => element.click()")(checkbox)
@@ -164,7 +166,7 @@ class CheckboxTest {
 
     @Test
     fun isInvalidWhenRequiredAndUnchecked(): Promise<Unit> {
-        val checkbox = attach(createCheckbox { required = true })
+        val checkbox = attach(VaadinTagName.checkbox { required = true })
 
         return nextRender(checkbox).then {
             assertFalse(checkbox.checkValidity())
@@ -175,7 +177,7 @@ class CheckboxTest {
 
     @Test
     fun becomesValidWhenChecked(): Promise<Unit> {
-        val checkbox = attach(createCheckbox { required = true })
+        val checkbox = attach(VaadinTagName.checkbox { required = true })
 
         return nextRender(checkbox)
             .then {
@@ -200,7 +202,7 @@ class CheckboxTest {
 
     @Test
     fun createCheckboxAppliesTheConfigureBlock() {
-        val checkbox = attach(createCheckbox { checked = true })
+        val checkbox = attach(VaadinTagName.checkbox { checked = true })
 
         assertTrue(checkbox.checked)
     }
@@ -208,12 +210,12 @@ class CheckboxTest {
     @Test
     fun tagNameAndAttributeConstantsAreExposed() {
         assertEquals("vaadin-checkbox", document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.checkbox).tagName.lowercase())
-        assertEquals("checked", createCheckbox().checkedAttr.name)
-        assertEquals("indeterminate", createCheckbox().indeterminateAttr.name)
-        assertEquals("label", createCheckbox().labelAttr.name)
-        assertEquals("name", createCheckbox().nameAttr.name)
-        assertEquals("readonly", createCheckbox().readonlyAttr.name)
-        assertEquals("required", createCheckbox().requiredAttr.name)
+        assertEquals("checked", VaadinTagName.checkbox().checkedAttr.name)
+        assertEquals("indeterminate", VaadinTagName.checkbox().indeterminateAttr.name)
+        assertEquals("label", VaadinTagName.checkbox().labelAttr.name)
+        assertEquals("name", VaadinTagName.checkbox().nameAttr.name)
+        assertEquals("readonly", VaadinTagName.checkbox().readonlyAttr.name)
+        assertEquals("required", VaadinTagName.checkbox().requiredAttr.name)
     }
 
     @Test
@@ -227,7 +229,7 @@ class CheckboxTest {
 
     @Test
     fun validatesOnDemand(): Promise<Unit> {
-        val checkbox = attach(createCheckbox { required = true })
+        val checkbox = attach(VaadinTagName.checkbox { required = true })
         var validated = 0
         on(checkbox, "validated") { validated++ }
 

@@ -15,6 +15,8 @@ import io.github.shijianjs.ktjs.vaadin.detachAll
 import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/grid/test/array-data-provider.test.js`.
@@ -44,7 +46,7 @@ class ArrayDataProviderTest {
         attached.clear()
     }
 
-    private fun newGrid(): GridElement = attach(createGrid())
+    private fun newGrid(): GridElement = attach(VaadinTagName.grid())
 
     private fun nestedItems(): Array<JsAny> = js(
         "[{ name: { first: 'foo', last: 'bar' } }, { name: { first: 'baz', last: 'qux' } }]",

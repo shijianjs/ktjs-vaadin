@@ -17,6 +17,8 @@ import io.github.shijianjs.ktjs.vaadin.detachAll
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/markdown/test/markdown.test.js`, `rendering.test.js` and
@@ -41,7 +43,7 @@ class MarkdownTest {
         attached.clear()
     }
 
-    private fun newMarkdown(): MarkdownElement = attach(createMarkdown())
+    private fun newMarkdown(): MarkdownElement = attach(VaadinTagName.markdown())
 
     private fun innerHtml(element: HTMLElement): String = js("(element) => element.innerHTML.trim()")(element) as String
 
@@ -201,7 +203,7 @@ class MarkdownTest {
 
     @Test
     fun createMarkdownAppliesTheConfigureBlock() {
-        val element = attach(createMarkdown { content = "**bold**" })
+        val element = attach(VaadinTagName.markdown { content = "**bold**" })
 
         assertEquals("**bold**", element.content)
     }
@@ -209,8 +211,8 @@ class MarkdownTest {
     @Test
     fun tagNameAndAttributeConstantsAreExposed() {
         assertEquals("vaadin-markdown", document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.markdown).tagName.lowercase())
-        assertEquals("content", createMarkdown().contentAttr.name)
-        assertEquals("line-breaks", createMarkdown().lineBreaksAttr.name)
+        assertEquals("content", VaadinTagName.markdown().contentAttr.name)
+        assertEquals("line-breaks", VaadinTagName.markdown().lineBreaksAttr.name)
     }
 
     @Test

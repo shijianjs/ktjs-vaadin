@@ -10,6 +10,8 @@ import io.github.shijianjs.ktjs.vaadin.detachAll
 import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/upload/test/concurrent-uploads.test.js`.
@@ -35,7 +37,7 @@ class ConcurrentUploadsTest {
         attached.clear()
     }
 
-    private fun newUpload(): UploadElement = attach(createUpload())
+    private fun newUpload(): UploadElement = attach(VaadinTagName.upload())
 
     @Test
     fun maxConcurrentUploadsHasDefaultValueOfThree(): Promise<Unit> {

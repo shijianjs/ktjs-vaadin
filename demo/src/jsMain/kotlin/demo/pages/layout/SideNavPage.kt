@@ -40,17 +40,11 @@ import web.cssom.CSSStyleSheet
 import web.cssom.ident
 import web.cssom.ClassName
 import web.cssom.Color
-import io.github.shijianjs.ktjs.vaadin.badge.createBadge
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
 import io.github.shijianjs.ktjs.vaadin.scroller.ScrollerScrollDirections
-import io.github.shijianjs.ktjs.vaadin.scroller.createScroller
 import io.github.shijianjs.ktjs.vaadin.sidenav.SideNavElement
 import io.github.shijianjs.ktjs.vaadin.sidenav.SideNavEvents
 import io.github.shijianjs.ktjs.vaadin.sidenav.SideNavItemElement
-import io.github.shijianjs.ktjs.vaadin.sidenav.createSideNav
-import io.github.shijianjs.ktjs.vaadin.sidenav.createSideNavItem
-import io.github.shijianjs.ktjs.vaadin.verticallayout.createVerticalLayout
 import web.location.location
 import io.github.shijianjs.ktjs.vaadin.badge.BadgeVariants
 import io.github.shijianjs.ktjs.vaadin.verticallayout.VerticalLayoutVariants
@@ -62,7 +56,7 @@ internal class SideNavPage : DemoPage() {
 
     private val log = EventLog(4)
 
-    private val adminNav = createSideNav()
+    private val adminNav = VaadinTagName.sideNav()
 
     private val collapsed = Readout("")
 
@@ -80,17 +74,17 @@ internal class SideNavPage : DemoPage() {
             configure: SideNavItemElement.() -> Unit = {},
         ): SideNavItemElement {
             val node =
-                createSideNavItem {
+                VaadinTagName.sideNavItem {
                     if (path != null) this.path = path
                     configure()
                 }
             texts.bind(node, copy) { node.textContent = it }
-            if (iconName != null) node.append(createIcon { icon = iconName }.apply { slot = "prefix" })
+            if (iconName != null) node.append(VaadinTagName.icon { icon = iconName }.apply { slot = "prefix" })
             return node
         }
 
         fun navOf(vararg items: SideNavItemElement, onPath: ((String) -> Unit)? = null): SideNavElement =
-            createSideNav().apply {
+            VaadinTagName.sideNav().apply {
                 onNavigate = { event ->
                     event.path?.let { onPath?.invoke(it) }
                     null
@@ -99,7 +93,7 @@ internal class SideNavPage : DemoPage() {
             }
 
         fun badgeSuffix(copy: (SideNavTexts) -> String): io.github.shijianjs.ktjs.vaadin.badge.BadgeElement {
-            val badge = createBadge { number = 12.0 }.addTheme(BadgeVariants.filled, BadgeVariants.numberOnly)
+            val badge = VaadinTagName.badge { number = 12.0 }.addTheme(BadgeVariants.filled, BadgeVariants.numberOnly)
             badge.slot = "suffix"
             texts.bind(badge, copy) { badge.ariaLabel = it }
             return badge
@@ -126,7 +120,7 @@ internal class SideNavPage : DemoPage() {
         texts.bind(current.heading) { it.currentHeading }
         texts.bind(current.hint) { it.currentHint }
         val currentNav =
-            createSideNav {
+            VaadinTagName.sideNav {
                 onNavigate = { _ -> null }
                 inlineStyle.width = 100.pct
             }
@@ -146,10 +140,10 @@ internal class SideNavPage : DemoPage() {
             navOf(
                 item({ it.inbox }, "vaadin:envelope", "/inbox") { append(badgeSuffix { it.unreadMessages }) },
                 item({ it.calendar }, "vaadin:calendar", "/calendar") {
-                    val badge = createBadge().addTheme(BadgeVariants.error, BadgeVariants.iconOnly)
+                    val badge = VaadinTagName.badge().addTheme(BadgeVariants.error, BadgeVariants.iconOnly)
                     badge.slot = "suffix"
                     texts.bind(badge, { it.upcomingAppointment }) { badge.ariaLabel = it }
-                    badge.append(createIcon { icon = "vaadin:bell" }.apply { slot = "icon" })
+                    badge.append(VaadinTagName.icon { icon = "vaadin:bell" }.apply { slot = "icon" })
                     append(badge)
                 },
             )
@@ -189,7 +183,7 @@ internal class SideNavPage : DemoPage() {
                 texts.bind(node, copy) { node.textContent = it }
             }
         val messagesNav =
-            createSideNav {
+            VaadinTagName.sideNav {
                 onNavigate = { _ -> null }
                 inlineStyle.width = 100.pct
             }
@@ -210,7 +204,7 @@ internal class SideNavPage : DemoPage() {
         )
         adminNav.listen(SideNavEvents.collapsedChanged) { showCollapsed() }
         labelled.body.append(
-            ExampleBox.NAME { add(createVerticalLayout().apply {
+            ExampleBox.NAME { add(VaadinTagName.verticalLayout().apply {
                     addTheme(VerticalLayoutVariants.spacing)
                     inlineStyle.width = 100.pct
                     append(messagesNav, adminNav, collapsed.root)
@@ -233,7 +227,7 @@ internal class SideNavPage : DemoPage() {
         val longNav =
             navOf(*Array(12) { index -> item({ it.item(index + 1) }, "vaadin:folder", "/item-${index + 1}") })
         longNav.inlineStyle.width = 100.pct
-        val scroller = createScroller { scrollDirection = ScrollerScrollDirections.vertical }
+        val scroller = VaadinTagName.scroller { scrollDirection = ScrollerScrollDirections.vertical }
         scroller.dataset["test"] = "side-nav-scroller"
         scroller.inlineStyle.height = 12.rem
         scroller.append(longNav)

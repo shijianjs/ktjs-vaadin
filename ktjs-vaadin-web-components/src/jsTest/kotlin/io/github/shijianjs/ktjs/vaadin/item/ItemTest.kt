@@ -19,6 +19,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.shadowQuery
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/item/test/item.test.js` and the public half of
@@ -44,7 +46,7 @@ class ItemTest {
         attached.clear()
     }
 
-    private fun newItem(): ItemElement = attach(createItem())
+    private fun newItem(): ItemElement = attach(VaadinTagName.item())
 
     @Test
     fun isDefinedInTheCustomElementRegistry() {
@@ -153,7 +155,7 @@ class ItemTest {
 
     @Test
     fun createItemAppliesTheConfigureBlock() {
-        val item = attach(createItem { value = "bar" })
+        val item = attach(VaadinTagName.item { value = "bar" })
 
         assertEquals("bar", item.value)
     }
@@ -161,8 +163,8 @@ class ItemTest {
     @Test
     fun tagNameAndAttributeConstantsAreExposed() {
         assertEquals("vaadin-item", document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.item).tagName.lowercase())
-        assertEquals("disabled", createItem().disabledAttr.name)
-        assertEquals("selected", createItem().selectedAttr.name)
+        assertEquals("disabled", VaadinTagName.item().disabledAttr.name)
+        assertEquals("selected", VaadinTagName.item().selectedAttr.name)
     }
 
     @Test

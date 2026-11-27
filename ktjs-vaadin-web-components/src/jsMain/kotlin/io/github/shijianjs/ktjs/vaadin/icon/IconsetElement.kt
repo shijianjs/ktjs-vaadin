@@ -69,10 +69,6 @@ object Iconset {
 /** Imports `@vaadin/icon/src/vaadin-iconset.js`, registering `<vaadin-iconset>`, and returns the element class. */
 fun registerIconset(): web.components.CustomElementConstructor<IconsetElement> = IconsetElementModule.Iconset
 
-/** Creates a `<vaadin-iconset>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createIconset(configure: IconsetElement.() -> Unit = {}): IconsetElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.iconset).apply(configure)
-
 /** Typed attributes of `<vaadin-iconset>`: read and write them through an `Attribute` instead of a name string. */
 
 val IconsetElement.nameAttr: Attribute<String>

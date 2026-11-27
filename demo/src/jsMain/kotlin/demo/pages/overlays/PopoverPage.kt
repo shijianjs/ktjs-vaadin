@@ -45,31 +45,15 @@ import js.objects.unsafeJso
 import kotlin.js.Date
 import kotlin.js.JsAny
 import kotlin.js.unsafeCast
-import io.github.shijianjs.ktjs.vaadin.avatar.createAvatar
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.checkbox.createCheckbox
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.checkboxgroup.CheckboxGroupEvents
-import io.github.shijianjs.ktjs.vaadin.checkboxgroup.createCheckboxGroup
 import io.github.shijianjs.ktjs.vaadin.datepicker.DatePickerEvents
-import io.github.shijianjs.ktjs.vaadin.datepicker.createDatePicker
 import io.github.shijianjs.ktjs.vaadin.grid.GridColumnElement
-import io.github.shijianjs.ktjs.vaadin.grid.createGrid
-import io.github.shijianjs.ktjs.vaadin.grid.createGridColumn
-import io.github.shijianjs.ktjs.vaadin.horizontallayout.createHorizontalLayout
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
-import io.github.shijianjs.ktjs.vaadin.integerfield.createIntegerField
 import io.github.shijianjs.ktjs.vaadin.messagelist.MessageListItem
-import io.github.shijianjs.ktjs.vaadin.messagelist.createMessageList
 import io.github.shijianjs.ktjs.vaadin.popover.PopoverEvents
 import io.github.shijianjs.ktjs.vaadin.popover.PopoverTriggers
-import io.github.shijianjs.ktjs.vaadin.popover.createPopover
 import io.github.shijianjs.ktjs.vaadin.select.SelectEvents
 import io.github.shijianjs.ktjs.vaadin.select.SelectItemData
-import io.github.shijianjs.ktjs.vaadin.select.createSelect
-import io.github.shijianjs.ktjs.vaadin.tabs.createTab
-import io.github.shijianjs.ktjs.vaadin.tabs.createTabs
-import io.github.shijianjs.ktjs.vaadin.tabsheet.createTabSheet
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import web.dom.ElementId
 import web.dom.clickEvent
 import web.events.addHandler
@@ -85,72 +69,72 @@ internal class PopoverPage : DemoPage() {
 
     private val log = RecordedLog<Boolean>(4)
 
-    private val basicPopover = createPopover()
+    private val basicPopover = VaadinTagName.popover()
 
-    private val positionPopover = createPopover()
+    private val positionPopover = VaadinTagName.popover()
 
-    private val positionSelect = createSelect()
+    private val positionSelect = VaadinTagName.select()
 
-    private val arrowPopover = createPopover { addTheme(PopoverVariants.arrow) }
+    private val arrowPopover = VaadinTagName.popover { addTheme(PopoverVariants.arrow) }
 
     private val arrowMessage = HtmlTagName.div()
 
-    private val modalPopover = createPopover()
+    private val modalPopover = VaadinTagName.popover()
 
-    private val discountField = createTextField()
+    private val discountField = VaadinTagName.textField()
 
-    private val applyButton = createButton()
+    private val applyButton = VaadinTagName.button()
 
-    private val discountButton = createButton()
+    private val discountButton = VaadinTagName.button()
 
-    private val openModalButton = createButton().addTheme(ButtonVariants.tertiary)
+    private val openModalButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
 
-    private val cvvField = createIntegerField { label = "CVV" }
+    private val cvvField = VaadinTagName.integerField { label = "CVV" }
 
-    private val cvvPopover = createPopover { addTheme(PopoverVariants.arrow) }
+    private val cvvPopover = VaadinTagName.popover { addTheme(PopoverVariants.arrow) }
 
-    private val rangeInput = createTextField { readonly = true }
+    private val rangeInput = VaadinTagName.textField { readonly = true }
 
-    private val presets = createSelect()
+    private val presets = VaadinTagName.select()
 
-    private val fromPicker = createDatePicker()
+    private val fromPicker = VaadinTagName.datePicker()
 
-    private val toPicker = createDatePicker()
+    private val toPicker = VaadinTagName.datePicker()
 
-    private val rangePopover = createPopover()
+    private val rangePopover = VaadinTagName.popover()
 
-    private val unreadList = createMessageList()
+    private val unreadList = VaadinTagName.messageList()
 
-    private val allList = createMessageList()
+    private val allList = VaadinTagName.messageList()
 
-    private val markAllRead = createButton().addTheme(ButtonVariants.small)
+    private val markAllRead = VaadinTagName.button().addTheme(ButtonVariants.small)
 
     private val panelHeadingNode = HtmlTagName.h4()
 
-    private val unreadTab = createTab { id = ElementId("unread-tab") }
+    private val unreadTab = VaadinTagName.tab { id = ElementId("unread-tab") }
 
-    private val allTab = createTab { id = ElementId("all-tab") }
+    private val allTab = VaadinTagName.tab { id = ElementId("all-tab") }
 
-    private val userPopover = createPopover { addTheme(PopoverVariants.noPadding) }
+    private val userPopover = VaadinTagName.popover { addTheme(PopoverVariants.noPadding) }
 
-    private val avatarButton = createButton().addTheme(ButtonVariants.icon, ButtonVariants.tertiary)
+    private val avatarButton = VaadinTagName.button().addTheme(ButtonVariants.icon, ButtonVariants.tertiary)
 
     private val menuLinks = Col.NAME { }
 
-    private val columnsPopover = createPopover()
+    private val columnsPopover = VaadinTagName.popover()
 
-    private val columnGroup = createCheckboxGroup { addTheme(CheckboxGroupVariants.vertical) }
+    private val columnGroup = VaadinTagName.checkboxGroup { addTheme(CheckboxGroupVariants.vertical) }
 
     private val columnHeaders =
         mutableListOf<Triple<GridColumnElement, (PopoverTexts) -> String, (PopoverTexts) -> String>>()
 
-    private val columnsButton = createButton().addTheme(ButtonVariants.icon, ButtonVariants.tertiary)
+    private val columnsButton = VaadinTagName.button().addTheme(ButtonVariants.icon, ButtonVariants.tertiary)
 
     private val configureColumns = HtmlTagName.strong()
 
-    private val showAllButton = createButton().addTheme(ButtonVariants.small)
+    private val showAllButton = VaadinTagName.button().addTheme(ButtonVariants.small)
 
-    private val resetButton = createButton().addTheme(ButtonVariants.small)
+    private val resetButton = VaadinTagName.button().addTheme(ButtonVariants.small)
 
     init {
         frame.mount(this)
@@ -158,7 +142,7 @@ internal class PopoverPage : DemoPage() {
         val basic = SectionBlock.NAME { show() }
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
-        val trigger = createButton().addTheme(ButtonVariants.primary)
+        val trigger = VaadinTagName.button().addTheme(ButtonVariants.primary)
         texts.bind(trigger) { it.clickToOpen }
         trigger.id = ElementId("popover-trigger")
         trigger.dataset["test"] = "popover-trigger"
@@ -177,7 +161,7 @@ internal class PopoverPage : DemoPage() {
         val positioning = SectionBlock.NAME { show() }
         texts.bind(positioning.heading) { it.positionHeading }
         texts.bind(positioning.hint) { it.positionHint }
-        val positionTarget = createButton().addTheme(ButtonVariants.primary)
+        val positionTarget = VaadinTagName.button().addTheme(ButtonVariants.primary)
         texts.bind(positionTarget) { it.open }
         positionTarget.id = ElementId("popover-position-target")
         texts.bind(positionSelect, { it.position }) { positionSelect.label = it }
@@ -249,7 +233,7 @@ internal class PopoverPage : DemoPage() {
         texts.bind(rangeInput, { it.searchRange }) { rangeInput.label = it }
         rangeInput.id = ElementId("popover-range-field")
         rangeInput.inlineStyle.width = 340.px
-        rangeInput.append(createIcon { icon = "lumo:dropdown" }.also { it.slot = "suffix" })
+        rangeInput.append(VaadinTagName.icon { icon = "lumo:dropdown" }.also { it.slot = "suffix" })
         texts.bind(presets, { it.commonRanges }) { presets.label = it }
         texts.bind(presets, { it.selectPreset }) { presets.placeholder = it }
         presets.inlineStyle.width = 100.pct
@@ -301,7 +285,7 @@ internal class PopoverPage : DemoPage() {
         val notificationBell = newIconButton("lumo:bell")
         texts.bind(notificationBell, { it.notifications }) { notificationBell.ariaLabel = it }
         notificationBell.id = ElementId("popover-notifications-trigger")
-        val notificationsPopover = createPopover { addTheme(PopoverVariants.arrow, PopoverVariants.noPadding) }
+        val notificationsPopover = VaadinTagName.popover { addTheme(PopoverVariants.arrow, PopoverVariants.noPadding) }
         notificationsPopover.`for` = "popover-notifications-trigger"
         notificationsPopover.modal = true
         notificationsPopover.width = "300px"
@@ -310,7 +294,7 @@ internal class PopoverPage : DemoPage() {
         markAllRead.clickEvent.addHandler { unreadList.items = emptyArray() }
         texts.bind(panelHeadingNode, { it.notifications }) { panelHeadingNode.textContent = it }
         val panelHeader =
-            createHorizontalLayout().apply {
+            VaadinTagName.horizontalLayout().apply {
                 inlineStyle.alignItems = AlignItems.center
                 inlineStyle.padding =
                     Padding(
@@ -322,9 +306,9 @@ internal class PopoverPage : DemoPage() {
             }
         texts.bind(unreadTab, { it.unread }) { unreadTab.textContent = it }
         texts.bind(allTab, { it.all }) { allTab.textContent = it }
-        val tabs = createTabs { append(unreadTab, allTab) }
+        val tabs = VaadinTagName.tabs { append(unreadTab, allTab) }
         tabs.slot = "tabs"
-        val tabSheet = createTabSheet { addTheme(TabSheetVariants.tabsSmall, TabSheetVariants.noPadding, TabSheetVariants.noBorder) }
+        val tabSheet = VaadinTagName.tabsheet { addTheme(TabSheetVariants.tabsSmall, TabSheetVariants.noPadding, TabSheetVariants.noBorder) }
         tabSheet.append(tabs)
         tabSheet.append(HtmlTagName.div { append(unreadList) }.apply { setAttribute("tab", "unread-tab") })
         tabSheet.append(HtmlTagName.div { append(allList) }.apply { setAttribute("tab", "all-tab") })
@@ -339,7 +323,7 @@ internal class PopoverPage : DemoPage() {
         avatarButton.inlineStyle.padding = Padding(0.px, 0.px)
         avatarButton.inlineStyle.borderRadius = 50.pct
         avatarButton.append(
-            createAvatar { img = user.pictureUrl; name = user.displayName }
+            VaadinTagName.avatar { img = user.pictureUrl; name = user.displayName }
                 .also { it.tabIndex = -1 },
         )
         avatarButton.id = ElementId("popover-avatar-trigger")
@@ -358,7 +342,7 @@ internal class PopoverPage : DemoPage() {
                     padding = 8.px
                 }
                 append(
-                    createAvatar { img = user.pictureUrl; name = user.displayName },
+                    VaadinTagName.avatar { img = user.pictureUrl; name = user.displayName },
                     HtmlTagName.span { textContent = user.displayName },
                     HtmlTagName.span { textContent = nickName },
                 )
@@ -385,7 +369,7 @@ internal class PopoverPage : DemoPage() {
         val columns = SectionBlock.NAME { show() }
         texts.bind(columns.heading) { it.columnsHeading }
         texts.bind(columns.hint) { it.columnsHint }
-        val grid = createGrid()
+        val grid = VaadinTagName.grid()
         grid.items = personItems(people(5))
         grid.allRowsVisible = true
         val columnDefs: List<Pair<String, (PopoverTexts) -> String>> =
@@ -397,13 +381,13 @@ internal class PopoverPage : DemoPage() {
             )
         val columnElements = mutableListOf<Pair<String, GridColumnElement>>()
         columnDefs.forEach { (path, copy) ->
-            val column = createGridColumn { this.path = path }
+            val column = VaadinTagName.gridColumn { this.path = path }
             texts.bind(column, copy) { column.header = it }
             columnElements += path to column
             grid.append(column)
         }
         texts.bind(columnsButton, { it.showHideColumns }) { columnsButton.ariaLabel = it }
-        columnsButton.append(createIcon { icon = "vaadin:grid-h" })
+        columnsButton.append(VaadinTagName.icon { icon = "vaadin:grid-h" })
         columnsButton.id = ElementId("popover-columns-trigger")
         columnsPopover.`for` = "popover-columns-trigger"
         columnsPopover.modal = true
@@ -411,7 +395,7 @@ internal class PopoverPage : DemoPage() {
         columnsPopover.position = "bottom-end"
         columnGroup.value = jsArray<String>("""["firstName", "lastName", "email", "profession"]""")
         columnDefs.forEach { (path, copy) ->
-            val node = createCheckbox { value = path; checked = true }
+            val node = VaadinTagName.checkbox { value = path; checked = true }
             texts.bind(node, copy) { node.textContent = it }
             columnGroup.append(node)
         }
@@ -429,7 +413,7 @@ internal class PopoverPage : DemoPage() {
             columnGroup.value = jsArray<String>("""["firstName", "lastName", "email", "profession"]""")
         }
         val columnsActions =
-            createHorizontalLayout().apply {
+            VaadinTagName.horizontalLayout().apply {
                 inlineStyle.justifyContent = JustifyContent.spaceBetween
                 inlineStyle.gap = `var`(VaadinSharedCustomProperties.GAP_S)
                 append(showAllButton, resetButton)
@@ -442,8 +426,8 @@ internal class PopoverPage : DemoPage() {
     }
 
     private fun newIconButton(icon: String): io.github.shijianjs.ktjs.vaadin.button.ButtonElement =
-        createButton { textContent = "" }.addTheme(ButtonVariants.icon, ButtonVariants.tertiary).also { node ->
-            node.append(createIcon { this.icon = icon })
+        VaadinTagName.button { textContent = "" }.addTheme(ButtonVariants.icon, ButtonVariants.tertiary).also { node ->
+            node.append(VaadinTagName.icon { this.icon = icon })
         }
 
     override fun applyTranslation(lang: Lang) {

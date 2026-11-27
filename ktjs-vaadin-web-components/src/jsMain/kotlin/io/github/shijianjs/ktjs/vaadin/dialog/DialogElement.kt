@@ -109,10 +109,6 @@ private external object DialogElementModule {
 /** Imports `@vaadin/dialog/src/vaadin-dialog.js`, registering `<vaadin-dialog>`, and returns the element class. */
 fun registerDialog(): web.components.CustomElementConstructor<DialogElement> = DialogElementModule.Dialog
 
-/** Creates a `<vaadin-dialog>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createDialog(configure: DialogElement.() -> Unit = {}): DialogElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.dialog).apply(configure)
-
 /** Typed attributes of `<vaadin-dialog>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * Set to true to enable repositioning the dialog by clicking and dragging.

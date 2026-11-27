@@ -16,6 +16,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/date-picker/test/date-picker.test.js` and the public part of
@@ -40,7 +42,7 @@ class DatePickerTest {
         attached.clear()
     }
 
-    private fun newDatePicker(): DatePickerElement = attach(createDatePicker())
+    private fun newDatePicker(): DatePickerElement = attach(VaadinTagName.datePicker())
 
     @Test
     fun isDefinedInTheCustomElementRegistry() {
@@ -86,7 +88,7 @@ class DatePickerTest {
 
     @Test
     fun appliesTheBounds(): Promise<Unit> {
-        val picker = attach(createDatePicker { min = "2024-01-01"; max = "2024-12-31" })
+        val picker = attach(VaadinTagName.datePicker { min = "2024-01-01"; max = "2024-12-31" })
 
         return nextRender(picker).then {
             assertEquals("2024-01-01", picker.min)
@@ -119,7 +121,7 @@ class DatePickerTest {
 
     @Test
     fun isInvalidWhenRequiredAndEmpty(): Promise<Unit> {
-        val picker = attach(createDatePicker { required = true })
+        val picker = attach(VaadinTagName.datePicker { required = true })
 
         return nextRender(picker).then {
             assertFalse(picker.checkValidity())
@@ -140,7 +142,7 @@ class DatePickerTest {
 
     @Test
     fun createDatePickerAppliesTheConfigureBlock() {
-        val picker = attach(createDatePicker { label = "Birthday" })
+        val picker = attach(VaadinTagName.datePicker { label = "Birthday" })
 
         assertEquals("Birthday", picker.label)
     }
@@ -151,11 +153,11 @@ class DatePickerTest {
             "vaadin-date-picker",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.datePicker).tagName.lowercase(),
         )
-        assertEquals("min", createDatePicker().minAttr.name)
-        assertEquals("max", createDatePicker().maxAttr.name)
-        assertEquals("opened", createDatePicker().openedAttr.name)
-        assertEquals("auto-open-disabled", createDatePicker().autoOpenDisabledAttr.name)
-        assertEquals("initial-position", createDatePicker().initialPositionAttr.name)
+        assertEquals("min", VaadinTagName.datePicker().minAttr.name)
+        assertEquals("max", VaadinTagName.datePicker().maxAttr.name)
+        assertEquals("opened", VaadinTagName.datePicker().openedAttr.name)
+        assertEquals("auto-open-disabled", VaadinTagName.datePicker().autoOpenDisabledAttr.name)
+        assertEquals("initial-position", VaadinTagName.datePicker().initialPositionAttr.name)
     }
 
     @Test

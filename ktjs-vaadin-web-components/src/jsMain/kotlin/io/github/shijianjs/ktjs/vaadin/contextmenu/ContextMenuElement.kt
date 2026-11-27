@@ -256,10 +256,6 @@ private external object ContextMenuElementModule {
 /** Imports `@vaadin/context-menu/src/vaadin-context-menu.js`, registering `<vaadin-context-menu>`, and returns the element class. */
 fun registerContextMenu(): web.components.CustomElementConstructor<ContextMenuElement> = ContextMenuElementModule.ContextMenu
 
-/** Creates a `<vaadin-context-menu>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createContextMenu(configure: ContextMenuElement.() -> Unit = {}): ContextMenuElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.contextMenu).apply(configure)
-
 /** Typed attributes of `<vaadin-context-menu>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * Event name to listen for closing the context menu.

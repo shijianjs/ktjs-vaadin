@@ -25,11 +25,9 @@ import kotlin.js.JsAny
 import kotlin.js.js
 import kotlin.js.unsafeCast
 import io.github.shijianjs.ktjs.vaadin.checkbox.CheckboxEvents
-import io.github.shijianjs.ktjs.vaadin.checkbox.createCheckbox
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.multiselectcombobox.MultiSelectComboBoxElement
 import io.github.shijianjs.ktjs.vaadin.multiselectcombobox.MultiSelectComboBoxEvents
-import io.github.shijianjs.ktjs.vaadin.multiselectcombobox.createMultiSelectComboBox
-import io.github.shijianjs.ktjs.vaadin.textarea.createTextArea
 
 internal class MultiSelectComboBoxPage : DemoPage() {
     private val texts = Binder(multiSelectComboBoxTexts)
@@ -37,7 +35,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
     private val frame = PageFrame(ENTRY)
 
     /** The field whose selection the readout follows, kept as a field so a switch can re-render it. */
-    private val multi: MultiSelectComboBoxElement = createMultiSelectComboBox()
+    private val multi: MultiSelectComboBoxElement = VaadinTagName.multiSelectComboBox()
 
     private val readout = Readout("")
 
@@ -64,7 +62,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
         texts.bind(selection.heading) { it.presetHeading }
         texts.bind(selection.hint) { it.presetHint }
         val preset =
-            createMultiSelectComboBox {
+            VaadinTagName.multiSelectComboBox {
                 itemLabelPath = "name"
                 itemIdPath = "id"
                 items = countries
@@ -78,10 +76,10 @@ internal class MultiSelectComboBoxPage : DemoPage() {
         val selectionChange = SectionBlock.NAME { show() }
         texts.bind(selectionChange.heading) { it.changeHeading }
         texts.bind(selectionChange.hint) { it.changeHint }
-        val summary = createTextArea { readonly = true }
+        val summary = VaadinTagName.textArea { readonly = true }
         texts.bind(summary, { it.selectedCountries }) { summary.label = it }
         val changing =
-            createMultiSelectComboBox {
+            VaadinTagName.multiSelectComboBox {
                 itemLabelPath = "name"
                 itemIdPath = "id"
                 items = countries
@@ -97,7 +95,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
         texts.bind(readonly.heading) { it.readonlyHeading }
         texts.bind(readonly.hint) { it.readonlyHint }
         val readonlyBox =
-            createMultiSelectComboBox {
+            VaadinTagName.multiSelectComboBox {
                 itemLabelPath = "name"
                 itemIdPath = "id"
                 items = countries
@@ -113,7 +111,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
         texts.bind(autoExpand.heading) { it.expandHeading }
         texts.bind(autoExpand.hint) { it.expandHint }
         val expanding =
-            createMultiSelectComboBox {
+            VaadinTagName.multiSelectComboBox {
                 itemLabelPath = "name"
                 itemIdPath = "id"
                 items = countries
@@ -129,7 +127,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
         texts.bind(selectedOnTop.heading) { it.onTopHeading }
         texts.bind(selectedOnTop.hint) { it.onTopHint }
         val onTop =
-            createMultiSelectComboBox {
+            VaadinTagName.multiSelectComboBox {
                 itemLabelPath = "name"
                 itemIdPath = "id"
                 items = countries
@@ -144,7 +142,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
         texts.bind(collapseChipsSection.heading) { it.collapseHeading }
         texts.bind(collapseChipsSection.hint) { it.collapseHint }
         val collapsing =
-            createMultiSelectComboBox {
+            VaadinTagName.multiSelectComboBox {
                 itemLabelPath = "name"
                 itemIdPath = "id"
                 items = countries
@@ -153,7 +151,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
             }
         texts.bind(collapsing, { it.countries }) { collapsing.label = it }
         collapsing.style.width = "250px"
-        val collapseToggle = createCheckbox()
+        val collapseToggle = VaadinTagName.checkbox()
         texts.bind(collapseToggle, { it.collapseChips }) { collapseToggle.label = it }
         collapseToggle.checked = true
         collapseToggle.listen(CheckboxEvents.checkedChanged) { collapsing.collapseChips = collapseToggle.checked }
@@ -165,7 +163,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
         texts.bind(classNames.hint) { it.classNamesHint }
         val fruits = jsArray<JsAny>(FRUITS_JSON)
         val fruit =
-            createMultiSelectComboBox {
+            VaadinTagName.multiSelectComboBox {
                 items = fruits
                 selectedItems = fruits.copyOfRange(0, 2)
                 itemClassNameGenerator = { item -> fruitClass(item.unsafeCast<String>()) }
@@ -179,7 +177,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
         texts.bind(i18nSection.heading) { it.i18nHeading }
         texts.bind(i18nSection.hint) { it.i18nHint }
         val localized =
-            createMultiSelectComboBox {
+            VaadinTagName.multiSelectComboBox {
                 label = "Länder"
                 itemLabelPath = "name"
                 itemIdPath = "id"

@@ -13,6 +13,8 @@ import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/progress-bar/test/progress-bar.test.js`.
@@ -32,7 +34,7 @@ class ProgressBarTest {
         attached.clear()
     }
 
-    private fun newProgressBar(): ProgressBarElement = attach(createProgressBar())
+    private fun newProgressBar(): ProgressBarElement = attach(VaadinTagName.progressBar())
 
     private fun progressValue(element: HTMLElement): String = computedStyleProperty(element, "--vaadin-progress-value")
 
@@ -223,7 +225,7 @@ class ProgressBarTest {
 
     @Test
     fun createProgressBarAppliesTheConfigureBlock() {
-        val progress = attach(createProgressBar { value = 0.25 })
+        val progress = attach(VaadinTagName.progressBar { value = 0.25 })
 
         assertEquals(0.25, progress.value)
     }
@@ -232,10 +234,10 @@ class ProgressBarTest {
     fun tagNameAndAttributeConstantsAreExposed() {
         val progress = document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.progressBar)
         assertEquals("vaadin-progress-bar", progress.tagName.lowercase())
-        assertEquals("value", createProgressBar().valueAttr.name)
-        assertEquals("min", createProgressBar().minAttr.name)
-        assertEquals("max", createProgressBar().maxAttr.name)
-        assertEquals("indeterminate", createProgressBar().indeterminateAttr.name)
+        assertEquals("value", VaadinTagName.progressBar().valueAttr.name)
+        assertEquals("min", VaadinTagName.progressBar().minAttr.name)
+        assertEquals("max", VaadinTagName.progressBar().maxAttr.name)
+        assertEquals("indeterminate", VaadinTagName.progressBar().indeterminateAttr.name)
     }
 
     @Test

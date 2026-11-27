@@ -9,6 +9,8 @@ import io.github.shijianjs.ktjs.vaadin.attach
 import io.github.shijianjs.ktjs.vaadin.detachAll
 import io.github.shijianjs.ktjs.vaadin.nextRender
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Adapted from `packages/combo-box/test/data-provider-dynamic-size.test.js`.
@@ -39,7 +41,7 @@ class DataProviderDynamicSizeTest {
         attached.clear()
     }
 
-    private fun newComboBox(): ComboBoxElement = attach(createComboBox())
+    private fun newComboBox(): ComboBoxElement = attach(VaadinTagName.comboBox())
 
     @Test
     fun trimsThePlaceholdersWhenTheProviderReportsASmallerSize(): Promise<Unit> {

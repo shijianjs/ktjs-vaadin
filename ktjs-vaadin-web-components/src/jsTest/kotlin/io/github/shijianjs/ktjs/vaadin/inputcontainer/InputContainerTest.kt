@@ -12,6 +12,8 @@ import io.github.shijianjs.ktjs.vaadin.nextFrame
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /** Translated from `packages/input-container/test/input-container.test.js`. */
 class InputContainerTest {
@@ -26,7 +28,7 @@ class InputContainerTest {
     }
 
     private fun fixture(): Pair<InputContainerElement, HTMLElement> {
-        val container = attach(createInputContainer())
+        val container = attach(VaadinTagName.inputContainer())
         val input = document.createElement("input")
         container.appendChild(input)
         return container to input

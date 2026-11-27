@@ -13,6 +13,8 @@ import io.github.shijianjs.ktjs.vaadin.attach
 import io.github.shijianjs.ktjs.vaadin.detachAll
 import io.github.shijianjs.ktjs.vaadin.nextRender
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/combo-box/test/external-filtering.test.js`.
@@ -39,7 +41,7 @@ class ExternalFilteringTest {
         attached.clear()
     }
 
-    private fun newComboBox(configure: ComboBoxElement.() -> Unit = {}): ComboBoxElement = attach(createComboBox(configure))
+    private fun newComboBox(configure: ComboBoxElement.() -> Unit = {}): ComboBoxElement = attach(VaadinTagName.comboBox(configure))
 
     // basic
 

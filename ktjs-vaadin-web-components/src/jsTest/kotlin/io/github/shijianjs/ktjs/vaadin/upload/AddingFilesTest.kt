@@ -14,6 +14,8 @@ import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/upload/test/adding-files.test.js`.
@@ -42,7 +44,7 @@ class AddingFilesTest {
         attached.clear()
     }
 
-    private fun newUpload(): UploadElement = attach(createUpload()).also { it.noAuto = true }
+    private fun newUpload(): UploadElement = attach(VaadinTagName.upload()).also { it.noAuto = true }
 
     // files property
 

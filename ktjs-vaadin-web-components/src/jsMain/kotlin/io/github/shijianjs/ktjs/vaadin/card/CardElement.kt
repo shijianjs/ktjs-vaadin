@@ -73,10 +73,6 @@ private external object CardElementModule {
 /** Imports `@vaadin/card/src/vaadin-card.js`, registering `<vaadin-card>`, and returns the element class. */
 fun registerCard(): web.components.CustomElementConstructor<CardElement> = CardElementModule.Card
 
-/** Creates a `<vaadin-card>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createCard(configure: CardElement.() -> Unit = {}): CardElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.card).apply(configure)
-
 /** Typed attributes of `<vaadin-card>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * The title of the card. When set, any custom slotted title is removed and this string-based title is used instead. If this title is used, an `aria-labelledby` attribute that points to the generated title element is set.

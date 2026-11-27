@@ -112,10 +112,6 @@ private external object TextFieldElementModule {
 /** Imports `@vaadin/text-field/src/vaadin-text-field.js`, registering `<vaadin-text-field>`, and returns the element class. */
 fun registerTextField(): web.components.CustomElementConstructor<TextFieldElement> = TextFieldElementModule.TextField
 
-/** Creates a `<vaadin-text-field>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createTextField(configure: TextFieldElement.() -> Unit = {}): TextFieldElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.textField).apply(configure)
-
 /** Typed attributes of `<vaadin-text-field>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * A space-separated list of IDs referencing the elements that

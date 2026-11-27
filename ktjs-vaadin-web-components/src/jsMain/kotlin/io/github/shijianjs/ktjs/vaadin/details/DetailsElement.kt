@@ -50,10 +50,6 @@ private external object DetailsElementModule {
 /** Imports `@vaadin/details/src/vaadin-details.js`, registering `<vaadin-details>`, and returns the element class. */
 fun registerDetails(): web.components.CustomElementConstructor<DetailsElement> = DetailsElementModule.Details
 
-/** Creates a `<vaadin-details>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createDetails(configure: DetailsElement.() -> Unit = {}): DetailsElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.details).apply(configure)
-
 /** Typed attributes of `<vaadin-details>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * Specify that this control should have input focus when the page loads.

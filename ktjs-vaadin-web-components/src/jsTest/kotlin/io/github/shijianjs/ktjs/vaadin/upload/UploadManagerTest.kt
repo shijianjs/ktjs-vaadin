@@ -13,6 +13,8 @@ import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.query
 import io.github.shijianjs.ktjs.vaadin.shadowQuery
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Covers the hand-written parts of the upload wrapper: [UploadManagerOptions] with
@@ -75,7 +77,7 @@ class UploadManagerTest {
      */
     @Test
     fun rendersTheErrorMessageOfATrackedFile(): Promise<Unit> {
-        val upload = attach(createUpload()).also { it.noAuto = true }
+        val upload = attach(VaadinTagName.upload()).also { it.noAuto = true }
         val broken = createTrackedFile()
         broken.status = "error"
         broken.error = "Upload failed"
@@ -97,7 +99,7 @@ class UploadManagerTest {
         val manager = createUploadManager(unsafeJso { noAuto = true })
         manager.files = arrayOf(createTrackedFile())
 
-        val list = attach(createUploadFileList())
+        val list = attach(VaadinTagName.uploadFileList())
         list.manager = manager
         list.i18nProperty = unsafeJso { file = unsafeJso { remove = "Delete file" } }
 

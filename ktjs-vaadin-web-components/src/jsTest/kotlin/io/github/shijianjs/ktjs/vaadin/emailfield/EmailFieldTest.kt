@@ -17,6 +17,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.typeInto
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/email-field/test/email-field.test.js`.
@@ -40,7 +42,7 @@ class EmailFieldTest {
         attached.clear()
     }
 
-    private fun newField(): EmailFieldElement = attach(createEmailField())
+    private fun newField(): EmailFieldElement = attach(VaadinTagName.emailField())
 
     @Test
     fun isDefinedInTheCustomElementRegistry() {
@@ -87,7 +89,7 @@ class EmailFieldTest {
 
     @Test
     fun requiresAValueWhenRequired(): Promise<Unit> {
-        val field = attach(createEmailField { required = true })
+        val field = attach(VaadinTagName.emailField { required = true })
 
         return nextRender(field).then {
             assertFalse(field.checkValidity())
@@ -100,7 +102,7 @@ class EmailFieldTest {
 
     @Test
     fun createEmailFieldAppliesTheConfigureBlock() {
-        val field = attach(createEmailField { label = "Email" })
+        val field = attach(VaadinTagName.emailField { label = "Email" })
 
         assertEquals("Email", field.label)
     }
@@ -108,10 +110,10 @@ class EmailFieldTest {
     @Test
     fun tagNameAndAttributeConstantsAreExposed() {
         assertEquals("vaadin-email-field", document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.emailField).tagName.lowercase())
-        assertEquals("value", createEmailField().valueAttr.name)
-        assertEquals("label", createEmailField().labelAttr.name)
-        assertEquals("pattern", createEmailField().patternAttr.name)
-        assertEquals("inputmode", createEmailField().inputmodeAttr.name)
+        assertEquals("value", VaadinTagName.emailField().valueAttr.name)
+        assertEquals("label", VaadinTagName.emailField().labelAttr.name)
+        assertEquals("pattern", VaadinTagName.emailField().patternAttr.name)
+        assertEquals("inputmode", VaadinTagName.emailField().inputmodeAttr.name)
     }
 
     @Test

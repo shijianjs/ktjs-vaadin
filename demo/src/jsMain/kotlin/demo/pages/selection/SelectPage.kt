@@ -28,17 +28,11 @@ import demo.ui.jsArray
 import demo.ui.listen
 import kotlin.js.JsAny
 import kotlin.js.unsafeCast
-import io.github.shijianjs.ktjs.vaadin.avatar.createAvatar
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.select.SelectCustomProperties
 import io.github.shijianjs.ktjs.vaadin.select.SelectElement
 import io.github.shijianjs.ktjs.vaadin.select.SelectEvents
 import io.github.shijianjs.ktjs.vaadin.select.SelectItemData
-import io.github.shijianjs.ktjs.vaadin.select.createSelect
-import io.github.shijianjs.ktjs.vaadin.select.createSelectItem
-import io.github.shijianjs.ktjs.vaadin.select.createSelectListBox
-import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import web.dom.clickEvent
 import web.cssom.px
 import web.events.addHandler
@@ -49,11 +43,11 @@ internal class SelectPage : DemoPage() {
 
     private val frame = PageFrame(ENTRY)
 
-    private val cities: SelectElement = createSelect()
+    private val cities: SelectElement = VaadinTagName.select()
 
     private val readout = Readout("value = helsinki")
 
-    private val team: SelectElement = createSelect()
+    private val team: SelectElement = VaadinTagName.select()
 
     private val teamReadout = Readout("")
 
@@ -61,7 +55,7 @@ internal class SelectPage : DemoPage() {
         frame.mount(this)
 
         fun field(copy: (SelectTexts) -> String): SelectElement =
-            createSelect().also { node -> texts.bind(node, copy) { node.label = it } }
+            VaadinTagName.select().also { node -> texts.bind(node, copy) { node.label = it } }
 
         val basic = SectionBlock.NAME { show() }
         texts.bind(basic.heading) { it.basicHeading }
@@ -82,9 +76,9 @@ internal class SelectPage : DemoPage() {
         sortBy.items = selectItems(SORT_ITEMS_JSON)
         texts.bind(sortBy, { it.helper }) { sortBy.helperText = it }
         texts.bind(sortBy, { it.placeholder }) { sortBy.placeholder = it }
-        val tooltip = createTooltip().apply { slot = "tooltip" }
+        val tooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
         texts.bind(tooltip, { it.tooltipText }) { tooltip.text = it }
-        sortBy.append(tooltip, createIcon { icon = "vaadin:vaadin-h" }.apply { slot = "prefix" })
+        sortBy.append(tooltip, VaadinTagName.icon { icon = "vaadin:vaadin-h" }.apply { slot = "prefix" })
         features.body.append(ExampleBox.NAME { add(sortBy) })
         body.append(features.root)
 
@@ -136,7 +130,7 @@ internal class SelectPage : DemoPage() {
         texts.bind(team, { it.team }) { team.label = it }
         texts.bind(team, { it.nothingSelected }) { team.placeholder = it }
         team.listen(SelectEvents.valueChanged) { showTeam() }
-        val clear = createButton().apply { clickEvent.addHandler { team.value = "" } }
+        val clear = VaadinTagName.button().apply { clickEvent.addHandler { team.value = "" } }
         texts.bind(clear) { it.clear }
         placeholderSection.body.append(ExampleBox.NAME { add(Col.NAME { add(team, Row.NAME { add(clear, teamReadout.root) }) }) })
         body.append(placeholderSection.root)
@@ -150,10 +144,10 @@ internal class SelectPage : DemoPage() {
         texts.bind(customLabel.heading) { it.customLabelHeading }
         texts.bind(customLabel.hint) { it.customLabelHint }
         val assignee = field { it.assignee }
-        val assigneeBox = createSelectListBox().apply { slot = "overlay" }
+        val assigneeBox = VaadinTagName.selectListBox().apply { slot = "overlay" }
         employees.forEach { person ->
             assigneeBox.append(
-                createSelectItem {
+                VaadinTagName.selectItem {
                     value = "${person.id}"
                     label = person.displayName
                 }.apply {
@@ -173,12 +167,12 @@ internal class SelectPage : DemoPage() {
         texts.bind(presentation.hint) { it.presentationHint }
         val doctors = field { it.chooseDoctor }
         doctors.style.width = "15em"
-        val doctorBox = createSelectListBox().apply { slot = "overlay" }
+        val doctorBox = VaadinTagName.selectListBox().apply { slot = "overlay" }
         employees.forEach { person ->
             doctorBox.append(
-                createSelectItem { value = "${person.id}" }.apply {
+                VaadinTagName.selectItem { value = "${person.id}" }.apply {
                     append(
-                        Row.NAME { add(createAvatar {
+                        Row.NAME { add(VaadinTagName.avatar {
                                 name = person.displayName
                                 img = person.pictureUrl
                             }, Col.NAME { add(HtmlTagName.span { textContent = person.displayName }, HtmlTagName.span { textContent = person.profession }) }) },
@@ -194,7 +188,7 @@ internal class SelectPage : DemoPage() {
         val states = SectionBlock.NAME { show() }
         texts.bind(states.heading) { it.statesHeading }
         val readonlySelect =
-            createSelect {
+            VaadinTagName.select {
                 value = "bravo"
                 readonly = true
                 items =
@@ -210,7 +204,7 @@ internal class SelectPage : DemoPage() {
             }
         texts.bind(readonlySelect, { it.readonly }) { readonlySelect.label = it }
         val disabledSelect =
-            createSelect {
+            VaadinTagName.select {
                 value = "alpha"
                 disabled = true
                 items =
@@ -230,7 +224,7 @@ internal class SelectPage : DemoPage() {
         val styles = SectionBlock.NAME { show() }
         texts.bind(styles.heading) { it.stylesHeading }
         texts.bind(styles.hint) { it.stylesHint }
-        val styled = createSelect { value = "recent" }.addTheme(SelectVariants.alignRight, SelectVariants.small, SelectVariants.helperAbove)
+        val styled = VaadinTagName.select { value = "recent" }.addTheme(SelectVariants.alignRight, SelectVariants.small, SelectVariants.helperAbove)
         texts.bind(styled, { it.label }) { styled.label = it }
         texts.bind(styled, { it.helperText }) { styled.helperText = it }
         styled.items = selectItems(SORT_ITEMS_JSON)

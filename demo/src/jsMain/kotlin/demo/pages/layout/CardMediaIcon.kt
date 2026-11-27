@@ -4,7 +4,7 @@ import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import web.cssom.`var`
 
@@ -14,7 +14,7 @@ import web.cssom.`var`
  */
 
 internal class CardMediaIcon : CustomElementAdapter() {
-    private val icon = createIcon {
+    private val icon = VaadinTagName.icon {
         icon = "lumo:photo"
         inlineStyle.background = `var`(LumoCustomProperties.PRIMARY_COLOR_10PCT)
         inlineStyle.color = `var`(LumoCustomProperties.PRIMARY_COLOR)

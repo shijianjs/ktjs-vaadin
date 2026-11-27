@@ -17,6 +17,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/dialog/test/dialog.test.js` and the public part of
@@ -42,7 +44,7 @@ class DialogTest {
         attached.clear()
     }
 
-    private fun newDialog(): DialogElement = attach(createDialog())
+    private fun newDialog(): DialogElement = attach(VaadinTagName.dialog())
 
     private fun dialogFixture(): DialogElement =
         attach(io.github.shijianjs.ktjs.vaadin.fixture("<vaadin-dialog><div>Content</div></vaadin-dialog>").unsafeCast<DialogElement>())
@@ -80,7 +82,7 @@ class DialogTest {
 
     @Test
     fun closesWhenOpenedIsCleared(): Promise<Unit> {
-        val dialog = attach(createDialog { opened = true })
+        val dialog = attach(VaadinTagName.dialog { opened = true })
 
         return nextRender(dialog)
             .then {
@@ -109,7 +111,7 @@ class DialogTest {
 
     @Test
     fun rendersTheHeaderTitle(): Promise<Unit> {
-        val dialog = attach(createDialog { headerTitle = "Title" })
+        val dialog = attach(VaadinTagName.dialog { headerTitle = "Title" })
 
         return nextRender(dialog).then {
             assertEquals("Title", dialog.headerTitle)
@@ -177,7 +179,7 @@ class DialogTest {
 
     @Test
     fun appliesTheSizeAndPosition(): Promise<Unit> {
-        val dialog = attach(createDialog { width = "300px"; height = "200px"; left = "10px"; top = "20px" })
+        val dialog = attach(VaadinTagName.dialog { width = "300px"; height = "200px"; left = "10px"; top = "20px" })
 
         return nextRender(dialog).then {
             assertEquals("300px", dialog.width)
@@ -206,7 +208,7 @@ class DialogTest {
 
     @Test
     fun createDialogAppliesTheConfigureBlock() {
-        val dialog = attach(createDialog { opened = true; noCloseOnEsc = true })
+        val dialog = attach(VaadinTagName.dialog { opened = true; noCloseOnEsc = true })
 
         assertTrue(dialog.opened)
         assertTrue(dialog.noCloseOnEsc)
@@ -215,13 +217,13 @@ class DialogTest {
     @Test
     fun tagNameAndAttributeConstantsAreExposed() {
         assertEquals("vaadin-dialog", document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.dialog).tagName.lowercase())
-        assertEquals("opened", createDialog().openedAttr.name)
-        assertEquals("header-title", createDialog().headerTitleAttr.name)
-        assertEquals("modeless", createDialog().modelessAttr.name)
-        assertEquals("draggable", createDialog().draggableAttr.name)
-        assertEquals("resizable", createDialog().resizableAttr.name)
-        assertEquals("no-close-on-esc", createDialog().noCloseOnEscAttr.name)
-        assertEquals("no-close-on-outside-click", createDialog().noCloseOnOutsideClickAttr.name)
+        assertEquals("opened", VaadinTagName.dialog().openedAttr.name)
+        assertEquals("header-title", VaadinTagName.dialog().headerTitleAttr.name)
+        assertEquals("modeless", VaadinTagName.dialog().modelessAttr.name)
+        assertEquals("draggable", VaadinTagName.dialog().draggableAttr.name)
+        assertEquals("resizable", VaadinTagName.dialog().resizableAttr.name)
+        assertEquals("no-close-on-esc", VaadinTagName.dialog().noCloseOnEscAttr.name)
+        assertEquals("no-close-on-outside-click", VaadinTagName.dialog().noCloseOnOutsideClickAttr.name)
     }
 
     @Test

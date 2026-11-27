@@ -13,6 +13,8 @@ import io.github.shijianjs.ktjs.vaadin.themablemixin.themeAttr
 import io.github.shijianjs.ktjs.vaadin.nextFrame
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/horizontal-layout/test/horizontal-layout.test.js`.
@@ -38,7 +40,7 @@ class HorizontalLayoutTest {
     @Test
     fun isDefinedInTheCustomElementRegistry() {
         val ctor = registerHorizontalLayout()
-        val layout = attach(createHorizontalLayout())
+        val layout = attach(VaadinTagName.horizontalLayout())
 
         assertEquals("vaadin-horizontal-layout", layout.tagName.lowercase())
         assertEquals("vaadin-horizontal-layout", js("(ctor) => ctor.is")(ctor) as String)
@@ -46,14 +48,14 @@ class HorizontalLayoutTest {
 
     @Test
     fun boxSizingIsBorderBox() {
-        val layout = attach(createHorizontalLayout())
+        val layout = attach(VaadinTagName.horizontalLayout())
         assertEquals("border-box", js("(element) => getComputedStyle(element).boxSizing")(layout) as String)
     }
 
     @Test
     fun spacingThemeDoesNotOccupySpaceOutside() {
         val wrapper = attach(document.createElement("div"))
-        val layout = createHorizontalLayout()
+        val layout = VaadinTagName.horizontalLayout()
         layout.appendChild(div())
         wrapper.appendChild(layout)
 
@@ -66,7 +68,7 @@ class HorizontalLayoutTest {
 
     @Test
     fun childrenDoNotGetFlexOrMinWidth(): Promise<Unit> {
-        val layout = attach(createHorizontalLayout())
+        val layout = attach(VaadinTagName.horizontalLayout())
         val plain = div()
         val fullWidth = div()
         fullWidth.setAttribute("data-width-full", "")
@@ -83,7 +85,7 @@ class HorizontalLayoutTest {
 
     @Test
     fun startSlotSetsHasStartAttribute(): Promise<Unit> {
-        val layout = attach(createHorizontalLayout())
+        val layout = attach(VaadinTagName.horizontalLayout())
         layout.appendChild(div())
 
         return nextFrame().then { assertTrue(layout.hasAttribute("has-start")) }
@@ -91,7 +93,7 @@ class HorizontalLayoutTest {
 
     @Test
     fun removingTheStartChildClearsHasStartAttribute(): Promise<Unit> {
-        val layout = attach(createHorizontalLayout())
+        val layout = attach(VaadinTagName.horizontalLayout())
         val child = div()
         layout.appendChild(child)
 
@@ -106,7 +108,7 @@ class HorizontalLayoutTest {
 
     @Test
     fun lastStartChildAttributeFollowsTheLastChild(): Promise<Unit> {
-        val layout = attach(createHorizontalLayout())
+        val layout = attach(VaadinTagName.horizontalLayout())
         val first = div()
         val second = div()
         layout.appendChild(first)
@@ -125,7 +127,7 @@ class HorizontalLayoutTest {
 
     @Test
     fun removingTheLastStartChildClearsTheAttribute(): Promise<Unit> {
-        val layout = attach(createHorizontalLayout())
+        val layout = attach(VaadinTagName.horizontalLayout())
         val child = div()
         layout.appendChild(child)
 
@@ -140,7 +142,7 @@ class HorizontalLayoutTest {
 
     @Test
     fun middleSlotSetsHasMiddleAttribute(): Promise<Unit> {
-        val layout = attach(createHorizontalLayout())
+        val layout = attach(VaadinTagName.horizontalLayout())
         layout.appendChild(div("middle"))
 
         return nextFrame().then { assertTrue(layout.hasAttribute("has-middle")) }
@@ -148,7 +150,7 @@ class HorizontalLayoutTest {
 
     @Test
     fun removingTheMiddleChildClearsHasMiddleAttribute(): Promise<Unit> {
-        val layout = attach(createHorizontalLayout())
+        val layout = attach(VaadinTagName.horizontalLayout())
         val child = div("middle")
         layout.appendChild(child)
 
@@ -163,7 +165,7 @@ class HorizontalLayoutTest {
 
     @Test
     fun firstMiddleChildAttributeFollowsTheFirstChild(): Promise<Unit> {
-        val layout = attach(createHorizontalLayout())
+        val layout = attach(VaadinTagName.horizontalLayout())
         val first = div("middle")
         val second = div("middle")
         layout.appendChild(first)
@@ -182,7 +184,7 @@ class HorizontalLayoutTest {
 
     @Test
     fun lastMiddleChildAttributeFollowsTheLastChild(): Promise<Unit> {
-        val layout = attach(createHorizontalLayout())
+        val layout = attach(VaadinTagName.horizontalLayout())
         val first = div("middle")
         val second = div("middle")
         layout.appendChild(first)
@@ -201,7 +203,7 @@ class HorizontalLayoutTest {
 
     @Test
     fun removingTheOnlyMiddleChildClearsBothBoundaryAttributes(): Promise<Unit> {
-        val layout = attach(createHorizontalLayout())
+        val layout = attach(VaadinTagName.horizontalLayout())
         val child = div("middle")
         layout.appendChild(child)
 
@@ -220,7 +222,7 @@ class HorizontalLayoutTest {
 
     @Test
     fun endSlotSetsHasEndAttribute(): Promise<Unit> {
-        val layout = attach(createHorizontalLayout())
+        val layout = attach(VaadinTagName.horizontalLayout())
         layout.appendChild(div("end"))
 
         return nextFrame().then { assertTrue(layout.hasAttribute("has-end")) }
@@ -228,7 +230,7 @@ class HorizontalLayoutTest {
 
     @Test
     fun removingTheEndChildClearsHasEndAttribute(): Promise<Unit> {
-        val layout = attach(createHorizontalLayout())
+        val layout = attach(VaadinTagName.horizontalLayout())
         val child = div("end")
         layout.appendChild(child)
 
@@ -243,7 +245,7 @@ class HorizontalLayoutTest {
 
     @Test
     fun firstEndChildAttributeFollowsTheFirstChild(): Promise<Unit> {
-        val layout = attach(createHorizontalLayout())
+        val layout = attach(VaadinTagName.horizontalLayout())
         val first = div("end")
         val second = div("end")
         layout.appendChild(first)
@@ -262,7 +264,7 @@ class HorizontalLayoutTest {
 
     @Test
     fun removingTheFirstEndChildClearsTheAttribute(): Promise<Unit> {
-        val layout = attach(createHorizontalLayout())
+        val layout = attach(VaadinTagName.horizontalLayout())
         val child = div("end")
         layout.appendChild(child)
 
@@ -277,7 +279,7 @@ class HorizontalLayoutTest {
 
     @Test
     fun themeAttributeIsATokenListOfTheMixin() {
-        val layout = attach(createHorizontalLayout())
+        val layout = attach(VaadinTagName.horizontalLayout())
         layout.themeAttr.add(HorizontalLayoutVariants.spacing)
         assertEquals("spacing", layout.getAttribute("theme"))
         assertTrue(layout.themeAttr.contains(HorizontalLayoutVariants.spacing))

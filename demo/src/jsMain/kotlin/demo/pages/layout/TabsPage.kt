@@ -29,14 +29,11 @@ import demo.ui.PageFrame
 import demo.ui.PageMeta
 import demo.ui.listen
 import io.github.shijianjs.ktjs.vaadin.a11ybase.ListOrientations
-import io.github.shijianjs.ktjs.vaadin.badge.createBadge
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
 import io.github.shijianjs.ktjs.vaadin.tabs.TabElement
 import io.github.shijianjs.ktjs.vaadin.tabs.TabsElement
 import io.github.shijianjs.ktjs.vaadin.tabs.TabsEvents
-import io.github.shijianjs.ktjs.vaadin.tabs.createTab
-import io.github.shijianjs.ktjs.vaadin.tabs.createTabs
 import web.cssom.ClassName
 import io.github.shijianjs.ktjs.vaadin.badge.BadgeVariants
 import io.github.shijianjs.ktjs.vaadin.tabs.TabVariants
@@ -50,7 +47,7 @@ internal class TabsPage : DemoPage() {
 
     private val log = EventLog(4)
 
-    private val contentTabs = createTabs()
+    private val contentTabs = VaadinTagName.tabs()
 
     private val contentPages: MutableList<Pair<String, (TabsTexts) -> String>> = mutableListOf()
 
@@ -61,13 +58,13 @@ internal class TabsPage : DemoPage() {
         registerVaadinIcons()
 
         fun tab(copy: (TabsTexts) -> String): TabElement =
-            createTab().also { node -> texts.bind(node, copy) { node.textContent = it } }
+            VaadinTagName.tab().also { node -> texts.bind(node, copy) { node.textContent = it } }
 
         fun tabsOf(
             vararg copy: (TabsTexts) -> String,
             configure: TabsElement.() -> Unit = {},
         ): TabsElement =
-            createTabs(configure).apply { copy.forEach { append(tab(it)) } }
+            VaadinTagName.tabs(configure).apply { copy.forEach { append(tab(it)) } }
 
         fun labelledTabs(
             vararg copy: (TabsTexts) -> String,
@@ -145,11 +142,11 @@ internal class TabsPage : DemoPage() {
         texts.bind(icons.heading) { it.iconsHeading }
         texts.bind(icons.hint) { it.iconsHint }
         fun iconTab(icon: String, copy: (TabsTexts) -> String, onTop: Boolean): TabElement =
-            createTab().apply {
+            VaadinTagName.tab().apply {
                 if (onTop) addTheme(TabVariants.iconOnTop)
                 val span = HtmlTagName.span()
                 texts.bind(span, copy) { span.textContent = it }
-                append(createIcon { this.icon = icon }, span)
+                append(VaadinTagName.icon { this.icon = icon }, span)
             }
         val iconEntries: List<Pair<String, (TabsTexts) -> String>> =
             listOf(
@@ -157,15 +154,15 @@ internal class TabsPage : DemoPage() {
                 "vaadin:cog" to { copy: TabsTexts -> copy.settings },
                 "vaadin:bell" to { copy: TabsTexts -> copy.notifications },
             )
-        val iconTabs = createTabs()
+        val iconTabs = VaadinTagName.tabs()
         iconTabs.dataset["test"] = "tabs-icons"
-        val verticalIconTabs = createTabs { orientation = ListOrientations.vertical }
+        val verticalIconTabs = VaadinTagName.tabs { orientation = ListOrientations.vertical }
         verticalIconTabs.dataset["test"] = "tabs-icons-vertical"
         iconEntries.forEach { (icon, copy) ->
             iconTabs.append(iconTab(icon, copy, onTop = true))
             verticalIconTabs.append(iconTab(icon, copy, onTop = false))
         }
-        val badgeTabs = createTabs()
+        val badgeTabs = VaadinTagName.tabs()
         badgeTabs.dataset["test"] = "tabs-badges"
         listOf(
             ({ copy: TabsTexts -> copy.open }) to 24.0,
@@ -175,8 +172,8 @@ internal class TabsPage : DemoPage() {
             val span = HtmlTagName.span()
             texts.bind(span, copy) { span.textContent = it }
             badgeTabs.append(
-                createTab {
-                    append(span, createBadge { number = count }.addTheme(BadgeVariants.filled))
+                VaadinTagName.tab {
+                    append(span, VaadinTagName.badge { number = count }.addTheme(BadgeVariants.filled))
                 },
             )
         }

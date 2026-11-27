@@ -14,6 +14,8 @@ import io.github.shijianjs.ktjs.vaadin.detachAll
 import io.github.shijianjs.ktjs.vaadin.nextFrame
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/split-layout/test/split-layout.test.js`.
@@ -45,7 +47,7 @@ class SplitLayoutTest {
     @Test
     fun isDefinedInTheCustomElementRegistry() {
         val ctor = registerSplitLayout()
-        val layout = attach(createSplitLayout())
+        val layout = attach(VaadinTagName.splitLayout())
 
         assertEquals("vaadin-split-layout", layout.tagName.lowercase())
         assertEquals("vaadin-split-layout", js("(ctor) => ctor.is")(ctor) as String)
@@ -53,12 +55,12 @@ class SplitLayoutTest {
 
     @Test
     fun orientationDefaultsToHorizontal() {
-        assertEquals("horizontal", attach(createSplitLayout()).orientation.unsafeCast<String>())
+        assertEquals("horizontal", attach(VaadinTagName.splitLayout()).orientation.unsafeCast<String>())
     }
 
     @Test
     fun orientationReflectsToTheAttribute(): Promise<Unit> {
-        val layout = attach(createSplitLayout())
+        val layout = attach(VaadinTagName.splitLayout())
         layout.orientation = SplitLayoutOrientations.vertical
 
         return nextFrame().then { assertEquals("vertical", layout.getAttribute("orientation")) }
@@ -66,7 +68,7 @@ class SplitLayoutTest {
 
     @Test
     fun contentElementsAreDistributed(): Promise<Unit> {
-        val layout = attach(createSplitLayout())
+        val layout = attach(VaadinTagName.splitLayout())
         val first = div("first")
         val second = div("second")
         layout.appendChild(first)
@@ -82,7 +84,7 @@ class SplitLayoutTest {
 
     @Test
     fun preDefinedSlotsAreRespected(): Promise<Unit> {
-        val layout = attach(createSplitLayout())
+        val layout = attach(VaadinTagName.splitLayout())
         val second = div("second", "secondary")
         val first = div("first", "primary")
         layout.appendChild(second)
@@ -96,7 +98,7 @@ class SplitLayoutTest {
 
     @Test
     fun missingPrimarySlotIsAssigned(): Promise<Unit> {
-        val layout = attach(createSplitLayout())
+        val layout = attach(VaadinTagName.splitLayout())
         val second = div("second", "secondary")
         val first = div("first")
         layout.appendChild(second)
@@ -110,7 +112,7 @@ class SplitLayoutTest {
 
     @Test
     fun missingSecondarySlotIsAssigned(): Promise<Unit> {
-        val layout = attach(createSplitLayout())
+        val layout = attach(VaadinTagName.splitLayout())
         val second = div("second")
         val first = div("first", "primary")
         layout.appendChild(second)
@@ -124,7 +126,7 @@ class SplitLayoutTest {
 
     @Test
     fun assignedSlotSurvivesReorderingWithOnePreDefinedSlot(): Promise<Unit> {
-        val layout = attach(createSplitLayout())
+        val layout = attach(VaadinTagName.splitLayout())
         val second = div("second")
         val first = div("first", "primary")
         layout.appendChild(second)
@@ -143,7 +145,7 @@ class SplitLayoutTest {
 
     @Test
     fun slotsSwapWhenChildrenWithoutPreDefinedSlotsInvertOrder(): Promise<Unit> {
-        val layout = attach(createSplitLayout())
+        val layout = attach(VaadinTagName.splitLayout())
         val second = div("second")
         val first = div("first")
         layout.appendChild(second)
@@ -164,9 +166,9 @@ class SplitLayoutTest {
 
     @Test
     fun slotsAreAssignedOnlyForDirectChildren(): Promise<Unit> {
-        val layout = attach(createSplitLayout())
+        val layout = attach(VaadinTagName.splitLayout())
         val first = div("first")
-        val nested = createSplitLayout()
+        val nested = VaadinTagName.splitLayout()
         nested.setAttribute("id", "second")
         val nestedFirst = div("nested-first", "primary")
         val nestedSecond = div("nested-second", "secondary")
@@ -185,7 +187,7 @@ class SplitLayoutTest {
 
     @Test
     fun removingAContentElementClearsItsSlot(): Promise<Unit> {
-        val layout = attach(createSplitLayout())
+        val layout = attach(VaadinTagName.splitLayout())
         val first = div("first")
         val second = div("second")
         layout.appendChild(first)
@@ -204,13 +206,13 @@ class SplitLayoutTest {
 
     @Test
     fun movingContentElementsBetweenLayoutsReassignsSlots(): Promise<Unit> {
-        val layout = attach(createSplitLayout())
+        val layout = attach(VaadinTagName.splitLayout())
         val first = div("first")
         val second = div("second")
         layout.appendChild(first)
         layout.appendChild(second)
 
-        val other = attach(createSplitLayout())
+        val other = attach(VaadinTagName.splitLayout())
 
         return nextFrame()
             .then {
@@ -226,7 +228,7 @@ class SplitLayoutTest {
 
     @Test
     fun i18nDefaultsToTheSeparatorLabel(): Promise<Unit> {
-        val layout = attach(createSplitLayout())
+        val layout = attach(VaadinTagName.splitLayout())
 
         return nextFrame().then {
             assertEquals("Resize separator", js("(layout) => layout.i18n.separator")(layout) as String)
@@ -235,7 +237,7 @@ class SplitLayoutTest {
 
     @Test
     fun i18nCanBeReplaced(): Promise<Unit> {
-        val layout = attach(createSplitLayout())
+        val layout = attach(VaadinTagName.splitLayout())
         layout.i18n = js("({ separator: 'Resize' })")
 
         return nextFrame().then {
@@ -250,7 +252,7 @@ class SplitLayoutTest {
 
     @Test
     fun focusingBeforeConnectingDoesNotThrow() {
-        createSplitLayout().focus()
+        VaadinTagName.splitLayout().focus()
         assertTrue(true)
     }
 }

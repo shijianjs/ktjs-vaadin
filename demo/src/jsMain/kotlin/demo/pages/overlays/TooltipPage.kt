@@ -33,10 +33,7 @@ import kotlin.js.JsAny
 import kotlin.js.JsString
 import kotlin.js.js
 import kotlin.js.unsafeCast
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
-import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.dom.ElementId
 import web.dom.clickEvent
 import web.events.addHandler
@@ -55,26 +52,26 @@ internal class TooltipPage : DemoPage() {
         val slotted = SectionBlock.NAME { show() }
         texts.bind(slotted.heading) { it.slottedHeading }
         texts.bind(slotted.hint) { it.slottedHint }
-        val buttonWithTooltip = createButton()
+        val buttonWithTooltip = VaadinTagName.button()
         texts.bind(buttonWithTooltip) { it.hoverMe }
-        val buttonTooltip = createTooltip()
+        val buttonTooltip = VaadinTagName.tooltip()
         texts.bind(buttonTooltip, { it.buttonHint }) { buttonTooltip.text = it }
         buttonTooltip.slot = "tooltip"
         buttonWithTooltip.append(buttonTooltip)
-        val fieldWithTooltip = createTextField()
+        val fieldWithTooltip = VaadinTagName.textField()
         texts.bind(fieldWithTooltip, { it.fieldLabel }) { fieldWithTooltip.label = it }
         texts.bind(fieldWithTooltip, { it.fieldPlaceholder }) { fieldWithTooltip.placeholder = it }
-        val fieldTooltip = createTooltip()
+        val fieldTooltip = VaadinTagName.tooltip()
         texts.bind(fieldTooltip, { it.fieldHint }) { fieldTooltip.text = it }
         fieldTooltip.slot = "tooltip"
         fieldWithTooltip.append(fieldTooltip)
-        val searchField = createTextField()
+        val searchField = VaadinTagName.textField()
         texts.bind(searchField, { it.search }) { searchField.placeholder = it }
-        val searchTooltip = createTooltip()
+        val searchTooltip = VaadinTagName.tooltip()
         texts.bind(searchTooltip, { it.exactPhrase }) { searchTooltip.text = it }
         searchTooltip.slot = "tooltip"
         searchField.append(
-            createIcon { icon = "lumo:search" }.also { it.slot = "prefix" },
+            VaadinTagName.icon { icon = "lumo:search" }.also { it.slot = "prefix" },
             searchTooltip,
         )
         slotted.body.append(ExampleBox.NAME { add(Row.NAME { add(buttonWithTooltip, fieldWithTooltip, searchField) }) })
@@ -87,13 +84,13 @@ internal class TooltipPage : DemoPage() {
         texts.bind(target) { it.blockText }
         target.id = ElementId("tooltip-target")
         target.inlineStyle.padding = `var`(LumoCustomProperties.SPACE_M)
-        val tooltip = createTooltip()
+        val tooltip = VaadinTagName.tooltip()
         texts.bind(tooltip, { it.linkedHintText }) { tooltip.text = it }
         tooltip.`for` = "tooltip-target"
         val headingTarget = heading(3)
         texts.bind(headingTarget) { it.headingText }
         headingTarget.id = ElementId("tooltip-heading")
-        val headingTooltip = createTooltip()
+        val headingTooltip = VaadinTagName.tooltip()
         texts.bind(headingTooltip, { it.headingHintText }) { headingTooltip.text = it }
         headingTooltip.`for` = "tooltip-heading"
         headingTooltip.position = "top-start"
@@ -103,41 +100,41 @@ internal class TooltipPage : DemoPage() {
         val manualSection = SectionBlock.NAME { show() }
         texts.bind(manualSection.heading) { it.manualHeading }
         texts.bind(manualSection.hint) { it.manualHint }
-        val manualField = createTextField()
+        val manualField = VaadinTagName.textField()
         texts.bind(manualField, { it.search }) { manualField.placeholder = it }
-        val manualTooltip = createTooltip { manual = true }
+        val manualTooltip = VaadinTagName.tooltip { manual = true }
         texts.bind(manualTooltip, { it.exactPhrase }) { manualTooltip.text = it }
         manualTooltip.slot = "tooltip"
-        val infoButton = createButton { textContent = "" }.addTheme(ButtonVariants.tertiary).apply {
+        val infoButton = VaadinTagName.button { textContent = "" }.addTheme(ButtonVariants.tertiary).apply {
             inlineStyle.padding = Padding(0.px, 0.px)
             inlineStyle.border = Border(0.px, None.none)
             inlineStyle.minWidth = 0.px
-            append(createIcon { icon = "vaadin:info-circle" })
+            append(VaadinTagName.icon { icon = "vaadin:info-circle" })
             clickEvent.addHandler { manualTooltip.opened = !manualTooltip.opened }
         }
         infoButton.slot = "suffix"
-        manualField.append(createIcon { icon = "lumo:search" }.also { it.slot = "prefix" }, manualTooltip, infoButton)
+        manualField.append(VaadinTagName.icon { icon = "lumo:search" }.also { it.slot = "prefix" }, manualTooltip, infoButton)
         manualSection.body.append(ExampleBox.NAME { add(manualField) })
         body.append(manualSection.root)
 
         val delays = SectionBlock.NAME { show() }
         texts.bind(delays.heading) { it.markdownHeading }
         texts.bind(delays.hint) { it.markdownHint }
-        val mdTarget = createButton()
+        val mdTarget = VaadinTagName.button()
         texts.bind(mdTarget) { it.markdownButton }
         mdTarget.id = ElementId("tooltip-markdown")
         val mdTooltip =
-            createTooltip {
+            VaadinTagName.tooltip {
                 markdown = true
                 hoverDelay = 0.0
             }
         texts.bind(mdTooltip, { it.markdownText }) { mdTooltip.text = it }
         mdTooltip.`for` = "tooltip-markdown"
-        val slowTarget = createButton()
+        val slowTarget = VaadinTagName.button()
         texts.bind(slowTarget) { it.slowButton }
         slowTarget.id = ElementId("tooltip-slow")
         val slowTooltip =
-            createTooltip {
+            VaadinTagName.tooltip {
                 hoverDelay = 1000.0
                 hideDelay = 500.0
             }
@@ -150,17 +147,17 @@ internal class TooltipPage : DemoPage() {
         texts.bind(generated.heading) { it.generatedHeading }
         texts.bind(generated.hint) { it.generatedHint }
         val generatedTargets = mutableListOf<HTMLElement>()
-        val chart = createButton { }.addTheme(ButtonVariants.tertiary)
+        val chart = VaadinTagName.button { }.addTheme(ButtonVariants.tertiary)
         texts.bind(chart) { it.chart }
-        val table = createButton { }.addTheme(ButtonVariants.tertiary)
+        val table = VaadinTagName.button { }.addTheme(ButtonVariants.tertiary)
         texts.bind(table) { it.table }
-        val map = createButton { }.addTheme(ButtonVariants.tertiary)
+        val map = VaadinTagName.button { }.addTheme(ButtonVariants.tertiary)
         texts.bind(map) { it.map }
         listOf(chart, table, map).forEachIndexed { index, element ->
             element.id = ElementId("tooltip-generated-$index")
             generatedTargets += element
         }
-        val generatedTooltip = createTooltip()
+        val generatedTooltip = VaadinTagName.tooltip()
         generatedTooltip.`for` = "tooltip-generated-0"
         // The generator reads whatever `context` carries; the property is a plain record on the element.
         generatedTooltip.context =
@@ -179,7 +176,7 @@ internal class TooltipPage : DemoPage() {
         listOf("top", "bottom", "start", "end").forEachIndexed { index, position ->
             val element = IconButton.NAME { show(position, "lumo:info-circle") }.apply { addTheme(ButtonVariants.tertiary) }
             element.id = ElementId("tooltip-position-$index")
-            val positioned = createTooltip { text = position }
+            val positioned = VaadinTagName.tooltip { text = position }
             positioned.`for` = "tooltip-position-$index"
             positioned.position = position
             positionedButtons += element

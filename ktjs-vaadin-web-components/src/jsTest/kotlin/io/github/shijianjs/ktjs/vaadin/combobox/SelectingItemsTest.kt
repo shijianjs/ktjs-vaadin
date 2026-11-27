@@ -16,6 +16,8 @@ import io.github.shijianjs.ktjs.vaadin.detachAll
 import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.on
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/combo-box/test/selecting-items.test.js`.
@@ -44,7 +46,7 @@ class SelectingItemsTest {
     }
 
     private fun newComboBox(configure: ComboBoxElement.() -> Unit = {}): ComboBoxElement =
-        attach(createComboBox(configure))
+        attach(VaadinTagName.comboBox(configure))
 
     private fun openedComboBox(): Promise<ComboBoxElement> {
         val comboBox = newComboBox { items = stringItems("foo", "bar") }

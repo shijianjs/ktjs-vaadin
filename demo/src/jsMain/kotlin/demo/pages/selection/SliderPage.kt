@@ -24,27 +24,26 @@ import io.github.shijianjs.ktjs.vaadin.slider.RangeSliderElement
 import io.github.shijianjs.ktjs.vaadin.slider.RangeSliderEvents
 import io.github.shijianjs.ktjs.vaadin.slider.SliderElement
 import io.github.shijianjs.ktjs.vaadin.slider.SliderEvents
-import io.github.shijianjs.ktjs.vaadin.slider.createRangeSlider
-import io.github.shijianjs.ktjs.vaadin.slider.createSlider
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 
 internal class SliderPage : DemoPage() {
     private val texts = Binder(sliderTexts)
 
     private val frame = PageFrame(ENTRY)
 
-    private val slider: SliderElement = createSlider { min = 0.0; max = 100.0; step = 5.0; value = 40.0 }
+    private val slider: SliderElement = VaadinTagName.slider { min = 0.0; max = 100.0; step = 5.0; value = 40.0 }
 
     private val readout = Readout("value = 40")
 
     /** Which line the basic readout last showed, so a switch can rewrite it in place. */
     private var basicLine: ((SliderTexts, String) -> Pair<String, String>)? = null
 
-    private val stepped: SliderElement = createSlider { min = 0.0; max = 10.0; value = 5.0; step = 0.5; valueAlwaysVisible = true }
+    private val stepped: SliderElement = VaadinTagName.slider { min = 0.0; max = 10.0; value = 5.0; step = 0.5; valueAlwaysVisible = true }
 
     private val stepReadout = Readout("value = 5.0")
 
     private val rangeSlider: RangeSliderElement =
-        createRangeSlider {
+        VaadinTagName.rangeSlider {
             min = 0.0
             max = 1000.0
             step = 50.0
@@ -54,7 +53,7 @@ internal class SliderPage : DemoPage() {
     private val rangeReadout = Readout("value = 200 - 800")
 
     private val priceRange: RangeSliderElement =
-        createRangeSlider {
+        VaadinTagName.rangeSlider {
             min = 0.0
             max = 1000.0
             step = 50.0
@@ -63,7 +62,7 @@ internal class SliderPage : DemoPage() {
 
     private var priceInvalid = false
 
-    private val modeSlider: SliderElement = createSlider { min = 0.0; max = 10.0; step = 1.0; value = 7.0 }
+    private val modeSlider: SliderElement = VaadinTagName.slider { min = 0.0; max = 10.0; step = 1.0; value = 7.0 }
 
     private val liveValue = Readout("")
 
@@ -93,7 +92,7 @@ internal class SliderPage : DemoPage() {
         val features = SectionBlock.NAME { show() }
         texts.bind(features.heading) { it.helperHeading }
         texts.bind(features.hint) { it.helperHint }
-        val helperSlider = createSlider()
+        val helperSlider = VaadinTagName.slider()
         texts.bind(helperSlider, { it.label }) { helperSlider.label = it }
         texts.bind(helperSlider, { it.helperText }) { helperSlider.helperText = it }
         features.body.append(ExampleBox.NAME { add(helperSlider) })
@@ -103,7 +102,7 @@ internal class SliderPage : DemoPage() {
         texts.bind(minMax.heading) { it.minMaxHeading }
         texts.bind(minMax.hint) { it.minMaxHint }
         val temperature =
-            createSlider {
+            VaadinTagName.slider {
                 min = 0.0
                 max = 100.0
                 value = 50.0
@@ -117,7 +116,7 @@ internal class SliderPage : DemoPage() {
         texts.bind(alwaysVisible.heading) { it.visibleHeading }
         texts.bind(alwaysVisible.hint) { it.visibleHint }
         val brightness =
-            createSlider {
+            VaadinTagName.slider {
                 min = 0.0
                 max = 100.0
                 value = 75.0
@@ -177,13 +176,13 @@ internal class SliderPage : DemoPage() {
         val states = SectionBlock.NAME { show() }
         texts.bind(states.heading) { it.statesHeading }
         val readonlySlider =
-            createSlider {
+            VaadinTagName.slider {
                 value = 60.0
                 readonly = true
             }
         texts.bind(readonlySlider, { it.readonly }) { readonlySlider.label = it }
         val disabledSlider =
-            createSlider {
+            VaadinTagName.slider {
                 value = 60.0
                 disabled = true
             }

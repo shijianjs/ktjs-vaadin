@@ -18,6 +18,8 @@ import io.github.shijianjs.ktjs.vaadin.on
 import io.github.shijianjs.ktjs.vaadin.typeInto
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/text-area/test/text-area.test.js`.
@@ -41,7 +43,7 @@ class TextAreaTest {
         attached.clear()
     }
 
-    private fun newTextArea(): TextAreaElement = attach(createTextArea())
+    private fun newTextArea(): TextAreaElement = attach(VaadinTagName.textArea())
 
     private fun textareaOf(element: HTMLElement): HTMLElement =
         assertNotNull(query(element, "textarea"))
@@ -97,14 +99,14 @@ class TextAreaTest {
 
     @Test
     fun appliesMinRows(): Promise<Unit> {
-        val area = attach(createTextArea { minRows = 3.0 })
+        val area = attach(VaadinTagName.textArea { minRows = 3.0 })
 
         return nextRender(area).then { assertEquals("3", textareaOf(area).getAttribute("rows")) }
     }
 
     @Test
     fun appliesMaxRows(): Promise<Unit> {
-        val area = attach(createTextArea { maxRows = 6.0 })
+        val area = attach(VaadinTagName.textArea { maxRows = 6.0 })
 
         return nextRender(area).then {
             assertEquals(6.0, area.maxRows)
@@ -113,7 +115,7 @@ class TextAreaTest {
 
     @Test
     fun scrollsToTheStartAndEnd(): Promise<Unit> {
-        val area = attach(createTextArea { value = "first\nsecond\nthird" })
+        val area = attach(VaadinTagName.textArea { value = "first\nsecond\nthird" })
 
         return nextRender(area)
             .then {
@@ -132,7 +134,7 @@ class TextAreaTest {
 
     @Test
     fun isInvalidWhenRequiredAndEmpty(): Promise<Unit> {
-        val area = attach(createTextArea { required = true })
+        val area = attach(VaadinTagName.textArea { required = true })
 
         return nextRender(area).then {
             assertFalse(area.checkValidity())
@@ -145,7 +147,7 @@ class TextAreaTest {
 
     @Test
     fun createTextAreaAppliesTheConfigureBlock() {
-        val area = attach(createTextArea { value = "Hello" })
+        val area = attach(VaadinTagName.textArea { value = "Hello" })
 
         assertEquals("Hello", area.value)
     }
@@ -153,10 +155,10 @@ class TextAreaTest {
     @Test
     fun tagNameAndAttributeConstantsAreExposed() {
         assertEquals("vaadin-text-area", document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.textArea).tagName.lowercase())
-        assertEquals("min-rows", createTextArea().minRowsAttr.name)
-        assertEquals("max-rows", createTextArea().maxRowsAttr.name)
-        assertEquals("value", createTextArea().valueAttr.name)
-        assertEquals("placeholder", createTextArea().placeholderAttr.name)
+        assertEquals("min-rows", VaadinTagName.textArea().minRowsAttr.name)
+        assertEquals("max-rows", VaadinTagName.textArea().maxRowsAttr.name)
+        assertEquals("value", VaadinTagName.textArea().valueAttr.name)
+        assertEquals("placeholder", VaadinTagName.textArea().placeholderAttr.name)
     }
 
     @Test

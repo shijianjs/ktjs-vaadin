@@ -17,6 +17,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/multi-select-combo-box/test/multi-select-combo-box.test.js`.
@@ -40,7 +42,7 @@ class MultiSelectComboBoxTest {
         attached.clear()
     }
 
-    private fun newComboBox(): MultiSelectComboBoxElement = attach(createMultiSelectComboBox())
+    private fun newComboBox(): MultiSelectComboBoxElement = attach(VaadinTagName.multiSelectComboBox())
 
     private fun items(): Array<Any> = js(
         "[{ label: 'Zero', value: '0' }, { label: 'One', value: '1' }, { label: 'Two', value: '2' }]",
@@ -93,14 +95,14 @@ class MultiSelectComboBoxTest {
 
     @Test
     fun appliesTheCollapseChipsFlag(): Promise<Unit> {
-        val comboBox = attach(createMultiSelectComboBox { collapseChips = true })
+        val comboBox = attach(VaadinTagName.multiSelectComboBox { collapseChips = true })
 
         return nextRender(comboBox).then { assertTrue(comboBox.collapseChips) }
     }
 
     @Test
     fun supportsTheClearButton(): Promise<Unit> {
-        val comboBox = attach(createMultiSelectComboBox { clearButtonVisible = true })
+        val comboBox = attach(VaadinTagName.multiSelectComboBox { clearButtonVisible = true })
 
         return nextRender(comboBox).then { assertTrue(comboBox.clearButtonVisible) }
     }
@@ -123,7 +125,7 @@ class MultiSelectComboBoxTest {
 
     @Test
     fun createMultiSelectComboBoxAppliesTheConfigureBlock() {
-        val comboBox = attach(createMultiSelectComboBox { label = "Choices" })
+        val comboBox = attach(VaadinTagName.multiSelectComboBox { label = "Choices" })
 
         assertEquals("Choices", comboBox.label)
     }
@@ -134,9 +136,9 @@ class MultiSelectComboBoxTest {
             "vaadin-multi-select-combo-box",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.multiSelectComboBox).tagName.lowercase(),
         )
-        assertEquals("selected-items-on-top", createMultiSelectComboBox().selectedItemsOnTopAttr.name)
-        assertEquals("collapse-chips", createMultiSelectComboBox().collapseChipsAttr.name)
-        assertEquals("opened", createMultiSelectComboBox().openedAttr.name)
+        assertEquals("selected-items-on-top", VaadinTagName.multiSelectComboBox().selectedItemsOnTopAttr.name)
+        assertEquals("collapse-chips", VaadinTagName.multiSelectComboBox().collapseChipsAttr.name)
+        assertEquals("opened", VaadinTagName.multiSelectComboBox().openedAttr.name)
     }
 
     @Test

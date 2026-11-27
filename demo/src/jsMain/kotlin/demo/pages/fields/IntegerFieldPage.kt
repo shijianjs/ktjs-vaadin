@@ -22,11 +22,9 @@ import demo.ui.PageMeta
 import demo.ui.Readout
 import demo.ui.listen
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.formlayout.createFormLayout
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.integerfield.IntegerFieldElement
 import io.github.shijianjs.ktjs.vaadin.integerfield.IntegerFieldEvents
-import io.github.shijianjs.ktjs.vaadin.integerfield.createIntegerField
 import web.dom.clickEvent
 import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldVariants
@@ -36,13 +34,13 @@ internal class IntegerFieldPage : DemoPage() {
 
     private val frame = PageFrame(ENTRY)
 
-    private val count: IntegerFieldElement = createIntegerField()
+    private val count: IntegerFieldElement = VaadinTagName.integerField()
 
-    private val age: IntegerFieldElement = createIntegerField()
+    private val age: IntegerFieldElement = VaadinTagName.integerField()
 
-    private val quantity: IntegerFieldElement = createIntegerField()
+    private val quantity: IntegerFieldElement = VaadinTagName.integerField()
 
-    private val validateButton: ButtonElement = createButton()
+    private val validateButton: ButtonElement = VaadinTagName.button()
 
     private val readout = Readout(english.valuePrefix + english.empty)
 
@@ -95,16 +93,16 @@ internal class IntegerFieldPage : DemoPage() {
         texts.bind(variants.heading) { it.variantsHeading }
         texts.bind(variants.hint) { it.variantsHint }
         val variantLayout =
-            createFormLayout {
+            VaadinTagName.formLayout {
                 autoResponsive = true
                 autoRows = true
             }
         variantLayout.append(
-            createIntegerField {
+            VaadinTagName.integerField {
                 label = "X"
                 value = "-1284"
             },
-            createIntegerField {
+            VaadinTagName.integerField {
                 label = "Y"
                 value = "3910"
             },

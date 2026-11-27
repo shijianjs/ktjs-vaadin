@@ -40,10 +40,6 @@ private external object GridSelectionColumnElementModule {
 /** Imports `@vaadin/grid/src/vaadin-grid-selection-column.js`, registering `<vaadin-grid-selection-column>`, and returns the element class. */
 fun registerGridSelectionColumn(): web.components.CustomElementConstructor<GridSelectionColumnElement> = GridSelectionColumnElementModule.GridSelectionColumn
 
-/** Creates a `<vaadin-grid-selection-column>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createGridSelectionColumn(configure: GridSelectionColumnElement.() -> Unit = {}): GridSelectionColumnElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.gridSelectionColumn).apply(configure)
-
 /** Typed attributes of `<vaadin-grid-selection-column>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * When true, the active item gets automatically selected.

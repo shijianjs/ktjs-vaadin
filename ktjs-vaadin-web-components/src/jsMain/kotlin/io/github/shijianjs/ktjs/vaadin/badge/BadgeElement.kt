@@ -69,10 +69,6 @@ private external object BadgeElementModule {
 /** Imports `@vaadin/badge/src/vaadin-badge.js`, registering `<vaadin-badge>`, and returns the element class. */
 fun registerBadge(): web.components.CustomElementConstructor<BadgeElement> = BadgeElementModule.Badge
 
-/** Creates a `<vaadin-badge>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createBadge(configure: BadgeElement.() -> Unit = {}): BadgeElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.badge).apply(configure)
-
 /** Typed attributes of `<vaadin-badge>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * The number to display in the badge.

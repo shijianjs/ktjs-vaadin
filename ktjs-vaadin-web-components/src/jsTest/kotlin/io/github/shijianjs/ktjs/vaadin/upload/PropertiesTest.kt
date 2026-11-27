@@ -16,6 +16,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/upload/test/properties.test.js`.
@@ -40,7 +42,7 @@ class PropertiesTest {
         attached.clear()
     }
 
-    private fun newUpload(): UploadElement = attach(createUpload())
+    private fun newUpload(): UploadElement = attach(VaadinTagName.upload())
 
     private fun isTouch(): Boolean =
         js("() => { try { document.createEvent('TouchEvent'); return true; } catch (_) { return false; } }")() as Boolean
@@ -152,7 +154,7 @@ class PropertiesTest {
     // attributes
 
     private fun newFromAttributes(): UploadElement {
-        val element = createUpload()
+        val element = VaadinTagName.upload()
         element.setAttribute("disabled", "")
         element.setAttribute("nodrop", "")
         element.setAttribute("no-auto", "")

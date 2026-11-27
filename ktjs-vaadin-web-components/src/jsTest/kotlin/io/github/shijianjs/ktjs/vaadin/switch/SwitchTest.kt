@@ -13,6 +13,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/switch/test/switch.test.ts`.
@@ -33,7 +35,7 @@ class SwitchTest {
         attached.clear()
     }
 
-    private fun fixture(): SwitchElement = attach(createSwitch())
+    private fun fixture(): SwitchElement = attach(VaadinTagName.switch())
 
     @Test
     fun isDefinedInTheCustomElementRegistry() {
@@ -107,7 +109,7 @@ class SwitchTest {
 
     @Test
     fun createSwitchAppliesTheConfigureBlock() {
-        val switch = attach(createSwitch { label = "Notifications" })
+        val switch = attach(VaadinTagName.switch { label = "Notifications" })
 
         assertEquals("Notifications", switch.label)
     }
@@ -116,8 +118,8 @@ class SwitchTest {
     fun tagNameAndAttributeConstantsAreExposed() {
         val switch = document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.switch)
         assertEquals("vaadin-switch", switch.tagName.lowercase())
-        assertEquals("checked", createSwitch().checkedAttr.name)
-        assertEquals("label", createSwitch().labelAttr.name)
+        assertEquals("checked", VaadinTagName.switch().checkedAttr.name)
+        assertEquals("label", VaadinTagName.switch().labelAttr.name)
     }
 
     @Test

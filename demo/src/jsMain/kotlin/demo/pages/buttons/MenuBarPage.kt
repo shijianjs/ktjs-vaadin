@@ -25,7 +25,7 @@ import demo.ui.jsObject
 import demo.ui.listen
 import js.objects.unsafeJso
 import kotlin.js.unsafeCast
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
 import io.github.shijianjs.ktjs.vaadin.menubar.HTMLElementOrString
 import io.github.shijianjs.ktjs.vaadin.menubar.MenuBarElement
@@ -36,12 +36,8 @@ import io.github.shijianjs.ktjs.vaadin.menubar.MenuBarI18n
 import io.github.shijianjs.ktjs.vaadin.menubar.MenuBarItem
 import io.github.shijianjs.ktjs.vaadin.menubar.MenuBarItemElement
 import io.github.shijianjs.ktjs.vaadin.menubar.SubMenuItem
-import io.github.shijianjs.ktjs.vaadin.menubar.createMenuBar
 import io.github.shijianjs.ktjs.vaadin.menubar.createMenuBarItem
-import io.github.shijianjs.ktjs.vaadin.splitlayout.createSplitLayout
 import io.github.shijianjs.ktjs.vaadin.switch.SwitchEvents
-import io.github.shijianjs.ktjs.vaadin.switch.createSwitch
-import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import web.cssom.pct
 import web.dom.document
 import web.cssom.`var`
@@ -85,11 +81,11 @@ internal class MenuBarPage : DemoPage() {
     /** The menu bar whose `moreOptions` text is translated separately from its items. */
     private var localizedBarI18n: MenuBarElement? = null
 
-    private val hoverSwitch = createSwitch()
-    private val tabSwitch = createSwitch()
-    private val disabledSwitch = createSwitch()
+    private val hoverSwitch = VaadinTagName.switch()
+    private val tabSwitch = VaadinTagName.switch()
+    private val disabledSwitch = VaadinTagName.switch()
     private val switchReadout = Readout("openOnHover=false · tabNavigation=true · disabled=false")
-    private val reactiveBar = createMenuBar()
+    private val reactiveBar = VaadinTagName.menuBar()
 
     private fun sync() {
         reactiveBar.openOnHover = hoverSwitch.checked
@@ -109,7 +105,7 @@ internal class MenuBarPage : DemoPage() {
         val basic = SectionBlock.NAME { show() }
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
-        val menuBar = createMenuBar()
+        val menuBar = VaadinTagName.menuBar()
         items(menuBar) { sharedMenuItems(it) }
         menuBar.dataset["test"] = "menu-bar"
         menuBar.listen(MenuBarEvents.itemSelected) { event ->
@@ -131,7 +127,7 @@ internal class MenuBarPage : DemoPage() {
         texts.bind(checkable.heading) { it.checkableHeading }
         texts.bind(checkable.hint) { it.checkableHint }
         checkedState = true
-        val checkBar = createMenuBar()
+        val checkBar = VaadinTagName.menuBar()
         items(checkBar) { copy ->
             menuItems(
                 """
@@ -157,7 +153,7 @@ internal class MenuBarPage : DemoPage() {
         val dividers = SectionBlock.NAME { show() }
         texts.bind(dividers.heading) { it.dividersHeading }
         texts.bind(dividers.hint) { it.dividersHint }
-        val dividerBar = createMenuBar()
+        val dividerBar = VaadinTagName.menuBar()
         items(dividerBar) { copy ->
             menuItems(
                 """
@@ -181,7 +177,7 @@ internal class MenuBarPage : DemoPage() {
         val dropDown = SectionBlock.NAME { show() }
         texts.bind(dropDown.heading) { it.dropDownHeading }
         texts.bind(dropDown.hint) { it.dropDownHint }
-        val accountBar = createMenuBar()
+        val accountBar = VaadinTagName.menuBar()
         items(accountBar) { copy ->
             menuItems(
                 """
@@ -204,7 +200,7 @@ internal class MenuBarPage : DemoPage() {
         val icons = SectionBlock.NAME { show() }
         texts.bind(icons.heading) { it.iconsHeading }
         texts.bind(icons.hint) { it.iconsHint }
-        val iconBar = createMenuBar()
+        val iconBar = VaadinTagName.menuBar()
         // The component items hold their own elements, so the icons and labels are rebuilt with the tree.
         fun shareChildren(copy: MenuBarTexts): Array<SubMenuItem> =
             arrayOf<SubMenuItem>(
@@ -229,7 +225,7 @@ internal class MenuBarPage : DemoPage() {
             )
         }
         iconBar.addTheme(MenuBarVariants.icon)
-        val iconOnlyBar = createMenuBar()
+        val iconOnlyBar = VaadinTagName.menuBar()
         items(iconOnlyBar) { copy ->
             arrayOf(
                 componentItem(menuBarItemElement(label = copy.view, icon = "eye")),
@@ -250,7 +246,7 @@ internal class MenuBarPage : DemoPage() {
             )
         }
         iconOnlyBar.addTheme(MenuBarVariants.tertiaryInline)
-        val comboBar = createMenuBar()
+        val comboBar = VaadinTagName.menuBar()
         items(comboBar) { copy ->
             arrayOf(
                 unsafeJso { text = copy.save },
@@ -283,7 +279,7 @@ internal class MenuBarPage : DemoPage() {
         val customData = SectionBlock.NAME { show() }
         texts.bind(customData.heading) { it.customDataHeading }
         texts.bind(customData.hint) { it.customDataHint }
-        val copyBar = createMenuBar()
+        val copyBar = VaadinTagName.menuBar()
         items(copyBar) { copy ->
             menuItems(
                 """
@@ -313,7 +309,7 @@ internal class MenuBarPage : DemoPage() {
         val disabled = SectionBlock.NAME { show() }
         texts.bind(disabled.heading) { it.disabledHeading }
         texts.bind(disabled.hint) { it.disabledHint }
-        val disabledBar = createMenuBar()
+        val disabledBar = VaadinTagName.menuBar()
         items(disabledBar) { copy ->
             menuItems(
                 """
@@ -335,7 +331,7 @@ internal class MenuBarPage : DemoPage() {
         val classNames = SectionBlock.NAME { show() }
         texts.bind(classNames.heading) { it.classNamesHeading }
         texts.bind(classNames.hint) { it.classNamesHint }
-        val classBar = createMenuBar()
+        val classBar = VaadinTagName.menuBar()
         items(classBar) { copy ->
             menuItems(
                 """
@@ -357,7 +353,7 @@ internal class MenuBarPage : DemoPage() {
         val indicators = SectionBlock.NAME { show() }
         texts.bind(indicators.heading) { it.indicatorsHeading }
         texts.bind(indicators.hint) { it.indicatorsHint }
-        val indicatorBar = createMenuBar().addTheme(MenuBarVariants.dropdownIndicators)
+        val indicatorBar = VaadinTagName.menuBar().addTheme(MenuBarVariants.dropdownIndicators)
         items(indicatorBar) { sharedMenuItems(it) }
         indicators.body.append(ExampleBox.NAME { add(indicatorBar) })
         body.append(indicators.root)
@@ -366,9 +362,9 @@ internal class MenuBarPage : DemoPage() {
         val overflow = SectionBlock.NAME { show() }
         texts.bind(overflow.heading) { it.overflowHeading }
         texts.bind(overflow.hint) { it.overflowHint }
-        val split = createSplitLayout()
+        val split = VaadinTagName.splitLayout()
         split.inlineStyle.height = 6.rem
-        val splitBar = createMenuBar()
+        val splitBar = VaadinTagName.menuBar()
         items(splitBar) { sharedMenuItems(it) }
         val splitHint = paragraph()
         texts.bind(splitHint, { it.moveSplitter }) { splitHint.textContent = it }
@@ -380,7 +376,7 @@ internal class MenuBarPage : DemoPage() {
         val rightAligned = SectionBlock.NAME { show() }
         texts.bind(rightAligned.heading) { it.rightAlignedHeading }
         texts.bind(rightAligned.hint) { it.rightAlignedHint }
-        val rightBar = createMenuBar().addTheme(MenuBarVariants.alignEnd)
+        val rightBar = VaadinTagName.menuBar().addTheme(MenuBarVariants.alignEnd)
         items(rightBar) { sharedMenuItems(it) }
         rightBar.inlineStyle.width = 100.pct
         rightAligned.body.append(ExampleBox.NAME { add(rightBar) })
@@ -391,7 +387,7 @@ internal class MenuBarPage : DemoPage() {
         texts.bind(styles.heading) { it.stylesHeading }
         texts.bind(styles.hint) { it.stylesHint }
         fun menuBarVariant(copy: (MenuBarTexts) -> String, vararg variants: MenuBarVariant): HTMLElement {
-            val bar = createMenuBar()
+            val bar = VaadinTagName.menuBar()
             items(bar) { copyTexts ->
                 menuItems("""[{"text": "${copy(copyTexts)}", "children": [{"text": "${copyTexts.itemText}"}]}]""")
             }
@@ -406,7 +402,7 @@ internal class MenuBarPage : DemoPage() {
         val i18nSection = SectionBlock.NAME { show() }
         texts.bind(i18nSection.heading) { it.i18nHeading }
         texts.bind(i18nSection.hint) { it.i18nHint }
-        val localizedBar = createMenuBar()
+        val localizedBar = VaadinTagName.menuBar()
         items(localizedBar) { sharedMenuItems(it) }
         localizedBar.i18n = unsafeJso<MenuBarI18n> { moreOptions = texts.current.moreActions }
         localizedBarI18n = localizedBar
@@ -417,7 +413,7 @@ internal class MenuBarPage : DemoPage() {
         val tooltips = SectionBlock.NAME { show() }
         texts.bind(tooltips.heading) { it.tooltipsHeading }
         texts.bind(tooltips.hint) { it.tooltipsHint }
-        val tooltipBar = createMenuBar()
+        val tooltipBar = VaadinTagName.menuBar()
         items(tooltipBar) { copy ->
             arrayOf(
                 componentItem(menuBarItemElement(label = copy.view, icon = "eye"), tooltip = copy.view),
@@ -447,7 +443,7 @@ internal class MenuBarPage : DemoPage() {
             )
         }
         tooltipBar.addTheme(MenuBarVariants.icon)
-        tooltipBar.append(createTooltip().apply { slot = "tooltip" })
+        tooltipBar.append(VaadinTagName.tooltip().apply { slot = "tooltip" })
         tooltips.body.append(ExampleBox.NAME { add(tooltipBar) })
         body.append(tooltips.root)
 
@@ -708,7 +704,7 @@ internal class MenuBarPage : DemoPage() {
             val item = createMenuBarItem()
             if (label != null) item.ariaLabel = label
             if (icon != null) {
-                val iconElement = createIcon { this.icon = "vaadin:$icon" }
+                val iconElement = VaadinTagName.icon { this.icon = "vaadin:$icon" }
                 if (child) {
                     iconElement.inlineStyle.width = 1.25.rem
                     iconElement.inlineStyle.height = 1.25.rem

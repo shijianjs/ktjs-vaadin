@@ -8,7 +8,7 @@ import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.style.RESET
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachStyledShadow
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import web.dom.clickEvent
 import web.events.addHandler
@@ -24,7 +24,7 @@ import io.github.shijianjs.ktjs.vaadin.theme.name
 class VariantLog : CustomElementAdapter() {
     private val log = EventLog(4)
 
-    private val defaultButton = createButton()
+    private val defaultButton = VaadinTagName.button()
 
     /** Text of the button that carries no variant. */
     var defaultLabel: String = ""
@@ -42,7 +42,7 @@ class VariantLog : CustomElementAdapter() {
                 ButtonVariants.tertiaryInline,
                 ButtonVariants.contrast,
             ).map { variant ->
-                createButton { textContent = variant.name }.addTheme(variant).apply {
+                VaadinTagName.button { textContent = variant.name }.addTheme(variant).apply {
                     clickEvent.addHandler { log.add("click · " + variant.name) }
                 }
             }

@@ -21,6 +21,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/app-layout/test/app-layout.test.js` and the public part of
@@ -46,7 +48,7 @@ class AppLayoutTest {
         attached.clear()
     }
 
-    private fun newAppLayout(): AppLayoutElement = attach(createAppLayout())
+    private fun newAppLayout(): AppLayoutElement = attach(VaadinTagName.appLayout())
 
     private fun drawer(host: AppLayoutElement): HTMLElement =
         assertNotNull(shadowQuery(host, "[part=drawer]"))
@@ -79,7 +81,7 @@ class AppLayoutTest {
     @Test
     fun drawerToggleIsDefinedInTheCustomElementRegistry() {
         val ctor = registerDrawerToggle()
-        val element = attach(createDrawerToggle())
+        val element = attach(VaadinTagName.drawerToggle())
 
         assertEquals("vaadin-drawer-toggle", element.tagName.lowercase())
         assertEquals("vaadin-drawer-toggle", js("(ctor) => ctor.is")(ctor) as String)
@@ -222,14 +224,14 @@ class AppLayoutTest {
 
     @Test
     fun createAppLayoutAppliesTheConfigureBlock() {
-        val host = attach(createAppLayout { primarySection = AppLayoutPrimarySections.drawer })
+        val host = attach(VaadinTagName.appLayout { primarySection = AppLayoutPrimarySections.drawer })
 
         assertEquals("drawer", host.primarySection.unsafeCast<String>())
     }
 
     @Test
     fun createDrawerToggleAppliesTheConfigureBlock() {
-        val element = attach(createDrawerToggle { ariaLabelProperty = "Open menu" })
+        val element = attach(VaadinTagName.drawerToggle { ariaLabelProperty = "Open menu" })
 
         assertEquals("Open menu", element.getAttribute("aria-label"))
     }
@@ -241,11 +243,11 @@ class AppLayoutTest {
             "vaadin-drawer-toggle",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.drawerToggle).tagName.lowercase(),
         )
-        assertEquals("drawer-opened", createAppLayout().drawerOpenedAttr.name)
-        assertEquals("primary-section", createAppLayout().primarySectionAttr.name)
-        assertEquals("close-drawer-on", createAppLayout().closeDrawerOnAttr.name)
-        assertEquals("overlay", createAppLayout().overlayAttr.name)
-        assertEquals("aria-label", createDrawerToggle().ariaLabelAttr.name)
+        assertEquals("drawer-opened", VaadinTagName.appLayout().drawerOpenedAttr.name)
+        assertEquals("primary-section", VaadinTagName.appLayout().primarySectionAttr.name)
+        assertEquals("close-drawer-on", VaadinTagName.appLayout().closeDrawerOnAttr.name)
+        assertEquals("overlay", VaadinTagName.appLayout().overlayAttr.name)
+        assertEquals("aria-label", VaadinTagName.drawerToggle().ariaLabelAttr.name)
     }
 
     @Test

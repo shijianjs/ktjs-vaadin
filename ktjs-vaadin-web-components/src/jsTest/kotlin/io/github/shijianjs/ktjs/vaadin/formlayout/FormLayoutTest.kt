@@ -13,9 +13,10 @@ import io.github.shijianjs.ktjs.vaadin.attach
 import io.github.shijianjs.ktjs.vaadin.detachAll
 import io.github.shijianjs.ktjs.vaadin.nextFrame
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/form-layout/test/form-layout.test.js` and
@@ -58,7 +59,7 @@ class FormLayoutTest {
     @Test
     fun isDefinedInTheCustomElementRegistry() {
         val ctor = registerFormLayout()
-        val layout = attach(createFormLayout())
+        val layout = attach(VaadinTagName.formLayout())
 
         assertEquals("vaadin-form-layout", layout.tagName.lowercase())
         assertEquals("vaadin-form-layout", js("(ctor) => ctor.is")(ctor) as String)
@@ -66,7 +67,7 @@ class FormLayoutTest {
 
     @Test
     fun autoResponsiveDefaultsToFalse(): Promise<Unit> {
-        val layout = attach(createFormLayout())
+        val layout = attach(VaadinTagName.formLayout())
 
         return nextUpdate(layout).then {
             assertFalse(layout.autoResponsive)
@@ -76,7 +77,7 @@ class FormLayoutTest {
 
     @Test
     fun autoResponsiveReflectsToTheAttribute(): Promise<Unit> {
-        val layout = attach(createFormLayout())
+        val layout = attach(VaadinTagName.formLayout())
         layout.autoResponsive = true
 
         return nextUpdate(layout).then { assertTrue(layout.hasAttribute("auto-responsive")) }
@@ -84,7 +85,7 @@ class FormLayoutTest {
 
     @Test
     fun booleanFlagsDefaultToFalseAndReflect(): Promise<Unit> {
-        val layout = attach(createFormLayout())
+        val layout = attach(VaadinTagName.formLayout())
 
         return nextUpdate(layout)
             .then {
@@ -109,14 +110,14 @@ class FormLayoutTest {
 
     @Test
     fun columnLimitsHaveDefaults() {
-        val layout = attach(createFormLayout())
+        val layout = attach(VaadinTagName.formLayout())
         assertEquals(10.0, layout.maxColumns)
         assertEquals(1.0, layout.minColumns)
     }
 
     @Test
     fun columnWidthUpdatesTheCustomProperty(): Promise<Unit> {
-        val layout = attach(createFormLayout())
+        val layout = attach(VaadinTagName.formLayout())
         layout.autoResponsive = true
         layout.columnWidth = "100px"
 
@@ -127,7 +128,7 @@ class FormLayoutTest {
 
     @Test
     fun responsiveStepsHaveUpstreamDefaults() {
-        val layout = attach(createFormLayout())
+        val layout = attach(VaadinTagName.formLayout())
 
         val count = js("(layout) => layout.responsiveSteps.length")(layout) as Int
         assertEquals(3, count)
@@ -139,7 +140,7 @@ class FormLayoutTest {
 
     @Test
     fun responsiveStepsAssignInlineWidthToChildren(): Promise<Unit> {
-        val layout = attach(createFormLayout())
+        val layout = attach(VaadinTagName.formLayout())
         val field = div()
         layout.appendChild(field)
         layout.responsiveSteps = steps(step(3))
@@ -152,9 +153,9 @@ class FormLayoutTest {
 
     @Test
     fun labelPositionIsSetOnFormItemsOnly(): Promise<Unit> {
-        val layout = attach(createFormLayout())
-        val field = createTextField()
-        val item = createFormItem()
+        val layout = attach(VaadinTagName.formLayout())
+        val field = VaadinTagName.textField()
+        val item = VaadinTagName.formItem()
         layout.appendChild(field)
         layout.appendChild(item)
         layout.responsiveSteps = steps(step(1, labelsPosition = FormLayoutLabelsPositions.top))
@@ -167,8 +168,8 @@ class FormLayoutTest {
 
     @Test
     fun customLabelPositionIsPreserved(): Promise<Unit> {
-        val layout = attach(createFormLayout())
-        val item = createFormItem()
+        val layout = attach(VaadinTagName.formLayout())
+        val item = VaadinTagName.formItem()
         item.setAttribute("label-position", "top")
         layout.appendChild(item)
 
@@ -187,7 +188,7 @@ class FormLayoutTest {
 
     @Test
     fun colspanSpansChildrenCorrectly(): Promise<Unit> {
-        val layout = attach(createFormLayout())
+        val layout = attach(VaadinTagName.formLayout())
         val noColspan = div()
         val one = div().also { it.setAttribute("colspan", "1") }
         val two = div().also { it.setAttribute("colspan", "2") }
@@ -213,7 +214,7 @@ class FormLayoutTest {
     @Test
     fun formItemIsRegisteredAndCreatesALabelSlot(): Promise<Unit> {
         val ctor = registerFormItem()
-        val item = attach(createFormItem())
+        val item = attach(VaadinTagName.formItem())
         val label = document.createElement("label")
         label.setAttribute("slot", "label")
         label.textContent = "Label"
@@ -229,7 +230,7 @@ class FormLayoutTest {
     @Test
     fun formRowIsRegistered(): Promise<Unit> {
         val ctor = registerFormRow()
-        val row = attach(createFormRow())
+        val row = attach(VaadinTagName.formRow())
 
         return nextFrame().then {
             assertEquals("vaadin-form-row", row.tagName.lowercase())
@@ -239,13 +240,13 @@ class FormLayoutTest {
 
     @Test
     fun attributeConstantsAreExposed() {
-        assertEquals("auto-responsive", createFormLayout().autoResponsiveAttr.name)
-        assertEquals("auto-rows", createFormLayout().autoRowsAttr.name)
-        assertEquals("column-width", createFormLayout().columnWidthAttr.name)
-        assertEquals("expand-columns", createFormLayout().expandColumnsAttr.name)
-        assertEquals("expand-fields", createFormLayout().expandFieldsAttr.name)
-        assertEquals("labels-aside", createFormLayout().labelsAsideAttr.name)
-        assertEquals("max-columns", createFormLayout().maxColumnsAttr.name)
-        assertEquals("min-columns", createFormLayout().minColumnsAttr.name)
+        assertEquals("auto-responsive", VaadinTagName.formLayout().autoResponsiveAttr.name)
+        assertEquals("auto-rows", VaadinTagName.formLayout().autoRowsAttr.name)
+        assertEquals("column-width", VaadinTagName.formLayout().columnWidthAttr.name)
+        assertEquals("expand-columns", VaadinTagName.formLayout().expandColumnsAttr.name)
+        assertEquals("expand-fields", VaadinTagName.formLayout().expandFieldsAttr.name)
+        assertEquals("labels-aside", VaadinTagName.formLayout().labelsAsideAttr.name)
+        assertEquals("max-columns", VaadinTagName.formLayout().maxColumnsAttr.name)
+        assertEquals("min-columns", VaadinTagName.formLayout().minColumnsAttr.name)
     }
 }

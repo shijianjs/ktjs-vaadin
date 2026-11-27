@@ -17,8 +17,7 @@ import kotlin.js.js
 import io.github.shijianjs.ktjs.vaadin.grid.GridElement
 import io.github.shijianjs.ktjs.vaadin.grid.GridSorterDirection
 import io.github.shijianjs.ktjs.vaadin.grid.GridSorterDirections
-import io.github.shijianjs.ktjs.vaadin.grid.createGrid
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 
 // region Fixture
 
@@ -109,7 +108,7 @@ internal fun euroAmount(id: Int): String {
 private fun pad3(value: Int): String = if (value < 100) "0${twoDigits(value)}" else "$value"
 
 internal fun newGrid(height: Length = 18.rem): GridElement =
-    createGrid().apply {
+    VaadinTagName.grid().apply {
         // Grid defaults to `height: 100%`; inside an auto-height container it needs a fixed height.
         inlineStyle.height = height
     }
@@ -120,7 +119,7 @@ internal fun newGrid(height: Length = 18.rem): GridElement =
  */
 internal class GridHeader : CustomElementAdapter() {
     private val labelNode = HtmlTagName.span()
-    private val mark = createIcon { }
+    private val mark = VaadinTagName.icon { }
 
     init {
         attachShadowRoot().append(Row.NAME { add(labelNode, mark) })

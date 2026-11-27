@@ -15,6 +15,8 @@ import io.github.shijianjs.ktjs.vaadin.nextFrame
 import web.dom.document
 import web.html.HTMLInputElement
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/form-layout/test/form-item.test.js`.
@@ -43,7 +45,7 @@ class FormItemTest {
     private fun input(): HTMLInputElement = document.createElement("input").unsafeCast<HTMLInputElement>()
 
     private fun fixture(): Triple<FormItemElement, HTMLElement, HTMLInputElement> {
-        val item = attach(createFormItem())
+        val item = attach(VaadinTagName.formItem())
         val label = label()
         val input = input()
         item.appendChild(label)
@@ -190,7 +192,7 @@ class FormItemTest {
 
     @Test
     fun existingAriaLabelledbyIsExtendedWithTheLabelId(): Promise<Unit> {
-        val item = attach(createFormItem())
+        val item = attach(VaadinTagName.formItem())
         val label = label()
         val input = input()
         input.setAttribute("aria-labelledby", "custom-id")
@@ -204,7 +206,7 @@ class FormItemTest {
 
     @Test
     fun replacingTheInputMovesTheLabelLink(): Promise<Unit> {
-        val item = attach(createFormItem())
+        val item = attach(VaadinTagName.formItem())
         val label = label()
         val input = input()
         input.setAttribute("aria-labelledby", "custom-id")
@@ -225,7 +227,7 @@ class FormItemTest {
 
     @Test
     fun appendingAnInputDoesNotLinkIt(): Promise<Unit> {
-        val item = attach(createFormItem())
+        val item = attach(VaadinTagName.formItem())
         val label = label()
         val input = input()
         input.setAttribute("aria-labelledby", "custom-id")
@@ -246,7 +248,7 @@ class FormItemTest {
 
     @Test
     fun removingTheLabelUnlinksIt(): Promise<Unit> {
-        val item = attach(createFormItem())
+        val item = attach(VaadinTagName.formItem())
         val label = label()
         val input = input()
         input.setAttribute("aria-labelledby", "custom-id")
@@ -263,7 +265,7 @@ class FormItemTest {
 
     @Test
     fun labelAddedLaterIsLinked(): Promise<Unit> {
-        val item = attach(createFormItem())
+        val item = attach(VaadinTagName.formItem())
         val input = input()
         input.setAttribute("aria-labelledby", "custom-id")
         item.appendChild(input)
@@ -392,8 +394,8 @@ class FormItemTest {
 
     @Test
     fun requiredFieldSynchronizesRequiredAndInvalid(): Promise<Unit> {
-        val item = attach(createFormItem())
-        val field = io.github.shijianjs.ktjs.vaadin.textfield.createTextField()
+        val item = attach(VaadinTagName.formItem())
+        val field = VaadinTagName.textField()
         item.appendChild(field)
 
         return nextFrame()

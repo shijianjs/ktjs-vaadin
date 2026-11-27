@@ -10,7 +10,7 @@ import io.github.shijianjs.ktjs.demo.page.Blocks.exampleCaption
 import io.github.shijianjs.ktjs.demo.style.RESET
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachStyledShadow
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.dom.clickEvent
 import web.events.addHandler
 
@@ -22,7 +22,7 @@ import web.events.addHandler
  * shadow tree, so nothing it does can reach the page's.
  */
 class ClickCounter : CustomElementAdapter() {
-    private val button = createButton().apply { dataset["test"] = "basic-button" }
+    private val button = VaadinTagName.button().apply { dataset["test"] = "basic-button" }
 
     private val readout = Readout("")
 

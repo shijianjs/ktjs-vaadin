@@ -18,8 +18,7 @@ import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
-import io.github.shijianjs.ktjs.vaadin.inputcontainer.createInputContainer
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.cssom.Border
 import web.cssom.Color
 import web.cssom.Globals
@@ -71,11 +70,11 @@ internal class InputContainerPage : DemoPage() {
 
     private val texts = Binder(inputContainerTexts)
 
-    private val basicContainer: HTMLElement = createInputContainer().apply {
+    private val basicContainer: HTMLElement = VaadinTagName.inputContainer().apply {
         dataset["test"] = "input-container"
-        append(createIcon { icon = "lumo:search" }.apply { slot = "prefix" })
+        append(VaadinTagName.icon { icon = "lumo:search" }.apply { slot = "prefix" })
         append(containerInput())
-        append(createIcon { icon = "lumo:checkmark" }.apply { slot = "suffix" })
+        append(VaadinTagName.icon { icon = "lumo:checkmark" }.apply { slot = "suffix" })
     }
 
     private val readOnly = StateExample(readOnly = true)

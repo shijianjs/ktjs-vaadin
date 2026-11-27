@@ -20,13 +20,9 @@ import demo.bi
 import demo.ui.Images
 import demo.ui.PageFrame
 import demo.ui.PageMeta
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.card.CardElement
-import io.github.shijianjs.ktjs.vaadin.card.createCard
-import io.github.shijianjs.ktjs.vaadin.horizontallayout.createHorizontalLayout
-import io.github.shijianjs.ktjs.vaadin.markdown.createMarkdown
 import io.github.shijianjs.ktjs.vaadin.scroller.ScrollerScrollDirections
-import io.github.shijianjs.ktjs.vaadin.scroller.createScroller
 import web.cssom.Display
 import web.cssom.Padding
 import web.cssom.`var`
@@ -47,16 +43,16 @@ internal class ScrollerPage : DemoPage() {
     private val frame = PageFrame(ENTRY)
 
     /** The event card: its title and footer button are the card's own properties, not page text. */
-    private val eventCard: CardElement = createCard()
+    private val eventCard: CardElement = VaadinTagName.card()
 
-    private val addToCalendar = createButton()
+    private val addToCalendar = VaadinTagName.button()
 
     private val illustration: HTMLImageElement = HtmlTagName.img()
 
     private val phoneHeading: HTMLHeadingElement = heading(3)
 
     /** The event description, carried by the card's scroller: markdown source, so it is a property. */
-    private val eventMarkdown = createMarkdown()
+    private val eventMarkdown = VaadinTagName.markdown()
 
     /** The icons of the horizontal action row; the labels come from the copy, the marks do not. */
     private val actionIcons = listOf("vaadin:clipboard-check", "vaadin:book-dollar", "vaadin:line-chart", "vaadin:invoice")
@@ -70,7 +66,7 @@ internal class ScrollerPage : DemoPage() {
         val basic = SectionBlock.NAME { show() }
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
-        val scroller = createScroller().addTheme(ScrollerVariants.overflowIndicators)
+        val scroller = VaadinTagName.scroller().addTheme(ScrollerVariants.overflowIndicators)
         scroller.dataset["test"] = "scroller"
         scroller.inlineStyle.maxHeight = 18.rem
         scroller.append(eventMarkdown)
@@ -83,7 +79,7 @@ internal class ScrollerPage : DemoPage() {
         val both = SectionBlock.NAME { show() }
         texts.bind(both.heading) { it.bothHeading }
         texts.bind(both.hint) { it.bothHint }
-        val bothScroller = createScroller()
+        val bothScroller = VaadinTagName.scroller()
         bothScroller.dataset["test"] = "scroller-both"
         bothScroller.inlineStyle.height = 18.rem
         bothScroller.inlineStyle.width = 100.pct
@@ -107,9 +103,9 @@ internal class ScrollerPage : DemoPage() {
         phoneHeading.inlineStyle.padding = Padding(1.rem, 1.rem, 0.px)
         phoneHeading.inlineStyle.fontSize = 1.375.rem
         phone.append(phoneHeading)
-        val horizontalScroller = createScroller { scrollDirection = ScrollerScrollDirections.horizontal }
+        val horizontalScroller = VaadinTagName.scroller { scrollDirection = ScrollerScrollDirections.horizontal }
         horizontalScroller.append(
-            createHorizontalLayout().apply {
+            VaadinTagName.horizontalLayout().apply {
                 inlineStyle.display = Display.inlineFlex
                 addTheme(HorizontalLayoutVariants.padding, HorizontalLayoutVariants.spacing)
                 append(*actions.toTypedArray())

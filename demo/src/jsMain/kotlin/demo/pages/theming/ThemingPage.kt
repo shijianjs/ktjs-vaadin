@@ -31,12 +31,8 @@ import demo.ui.PageMeta
 import demo.ui.Readout
 import io.github.shijianjs.ktjs.vaadin.aura.Aura
 import io.github.shijianjs.ktjs.vaadin.button.ButtonCustomProperties
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.card.createCard
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoThemes
 import io.github.shijianjs.ktjs.vaadin.theme.PageTheme
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import io.github.shijianjs.ktjs.dom.css.cssSheet
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import web.cssom.CSSStyleSheet
@@ -68,23 +64,23 @@ internal class ThemingPage : DemoPage() {
 
     private val log = EventLog(4)
 
-    private val lightButton = createButton()
+    private val lightButton = VaadinTagName.button()
 
-    private val darkButton = createButton().addTheme(ButtonVariants.primary)
+    private val darkButton = VaadinTagName.button().addTheme(ButtonVariants.primary)
 
-    private val toggleButton = createButton().addTheme(ButtonVariants.tertiary)
+    private val toggleButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
 
-    private val compactField = createTextField()
+    private val compactField = VaadinTagName.textField()
 
-    private val helperField = createTextField()
+    private val helperField = VaadinTagName.textField()
 
-    private val elevatedCard = createCard()
+    private val elevatedCard = VaadinTagName.card()
 
     private val cardText = HtmlTagName.p()
 
-    private val styledButton = createButton()
+    private val styledButton = VaadinTagName.button()
 
-    private val partButton = createButton().apply { className = THEMING_PART }
+    private val partButton = VaadinTagName.button().apply { className = THEMING_PART }
 
     private val utilityBox = HtmlTagName.div { className = UTILITY_BOX }
 
@@ -255,7 +251,7 @@ internal class ThemingPage : DemoPage() {
         texts.bind(section.heading, { it.utilitiesTitle })
         texts.bind(section.hint, { it.utilitiesHint })
         texts.bind(utilityText, { it.utilitiesText })
-        utilityBox.append(createIcon { icon = "lumo:info" }, utilityText)
+        utilityBox.append(VaadinTagName.icon { icon = "lumo:info" }, utilityText)
         val utilities = Col.NAME {
             add(
                 utilityBox,

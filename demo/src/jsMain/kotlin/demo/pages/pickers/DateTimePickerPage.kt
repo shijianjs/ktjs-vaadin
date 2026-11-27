@@ -22,17 +22,14 @@ import demo.ui.Readout
 import demo.ui.listen
 import js.objects.unsafeJso
 import kotlin.js.Date
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.datepicker.DatePickerDate
 import io.github.shijianjs.ktjs.vaadin.datepicker.createDate
 import io.github.shijianjs.ktjs.vaadin.datepicker.formatISODate
 import io.github.shijianjs.ktjs.vaadin.datepicker.parseDate
 import io.github.shijianjs.ktjs.vaadin.datetimepicker.DateTimePickerEvents
 import io.github.shijianjs.ktjs.vaadin.datetimepicker.DateTimePickerI18n
-import io.github.shijianjs.ktjs.vaadin.datetimepicker.createDateTimePicker
-import io.github.shijianjs.ktjs.vaadin.formlayout.createFormLayout
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
-import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLElement
@@ -52,9 +49,9 @@ internal class DateTimePickerPage : DemoPage() {
 
     private val rangeValue = Readout("")
 
-    private val validatedPicker = createDateTimePicker()
+    private val validatedPicker = VaadinTagName.dateTimePicker()
 
-    private val customPicker = createDateTimePicker()
+    private val customPicker = VaadinTagName.dateTimePicker()
 
     /** The basic picker's value; `null` means it has not been touched since load. */
     private var basicValue: String? = null
@@ -106,7 +103,7 @@ internal class DateTimePickerPage : DemoPage() {
         val basic = SectionBlock.NAME { show() }
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
-        val picker = createDateTimePicker()
+        val picker = VaadinTagName.dateTimePicker()
         texts.bind(picker, { it.meetingDateTime }) { picker.label = it }
         texts.bind(picker, { it.dateWord }) { picker.datePlaceholder = it }
         texts.bind(picker, { it.timeWord }) { picker.timePlaceholder = it }
@@ -122,7 +119,7 @@ internal class DateTimePickerPage : DemoPage() {
         val minutesStep = SectionBlock.NAME { show() }
         texts.bind(minutesStep.heading) { it.minutesHeading }
         texts.bind(minutesStep.hint) { it.minutesHint }
-        val minutesPicker = createDateTimePicker()
+        val minutesPicker = VaadinTagName.dateTimePicker()
         texts.bind(minutesPicker, { it.meetingDateTime }) { minutesPicker.label = it }
         minutesPicker.value = "2020-06-12T12:30"
         minutesPicker.step = 1800.0
@@ -133,7 +130,7 @@ internal class DateTimePickerPage : DemoPage() {
         val secondsStep = SectionBlock.NAME { show() }
         texts.bind(secondsStep.heading) { it.secondsHeading }
         texts.bind(secondsStep.hint) { it.secondsHint }
-        val secondsPicker = createDateTimePicker()
+        val secondsPicker = VaadinTagName.dateTimePicker()
         texts.bind(secondsPicker, { it.messageReceived }) { secondsPicker.label = it }
         secondsPicker.value = "2020-06-12T15:45:08"
         secondsPicker.step = 1.0
@@ -144,7 +141,7 @@ internal class DateTimePickerPage : DemoPage() {
         val autoOpen = SectionBlock.NAME { show() }
         texts.bind(autoOpen.heading) { it.autoOpenHeading }
         texts.bind(autoOpen.hint) { it.autoOpenHint }
-        val autoPicker = createDateTimePicker()
+        val autoPicker = VaadinTagName.dateTimePicker()
         texts.bind(autoPicker, { it.meetingDateTime }) { autoPicker.label = it }
         autoPicker.autoOpenDisabled = true
         autoOpen.body.append(ExampleBox.NAME { add(autoPicker) })
@@ -177,7 +174,7 @@ internal class DateTimePickerPage : DemoPage() {
             validatedPicker.errorMessage = message(texts.current, which).takeIf { which != ValidationMessage.NONE } ?: ""
             showReadouts()
         }
-        val validateButton = createButton()
+        val validateButton = VaadinTagName.button()
         texts.bind(validateButton) { it.validate }
         validateButton.clickEvent.addHandler { validatedPicker.validate() }
         validation.body.append(
@@ -205,7 +202,7 @@ internal class DateTimePickerPage : DemoPage() {
             customValid = valid
             showReadouts()
         }
-        val customValidate = createButton()
+        val customValidate = VaadinTagName.button()
         texts.bind(customValidate) { it.validate }
         customValidate.clickEvent.addHandler { customPicker.validate() }
         customValidation.body.append(
@@ -217,7 +214,7 @@ internal class DateTimePickerPage : DemoPage() {
         val weekNumbers = SectionBlock.NAME { show() }
         texts.bind(weekNumbers.heading) { it.weekNumbersHeading }
         texts.bind(weekNumbers.hint) { it.weekNumbersHint }
-        val weekPicker = createDateTimePicker()
+        val weekPicker = VaadinTagName.dateTimePicker()
         texts.bind(weekPicker, { it.meetingDateTime }) { weekPicker.label = it }
         weekPicker.showWeekNumbers = true
         weekPicker.i18nProperty = unsafeJso<DateTimePickerI18n> { firstDayOfWeek = 1.0 }
@@ -229,7 +226,7 @@ internal class DateTimePickerPage : DemoPage() {
         texts.bind(initial.heading) { it.initialHeading }
         texts.bind(initial.hint) { it.initialHint }
         val initialIso = formatISODate(firstDayOfNextMonth(todayDate))
-        val initialPicker = createDateTimePicker()
+        val initialPicker = VaadinTagName.dateTimePicker()
         texts.bind(initialPicker, { it.meetingDateTime }) { initialPicker.label = it }
         initialPicker.initialPosition = initialIso
         initial.body.append(ExampleBox.NAME { add(Col.NAME { add(initialPicker, Readout("initialPosition = $initialIso").root) }) })
@@ -239,7 +236,7 @@ internal class DateTimePickerPage : DemoPage() {
         val defaultTimeSection = SectionBlock.NAME { show() }
         texts.bind(defaultTimeSection.heading) { it.defaultTimeHeading }
         texts.bind(defaultTimeSection.hint) { it.defaultTimeHint }
-        val defaultTimePicker = createDateTimePicker()
+        val defaultTimePicker = VaadinTagName.dateTimePicker()
         texts.bind(defaultTimePicker, { it.appointment }) { defaultTimePicker.label = it }
         defaultTimePicker.defaultTime = "09:00"
         defaultTimeSection.body.append(ExampleBox.NAME { add(defaultTimePicker) })
@@ -249,7 +246,7 @@ internal class DateTimePickerPage : DemoPage() {
         val localization = SectionBlock.NAME { show() }
         texts.bind(localization.heading) { it.localizationHeading }
         texts.bind(localization.hint) { it.localizationHint }
-        val germanPicker = createDateTimePicker {
+        val germanPicker = VaadinTagName.dateTimePicker {
             label = "Sitzungsdatum"
             i18nProperty =
                 unsafeJso<DateTimePickerI18n> {
@@ -286,12 +283,12 @@ internal class DateTimePickerPage : DemoPage() {
         val basics = SectionBlock.NAME { show() }
         texts.bind(basics.heading) { it.basicsHeading }
         texts.bind(basics.hint) { it.basicsHint }
-        val featuredPicker = createDateTimePicker()
+        val featuredPicker = VaadinTagName.dateTimePicker()
         texts.bind(featuredPicker, { it.label }) { featuredPicker.label = it }
         texts.bind(featuredPicker, { it.helperText }) { featuredPicker.helperText = it }
         texts.bind(featuredPicker, { it.dateWord }) { featuredPicker.datePlaceholder = it }
         texts.bind(featuredPicker, { it.timeWord }) { featuredPicker.timePlaceholder = it }
-        val tooltip = createTooltip { slot = "tooltip" }
+        val tooltip = VaadinTagName.tooltip { slot = "tooltip" }
         texts.bind(tooltip, { it.tooltipText }) { tooltip.text = it }
         featuredPicker.append(tooltip)
         basics.body.append(ExampleBox.NAME { add(featuredPicker) })
@@ -301,15 +298,15 @@ internal class DateTimePickerPage : DemoPage() {
         val states = SectionBlock.NAME { show() }
         texts.bind(states.heading) { it.statesHeading }
         texts.bind(states.hint) { it.statesHint }
-        val statesLayout = createFormLayout {
+        val statesLayout = VaadinTagName.formLayout {
             autoResponsive = true
             columnWidth = "20rem"
         }
-        val readOnlyPicker = createDateTimePicker()
+        val readOnlyPicker = VaadinTagName.dateTimePicker()
         texts.bind(readOnlyPicker, { it.readOnly }) { readOnlyPicker.label = it }
         readOnlyPicker.value = "2020-06-12T12:30"
         readOnlyPicker.readonly = true
-        val disabledPicker = createDateTimePicker()
+        val disabledPicker = VaadinTagName.dateTimePicker()
         texts.bind(disabledPicker, { it.disabled }) { disabledPicker.label = it }
         disabledPicker.disabled = true
         statesLayout.append(readOnlyPicker, disabledPicker)
@@ -320,14 +317,14 @@ internal class DateTimePickerPage : DemoPage() {
         val range = SectionBlock.NAME { show() }
         texts.bind(range.heading) { it.rangeHeading }
         texts.bind(range.hint) { it.rangeHint }
-        val rangeLayout = createFormLayout {
+        val rangeLayout = VaadinTagName.formLayout {
             autoResponsive = true
             columnWidth = "20rem"
         }
-        val startPicker = createDateTimePicker()
+        val startPicker = VaadinTagName.dateTimePicker()
         texts.bind(startPicker, { it.startDateTime }) { startPicker.label = it }
         startPicker.value = "2020-08-25T20:00"
-        val endPicker = createDateTimePicker()
+        val endPicker = VaadinTagName.dateTimePicker()
         texts.bind(endPicker, { it.endDateTime }) { endPicker.label = it }
         endPicker.value = "2020-09-01T20:00"
         endPicker.min = "2020-08-25T20:00"
@@ -350,7 +347,7 @@ internal class DateTimePickerPage : DemoPage() {
         val inputFormat = SectionBlock.NAME { show() }
         texts.bind(inputFormat.heading) { it.inputFormatHeading }
         texts.bind(inputFormat.hint) { it.inputFormatHint }
-        val inputFormatPicker = createDateTimePicker()
+        val inputFormatPicker = VaadinTagName.dateTimePicker()
         texts.bind(inputFormatPicker, { it.selectDateTime }) { inputFormatPicker.label = it }
         texts.bind(inputFormatPicker, { it.formatHint }) { inputFormatPicker.helperText = it }
         texts.bind(inputFormatPicker, { it.dateWord }) { inputFormatPicker.datePlaceholder = it }
@@ -367,7 +364,7 @@ internal class DateTimePickerPage : DemoPage() {
         val styles = SectionBlock.NAME { show() }
         texts.bind(styles.heading) { it.stylesHeading }
         texts.bind(styles.hint) { it.stylesHint }
-        val styledPicker = createDateTimePicker()
+        val styledPicker = VaadinTagName.dateTimePicker()
         texts.bind(styledPicker, { it.label }) { styledPicker.label = it }
         texts.bind(styledPicker, { it.helperText }) { styledPicker.helperText = it }
         styledPicker.value = "2020-06-12T12:30"

@@ -17,6 +17,8 @@ import io.github.shijianjs.ktjs.vaadin.on
 import io.github.shijianjs.ktjs.vaadin.shadowQuery
 import web.html.HTMLInputElement
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/date-picker/test/basic.test.js`.
@@ -43,7 +45,7 @@ class BasicTest {
         attached.clear()
     }
 
-    private fun newDatePicker(): DatePickerElement = attach(createDatePicker())
+    private fun newDatePicker(): DatePickerElement = attach(VaadinTagName.datePicker())
 
     private fun inputValue(picker: DatePickerElement): String =
         picker.inputElement.unsafeCast<HTMLInputElement>().value
@@ -260,14 +262,14 @@ class BasicTest {
 
     @Test
     fun exposesTheClearButtonProperty() {
-        val picker = attach(createDatePicker { clearButtonVisible = true })
+        val picker = attach(VaadinTagName.datePicker { clearButtonVisible = true })
 
         assertTrue(picker.clearButtonVisible)
     }
 
     @Test
     fun clearsTheValueOnClearButtonClick(): Promise<Unit> {
-        val picker = attach(createDatePicker { clearButtonVisible = true })
+        val picker = attach(VaadinTagName.datePicker { clearButtonVisible = true })
 
         return nextRender(picker)
             .then {
@@ -280,7 +282,7 @@ class BasicTest {
 
     @Test
     fun removesTheHasValueAttributeOnClear(): Promise<Unit> {
-        val picker = attach(createDatePicker { clearButtonVisible = true })
+        val picker = attach(VaadinTagName.datePicker { clearButtonVisible = true })
 
         return nextRender(picker)
             .then {

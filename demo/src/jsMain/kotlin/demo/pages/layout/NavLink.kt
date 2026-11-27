@@ -4,7 +4,7 @@ import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
 import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.cssom.AlignItems
 import web.cssom.Display
 import web.cssom.Globals
@@ -42,7 +42,7 @@ internal class NavLink : CustomElementAdapter() {
             anchor.textContent = label
         } else {
             anchor.ariaLabel = label
-            anchor.append(createIcon { this.icon = icon })
+            anchor.append(VaadinTagName.icon { this.icon = icon })
         }
     }
 

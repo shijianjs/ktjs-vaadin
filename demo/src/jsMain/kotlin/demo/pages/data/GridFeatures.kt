@@ -25,9 +25,8 @@ import io.github.shijianjs.ktjs.vaadin.grid.GridDropModes
 import io.github.shijianjs.ktjs.vaadin.grid.GridElement
 import io.github.shijianjs.ktjs.vaadin.grid.GridEvents
 import io.github.shijianjs.ktjs.vaadin.grid.GridColumnElement
-import io.github.shijianjs.ktjs.vaadin.grid.createGridColumn
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldElement
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import io.github.shijianjs.ktjs.vaadin.grid.GridVariant
 
 // region Event detail readers
@@ -100,7 +99,7 @@ internal class PersonDetails : CustomElementAdapter(), GridTranslatable {
 
     companion object : PersonDetailsDefaultReference() {
         /** A read-only field the details panel fills from the item. */
-        private fun readOnlyField(): TextFieldElement = createTextField { readonly = true }
+        private fun readOnlyField(): TextFieldElement = VaadinTagName.textField { readonly = true }
     }
 }
 
@@ -113,11 +112,11 @@ internal fun dragGrid(items: MutableList<Person>, onDragStart: (Int) -> Unit): G
     grid.inlineStyle.width = 20.rem
     grid.fill(items)
     grid.rowsDraggable = true
-    val nameColumn = createGridColumn {
+    val nameColumn = VaadinTagName.gridColumn {
         renderer = { root, _, model -> root.textContent = "${itemText(model.item, "firstName")} ${itemText(model.item, "lastName")}" }
     }
     gridTexts.bind(nameColumn, { it.columnFullName }) { nameColumn.header = it }
-    grid.append(nameColumn, createGridColumn { path = "profession" })
+    grid.append(nameColumn, VaadinTagName.gridColumn { path = "profession" })
     grid.listen(GridEvents.gridDragstart) { event ->
         grid.dropMode = GridDropModes.onGrid
         onDragStart(itemId(detailItems(event, "draggedItems").firstOrNull()))
@@ -130,11 +129,11 @@ internal fun themedGrid(variant: GridVariant): GridElement {
     val grid = newGrid(11.rem)
     grid.fill(people(4))
     grid.addTheme(variant)
-    val nameColumn = createGridColumn {
+    val nameColumn = VaadinTagName.gridColumn {
         path = "firstName"
     }
     gridTexts.bind(nameColumn, { it.columnFirstShort }) { nameColumn.header = it }
-    grid.append(nameColumn, createGridColumn { path = "lastName" }, createGridColumn { path = "email" })
+    grid.append(nameColumn, VaadinTagName.gridColumn { path = "lastName" }, VaadinTagName.gridColumn { path = "email" })
     return grid
 }
 

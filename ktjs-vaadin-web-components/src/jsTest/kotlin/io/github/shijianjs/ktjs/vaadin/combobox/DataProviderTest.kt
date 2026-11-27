@@ -19,6 +19,8 @@ import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.timeout
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/combo-box/test/data-provider.test.js`.
@@ -54,7 +56,7 @@ class DataProviderTest {
         attached.clear()
     }
 
-    private fun newComboBox(): ComboBoxElement = attach(createComboBox())
+    private fun newComboBox(): ComboBoxElement = attach(VaadinTagName.comboBox())
 
     private fun strings(values: List<String>): Array<JsAny?> = values.map { it.unsafeCast<JsAny>() }.toTypedArray()
 
@@ -489,7 +491,7 @@ class DataProviderTest {
     @Test
     fun hasUndefinedSizeWhenTheProviderIsSetBeforeAttach(): Promise<Unit> {
         registerComboBox()
-        val comboBox = createComboBox()
+        val comboBox = VaadinTagName.comboBox()
         comboBox.dataProvider = stringProvider(Recorder())
         attach(comboBox)
 
@@ -675,7 +677,7 @@ class DataProviderTest {
     @Test
     fun keepsTheSizeSetBeforeAttach(): Promise<Unit> {
         registerComboBox()
-        val comboBox = createComboBox()
+        val comboBox = VaadinTagName.comboBox()
         comboBox.dataProvider = stringProvider(Recorder())
         comboBox.size = SIZE.toDouble()
         attach(comboBox)

@@ -16,6 +16,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/notification/test/notification.test.js`.
@@ -39,7 +41,7 @@ class NotificationTest {
         attached.clear()
     }
 
-    private fun newNotification(): NotificationElement = attach(createNotification())
+    private fun newNotification(): NotificationElement = attach(VaadinTagName.notification())
 
     @Test
     fun isDefinedInTheCustomElementRegistry() {
@@ -87,7 +89,7 @@ class NotificationTest {
 
     @Test
     fun appliesThePositionAndDuration(): Promise<Unit> {
-        val notification = attach(createNotification { position = "top-end"; duration = 1000.0 })
+        val notification = attach(VaadinTagName.notification { position = "top-end"; duration = 1000.0 })
 
         return nextRender(notification).then {
             assertEquals("top-end", notification.position)
@@ -146,7 +148,7 @@ class NotificationTest {
 
     @Test
     fun createNotificationAppliesTheConfigureBlock() {
-        val notification = attach(createNotification { position = "middle" })
+        val notification = attach(VaadinTagName.notification { position = "middle" })
 
         assertEquals("middle", notification.position)
     }
@@ -157,11 +159,11 @@ class NotificationTest {
             "vaadin-notification",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.notification).tagName.lowercase(),
         )
-        assertEquals("position", createNotification().positionAttr.name)
-        assertEquals("duration", createNotification().durationAttr.name)
-        assertEquals("opened", createNotification().openedAttr.name)
-        assertEquals("assertive", createNotification().assertiveAttr.name)
-        assertEquals("overlay-class", createNotification().overlayClassAttr.name)
+        assertEquals("position", VaadinTagName.notification().positionAttr.name)
+        assertEquals("duration", VaadinTagName.notification().durationAttr.name)
+        assertEquals("opened", VaadinTagName.notification().openedAttr.name)
+        assertEquals("assertive", VaadinTagName.notification().assertiveAttr.name)
+        assertEquals("overlay-class", VaadinTagName.notification().overlayClassAttr.name)
     }
 
     @Test

@@ -17,6 +17,8 @@ import io.github.shijianjs.ktjs.vaadin.nextResize
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/virtual-list/test/virtual-list.test.js`.
@@ -36,7 +38,7 @@ class VirtualListTest {
         attached.clear()
     }
 
-    private fun fixture(): VirtualListElement = attach(createVirtualList())
+    private fun fixture(): VirtualListElement = attach(VaadinTagName.virtualList())
 
     private fun items(count: Int, prefix: String = "value"): Array<JsAny> =
         Array(count) { index -> item("$prefix-$index") }

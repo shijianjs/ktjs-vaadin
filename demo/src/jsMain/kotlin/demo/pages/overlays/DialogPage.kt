@@ -24,15 +24,9 @@ import demo.ui.PageMeta
 import demo.ui.RecordedLog
 import demo.ui.listen
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.dialog.DialogElement
 import io.github.shijianjs.ktjs.vaadin.dialog.DialogEvents
-import io.github.shijianjs.ktjs.vaadin.dialog.createDialog
-import io.github.shijianjs.ktjs.vaadin.emailfield.createEmailField
-import io.github.shijianjs.ktjs.vaadin.formlayout.createFormLayout
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
-import io.github.shijianjs.ktjs.vaadin.textarea.createTextArea
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import web.cssom.Auto
 import web.dom.clickEvent
 import web.events.addHandler
@@ -46,29 +40,29 @@ internal class DialogPage : DemoPage() {
 
     private val log = RecordedLog<String>(5)
 
-    private val dialog = createDialog()
+    private val dialog = VaadinTagName.dialog()
 
-    private val formDialog = createDialog()
+    private val formDialog = VaadinTagName.dialog()
 
-    private val configured = createDialog()
+    private val configured = VaadinTagName.dialog()
 
-    private val modelessDialog = createDialog()
+    private val modelessDialog = VaadinTagName.dialog()
 
-    private val noteDialog = createDialog()
+    private val noteDialog = VaadinTagName.dialog()
 
-    private val userDialog = createDialog()
+    private val userDialog = VaadinTagName.dialog()
 
-    private val deleteDialog = createDialog()
+    private val deleteDialog = VaadinTagName.dialog()
 
-    private val filterDialog = createDialog()
+    private val filterDialog = VaadinTagName.dialog()
 
-    private val employeeDialog = createDialog()
+    private val employeeDialog = VaadinTagName.dialog()
 
     init {
         frame.mount(this)
 
         fun button(copy: (DialogTexts) -> String): ButtonElement =
-            createButton().also { node -> texts.bind(node, copy) { node.textContent = it } }
+            VaadinTagName.button().also { node -> texts.bind(node, copy) { node.textContent = it } }
 
         fun paragraphOf(copy: (DialogTexts) -> String) =
             paragraph().also { node -> texts.bind(node, copy) { node.textContent = it } }
@@ -111,14 +105,14 @@ internal class DialogPage : DemoPage() {
         texts.bind(formSection.heading) { it.formHeading }
         texts.bind(formSection.hint) { it.formHint }
         val employeeForm =
-            createFormLayout {
+            VaadinTagName.formLayout {
                 autoResponsive = true
                 columnWidth = "18rem"
                 expandFields = true
             }
-        val first = createTextField()
+        val first = VaadinTagName.textField()
         texts.bind(first, { it.firstName }) { first.label = it }
-        val last = createTextField()
+        val last = VaadinTagName.textField()
         texts.bind(last, { it.lastName }) { last.label = it }
         employeeForm.append(first, last)
         val cancelButton = button { it.cancel }
@@ -171,14 +165,14 @@ internal class DialogPage : DemoPage() {
         noteDialog.modeless = true
         noteDialog.draggable = true
         val noteForm =
-            createFormLayout {
+            VaadinTagName.formLayout {
                 autoResponsive = true
                 columnWidth = "18rem"
                 expandFields = true
             }
-        val noteTitle = createTextField()
+        val noteTitle = VaadinTagName.textField()
         texts.bind(noteTitle, { it.noteTitle }) { noteTitle.label = it }
-        val noteArea = createTextArea()
+        val noteArea = VaadinTagName.textArea()
         texts.bind(noteArea, { it.noteDescription }) { noteArea.label = it }
         noteForm.append(noteTitle, noteArea)
         val noteCancel = button { it.cancel }
@@ -197,22 +191,22 @@ internal class DialogPage : DemoPage() {
         texts.bind(headerSection.hint) { it.headerHint }
         val user = people(1).first()
         title(userDialog) { it.userDetails }
-        val headerClose = createButton { textContent = "" }.addTheme(ButtonVariants.tertiary, ButtonVariants.icon).apply {
-            append(createIcon { icon = "lumo:cross" })
+        val headerClose = VaadinTagName.button { textContent = "" }.addTheme(ButtonVariants.tertiary, ButtonVariants.icon).apply {
+            append(VaadinTagName.icon { icon = "lumo:cross" })
             clickEvent.addHandler { userDialog.opened = false }
         }
         userDialog.headerRenderer = { root, _ -> root.append(headerClose) }
         val detailForm =
-            createFormLayout {
+            VaadinTagName.formLayout {
                 autoResponsive = true
                 columnWidth = "18rem"
                 expandFields = true
             }
-        val nameField = createTextField { value = user.displayName; readonly = true }
+        val nameField = VaadinTagName.textField { value = user.displayName; readonly = true }
         texts.bind(nameField, { it.name }) { nameField.label = it }
-        val emailField = createEmailField { value = user.email; readonly = true }
+        val emailField = VaadinTagName.emailField { value = user.email; readonly = true }
         texts.bind(emailField, { it.email }) { emailField.label = it }
-        val addressField = createTextField { readonly = true }
+        val addressField = VaadinTagName.textField { readonly = true }
         texts.bind(addressField, { it.address }) { addressField.label = it }
         texts.bind(addressField, { it.addressValue }) { addressField.value = it }
         detailForm.append(nameField, emailField, addressField)

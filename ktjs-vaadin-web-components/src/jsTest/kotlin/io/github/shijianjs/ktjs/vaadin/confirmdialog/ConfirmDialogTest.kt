@@ -17,6 +17,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/confirm-dialog/test/confirm-dialog.test.js`.
@@ -40,7 +42,7 @@ class ConfirmDialogTest {
         attached.clear()
     }
 
-    private fun newDialog(): ConfirmDialogElement = attach(createConfirmDialog())
+    private fun newDialog(): ConfirmDialogElement = attach(VaadinTagName.confirmDialog())
 
     private fun button(host: ConfirmDialogElement, name: String): HTMLElement =
         assertNotNull(
@@ -97,7 +99,7 @@ class ConfirmDialogTest {
 
     @Test
     fun rendersTheHeaderAndMessage(): Promise<Unit> {
-        val dialog = attach(createConfirmDialog { header = "Delete?"; message = "This cannot be undone" })
+        val dialog = attach(VaadinTagName.confirmDialog { header = "Delete?"; message = "This cannot be undone" })
 
         return nextRender(dialog)
             .then {
@@ -114,7 +116,7 @@ class ConfirmDialogTest {
 
     @Test
     fun firesConfirmAndCloses(): Promise<Unit> {
-        val dialog = attach(createConfirmDialog { opened = true })
+        val dialog = attach(VaadinTagName.confirmDialog { opened = true })
         var confirmed = 0
         on(dialog, "confirm") { confirmed++ }
 
@@ -128,7 +130,7 @@ class ConfirmDialogTest {
 
     @Test
     fun firesCancelAndCloses(): Promise<Unit> {
-        val dialog = attach(createConfirmDialog { opened = true })
+        val dialog = attach(VaadinTagName.confirmDialog { opened = true })
         var cancelled = 0
         on(dialog, "cancel") { cancelled++ }
 
@@ -142,7 +144,7 @@ class ConfirmDialogTest {
 
     @Test
     fun firesRejectAndCloses(): Promise<Unit> {
-        val dialog = attach(createConfirmDialog { opened = true })
+        val dialog = attach(VaadinTagName.confirmDialog { opened = true })
         var rejected = 0
         on(dialog, "reject") { rejected++ }
 
@@ -156,7 +158,7 @@ class ConfirmDialogTest {
 
     @Test
     fun hidesTheOptionalButtons(): Promise<Unit> {
-        val dialog = attach(createConfirmDialog { cancelButtonVisible = false; rejectButtonVisible = false })
+        val dialog = attach(VaadinTagName.confirmDialog { cancelButtonVisible = false; rejectButtonVisible = false })
 
         return nextRender(dialog)
             .then {
@@ -175,7 +177,7 @@ class ConfirmDialogTest {
     @Test
     fun appliesTheButtonTexts(): Promise<Unit> {
         val dialog = attach(
-            createConfirmDialog {
+            VaadinTagName.confirmDialog {
                 confirmText = "Yes"
                 cancelText = "No"
                 rejectText = "Later"
@@ -193,7 +195,7 @@ class ConfirmDialogTest {
 
     @Test
     fun createConfirmDialogAppliesTheConfigureBlock() {
-        val dialog = attach(createConfirmDialog { header = "Delete?" })
+        val dialog = attach(VaadinTagName.confirmDialog { header = "Delete?" })
 
         assertEquals("Delete?", dialog.header)
     }
@@ -204,13 +206,13 @@ class ConfirmDialogTest {
             "vaadin-confirm-dialog",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.confirmDialog).tagName.lowercase(),
         )
-        assertEquals("header", createConfirmDialog().headerAttr.name)
-        assertEquals("message", createConfirmDialog().messageAttr.name)
-        assertEquals("confirm-text", createConfirmDialog().confirmTextAttr.name)
-        assertEquals("cancel-text", createConfirmDialog().cancelTextAttr.name)
-        assertEquals("reject-text", createConfirmDialog().rejectTextAttr.name)
-        assertEquals("cancel-button-visible", createConfirmDialog().cancelButtonVisibleAttr.name)
-        assertEquals("reject-button-visible", createConfirmDialog().rejectButtonVisibleAttr.name)
+        assertEquals("header", VaadinTagName.confirmDialog().headerAttr.name)
+        assertEquals("message", VaadinTagName.confirmDialog().messageAttr.name)
+        assertEquals("confirm-text", VaadinTagName.confirmDialog().confirmTextAttr.name)
+        assertEquals("cancel-text", VaadinTagName.confirmDialog().cancelTextAttr.name)
+        assertEquals("reject-text", VaadinTagName.confirmDialog().rejectTextAttr.name)
+        assertEquals("cancel-button-visible", VaadinTagName.confirmDialog().cancelButtonVisibleAttr.name)
+        assertEquals("reject-button-visible", VaadinTagName.confirmDialog().rejectButtonVisibleAttr.name)
     }
 
     @Test

@@ -117,10 +117,6 @@ private external object IntegerFieldElementModule {
 /** Imports `@vaadin/integer-field/src/vaadin-integer-field.js`, registering `<vaadin-integer-field>`, and returns the element class. */
 fun registerIntegerField(): web.components.CustomElementConstructor<IntegerFieldElement> = IntegerFieldElementModule.IntegerField
 
-/** Creates a `<vaadin-integer-field>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createIntegerField(configure: IntegerFieldElement.() -> Unit = {}): IntegerFieldElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.integerField).apply(configure)
-
 /** Typed attributes of `<vaadin-integer-field>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * A space-separated list of IDs referencing the elements that

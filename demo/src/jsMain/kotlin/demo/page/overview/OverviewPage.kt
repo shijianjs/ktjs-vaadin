@@ -25,9 +25,7 @@ import io.github.shijianjs.ktjs.demo.page.Readout
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.card.CardVariants
-import io.github.shijianjs.ktjs.vaadin.card.createCard
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldEvents
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.dom.css.cssSheet
 import io.github.shijianjs.ktjs.dom.css.dsl.attributeSelector
@@ -63,7 +61,7 @@ internal class OverviewPage : DemoPage() {
 
     private val counter = Readout.NAME { show() }
 
-    private val search = createTextField {
+    private val search = VaadinTagName.textField {
         clearButtonVisible = true
         inlineStyle.apply { width = 280.px }
     }
@@ -129,7 +127,7 @@ internal class OverviewPage : DemoPage() {
      */
     private fun card(entry: CatalogEntry): Card {
         val summary = HtmlTagName.div().apply { textContent = entry.meta.summaryFor(language) }
-        val node = createCard {
+        val node = VaadinTagName.card {
             // `elevated` is the component's own variant for a card that has to read as a card on a
             // plain background; nothing else is set by hand.
             addTheme(CardVariants.elevated)

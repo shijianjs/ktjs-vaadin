@@ -14,6 +14,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.shadowQueryAll
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/upload/test/file.test.js`.
@@ -39,7 +41,7 @@ class FileTest {
     }
 
     private fun newFileElement(): UploadFileElement {
-        val element = attach(createUploadFile())
+        val element = attach(VaadinTagName.uploadFile())
         js("(el) => { el.i18n = { file: { start: 'Start', retry: 'Retry', remove: 'Remove' } }; }")(element)
         element.file = createFile(100000, "application/unknown")
         return element

@@ -13,6 +13,8 @@ import io.github.shijianjs.ktjs.vaadin.nextFrame
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/badge/test/badge.test.ts`.
@@ -32,7 +34,7 @@ class BadgeTest {
         attached.clear()
     }
 
-    private fun fixture(): BadgeElement = attach(createBadge())
+    private fun fixture(): BadgeElement = attach(VaadinTagName.badge())
 
     // custom element definition
 
@@ -226,14 +228,14 @@ class BadgeTest {
 
     @Test
     fun hasContentIsSetSynchronouslyWhenConnectedWithText() {
-        val badge = attach(createBadge { textContent = "Text" })
+        val badge = attach(VaadinTagName.badge { textContent = "Text" })
 
         assertTrue(badge.hasAttribute("has-content"))
     }
 
     @Test
     fun hasIconIsSetSynchronouslyWhenConnectedWithIcon() {
-        val badge = createBadge()
+        val badge = VaadinTagName.badge()
         val icon = document.createElement("span")
         icon.setAttribute("slot", "icon")
         badge.appendChild(icon)
@@ -245,7 +247,7 @@ class BadgeTest {
     @Test
     fun hasContentIsSetSynchronouslyWhenContentIsSetBeforeConnecting() {
         val wrapper = attach(document.createElement("div"))
-        val badge = createBadge { textContent = "Text" }
+        val badge = VaadinTagName.badge { textContent = "Text" }
         wrapper.appendChild(badge)
 
         assertTrue(badge.hasAttribute("has-content"))
@@ -257,6 +259,6 @@ class BadgeTest {
     fun tagNameAndAttributeConstantsAreExposed() {
         val badge = document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.badge)
         assertEquals("vaadin-badge", badge.tagName.lowercase())
-        assertEquals("number", createBadge().numberAttr.name)
+        assertEquals("number", VaadinTagName.badge().numberAttr.name)
     }
 }

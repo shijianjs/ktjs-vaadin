@@ -16,6 +16,8 @@ import io.github.shijianjs.ktjs.vaadin.detachAll
 import io.github.shijianjs.ktjs.vaadin.nextFrame
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/grid/test/renderers.test.js`.
@@ -49,7 +51,7 @@ class RenderersTest {
     private lateinit var column: GridColumnElement
 
     private fun newGrid(): Promise<GridElement> {
-        grid = attach(createGrid())
+        grid = attach(VaadinTagName.grid())
         column = document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.gridColumn).unsafeCast<GridColumnElement>()
         grid.appendChild(column)
         grid.items = js("[{ foo: 'bar' }, { foo: 'baz' }]").unsafeCast<Array<JsAny>>()

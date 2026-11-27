@@ -67,10 +67,6 @@ private external object ItemElementModule {
 /** Imports `@vaadin/item/src/vaadin-item.js`, registering `<vaadin-item>`, and returns the element class. */
 fun registerItem(): web.components.CustomElementConstructor<ItemElement> = ItemElementModule.Item
 
-/** Creates a `<vaadin-item>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createItem(configure: ItemElement.() -> Unit = {}): ItemElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.item).apply(configure)
-
 /** Typed attributes of `<vaadin-item>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * If true, the user cannot interact with this element.

@@ -40,10 +40,6 @@ private external object SelectListBoxElementModule {
 /** Imports `@vaadin/select/src/vaadin-select-list-box.js`, registering `<vaadin-select-list-box>`, and returns the element class. */
 fun registerSelectListBox(): web.components.CustomElementConstructor<SelectListBoxElement> = SelectListBoxElementModule.SelectListBox
 
-/** Creates a `<vaadin-select-list-box>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createSelectListBox(configure: SelectListBoxElement.() -> Unit = {}): SelectListBoxElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.selectListBox).apply(configure)
-
 /** Typed attributes of `<vaadin-select-list-box>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * If true, the user cannot interact with this element.

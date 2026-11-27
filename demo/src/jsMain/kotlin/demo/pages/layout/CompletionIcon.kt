@@ -5,7 +5,7 @@ import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.element.setCustomProperty
 import io.github.shijianjs.ktjs.vaadin.icon.IconCustomProperties
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.cssom.rem
 
 /**
@@ -16,7 +16,7 @@ import web.cssom.rem
  */
 
 internal class CompletionIcon : CustomElementAdapter() {
-    private val icon = createIcon {
+    private val icon = VaadinTagName.icon {
         icon = "vaadin:check"
         setCustomProperty(IconCustomProperties.SIZE, 1.rem)
     }

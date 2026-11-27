@@ -18,6 +18,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from the public part of `packages/grid/test/basic.test.js`,
@@ -60,7 +62,7 @@ class GridTest {
         attached.clear()
     }
 
-    private fun newGrid(): GridElement = attach(createGrid())
+    private fun newGrid(): GridElement = attach(VaadinTagName.grid())
 
     private fun items(): Array<Any> = js("[{ name: 'Jane' }, { name: 'John' }]").unsafeCast<Array<Any>>()
 
@@ -79,7 +81,7 @@ class GridTest {
     @Test
     fun gridColumnIsDefinedInTheCustomElementRegistry() {
         val ctor = registerGridColumn()
-        val column = attach(createGridColumn())
+        val column = attach(VaadinTagName.gridColumn())
 
         assertEquals("vaadin-grid-column", column.tagName.lowercase())
         assertEquals("vaadin-grid-column", js("(ctor) => ctor.is")(ctor) as String)
@@ -196,7 +198,7 @@ class GridTest {
 
     @Test
     fun createGridAppliesTheConfigureBlock() {
-        val grid = attach(createGrid { pageSize = 25.0 })
+        val grid = attach(VaadinTagName.grid { pageSize = 25.0 })
 
         assertEquals(25.0, grid.pageSize)
     }

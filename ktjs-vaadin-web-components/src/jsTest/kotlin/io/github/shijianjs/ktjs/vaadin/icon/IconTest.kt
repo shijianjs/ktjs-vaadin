@@ -17,6 +17,8 @@ import io.github.shijianjs.ktjs.vaadin.shadowQueryNode
 import kotlin.js.unsafeCast
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/icon/test/icon.test.js` and the public part of
@@ -43,7 +45,7 @@ class IconTest {
         attached.clear()
     }
 
-    private fun newIcon(): IconElement = attach(createIcon())
+    private fun newIcon(): IconElement = attach(VaadinTagName.icon())
 
     @Test
     fun isDefinedInTheCustomElementRegistry() {
@@ -57,7 +59,7 @@ class IconTest {
     @Test
     fun iconsetIsDefinedInTheCustomElementRegistry() {
         val ctor = registerIconset()
-        val iconset = attach(createIconset())
+        val iconset = attach(VaadinTagName.iconset())
 
         assertEquals("vaadin-iconset", iconset.tagName.lowercase())
         assertEquals("vaadin-iconset", js("(ctor) => ctor.is")(ctor) as String)
@@ -77,14 +79,14 @@ class IconTest {
 
     @Test
     fun reflectsTheIconAttribute(): Promise<Unit> {
-        val icon = attach(createIcon { icon = "vaadin:home" })
+        val icon = attach(VaadinTagName.icon { icon = "vaadin:home" })
 
         return nextRender(icon).then { assertEquals("vaadin:home", icon.getAttribute("icon")) }
     }
 
     @Test
     fun exposesTheSvgLiteralOfARenderedIcon(): Promise<Unit> {
-        val icon = attach(createIcon { icon = "vaadin:home" })
+        val icon = attach(VaadinTagName.icon { icon = "vaadin:home" })
 
         return nextRender(icon).then {
             // The icon is resolved from the registered icon set into an SVG literal.
@@ -94,7 +96,7 @@ class IconTest {
 
     @Test
     fun rendersAnSvgForAKnownIcon(): Promise<Unit> {
-        val icon = attach(createIcon { icon = "vaadin:home" })
+        val icon = attach(VaadinTagName.icon { icon = "vaadin:home" })
 
         return nextRender(icon).then {
             val svg = shadowQueryNode(icon, "svg")
@@ -104,7 +106,7 @@ class IconTest {
 
     @Test
     fun appliesTheSize(): Promise<Unit> {
-        val icon = attach(createIcon { icon = "vaadin:home" })
+        val icon = attach(VaadinTagName.icon { icon = "vaadin:home" })
 
         return nextRender(icon)
             .then {
@@ -120,7 +122,7 @@ class IconTest {
 
     @Test
     fun appliesTheFontIconProperties(): Promise<Unit> {
-        val icon = attach(createIcon { char = "\u0041"; fontFamily = "Material Icons" })
+        val icon = attach(VaadinTagName.icon { char = "\u0041"; fontFamily = "Material Icons" })
 
         return nextRender(icon).then {
             assertEquals("\u0041", icon.char)
@@ -130,7 +132,7 @@ class IconTest {
 
     @Test
     fun appliesTheSrcOfAnExternalIcon(): Promise<Unit> {
-        val icon = attach(createIcon { src = "./test-icon.svg" })
+        val icon = attach(VaadinTagName.icon { src = "./test-icon.svg" })
 
         return nextRender(icon).then { assertEquals("./test-icon.svg", icon.src) }
     }
@@ -179,7 +181,7 @@ class IconTest {
 
     @Test
     fun createIconAppliesTheConfigureBlock() {
-        val icon = attach(createIcon { symbol = "home" })
+        val icon = attach(VaadinTagName.icon { symbol = "home" })
 
         assertEquals("home", icon.symbol)
     }
@@ -191,13 +193,13 @@ class IconTest {
             "vaadin-iconset",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.iconset).tagName.lowercase(),
         )
-        assertEquals("icon", createIcon().iconAttr.name)
-        assertEquals("src", createIcon().srcAttr.name)
-        assertEquals("symbol", createIcon().symbolAttr.name)
-        assertEquals("char", createIcon().charAttr.name)
-        assertEquals("font-family", createIcon().fontFamilyAttr.name)
-        assertEquals("ligature", createIcon().ligatureAttr.name)
-        assertEquals("size", createIcon().sizeAttr.name)
+        assertEquals("icon", VaadinTagName.icon().iconAttr.name)
+        assertEquals("src", VaadinTagName.icon().srcAttr.name)
+        assertEquals("symbol", VaadinTagName.icon().symbolAttr.name)
+        assertEquals("char", VaadinTagName.icon().charAttr.name)
+        assertEquals("font-family", VaadinTagName.icon().fontFamilyAttr.name)
+        assertEquals("ligature", VaadinTagName.icon().ligatureAttr.name)
+        assertEquals("size", VaadinTagName.icon().sizeAttr.name)
     }
 
     @Test

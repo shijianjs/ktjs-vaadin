@@ -39,10 +39,6 @@ private external object GridFilterElementModule {
 /** Imports `@vaadin/grid/src/vaadin-grid-filter.js`, registering `<vaadin-grid-filter>`, and returns the element class. */
 fun registerGridFilter(): web.components.CustomElementConstructor<GridFilterElement> = GridFilterElementModule.GridFilter
 
-/** Creates a `<vaadin-grid-filter>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createGridFilter(configure: GridFilterElement.() -> Unit = {}): GridFilterElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.gridFilter).apply(configure)
-
 /** Typed attributes of `<vaadin-grid-filter>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * JS Path of the property in the item used for filtering the data.

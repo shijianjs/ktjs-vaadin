@@ -29,14 +29,11 @@ import demo.ui.listen
 import kotlin.js.JsAny
 import kotlin.js.js
 import kotlin.js.unsafeCast
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.combobox.ComboBoxCustomProperties
 import io.github.shijianjs.ktjs.vaadin.combobox.ComboBoxElement
 import io.github.shijianjs.ktjs.vaadin.combobox.ComboBoxEvents
 import io.github.shijianjs.ktjs.vaadin.combobox.ComboBoxPartialMatchModes
-import io.github.shijianjs.ktjs.vaadin.combobox.createComboBox
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
-import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import web.dom.clickEvent
 import web.cssom.em
 import web.cssom.px
@@ -48,11 +45,11 @@ internal class ComboBoxPage : DemoPage() {
 
     private val frame = PageFrame(ENTRY)
 
-    private val owners = createComboBox()
+    private val owners = VaadinTagName.comboBox()
 
     private val readout = Readout("")
 
-    private val browser = createComboBox()
+    private val browser = VaadinTagName.comboBox()
 
     private val customReadout = Readout("")
 
@@ -62,13 +59,13 @@ internal class ComboBoxPage : DemoPage() {
 
     private var filterMatches: Int? = null
 
-    private val lazy = createComboBox()
+    private val lazy = VaadinTagName.comboBox()
 
     private val lazyReadout = Readout("")
 
     private var lazyPage: Triple<Int, Int, Int>? = null
 
-    private val countryCode = createComboBox()
+    private val countryCode = VaadinTagName.comboBox()
 
     private val validationResult = Readout("")
 
@@ -80,7 +77,7 @@ internal class ComboBoxPage : DemoPage() {
 
         fun field(
             configure: ComboBoxElement.() -> Unit = {},
-        ): ComboBoxElement = createComboBox(configure)
+        ): ComboBoxElement = VaadinTagName.comboBox(configure)
 
         val basic = SectionBlock.NAME { show() }
         texts.bind(basic.heading) { it.basicHeading }
@@ -105,11 +102,11 @@ internal class ComboBoxPage : DemoPage() {
         texts.bind(featured, { it.placeholder }) { featured.placeholder = it }
         featured.clearButtonVisible = true
         featured.items = jsArray("""["Value"]""")
-        val featuredTooltip = createTooltip().apply { slot = "tooltip" }
+        val featuredTooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
         texts.bind(featuredTooltip, { it.tooltip }) { featuredTooltip.text = it }
         featured.append(
             featuredTooltip,
-            createIcon { icon = "vaadin:search" }.apply { slot = "prefix" },
+            VaadinTagName.icon { icon = "vaadin:search" }.apply { slot = "prefix" },
         )
         features.body.append(ExampleBox.NAME { add(featured) })
         body.append(features.root)
@@ -170,7 +167,7 @@ internal class ComboBoxPage : DemoPage() {
         texts.bind(customFiltering.heading) { it.filterHeading }
         texts.bind(customFiltering.hint) { it.filterHint }
         val filterPeople = people(6)
-        val filtered = createComboBox()
+        val filtered = VaadinTagName.comboBox()
         val filterItems = personItems(filterPeople, withDisplayName = true)
         texts.bind(filtered, { it.employee }) { filtered.label = it }
         filtered.itemLabelPath = "displayName"
@@ -228,7 +225,7 @@ internal class ComboBoxPage : DemoPage() {
         texts.bind(countryCode, { it.requiredError }) { countryCode.errorMessage = it }
         countryCode.allowCustomValue = true
         countryCode.items = jsArray("""["DE", "FI", "US"]""")
-        val validateButton = createButton()
+        val validateButton = VaadinTagName.button()
         texts.bind(validateButton) { it.validate }
         validateButton.clickEvent.addHandler {
             validated = countryCode.validate()

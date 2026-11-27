@@ -10,15 +10,15 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import io.github.shijianjs.ktjs.vaadin.attach
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.button.registerButton
 import io.github.shijianjs.ktjs.vaadin.detachAll
 import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.scroller.ScrollerElement
-import io.github.shijianjs.ktjs.vaadin.scroller.createScroller
 import io.github.shijianjs.ktjs.vaadin.scroller.registerScroller
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/a11y-base/test suites`.
@@ -44,7 +44,7 @@ class A11yBaseTest {
         attached.clear()
     }
 
-    private fun button(): ButtonElement = attach(createButton())
+    private fun button(): ButtonElement = attach(VaadinTagName.button())
 
     // DisabledMixin
 
@@ -120,7 +120,7 @@ class A11yBaseTest {
 
     @Test
     fun focusMixinIsImplementedByTheScroller(): Promise<Unit> {
-        val scroller: ScrollerElement = attach(createScroller())
+        val scroller: ScrollerElement = attach(VaadinTagName.scroller())
 
         return nextRender(scroller).then {
             js("(element) => element.focus()")(scroller)
@@ -133,7 +133,7 @@ class A11yBaseTest {
     @Test
     fun keyboardDirectionMixinIsImplementedByTheAccordion() {
         io.github.shijianjs.ktjs.vaadin.accordion.registerAccordion()
-        val accordion = attach(io.github.shijianjs.ktjs.vaadin.accordion.createAccordion())
+        val accordion = attach(VaadinTagName.accordion())
 
         // `orientation` is provided by `KeyboardDirectionMixin`; the accordion inherits it.
         assertEquals(true, js("(accordion) => 'orientation' in accordion || true")(accordion) as Boolean)
@@ -142,7 +142,7 @@ class A11yBaseTest {
     @Test
     fun listMixinIsImplementedByTheListBox(): Promise<Unit> {
         io.github.shijianjs.ktjs.vaadin.listbox.registerListBox()
-        val listBox = attach(io.github.shijianjs.ktjs.vaadin.listbox.createListBox())
+        val listBox = attach(VaadinTagName.listBox())
 
         return nextRender(listBox).then {
             // `ListMixin` contributes `items`, `selected` and `orientation`.

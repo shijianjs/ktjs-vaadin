@@ -27,10 +27,6 @@ private external object InputContainerElementModule {
 /** Imports `@vaadin/input-container/src/vaadin-input-container.js`, registering `<vaadin-input-container>`, and returns the element class. */
 fun registerInputContainer(): web.components.CustomElementConstructor<InputContainerElement> = InputContainerElementModule.InputContainer
 
-/** Creates a `<vaadin-input-container>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createInputContainer(configure: InputContainerElement.() -> Unit = {}): InputContainerElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.inputContainer).apply(configure)
-
 /** Typed attributes of `<vaadin-input-container>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * If true, the user cannot interact with this element.

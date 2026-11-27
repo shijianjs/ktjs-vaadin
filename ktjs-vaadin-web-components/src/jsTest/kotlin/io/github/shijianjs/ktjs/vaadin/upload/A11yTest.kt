@@ -14,6 +14,8 @@ import io.github.shijianjs.ktjs.vaadin.shadowQuery
 import io.github.shijianjs.ktjs.vaadin.timeout
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/upload/test/a11y.test.js`.
@@ -43,7 +45,7 @@ class A11yTest {
     // <vaadin-upload-file>
 
     private fun newFileElement(): UploadFileElement {
-        val element = attach(createUploadFile())
+        val element = attach(VaadinTagName.uploadFile())
         js("(el) => { el.i18n = { file: { start: 'Start', retry: 'Retry', remove: 'Remove' } }; }")(element)
         element.file = createFile(100000, "application/uknown")
         return element
@@ -133,7 +135,7 @@ class A11yTest {
 
     @Test
     fun announcesUploadStart(): Promise<Unit> {
-        val upload = attach(createUpload())
+        val upload = attach(VaadinTagName.upload())
 
         return nextRender(upload)
             .then {
@@ -148,7 +150,7 @@ class A11yTest {
 
     @Test
     fun announcesUploadSuccess(): Promise<Unit> {
-        val upload = attach(createUpload())
+        val upload = attach(VaadinTagName.upload())
 
         return nextRender(upload)
             .then {
@@ -163,7 +165,7 @@ class A11yTest {
 
     @Test
     fun announcesFileReject(): Promise<Unit> {
-        val upload = attach(createUpload())
+        val upload = attach(VaadinTagName.upload())
 
         return nextRender(upload)
             .then {
@@ -178,7 +180,7 @@ class A11yTest {
 
     @Test
     fun announcesUploadError(): Promise<Unit> {
-        val upload = attach(createUpload())
+        val upload = attach(VaadinTagName.upload())
 
         return nextRender(upload)
             .then {

@@ -21,10 +21,7 @@ import io.github.shijianjs.ktjs.dom.css.cssSheet
 import web.cssom.CSSStyleSheet
 import web.cssom.number
 import web.cssom.rem
-import io.github.shijianjs.ktjs.vaadin.avatar.createAvatar
-import io.github.shijianjs.ktjs.vaadin.badge.createBadge
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.card.createCard
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
 import web.html.HTMLElement
 import web.html.HtmlTagName
@@ -53,7 +50,7 @@ internal class CardPage : DemoPage() {
             { it.contentHeading },
         ) { content.heading.textContent = it }
         texts.bind(content.hint, { it.contentHint }) { content.hint.textContent = it }
-        val contentCard = createCard()
+        val contentCard = VaadinTagName.card()
         contentCard.append(paragraph(), paragraph())
         val contentParagraphs = contentCard.children
         texts.bind(contentParagraphs.item(0) as HTMLElement, { it.longText }) {
@@ -68,13 +65,13 @@ internal class CardPage : DemoPage() {
         val titles = SectionBlock.NAME { show() }
         texts.bind(titles.heading, { it.titlesHeading }) { titles.heading.textContent = it }
         texts.bind(titles.hint, { it.titlesHint }) { titles.hint.textContent = it }
-        val slotTitles = createCard()
+        val slotTitles = VaadinTagName.card()
         slotTitles.append(
             CardSlotText.NAME { show("title", "") }.also { node -> texts.bind(node, { it.lapland }) { node.textContent = it } },
             CardSlotText.NAME { show("subtitle", "") }.also { node -> texts.bind(node, { it.exoticNorth }) { node.textContent = it } },
             HtmlTagName.div().also { node -> texts.bind(node, { it.shortText }) { node.textContent = it } },
         )
-        val propertyTitle = createCard {
+        val propertyTitle = VaadinTagName.card {
             titleHeadingLevel = 3.0
         }
         texts.bind(propertyTitle, { it.lapland }) { propertyTitle.cardTitle = it }
@@ -89,9 +86,9 @@ internal class CardPage : DemoPage() {
         texts.bind(header.hint, { it.headerHint }) { header.hint.textContent = it }
         val headerCard = CardHeader.NAME().also { translatables += it }
         headerCard.append(HtmlTagName.div().also { node -> texts.bind(node, { it.shortText }) { node.textContent = it } })
-        val prefixCard = createCard()
+        val prefixCard = VaadinTagName.card()
         prefixCard.append(
-            createAvatar {}.apply {
+            VaadinTagName.avatar {}.apply {
                 slot = "header-prefix"
                 texts.bind(this, { it.lapland }) { name = it }
             },
@@ -99,11 +96,11 @@ internal class CardPage : DemoPage() {
             CardSlotText.NAME { show("subtitle", "") }.also { node -> texts.bind(node, { it.exoticNorth }) { node.textContent = it } },
             HtmlTagName.div().also { node -> texts.bind(node, { it.shortText }) { node.textContent = it } },
         )
-        val suffixCard = createCard()
+        val suffixCard = VaadinTagName.card()
         suffixCard.append(
             CardSlotText.NAME { show("title", "") }.also { node -> texts.bind(node, { it.lapland }) { node.textContent = it } },
             CardSlotText.NAME { show("subtitle", "") }.also { node -> texts.bind(node, { it.exoticNorth }) { node.textContent = it } },
-            createBadge().addTheme(BadgeVariants.success).apply {
+            VaadinTagName.badge().addTheme(BadgeVariants.success).apply {
                 slot = "header-suffix"
                 texts.bind(this, { it.arctic }) { textContent = it }
             },
@@ -115,19 +112,19 @@ internal class CardPage : DemoPage() {
         val media = SectionBlock.NAME { show() }
         texts.bind(media.heading, { it.mediaHeading }) { media.heading.textContent = it }
         texts.bind(media.hint, { it.mediaHint }) { media.hint.textContent = it }
-        val imageCard = createCard()
+        val imageCard = VaadinTagName.card()
         imageCard.append(
             CardMediaImage.NAME { show(100) },
             HtmlTagName.div().also { node -> texts.bind(node, { it.shortText }) { node.textContent = it } },
         )
-        val iconCard = createCard()
+        val iconCard = VaadinTagName.card()
         iconCard.append(
             CardMediaIcon.NAME(),
             HtmlTagName.div().also { node -> texts.bind(node, { it.shortText }) { node.textContent = it } },
         )
-        val avatarCard = createCard()
+        val avatarCard = VaadinTagName.card()
         avatarCard.append(
-            createAvatar {}.apply {
+            VaadinTagName.avatar {}.apply {
                 slot = "media"
                 texts.bind(this, { it.lapland }) { name = it }
             },
@@ -139,16 +136,16 @@ internal class CardPage : DemoPage() {
         val footer = SectionBlock.NAME { show() }
         texts.bind(footer.heading, { it.footerHeading }) { footer.heading.textContent = it }
         texts.bind(footer.hint, { it.footerHint }) { footer.hint.textContent = it }
-        val footerCard = createCard()
+        val footerCard = VaadinTagName.card()
         footerCard.inlineStyle.height = 15.rem
         footerCard.append(
             CardSlotText.NAME { show("title", "") }.also { node -> texts.bind(node, { it.lapland }) { node.textContent = it } },
             HtmlTagName.div().also { node -> texts.bind(node, { it.shortText }) { node.textContent = it } },
-            createButton().apply {
+            VaadinTagName.button().apply {
                 slot = "footer"
                 texts.bind(this, { it.bookVacation }) { textContent = it }
             },
-            createButton().apply {
+            VaadinTagName.button().apply {
                 slot = "footer"
                 texts.bind(this, { it.learnMore }) { textContent = it }
             },
@@ -161,11 +158,11 @@ internal class CardPage : DemoPage() {
         texts.bind(variants.heading, { it.variantsHeading }) { variants.heading.textContent = it }
         texts.bind(variants.hint, { it.variantsHint }) { variants.hint.textContent = it }
         variants.body.append(
-            ExampleBox.NAME { add(Grid.NAME { show(260); add(createCard { cardTitle = "Default" }.apply {
+            ExampleBox.NAME { add(Grid.NAME { show(260); add(VaadinTagName.card { cardTitle = "Default" }.apply {
                         append(HtmlTagName.div().also { node -> texts.bind(node, { it.defaultCardText }) { node.textContent = it } })
-                    }, createCard { cardTitle = "Outlined" }.addTheme(CardVariants.outlined).apply {
+                    }, VaadinTagName.card { cardTitle = "Outlined" }.addTheme(CardVariants.outlined).apply {
                         append(HtmlTagName.div().also { node -> texts.bind(node, { it.outlinedCardText }) { node.textContent = it } })
-                    }, createCard { cardTitle = "Elevated" }.addTheme(CardVariants.elevated).apply {
+                    }, VaadinTagName.card { cardTitle = "Elevated" }.addTheme(CardVariants.elevated).apply {
                         append(HtmlTagName.div().also { node -> texts.bind(node, { it.elevatedCardText }) { node.textContent = it } })
                     }) }) },
         )
@@ -174,7 +171,7 @@ internal class CardPage : DemoPage() {
         val combined = SectionBlock.NAME { show() }
         texts.bind(combined.heading, { it.combinedHeading }) { combined.heading.textContent = it }
         texts.bind(combined.hint, { it.combinedHint }) { combined.hint.textContent = it }
-        val combinedCard = createCard()
+        val combinedCard = VaadinTagName.card()
         combinedCard.addTheme(CardVariants.outlined, CardVariants.elevated, CardVariants.horizontal, CardVariants.coverMedia)
         combinedCard.inlineStyle.maxWidth = 34.rem
         combinedCard.append(
@@ -183,7 +180,7 @@ internal class CardPage : DemoPage() {
             CardSlotText.NAME { show("subtitle", "") }.also { node -> texts.bind(node, { it.exoticNorth }) { node.textContent = it } },
             HtmlTagName.div().also { node -> texts.bind(node, { it.shortText }) { node.textContent = it } },
         )
-        val stretchCard = createCard()
+        val stretchCard = VaadinTagName.card()
         stretchCard.addTheme(CardVariants.stretchMedia)
         stretchCard.append(
             CardMediaImage.NAME { show(null) },
@@ -191,10 +188,10 @@ internal class CardPage : DemoPage() {
             CardSlotText.NAME { show("subtitle", "") }.also { node -> texts.bind(node, { it.exoticNorth }) { node.textContent = it } },
             HtmlTagName.div().also { node -> texts.bind(node, { it.shortText }) { node.textContent = it } },
         )
-        val horizontalCard = createCard()
+        val horizontalCard = VaadinTagName.card()
         horizontalCard.addTheme(CardVariants.horizontal)
         horizontalCard.append(
-            createAvatar {}.apply {
+            VaadinTagName.avatar {}.apply {
                 slot = "media"
                 texts.bind(this, { it.lapland }) { name = it }
             },

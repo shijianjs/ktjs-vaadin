@@ -21,8 +21,7 @@ import demo.ui.Readout
 import demo.ui.listen
 import js.objects.unsafeJso
 import io.github.shijianjs.ktjs.vaadin.messageinput.MessageInputEvents
-import io.github.shijianjs.ktjs.vaadin.messageinput.createMessageInput
-import io.github.shijianjs.ktjs.vaadin.messagelist.createMessageList
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.notification.Notification
 import io.github.shijianjs.ktjs.vaadin.notification.NotificationShowOptions
 
@@ -43,7 +42,7 @@ internal class MessageInputPage : DemoPage() {
 
     private val log = EventLog(4, english.noEvents)
 
-    private val liveList = createMessageList()
+    private val liveList = VaadinTagName.messageList()
 
     private val liveLog = EventLog(4, english.noEvents)
 
@@ -56,7 +55,7 @@ internal class MessageInputPage : DemoPage() {
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
 
-        val input = createMessageInput()
+        val input = VaadinTagName.messageInput()
         input.dataset["test"] = "message-input"
         input.listen(MessageInputEvents.submit) {
             val text = input.value
@@ -78,7 +77,7 @@ internal class MessageInputPage : DemoPage() {
         texts.bind(combined.hint) { it.combinedHint }
 
         liveList.items = arrayOf(seed(english))
-        val liveInput = createMessageInput()
+        val liveInput = VaadinTagName.messageInput()
         liveInput.listen(MessageInputEvents.submit) {
             val text = liveInput.value
             if (text.isNotEmpty()) {
@@ -104,7 +103,7 @@ internal class MessageInputPage : DemoPage() {
         val disabled = SectionBlock.NAME { show() }
         texts.bind(disabled.heading) { it.disabledHeading }
         texts.bind(disabled.hint) { it.disabledHint }
-        val disabledInput = createMessageInput()
+        val disabledInput = VaadinTagName.messageInput()
         disabledInput.disabled = true
         disabled.body.append(ExampleBox.NAME { add(disabledInput) })
         body.append(disabled.root)

@@ -18,6 +18,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/slider/test/slider.test.js` and the public part of
@@ -43,9 +45,9 @@ class SliderTest {
         attached.clear()
     }
 
-    private fun newSlider(): SliderElement = attach(createSlider())
+    private fun newSlider(): SliderElement = attach(VaadinTagName.slider())
 
-    private fun newRangeSlider(): RangeSliderElement = attach(createRangeSlider())
+    private fun newRangeSlider(): RangeSliderElement = attach(VaadinTagName.rangeSlider())
 
     @Test
     fun isDefinedInTheCustomElementRegistry() {
@@ -107,7 +109,7 @@ class SliderTest {
 
     @Test
     fun appliesTheBounds(): Promise<Unit> {
-        val slider = attach(createSlider { min = 10.0; max = 20.0; step = 2.0; value = 14.0 })
+        val slider = attach(VaadinTagName.slider { min = 10.0; max = 20.0; step = 2.0; value = 14.0 })
 
         return nextRender(slider).then {
             assertEquals(10.0, slider.min)
@@ -131,7 +133,7 @@ class SliderTest {
 
     @Test
     fun isInvalidWhenRequiredAndUnset(): Promise<Unit> {
-        val slider = attach(createSlider { required = true })
+        val slider = attach(VaadinTagName.slider { required = true })
 
         return nextRender(slider).then {
             slider.validate()
@@ -176,7 +178,7 @@ class SliderTest {
 
     @Test
     fun rangeSliderExposesTheAccessibleNames(): Promise<Unit> {
-        val slider = attach(createRangeSlider { accessibleNameStart = "From"; accessibleNameEnd = "To" })
+        val slider = attach(VaadinTagName.rangeSlider { accessibleNameStart = "From"; accessibleNameEnd = "To" })
 
         return nextRender(slider).then {
             assertEquals("From", slider.accessibleNameStart)
@@ -188,7 +190,7 @@ class SliderTest {
 
     @Test
     fun createSliderAppliesTheConfigureBlock() {
-        val slider = attach(createSlider { value = 25.0 })
+        val slider = attach(VaadinTagName.slider { value = 25.0 })
 
         assertEquals(25.0, slider.value)
     }
@@ -200,12 +202,12 @@ class SliderTest {
             "vaadin-range-slider",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.rangeSlider).tagName.lowercase(),
         )
-        assertEquals("min", createSlider().minAttr.name)
-        assertEquals("max", createSlider().maxAttr.name)
-        assertEquals("step", createSlider().stepAttr.name)
-        assertEquals("value", createSlider().valueAttr.name)
-        assertEquals("accessible-name-start", createRangeSlider().accessibleNameStartAttr.name)
-        assertEquals("accessible-name-end", createRangeSlider().accessibleNameEndAttr.name)
+        assertEquals("min", VaadinTagName.slider().minAttr.name)
+        assertEquals("max", VaadinTagName.slider().maxAttr.name)
+        assertEquals("step", VaadinTagName.slider().stepAttr.name)
+        assertEquals("value", VaadinTagName.slider().valueAttr.name)
+        assertEquals("accessible-name-start", VaadinTagName.rangeSlider().accessibleNameStartAttr.name)
+        assertEquals("accessible-name-end", VaadinTagName.rangeSlider().accessibleNameEndAttr.name)
     }
 
     @Test

@@ -25,6 +25,8 @@ import io.github.shijianjs.ktjs.vaadin.on
 import io.github.shijianjs.ktjs.vaadin.timeout
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/tabsheet/test/tabsheet.test.js`.
@@ -52,7 +54,7 @@ class TabSheetTest {
         attached.clear()
     }
 
-    private fun newTabSheet(): TabSheetElement = attach(createTabSheet())
+    private fun newTabSheet(): TabSheetElement = attach(VaadinTagName.tabsheet())
 
     private fun tabSheetFixture(html: String = defaultMarkup): TabSheetElement =
         attach(fixture(html).unsafeCast<TabSheetElement>())
@@ -890,7 +892,7 @@ class TabSheetTest {
 
     @Test
     fun createTabSheetAppliesTheConfigureBlock() {
-        val host = attach(createTabSheet { selected = 1.0 })
+        val host = attach(VaadinTagName.tabsheet { selected = 1.0 })
 
         assertEquals(1.0, host.selected)
     }
@@ -898,7 +900,7 @@ class TabSheetTest {
     @Test
     fun tagNameAndAttributeConstantsAreExposed() {
         assertEquals("vaadin-tabsheet", document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.tabsheet).tagName.lowercase())
-        assertEquals("selected", createTabSheet().selectedAttr.name)
+        assertEquals("selected", VaadinTagName.tabsheet().selectedAttr.name)
     }
 
     @Test

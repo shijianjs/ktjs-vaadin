@@ -75,10 +75,6 @@ private external object IconElementModule {
 /** Imports `@vaadin/icon/src/vaadin-icon.js`, registering `<vaadin-icon>`, and returns the element class. */
 fun registerIcon(): web.components.CustomElementConstructor<IconElement> = IconElementModule.Icon
 
-/** Creates a `<vaadin-icon>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createIcon(configure: IconElement.() -> Unit = {}): IconElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.icon).apply(configure)
-
 /** Typed attributes of `<vaadin-icon>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * A hexadecimal code point that specifies a glyph from an icon font.

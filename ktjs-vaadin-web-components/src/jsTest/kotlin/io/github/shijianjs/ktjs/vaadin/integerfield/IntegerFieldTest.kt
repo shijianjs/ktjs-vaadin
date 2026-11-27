@@ -16,6 +16,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.typeInto
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/integer-field/test/integer-field.test.js` and the public part of
@@ -40,7 +42,7 @@ class IntegerFieldTest {
         attached.clear()
     }
 
-    private fun newField(): IntegerFieldElement = attach(createIntegerField())
+    private fun newField(): IntegerFieldElement = attach(VaadinTagName.integerField())
 
     @Test
     fun isDefinedInTheCustomElementRegistry() {
@@ -53,7 +55,7 @@ class IntegerFieldTest {
 
     @Test
     fun stepsByOne(): Promise<Unit> {
-        val field = attach(createIntegerField { value = "2"; stepButtonsVisible = true })
+        val field = attach(VaadinTagName.integerField { value = "2"; stepButtonsVisible = true })
 
         return nextRender(field)
             .then {
@@ -95,7 +97,7 @@ class IntegerFieldTest {
 
     @Test
     fun rejectsAValueBelowMin(): Promise<Unit> {
-        val field = attach(createIntegerField { min = 10.0 })
+        val field = attach(VaadinTagName.integerField { min = 10.0 })
 
         return nextRender(field)
             .then {
@@ -107,7 +109,7 @@ class IntegerFieldTest {
 
     @Test
     fun rejectsAValueAboveMax(): Promise<Unit> {
-        val field = attach(createIntegerField { max = 10.0 })
+        val field = attach(VaadinTagName.integerField { max = 10.0 })
 
         return nextRender(field)
             .then {
@@ -119,7 +121,7 @@ class IntegerFieldTest {
 
     @Test
     fun isInvalidWhenRequiredAndEmpty(): Promise<Unit> {
-        val field = attach(createIntegerField { required = true })
+        val field = attach(VaadinTagName.integerField { required = true })
 
         return nextRender(field).then {
             assertFalse(field.checkValidity())
@@ -132,7 +134,7 @@ class IntegerFieldTest {
 
     @Test
     fun createIntegerFieldAppliesTheConfigureBlock() {
-        val field = attach(createIntegerField { value = "7" })
+        val field = attach(VaadinTagName.integerField { value = "7" })
 
         assertEquals("7", field.value)
     }
@@ -143,10 +145,10 @@ class IntegerFieldTest {
             "vaadin-integer-field",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.integerField).tagName.lowercase(),
         )
-        assertEquals("step", createIntegerField().stepAttr.name)
-        assertEquals("min", createIntegerField().minAttr.name)
-        assertEquals("max", createIntegerField().maxAttr.name)
-        assertEquals("value", createIntegerField().valueAttr.name)
+        assertEquals("step", VaadinTagName.integerField().stepAttr.name)
+        assertEquals("min", VaadinTagName.integerField().minAttr.name)
+        assertEquals("max", VaadinTagName.integerField().maxAttr.name)
+        assertEquals("value", VaadinTagName.integerField().valueAttr.name)
     }
 
     @Test

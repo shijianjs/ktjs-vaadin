@@ -17,6 +17,8 @@ import io.github.shijianjs.ktjs.vaadin.nextRender
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/message-list/test/message-list.test.js` and the public part of
@@ -42,7 +44,7 @@ class MessageListTest {
         attached.clear()
     }
 
-    private fun newList(): MessageListElement = attach(createMessageList())
+    private fun newList(): MessageListElement = attach(VaadinTagName.messageList())
 
     private fun messages(host: MessageListElement): Array<HTMLElement> =
         queryAll(host, "vaadin-message")
@@ -70,7 +72,7 @@ class MessageListTest {
     @Test
     fun messageIsDefinedInTheCustomElementRegistry() {
         val ctor = registerMessage()
-        val message = attach(createMessage())
+        val message = attach(VaadinTagName.message())
 
         assertEquals("vaadin-message", message.tagName.lowercase())
         assertEquals("vaadin-message", js("(ctor) => ctor.is")(ctor) as String)
@@ -97,7 +99,7 @@ class MessageListTest {
     @Test
     fun exposesTheMessageProperties(): Promise<Unit> {
         val message = attach(
-            createMessage {
+            VaadinTagName.message {
                 userName = "Jane"
                 time = "12:00"
                 userAbbr = "JA"
@@ -141,7 +143,7 @@ class MessageListTest {
 
     @Test
     fun createMessageListAppliesTheConfigureBlock() {
-        val list = attach(createMessageList())
+        val list = attach(VaadinTagName.messageList())
         list.setAttribute("theme", "compact")
 
         assertEquals("compact", list.getAttribute("theme"))
@@ -154,13 +156,13 @@ class MessageListTest {
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.messageList).tagName.lowercase(),
         )
         assertEquals("vaadin-message", document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.message).tagName.lowercase())
-        assertEquals("user-name", createMessage().userNameAttr.name)
-        assertEquals("user-abbr", createMessage().userAbbrAttr.name)
-        assertEquals("user-img", createMessage().userImgAttr.name)
-        assertEquals("user-color-index", createMessage().userColorIndexAttr.name)
-        assertEquals("time", createMessage().timeAttr.name)
-        assertEquals("markdown", createMessageList().markdownAttr.name)
-        assertEquals("announce-messages", createMessageList().announceMessagesAttr.name)
+        assertEquals("user-name", VaadinTagName.message().userNameAttr.name)
+        assertEquals("user-abbr", VaadinTagName.message().userAbbrAttr.name)
+        assertEquals("user-img", VaadinTagName.message().userImgAttr.name)
+        assertEquals("user-color-index", VaadinTagName.message().userColorIndexAttr.name)
+        assertEquals("time", VaadinTagName.message().timeAttr.name)
+        assertEquals("markdown", VaadinTagName.messageList().markdownAttr.name)
+        assertEquals("announce-messages", VaadinTagName.messageList().announceMessagesAttr.name)
     }
 
     @Test

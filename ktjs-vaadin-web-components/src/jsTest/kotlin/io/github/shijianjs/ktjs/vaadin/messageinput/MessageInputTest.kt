@@ -23,6 +23,8 @@ import io.github.shijianjs.ktjs.vaadin.on
 import io.github.shijianjs.ktjs.vaadin.typeInto
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/message-input/test/message-input.test.js`.
@@ -49,7 +51,7 @@ class MessageInputTest {
         attached.clear()
     }
 
-    private fun newInput(): MessageInputElement = attach(createMessageInput())
+    private fun newInput(): MessageInputElement = attach(VaadinTagName.messageInput())
 
     private fun textArea(input: MessageInputElement): HTMLElement =
         assertNotNull(query(input, "vaadin-text-area"))
@@ -637,7 +639,7 @@ class MessageInputTest {
 
     @Test
     fun createMessageInputAppliesTheConfigureBlock() {
-        val input = attach(createMessageInput { value = "Hello" })
+        val input = attach(VaadinTagName.messageInput { value = "Hello" })
 
         assertEquals("Hello", input.value)
     }
@@ -648,8 +650,8 @@ class MessageInputTest {
             "vaadin-message-input",
             document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.messageInput).tagName.lowercase(),
         )
-        assertEquals("value", createMessageInput().valueAttr.name)
-        assertEquals("disabled", createMessageInput().disabledAttr.name)
+        assertEquals("value", VaadinTagName.messageInput().valueAttr.name)
+        assertEquals("disabled", VaadinTagName.messageInput().disabledAttr.name)
     }
 
     @Test

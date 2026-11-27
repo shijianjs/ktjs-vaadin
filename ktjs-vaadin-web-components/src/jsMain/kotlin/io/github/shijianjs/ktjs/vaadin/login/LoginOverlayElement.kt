@@ -73,10 +73,6 @@ private external object LoginOverlayElementModule {
 /** Imports `@vaadin/login/src/vaadin-login-overlay.js`, registering `<vaadin-login-overlay>`, and returns the element class. */
 fun registerLoginOverlay(): web.components.CustomElementConstructor<LoginOverlayElement> = LoginOverlayElementModule.LoginOverlay
 
-/** Creates a `<vaadin-login-overlay>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createLoginOverlay(configure: LoginOverlayElement.() -> Unit = {}): LoginOverlayElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.loginOverlay).apply(configure)
-
 /** Typed attributes of `<vaadin-login-overlay>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * If set, a synchronous POST call will be fired to the path defined.

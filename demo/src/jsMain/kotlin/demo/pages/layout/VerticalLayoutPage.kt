@@ -30,7 +30,7 @@ import demo.Groups
 import demo.bi
 import demo.ui.PageFrame
 import demo.ui.PageMeta
-import io.github.shijianjs.ktjs.vaadin.verticallayout.createVerticalLayout
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.verticallayout.VerticalLayoutVariants
 
 internal class VerticalLayoutPage : DemoPage() {
@@ -64,7 +64,7 @@ internal class VerticalLayoutPage : DemoPage() {
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
         basic.body.append(
-            ExampleBox.NAME { show("theme=\"spacing padding\""); add(createVerticalLayout().apply {
+            ExampleBox.NAME { show("theme=\"spacing padding\""); add(VaadinTagName.verticalLayout().apply {
                     addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
                     append(box(), box(), box())
                 }) },
@@ -75,7 +75,7 @@ internal class VerticalLayoutPage : DemoPage() {
         texts.bind(verticalAlignment.heading) { it.verticalHeading }
         texts.bind(verticalAlignment.hint) { it.verticalHint }
         verticalAlignment.body.append(
-            ExampleBox.NAME { show("justify-content: center"); add(createVerticalLayout().apply {
+            ExampleBox.NAME { show("justify-content: center"); add(VaadinTagName.verticalLayout().apply {
                     addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
                     inlineStyle.height = 12.rem
                     inlineStyle.justifyContent = JustifyContent.center
@@ -88,7 +88,7 @@ internal class VerticalLayoutPage : DemoPage() {
         texts.bind(horizontalAlignment.heading) { it.horizontalHeading }
         texts.bind(horizontalAlignment.hint) { it.horizontalHint }
         horizontalAlignment.body.append(
-            ExampleBox.NAME { show("align-items: center"); add(createVerticalLayout().apply {
+            ExampleBox.NAME { show("align-items: center"); add(VaadinTagName.verticalLayout().apply {
                     addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
                     inlineStyle.alignItems = AlignItems.center
                     append(box(), box(), box())
@@ -100,7 +100,7 @@ internal class VerticalLayoutPage : DemoPage() {
         texts.bind(individual.heading) { it.individualHeading }
         texts.bind(individual.hint) { it.individualHint }
         individual.body.append(
-            ExampleBox.NAME { add(createVerticalLayout().apply {
+            ExampleBox.NAME { add(VaadinTagName.verticalLayout().apply {
                     addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
                     inlineStyle.alignItems = AlignItems.start
                     append(
@@ -116,11 +116,11 @@ internal class VerticalLayoutPage : DemoPage() {
         texts.bind(spacing.heading) { it.spacingHeading }
         texts.bind(spacing.hint) { it.spacingHint }
         spacing.body.append(
-            ExampleBox.NAME { add(caption { it.withoutSpacing }, createVerticalLayout().apply {
+            ExampleBox.NAME { add(caption { it.withoutSpacing }, VaadinTagName.verticalLayout().apply {
                     addTheme(VerticalLayoutVariants.padding)
                     append(box(), box(), box())
                 }) },
-            ExampleBox.NAME { add(caption { it.withSpacing }, createVerticalLayout().apply {
+            ExampleBox.NAME { add(caption { it.withSpacing }, VaadinTagName.verticalLayout().apply {
                     addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
                     append(box(), box(), box())
                 }) },
@@ -131,11 +131,11 @@ internal class VerticalLayoutPage : DemoPage() {
         texts.bind(padding.heading) { it.paddingHeading }
         texts.bind(padding.hint) { it.paddingHint }
         padding.body.append(
-            ExampleBox.NAME { add(caption { it.withoutPadding }, createVerticalLayout().apply {
+            ExampleBox.NAME { add(caption { it.withoutPadding }, VaadinTagName.verticalLayout().apply {
                     addTheme(VerticalLayoutVariants.spacing)
                     append(box(), box(), box())
                 }) },
-            ExampleBox.NAME { add(caption { it.withPadding }, createVerticalLayout().apply {
+            ExampleBox.NAME { add(caption { it.withPadding }, VaadinTagName.verticalLayout().apply {
                     addTheme(VerticalLayoutVariants.padding, VerticalLayoutVariants.spacing)
                     append(box(), box(), box())
                 }) },
@@ -149,7 +149,7 @@ internal class VerticalLayoutPage : DemoPage() {
             ExampleBox.NAME { add(caption { it.withoutMargin }, HtmlTagName.div().apply {
                     inlineStyle.border = Border(1.px, LineStyle.dashed, `var`(LumoCustomProperties.CONTRAST_30PCT))
                     append(
-                        createVerticalLayout().apply {
+                        VaadinTagName.verticalLayout().apply {
                             addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
                             append(box(), box(), box())
                         },
@@ -158,7 +158,7 @@ internal class VerticalLayoutPage : DemoPage() {
             ExampleBox.NAME { add(caption { it.withMargin }, HtmlTagName.div().apply {
                     inlineStyle.border = Border(1.px, LineStyle.dashed, `var`(LumoCustomProperties.CONTRAST_30PCT))
                     append(
-                        createVerticalLayout().apply {
+                        VaadinTagName.verticalLayout().apply {
                             addTheme(VerticalLayoutVariants.margin, VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
                             append(box(), box(), box())
                         },
@@ -171,13 +171,13 @@ internal class VerticalLayoutPage : DemoPage() {
         texts.bind(wrapping.heading) { it.wrappingHeading }
         texts.bind(wrapping.hint) { it.wrappingHint }
         wrapping.body.append(
-            ExampleBox.NAME { add(caption { it.withoutWrap }, createVerticalLayout().apply {
+            ExampleBox.NAME { add(caption { it.withoutWrap }, VaadinTagName.verticalLayout().apply {
                     addTheme(VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
                     inlineStyle.height = 10.rem
                     inlineStyle.alignItems = AlignItems.stretch
                     append(box(), box(), box(), box())
                 }) },
-            ExampleBox.NAME { add(caption { it.withWrap }, createVerticalLayout().apply {
+            ExampleBox.NAME { add(caption { it.withWrap }, VaadinTagName.verticalLayout().apply {
                     addTheme(VerticalLayoutVariants.wrap, VerticalLayoutVariants.spacing, VerticalLayoutVariants.padding)
                     inlineStyle.height = 10.rem
                     inlineStyle.alignItems = AlignItems.stretch

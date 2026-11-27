@@ -8,74 +8,36 @@ import kotlin.test.assertTrue
 import web.dom.document
 import web.html.HTMLElement
 import web.html.HTMLUnknownElement
-import io.github.shijianjs.ktjs.vaadin.accordion.createAccordion
-import io.github.shijianjs.ktjs.vaadin.accordion.createAccordionHeading
-import io.github.shijianjs.ktjs.vaadin.accordion.createAccordionPanel
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.accordion.registerAccordion
 import io.github.shijianjs.ktjs.vaadin.accordion.registerAccordionHeading
 import io.github.shijianjs.ktjs.vaadin.accordion.registerAccordionPanel
-import io.github.shijianjs.ktjs.vaadin.applayout.createAppLayout
-import io.github.shijianjs.ktjs.vaadin.applayout.createDrawerToggle
 import io.github.shijianjs.ktjs.vaadin.applayout.registerAppLayout
 import io.github.shijianjs.ktjs.vaadin.applayout.registerDrawerToggle
-import io.github.shijianjs.ktjs.vaadin.avatar.createAvatar
 import io.github.shijianjs.ktjs.vaadin.avatar.registerAvatar
-import io.github.shijianjs.ktjs.vaadin.avatargroup.createAvatarGroup
 import io.github.shijianjs.ktjs.vaadin.avatargroup.registerAvatarGroup
-import io.github.shijianjs.ktjs.vaadin.badge.createBadge
 import io.github.shijianjs.ktjs.vaadin.badge.registerBadge
-import io.github.shijianjs.ktjs.vaadin.breadcrumbs.createBreadcrumbs
-import io.github.shijianjs.ktjs.vaadin.breadcrumbs.createBreadcrumbsItem
 import io.github.shijianjs.ktjs.vaadin.breadcrumbs.registerBreadcrumbs
 import io.github.shijianjs.ktjs.vaadin.breadcrumbs.registerBreadcrumbsItem
-import io.github.shijianjs.ktjs.vaadin.button.createButton
 import io.github.shijianjs.ktjs.vaadin.button.registerButton
-import io.github.shijianjs.ktjs.vaadin.card.createCard
 import io.github.shijianjs.ktjs.vaadin.card.registerCard
-import io.github.shijianjs.ktjs.vaadin.checkbox.createCheckbox
 import io.github.shijianjs.ktjs.vaadin.checkbox.registerCheckbox
-import io.github.shijianjs.ktjs.vaadin.checkboxgroup.createCheckboxGroup
 import io.github.shijianjs.ktjs.vaadin.checkboxgroup.registerCheckboxGroup
-import io.github.shijianjs.ktjs.vaadin.combobox.createComboBox
 import io.github.shijianjs.ktjs.vaadin.combobox.registerComboBox
-import io.github.shijianjs.ktjs.vaadin.confirmdialog.createConfirmDialog
 import io.github.shijianjs.ktjs.vaadin.confirmdialog.registerConfirmDialog
-import io.github.shijianjs.ktjs.vaadin.contextmenu.createContextMenu
-import io.github.shijianjs.ktjs.vaadin.contextmenu.createContextMenuItem
-import io.github.shijianjs.ktjs.vaadin.contextmenu.createContextMenuListBox
 import io.github.shijianjs.ktjs.vaadin.contextmenu.registerContextMenu
 import io.github.shijianjs.ktjs.vaadin.contextmenu.registerContextMenuItem
 import io.github.shijianjs.ktjs.vaadin.contextmenu.registerContextMenuListBox
-import io.github.shijianjs.ktjs.vaadin.customfield.createCustomField
 import io.github.shijianjs.ktjs.vaadin.customfield.registerCustomField
-import io.github.shijianjs.ktjs.vaadin.datepicker.createDatePicker
 import io.github.shijianjs.ktjs.vaadin.datepicker.registerDatePicker
-import io.github.shijianjs.ktjs.vaadin.datetimepicker.createDateTimePicker
 import io.github.shijianjs.ktjs.vaadin.datetimepicker.registerDateTimePicker
-import io.github.shijianjs.ktjs.vaadin.details.createDetails
-import io.github.shijianjs.ktjs.vaadin.details.createDetailsSummary
 import io.github.shijianjs.ktjs.vaadin.details.registerDetails
 import io.github.shijianjs.ktjs.vaadin.details.registerDetailsSummary
-import io.github.shijianjs.ktjs.vaadin.dialog.createDialog
 import io.github.shijianjs.ktjs.vaadin.dialog.registerDialog
-import io.github.shijianjs.ktjs.vaadin.emailfield.createEmailField
 import io.github.shijianjs.ktjs.vaadin.emailfield.registerEmailField
-import io.github.shijianjs.ktjs.vaadin.formlayout.createFormItem
-import io.github.shijianjs.ktjs.vaadin.formlayout.createFormLayout
-import io.github.shijianjs.ktjs.vaadin.formlayout.createFormRow
 import io.github.shijianjs.ktjs.vaadin.formlayout.registerFormItem
 import io.github.shijianjs.ktjs.vaadin.formlayout.registerFormLayout
 import io.github.shijianjs.ktjs.vaadin.formlayout.registerFormRow
-import io.github.shijianjs.ktjs.vaadin.grid.createGrid
-import io.github.shijianjs.ktjs.vaadin.grid.createGridColumn
-import io.github.shijianjs.ktjs.vaadin.grid.createGridColumnGroup
-import io.github.shijianjs.ktjs.vaadin.grid.createGridFilter
-import io.github.shijianjs.ktjs.vaadin.grid.createGridFilterColumn
-import io.github.shijianjs.ktjs.vaadin.grid.createGridSelectionColumn
-import io.github.shijianjs.ktjs.vaadin.grid.createGridSortColumn
-import io.github.shijianjs.ktjs.vaadin.grid.createGridSorter
-import io.github.shijianjs.ktjs.vaadin.grid.createGridTreeColumn
-import io.github.shijianjs.ktjs.vaadin.grid.createGridTreeToggle
 import io.github.shijianjs.ktjs.vaadin.grid.registerGrid
 import io.github.shijianjs.ktjs.vaadin.grid.registerGridColumn
 import io.github.shijianjs.ktjs.vaadin.grid.registerGridColumnGroup
@@ -86,98 +48,53 @@ import io.github.shijianjs.ktjs.vaadin.grid.registerGridSortColumn
 import io.github.shijianjs.ktjs.vaadin.grid.registerGridSorter
 import io.github.shijianjs.ktjs.vaadin.grid.registerGridTreeColumn
 import io.github.shijianjs.ktjs.vaadin.grid.registerGridTreeToggle
-import io.github.shijianjs.ktjs.vaadin.horizontallayout.createHorizontalLayout
 import io.github.shijianjs.ktjs.vaadin.horizontallayout.registerHorizontalLayout
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
-import io.github.shijianjs.ktjs.vaadin.icon.createIconset
 import io.github.shijianjs.ktjs.vaadin.icon.registerIcon
 import io.github.shijianjs.ktjs.vaadin.icon.registerIconset
-import io.github.shijianjs.ktjs.vaadin.integerfield.createIntegerField
 import io.github.shijianjs.ktjs.vaadin.integerfield.registerIntegerField
-import io.github.shijianjs.ktjs.vaadin.item.createItem
 import io.github.shijianjs.ktjs.vaadin.item.registerItem
-import io.github.shijianjs.ktjs.vaadin.listbox.createListBox
 import io.github.shijianjs.ktjs.vaadin.listbox.registerListBox
-import io.github.shijianjs.ktjs.vaadin.login.createLoginForm
-import io.github.shijianjs.ktjs.vaadin.login.createLoginOverlay
 import io.github.shijianjs.ktjs.vaadin.login.registerLoginForm
 import io.github.shijianjs.ktjs.vaadin.login.registerLoginOverlay
-import io.github.shijianjs.ktjs.vaadin.markdown.createMarkdown
 import io.github.shijianjs.ktjs.vaadin.markdown.registerMarkdown
-import io.github.shijianjs.ktjs.vaadin.masterdetaillayout.createMasterDetailLayout
 import io.github.shijianjs.ktjs.vaadin.masterdetaillayout.registerMasterDetailLayout
-import io.github.shijianjs.ktjs.vaadin.menubar.createMenuBar
 import io.github.shijianjs.ktjs.vaadin.menubar.registerMenuBar
-import io.github.shijianjs.ktjs.vaadin.messageinput.createMessageInput
 import io.github.shijianjs.ktjs.vaadin.messageinput.registerMessageInput
-import io.github.shijianjs.ktjs.vaadin.messagelist.createMessage
-import io.github.shijianjs.ktjs.vaadin.messagelist.createMessageList
 import io.github.shijianjs.ktjs.vaadin.messagelist.registerMessage
 import io.github.shijianjs.ktjs.vaadin.messagelist.registerMessageList
-import io.github.shijianjs.ktjs.vaadin.multiselectcombobox.createMultiSelectComboBox
 import io.github.shijianjs.ktjs.vaadin.multiselectcombobox.registerMultiSelectComboBox
-import io.github.shijianjs.ktjs.vaadin.notification.createNotification
 import io.github.shijianjs.ktjs.vaadin.notification.registerNotification
-import io.github.shijianjs.ktjs.vaadin.numberfield.createNumberField
 import io.github.shijianjs.ktjs.vaadin.numberfield.registerNumberField
-import io.github.shijianjs.ktjs.vaadin.passwordfield.createPasswordField
 import io.github.shijianjs.ktjs.vaadin.passwordfield.registerPasswordField
-import io.github.shijianjs.ktjs.vaadin.popover.createPopover
 import io.github.shijianjs.ktjs.vaadin.popover.registerPopover
-import io.github.shijianjs.ktjs.vaadin.progressbar.createProgressBar
 import io.github.shijianjs.ktjs.vaadin.progressbar.registerProgressBar
-import io.github.shijianjs.ktjs.vaadin.radiogroup.createRadioButton
-import io.github.shijianjs.ktjs.vaadin.radiogroup.createRadioGroup
 import io.github.shijianjs.ktjs.vaadin.radiogroup.registerRadioButton
 import io.github.shijianjs.ktjs.vaadin.radiogroup.registerRadioGroup
-import io.github.shijianjs.ktjs.vaadin.scroller.createScroller
 import io.github.shijianjs.ktjs.vaadin.scroller.registerScroller
-import io.github.shijianjs.ktjs.vaadin.select.createSelect
-import io.github.shijianjs.ktjs.vaadin.select.createSelectItem
-import io.github.shijianjs.ktjs.vaadin.select.createSelectListBox
 import io.github.shijianjs.ktjs.vaadin.select.registerSelect
 import io.github.shijianjs.ktjs.vaadin.select.registerSelectItem
 import io.github.shijianjs.ktjs.vaadin.select.registerSelectListBox
-import io.github.shijianjs.ktjs.vaadin.sidenav.createSideNav
-import io.github.shijianjs.ktjs.vaadin.sidenav.createSideNavItem
 import io.github.shijianjs.ktjs.vaadin.sidenav.registerSideNav
 import io.github.shijianjs.ktjs.vaadin.sidenav.registerSideNavItem
-import io.github.shijianjs.ktjs.vaadin.slider.createRangeSlider
-import io.github.shijianjs.ktjs.vaadin.slider.createSlider
 import io.github.shijianjs.ktjs.vaadin.slider.registerRangeSlider
 import io.github.shijianjs.ktjs.vaadin.slider.registerSlider
-import io.github.shijianjs.ktjs.vaadin.splitlayout.createSplitLayout
 import io.github.shijianjs.ktjs.vaadin.splitlayout.registerSplitLayout
-import io.github.shijianjs.ktjs.vaadin.switch.createSwitch
 import io.github.shijianjs.ktjs.vaadin.switch.registerSwitch
-import io.github.shijianjs.ktjs.vaadin.tabs.createTab
-import io.github.shijianjs.ktjs.vaadin.tabs.createTabs
 import io.github.shijianjs.ktjs.vaadin.tabs.registerTab
 import io.github.shijianjs.ktjs.vaadin.tabs.registerTabs
-import io.github.shijianjs.ktjs.vaadin.tabsheet.createTabSheet
 import io.github.shijianjs.ktjs.vaadin.tabsheet.registerTabSheet
-import io.github.shijianjs.ktjs.vaadin.textarea.createTextArea
 import io.github.shijianjs.ktjs.vaadin.textarea.registerTextArea
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import io.github.shijianjs.ktjs.vaadin.textfield.registerTextField
-import io.github.shijianjs.ktjs.vaadin.timepicker.createTimePicker
 import io.github.shijianjs.ktjs.vaadin.timepicker.registerTimePicker
-import io.github.shijianjs.ktjs.vaadin.tooltip.createTooltip
 import io.github.shijianjs.ktjs.vaadin.tooltip.registerTooltip
-import io.github.shijianjs.ktjs.vaadin.upload.createUpload
-import io.github.shijianjs.ktjs.vaadin.upload.createUploadButton
-import io.github.shijianjs.ktjs.vaadin.upload.createUploadDropZone
-import io.github.shijianjs.ktjs.vaadin.upload.createUploadFile
-import io.github.shijianjs.ktjs.vaadin.upload.createUploadFileList
 import io.github.shijianjs.ktjs.vaadin.upload.registerUpload
 import io.github.shijianjs.ktjs.vaadin.upload.registerUploadButton
 import io.github.shijianjs.ktjs.vaadin.upload.registerUploadDropZone
 import io.github.shijianjs.ktjs.vaadin.upload.registerUploadFile
 import io.github.shijianjs.ktjs.vaadin.upload.registerUploadFileList
-import io.github.shijianjs.ktjs.vaadin.verticallayout.createVerticalLayout
 import io.github.shijianjs.ktjs.vaadin.verticallayout.registerVerticalLayout
-import io.github.shijianjs.ktjs.vaadin.virtuallist.createVirtualList
 import io.github.shijianjs.ktjs.vaadin.virtuallist.registerVirtualList
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Registers and creates every wrapped custom element, then checks that each documented
@@ -214,7 +131,7 @@ class VaadinComponentsTest {
     @Test
     fun accordionHeading() {
         val ctor = registerAccordionHeading()
-        val element = createAccordionHeading()
+        val element = VaadinTagName.accordionHeading()
         assertRegistered("vaadin-accordion-heading", element)
         assertMember(element, "disabled")
         assertMember(element, "opened")
@@ -223,7 +140,7 @@ class VaadinComponentsTest {
     @Test
     fun accordionPanel() {
         val ctor = registerAccordionPanel()
-        val element = createAccordionPanel()
+        val element = VaadinTagName.accordionPanel()
         assertRegistered("vaadin-accordion-panel", element)
         assertMember(element, "autofocus")
         assertMember(element, "disabled")
@@ -234,7 +151,7 @@ class VaadinComponentsTest {
     @Test
     fun accordion() {
         val ctor = registerAccordion()
-        val element = createAccordion()
+        val element = VaadinTagName.accordion()
         assertRegistered("vaadin-accordion", element)
         assertMember(element, "headingLevel")
         assertMember(element, "items")
@@ -244,7 +161,7 @@ class VaadinComponentsTest {
     @Test
     fun appLayout() {
         val ctor = registerAppLayout()
-        val element = createAppLayout()
+        val element = VaadinTagName.appLayout()
         assertRegistered("vaadin-app-layout", element)
         assertMember(element, "closeDrawerOn")
         assertMember(element, "drawerOpened")
@@ -257,7 +174,7 @@ class VaadinComponentsTest {
     @Test
     fun drawerToggle() {
         val ctor = registerDrawerToggle()
-        val element = createDrawerToggle()
+        val element = VaadinTagName.drawerToggle()
         assertRegistered("vaadin-drawer-toggle", element)
         assertMember(element, "ariaLabel")
         assertMember(element, "disabled")
@@ -266,7 +183,7 @@ class VaadinComponentsTest {
     @Test
     fun avatar() {
         val ctor = registerAvatar()
-        val element = createAvatar()
+        val element = VaadinTagName.avatar()
         assertRegistered("vaadin-avatar", element)
         assertMember(element, "abbr")
         assertMember(element, "colorIndex")
@@ -279,7 +196,7 @@ class VaadinComponentsTest {
     @Test
     fun avatarGroup() {
         val ctor = registerAvatarGroup()
-        val element = createAvatarGroup()
+        val element = VaadinTagName.avatarGroup()
         assertRegistered("vaadin-avatar-group", element)
         assertMember(element, "i18n")
         assertMember(element, "items")
@@ -289,7 +206,7 @@ class VaadinComponentsTest {
     @Test
     fun badge() {
         val ctor = registerBadge()
-        val element = createBadge()
+        val element = VaadinTagName.badge()
         assertRegistered("vaadin-badge", element)
         assertMember(element, "number")
     }
@@ -297,7 +214,7 @@ class VaadinComponentsTest {
     @Test
     fun breadcrumbsItem() {
         val ctor = registerBreadcrumbsItem()
-        val element = createBreadcrumbsItem()
+        val element = VaadinTagName.breadcrumbsItem()
         assertRegistered("vaadin-breadcrumbs-item", element)
         assertMember(element, "current")
         assertMember(element, "disabled")
@@ -307,7 +224,7 @@ class VaadinComponentsTest {
     @Test
     fun breadcrumbs() {
         val ctor = registerBreadcrumbs()
-        val element = createBreadcrumbs()
+        val element = VaadinTagName.breadcrumbs()
         assertRegistered("vaadin-breadcrumbs", element)
         assertMember(element, "i18n")
     }
@@ -315,7 +232,7 @@ class VaadinComponentsTest {
     @Test
     fun button() {
         val ctor = registerButton()
-        val element = createButton()
+        val element = VaadinTagName.button()
         assertRegistered("vaadin-button", element)
         assertMember(element, "disabled")
     }
@@ -323,7 +240,7 @@ class VaadinComponentsTest {
     @Test
     fun card() {
         val ctor = registerCard()
-        val element = createCard()
+        val element = VaadinTagName.card()
         assertRegistered("vaadin-card", element)
         assertMember(element, "cardTitle")
         assertMember(element, "titleHeadingLevel")
@@ -332,7 +249,7 @@ class VaadinComponentsTest {
     @Test
     fun checkbox() {
         val ctor = registerCheckbox()
-        val element = createCheckbox()
+        val element = VaadinTagName.checkbox()
         assertRegistered("vaadin-checkbox", element)
         assertMember(element, "accessibleDescriptionRef")
         assertMember(element, "accessibleName")
@@ -358,7 +275,7 @@ class VaadinComponentsTest {
     @Test
     fun checkboxGroup() {
         val ctor = registerCheckboxGroup()
-        val element = createCheckboxGroup()
+        val element = VaadinTagName.checkboxGroup()
         assertRegistered("vaadin-checkbox-group", element)
         assertMember(element, "accessibleDescriptionRef")
         assertMember(element, "accessibleName")
@@ -379,7 +296,7 @@ class VaadinComponentsTest {
     @Test
     fun comboBox() {
         val ctor = registerComboBox()
-        val element = createComboBox()
+        val element = VaadinTagName.comboBox()
         assertRegistered("vaadin-combo-box", element)
         assertMember(element, "accessibleDescriptionRef")
         assertMember(element, "accessibleName")
@@ -432,7 +349,7 @@ class VaadinComponentsTest {
     @Test
     fun confirmDialog() {
         val ctor = registerConfirmDialog()
-        val element = createConfirmDialog()
+        val element = VaadinTagName.confirmDialog()
         assertRegistered("vaadin-confirm-dialog", element)
         assertMember(element, "accessibleDescriptionRef")
         assertMember(element, "cancelButtonVisible")
@@ -454,7 +371,7 @@ class VaadinComponentsTest {
     @Test
     fun contextMenuItem() {
         val ctor = registerContextMenuItem()
-        val element = createContextMenuItem()
+        val element = VaadinTagName.contextMenuItem()
         assertRegistered("vaadin-context-menu-item", element)
         assertMember(element, "disabled")
         assertMember(element, "selected")
@@ -464,7 +381,7 @@ class VaadinComponentsTest {
     @Test
     fun contextMenuListBox() {
         val ctor = registerContextMenuListBox()
-        val element = createContextMenuListBox()
+        val element = VaadinTagName.contextMenuListBox()
         assertRegistered("vaadin-context-menu-list-box", element)
         assertMember(element, "disabled")
         assertMember(element, "items")
@@ -475,7 +392,7 @@ class VaadinComponentsTest {
     @Test
     fun contextMenu() {
         val ctor = registerContextMenu()
-        val element = createContextMenu()
+        val element = VaadinTagName.contextMenu()
         assertRegistered("vaadin-context-menu", element)
         assertMember(element, "closeOn")
         assertMember(element, "items")
@@ -493,7 +410,7 @@ class VaadinComponentsTest {
     @Test
     fun customField() {
         val ctor = registerCustomField()
-        val element = createCustomField()
+        val element = VaadinTagName.customField()
         assertRegistered("vaadin-custom-field", element)
         assertMember(element, "accessibleDescriptionRef")
         assertMember(element, "accessibleName")
@@ -516,7 +433,7 @@ class VaadinComponentsTest {
     @Test
     fun datePicker() {
         val ctor = registerDatePicker()
-        val element = createDatePicker()
+        val element = VaadinTagName.datePicker()
         assertRegistered("vaadin-date-picker", element)
         assertMember(element, "accessibleDescriptionRef")
         assertMember(element, "accessibleName")
@@ -557,7 +474,7 @@ class VaadinComponentsTest {
     @Test
     fun dateTimePicker() {
         val ctor = registerDateTimePicker()
-        val element = createDateTimePicker()
+        val element = VaadinTagName.dateTimePicker()
         assertRegistered("vaadin-date-time-picker", element)
         assertMember(element, "accessibleDescriptionRef")
         assertMember(element, "accessibleName")
@@ -592,7 +509,7 @@ class VaadinComponentsTest {
     @Test
     fun detailsSummary() {
         val ctor = registerDetailsSummary()
-        val element = createDetailsSummary()
+        val element = VaadinTagName.detailsSummary()
         assertRegistered("vaadin-details-summary", element)
         assertMember(element, "disabled")
         assertMember(element, "opened")
@@ -601,7 +518,7 @@ class VaadinComponentsTest {
     @Test
     fun details() {
         val ctor = registerDetails()
-        val element = createDetails()
+        val element = VaadinTagName.details()
         assertRegistered("vaadin-details", element)
         assertMember(element, "autofocus")
         assertMember(element, "disabled")
@@ -612,7 +529,7 @@ class VaadinComponentsTest {
     @Test
     fun dialog() {
         val ctor = registerDialog()
-        val element = createDialog()
+        val element = VaadinTagName.dialog()
         assertRegistered("vaadin-dialog", element)
         assertMember(element, "draggable")
         assertMember(element, "footerRenderer")
@@ -638,7 +555,7 @@ class VaadinComponentsTest {
     @Test
     fun emailField() {
         val ctor = registerEmailField()
-        val element = createEmailField()
+        val element = VaadinTagName.emailField()
         assertRegistered("vaadin-email-field", element)
         assertMember(element, "accessibleDescriptionRef")
         assertMember(element, "accessibleName")
@@ -674,14 +591,14 @@ class VaadinComponentsTest {
     @Test
     fun formItem() {
         val ctor = registerFormItem()
-        val element = createFormItem()
+        val element = VaadinTagName.formItem()
         assertRegistered("vaadin-form-item", element)
     }
 
     @Test
     fun formLayout() {
         val ctor = registerFormLayout()
-        val element = createFormLayout()
+        val element = VaadinTagName.formLayout()
         assertRegistered("vaadin-form-layout", element)
         assertMember(element, "autoResponsive")
         assertMember(element, "autoRows")
@@ -697,14 +614,14 @@ class VaadinComponentsTest {
     @Test
     fun formRow() {
         val ctor = registerFormRow()
-        val element = createFormRow()
+        val element = VaadinTagName.formRow()
         assertRegistered("vaadin-form-row", element)
     }
 
     @Test
     fun gridColumnGroup() {
         val ctor = registerGridColumnGroup()
-        val element = createGridColumnGroup()
+        val element = VaadinTagName.gridColumnGroup()
         assertRegistered("vaadin-grid-column-group", element)
         assertMember(element, "flexGrow")
         assertMember(element, "footerPartName")
@@ -724,7 +641,7 @@ class VaadinComponentsTest {
     @Test
     fun gridColumn() {
         val ctor = registerGridColumn()
-        val element = createGridColumn()
+        val element = VaadinTagName.gridColumn()
         assertRegistered("vaadin-grid-column", element)
         assertMember(element, "autoWidth")
         assertMember(element, "flexGrow")
@@ -747,7 +664,7 @@ class VaadinComponentsTest {
     @Test
     fun gridFilterColumn() {
         val ctor = registerGridFilterColumn()
-        val element = createGridFilterColumn()
+        val element = VaadinTagName.gridFilterColumn()
         assertRegistered("vaadin-grid-filter-column", element)
         assertMember(element, "autoWidth")
         assertMember(element, "flexGrow")
@@ -770,7 +687,7 @@ class VaadinComponentsTest {
     @Test
     fun gridFilter() {
         val ctor = registerGridFilter()
-        val element = createGridFilter()
+        val element = VaadinTagName.gridFilter()
         assertRegistered("vaadin-grid-filter", element)
         assertMember(element, "path")
         assertMember(element, "value")
@@ -780,7 +697,7 @@ class VaadinComponentsTest {
     @Test
     fun gridSelectionColumn() {
         val ctor = registerGridSelectionColumn()
-        val element = createGridSelectionColumn()
+        val element = VaadinTagName.gridSelectionColumn()
         assertRegistered("vaadin-grid-selection-column", element)
         assertMember(element, "autoSelect")
         assertMember(element, "autoWidth")
@@ -806,7 +723,7 @@ class VaadinComponentsTest {
     @Test
     fun gridSortColumn() {
         val ctor = registerGridSortColumn()
-        val element = createGridSortColumn()
+        val element = VaadinTagName.gridSortColumn()
         assertRegistered("vaadin-grid-sort-column", element)
         assertMember(element, "autoWidth")
         assertMember(element, "direction")
@@ -830,7 +747,7 @@ class VaadinComponentsTest {
     @Test
     fun gridSorter() {
         val ctor = registerGridSorter()
-        val element = createGridSorter()
+        val element = VaadinTagName.gridSorter()
         assertRegistered("vaadin-grid-sorter", element)
         assertMember(element, "direction")
         assertMember(element, "path")
@@ -839,7 +756,7 @@ class VaadinComponentsTest {
     @Test
     fun gridTreeColumn() {
         val ctor = registerGridTreeColumn()
-        val element = createGridTreeColumn()
+        val element = VaadinTagName.gridTreeColumn()
         assertRegistered("vaadin-grid-tree-column", element)
         assertMember(element, "autoWidth")
         assertMember(element, "flexGrow")
@@ -862,7 +779,7 @@ class VaadinComponentsTest {
     @Test
     fun gridTreeToggle() {
         val ctor = registerGridTreeToggle()
-        val element = createGridTreeToggle()
+        val element = VaadinTagName.gridTreeToggle()
         assertRegistered("vaadin-grid-tree-toggle", element)
         assertMember(element, "expanded")
         assertMember(element, "leaf")
@@ -872,7 +789,7 @@ class VaadinComponentsTest {
     @Test
     fun grid() {
         val ctor = registerGrid()
-        val element = createGrid()
+        val element = VaadinTagName.grid()
         assertRegistered("vaadin-grid", element)
         assertMember(element, "accessibleName")
         assertMember(element, "activeItem")
@@ -922,14 +839,14 @@ class VaadinComponentsTest {
     @Test
     fun horizontalLayout() {
         val ctor = registerHorizontalLayout()
-        val element = createHorizontalLayout()
+        val element = VaadinTagName.horizontalLayout()
         assertRegistered("vaadin-horizontal-layout", element)
     }
 
     @Test
     fun icon() {
         val ctor = registerIcon()
-        val element = createIcon()
+        val element = VaadinTagName.icon()
         assertRegistered("vaadin-icon", element)
         assertMember(element, "char")
         assertMember(element, "fontFamily")
@@ -945,7 +862,7 @@ class VaadinComponentsTest {
     @Test
     fun iconset() {
         val ctor = registerIconset()
-        val element = createIconset()
+        val element = VaadinTagName.iconset()
         assertRegistered("vaadin-iconset", element)
         assertMember(element, "name")
         assertMember(element, "size")
@@ -958,7 +875,7 @@ class VaadinComponentsTest {
     @Test
     fun integerField() {
         val ctor = registerIntegerField()
-        val element = createIntegerField()
+        val element = VaadinTagName.integerField()
         assertRegistered("vaadin-integer-field", element)
         assertMember(element, "accessibleDescriptionRef")
         assertMember(element, "accessibleName")
@@ -994,7 +911,7 @@ class VaadinComponentsTest {
     @Test
     fun item() {
         val ctor = registerItem()
-        val element = createItem()
+        val element = VaadinTagName.item()
         assertRegistered("vaadin-item", element)
         assertMember(element, "disabled")
         assertMember(element, "selected")
@@ -1004,7 +921,7 @@ class VaadinComponentsTest {
     @Test
     fun listBox() {
         val ctor = registerListBox()
-        val element = createListBox()
+        val element = VaadinTagName.listBox()
         assertRegistered("vaadin-list-box", element)
         assertMember(element, "disabled")
         assertMember(element, "items")
@@ -1017,7 +934,7 @@ class VaadinComponentsTest {
     @Test
     fun loginForm() {
         val ctor = registerLoginForm()
-        val element = createLoginForm()
+        val element = VaadinTagName.loginForm()
         assertRegistered("vaadin-login-form", element)
         assertMember(element, "action")
         assertMember(element, "disabled")
@@ -1032,7 +949,7 @@ class VaadinComponentsTest {
     @Test
     fun loginOverlay() {
         val ctor = registerLoginOverlay()
-        val element = createLoginOverlay()
+        val element = VaadinTagName.loginOverlay()
         assertRegistered("vaadin-login-overlay", element)
         assertMember(element, "action")
         assertMember(element, "description")
@@ -1050,7 +967,7 @@ class VaadinComponentsTest {
     @Test
     fun markdown() {
         val ctor = registerMarkdown()
-        val element = createMarkdown()
+        val element = VaadinTagName.markdown()
         assertRegistered("vaadin-markdown", element)
         assertMember(element, "content")
         assertMember(element, "lineBreaks")
@@ -1059,7 +976,7 @@ class VaadinComponentsTest {
     @Test
     fun masterDetailLayout() {
         val ctor = registerMasterDetailLayout()
-        val element = createMasterDetailLayout()
+        val element = VaadinTagName.masterDetailLayout()
         assertRegistered("vaadin-master-detail-layout", element)
         assertMember(element, "detailSize")
         assertMember(element, "expandDetail")
@@ -1076,7 +993,7 @@ class VaadinComponentsTest {
     @Test
     fun menuBar() {
         val ctor = registerMenuBar()
-        val element = createMenuBar()
+        val element = VaadinTagName.menuBar()
         assertRegistered("vaadin-menu-bar", element)
         assertMember(element, "disabled")
         assertMember(element, "i18n")
@@ -1090,7 +1007,7 @@ class VaadinComponentsTest {
     @Test
     fun messageInput() {
         val ctor = registerMessageInput()
-        val element = createMessageInput()
+        val element = VaadinTagName.messageInput()
         assertRegistered("vaadin-message-input", element)
         assertMember(element, "disabled")
         assertMember(element, "i18n")
@@ -1100,7 +1017,7 @@ class VaadinComponentsTest {
     @Test
     fun messageList() {
         val ctor = registerMessageList()
-        val element = createMessageList()
+        val element = VaadinTagName.messageList()
         assertRegistered("vaadin-message-list", element)
         assertMember(element, "announceMessages")
         assertMember(element, "items")
@@ -1110,7 +1027,7 @@ class VaadinComponentsTest {
     @Test
     fun message() {
         val ctor = registerMessage()
-        val element = createMessage()
+        val element = VaadinTagName.message()
         assertRegistered("vaadin-message", element)
         assertMember(element, "attachments")
         assertMember(element, "time")
@@ -1123,7 +1040,7 @@ class VaadinComponentsTest {
     @Test
     fun multiSelectComboBox() {
         val ctor = registerMultiSelectComboBox()
-        val element = createMultiSelectComboBox()
+        val element = VaadinTagName.multiSelectComboBox()
         assertRegistered("vaadin-multi-select-combo-box", element)
         assertMember(element, "accessibleDescriptionRef")
         assertMember(element, "accessibleName")
@@ -1179,7 +1096,7 @@ class VaadinComponentsTest {
     @Test
     fun notification() {
         val ctor = registerNotification()
-        val element = createNotification()
+        val element = VaadinTagName.notification()
         assertRegistered("vaadin-notification", element)
         assertMember(element, "assertive")
         assertMember(element, "duration")
@@ -1196,7 +1113,7 @@ class VaadinComponentsTest {
     @Test
     fun numberField() {
         val ctor = registerNumberField()
-        val element = createNumberField()
+        val element = VaadinTagName.numberField()
         assertRegistered("vaadin-number-field", element)
         assertMember(element, "accessibleDescriptionRef")
         assertMember(element, "accessibleName")
@@ -1232,7 +1149,7 @@ class VaadinComponentsTest {
     @Test
     fun passwordField() {
         val ctor = registerPasswordField()
-        val element = createPasswordField()
+        val element = VaadinTagName.passwordField()
         assertRegistered("vaadin-password-field", element)
         assertMember(element, "accessibleDescriptionRef")
         assertMember(element, "accessibleName")
@@ -1271,7 +1188,7 @@ class VaadinComponentsTest {
     @Test
     fun popover() {
         val ctor = registerPopover()
-        val element = createPopover()
+        val element = VaadinTagName.popover()
         assertRegistered("vaadin-popover", element)
         assertMember(element, "accessibleName")
         assertMember(element, "accessibleNameRef")
@@ -1303,7 +1220,7 @@ class VaadinComponentsTest {
     @Test
     fun progressBar() {
         val ctor = registerProgressBar()
-        val element = createProgressBar()
+        val element = VaadinTagName.progressBar()
         assertRegistered("vaadin-progress-bar", element)
         assertMember(element, "indeterminate")
         assertMember(element, "max")
@@ -1314,7 +1231,7 @@ class VaadinComponentsTest {
     @Test
     fun radioButton() {
         val ctor = registerRadioButton()
-        val element = createRadioButton()
+        val element = VaadinTagName.radioButton()
         assertRegistered("vaadin-radio-button", element)
         assertMember(element, "autofocus")
         assertMember(element, "checked")
@@ -1328,7 +1245,7 @@ class VaadinComponentsTest {
     @Test
     fun radioGroup() {
         val ctor = registerRadioGroup()
-        val element = createRadioGroup()
+        val element = VaadinTagName.radioGroup()
         assertRegistered("vaadin-radio-group", element)
         assertMember(element, "accessibleDescriptionRef")
         assertMember(element, "accessibleName")
@@ -1350,7 +1267,7 @@ class VaadinComponentsTest {
     @Test
     fun scroller() {
         val ctor = registerScroller()
-        val element = createScroller()
+        val element = VaadinTagName.scroller()
         assertRegistered("vaadin-scroller", element)
         assertMember(element, "scrollDirection")
     }
@@ -1358,7 +1275,7 @@ class VaadinComponentsTest {
     @Test
     fun selectItem() {
         val ctor = registerSelectItem()
-        val element = createSelectItem()
+        val element = VaadinTagName.selectItem()
         assertRegistered("vaadin-select-item", element)
         assertMember(element, "disabled")
         assertMember(element, "selected")
@@ -1368,7 +1285,7 @@ class VaadinComponentsTest {
     @Test
     fun selectListBox() {
         val ctor = registerSelectListBox()
-        val element = createSelectListBox()
+        val element = VaadinTagName.selectListBox()
         assertRegistered("vaadin-select-list-box", element)
         assertMember(element, "disabled")
         assertMember(element, "items")
@@ -1379,7 +1296,7 @@ class VaadinComponentsTest {
     @Test
     fun select() {
         val ctor = registerSelect()
-        val element = createSelect()
+        val element = VaadinTagName.select()
         assertRegistered("vaadin-select", element)
         assertMember(element, "accessibleDescriptionRef")
         assertMember(element, "accessibleName")
@@ -1408,7 +1325,7 @@ class VaadinComponentsTest {
     @Test
     fun sideNavItem() {
         val ctor = registerSideNavItem()
-        val element = createSideNavItem()
+        val element = VaadinTagName.sideNavItem()
         assertRegistered("vaadin-side-nav-item", element)
         assertMember(element, "current")
         assertMember(element, "disabled")
@@ -1424,7 +1341,7 @@ class VaadinComponentsTest {
     @Test
     fun sideNav() {
         val ctor = registerSideNav()
-        val element = createSideNav()
+        val element = VaadinTagName.sideNav()
         assertRegistered("vaadin-side-nav", element)
         assertMember(element, "collapsed")
         assertMember(element, "collapsible")
@@ -1437,7 +1354,7 @@ class VaadinComponentsTest {
     @Test
     fun rangeSlider() {
         val ctor = registerRangeSlider()
-        val element = createRangeSlider()
+        val element = VaadinTagName.rangeSlider()
         assertRegistered("vaadin-range-slider", element)
         assertMember(element, "accessibleDescriptionRef")
         assertMember(element, "accessibleName")
@@ -1465,7 +1382,7 @@ class VaadinComponentsTest {
     @Test
     fun slider() {
         val ctor = registerSlider()
-        val element = createSlider()
+        val element = VaadinTagName.slider()
         assertRegistered("vaadin-slider", element)
         assertMember(element, "accessibleDescriptionRef")
         assertMember(element, "accessibleName")
@@ -1491,7 +1408,7 @@ class VaadinComponentsTest {
     @Test
     fun splitLayout() {
         val ctor = registerSplitLayout()
-        val element = createSplitLayout()
+        val element = VaadinTagName.splitLayout()
         assertRegistered("vaadin-split-layout", element)
         assertMember(element, "i18n")
         assertMember(element, "orientation")
@@ -1500,7 +1417,7 @@ class VaadinComponentsTest {
     @Test
     fun switch() {
         val ctor = registerSwitch()
-        val element = createSwitch()
+        val element = VaadinTagName.switch()
         assertRegistered("vaadin-switch", element)
         assertMember(element, "accessibleDescriptionRef")
         assertMember(element, "accessibleName")
@@ -1525,7 +1442,7 @@ class VaadinComponentsTest {
     @Test
     fun tab() {
         val ctor = registerTab()
-        val element = createTab()
+        val element = VaadinTagName.tab()
         assertRegistered("vaadin-tab", element)
         assertMember(element, "disabled")
         assertMember(element, "selected")
@@ -1535,7 +1452,7 @@ class VaadinComponentsTest {
     @Test
     fun tabs() {
         val ctor = registerTabs()
-        val element = createTabs()
+        val element = VaadinTagName.tabs()
         assertRegistered("vaadin-tabs", element)
         assertMember(element, "disabled")
         assertMember(element, "items")
@@ -1546,7 +1463,7 @@ class VaadinComponentsTest {
     @Test
     fun tabsheet() {
         val ctor = registerTabSheet()
-        val element = createTabSheet()
+        val element = VaadinTagName.tabsheet()
         assertRegistered("vaadin-tabsheet", element)
         assertMember(element, "items")
         assertMember(element, "selected")
@@ -1555,7 +1472,7 @@ class VaadinComponentsTest {
     @Test
     fun textArea() {
         val ctor = registerTextArea()
-        val element = createTextArea()
+        val element = VaadinTagName.textArea()
         assertRegistered("vaadin-text-area", element)
         assertMember(element, "accessibleDescriptionRef")
         assertMember(element, "accessibleName")
@@ -1594,7 +1511,7 @@ class VaadinComponentsTest {
     @Test
     fun textField() {
         val ctor = registerTextField()
-        val element = createTextField()
+        val element = VaadinTagName.textField()
         assertRegistered("vaadin-text-field", element)
         assertMember(element, "accessibleDescriptionRef")
         assertMember(element, "accessibleName")
@@ -1630,7 +1547,7 @@ class VaadinComponentsTest {
     @Test
     fun timePicker() {
         val ctor = registerTimePicker()
-        val element = createTimePicker()
+        val element = VaadinTagName.timePicker()
         assertRegistered("vaadin-time-picker", element)
         assertMember(element, "accessibleDescriptionRef")
         assertMember(element, "accessibleName")
@@ -1668,7 +1585,7 @@ class VaadinComponentsTest {
     @Test
     fun tooltip() {
         val ctor = registerTooltip()
-        val element = createTooltip()
+        val element = VaadinTagName.tooltip()
         assertRegistered("vaadin-tooltip", element)
         assertMember(element, "ariaLinkMode")
         assertMember(element, "ariaTarget")
@@ -1693,7 +1610,7 @@ class VaadinComponentsTest {
     @Test
     fun uploadButton() {
         val ctor = registerUploadButton()
-        val element = createUploadButton()
+        val element = VaadinTagName.uploadButton()
         assertRegistered("vaadin-upload-button", element)
         assertMember(element, "capture")
         assertMember(element, "disabled")
@@ -1705,7 +1622,7 @@ class VaadinComponentsTest {
     @Test
     fun uploadDropZone() {
         val ctor = registerUploadDropZone()
-        val element = createUploadDropZone()
+        val element = VaadinTagName.uploadDropZone()
         assertRegistered("vaadin-upload-drop-zone", element)
         assertMember(element, "disabled")
         assertMember(element, "manager")
@@ -1715,7 +1632,7 @@ class VaadinComponentsTest {
     @Test
     fun uploadFileList() {
         val ctor = registerUploadFileList()
-        val element = createUploadFileList()
+        val element = VaadinTagName.uploadFileList()
         assertRegistered("vaadin-upload-file-list", element)
         assertMember(element, "disabled")
         assertMember(element, "i18n")
@@ -1726,7 +1643,7 @@ class VaadinComponentsTest {
     @Test
     fun uploadFile() {
         val ctor = registerUploadFile()
-        val element = createUploadFile()
+        val element = VaadinTagName.uploadFile()
         assertRegistered("vaadin-upload-file", element)
         assertMember(element, "complete")
         assertMember(element, "disabled")
@@ -1744,7 +1661,7 @@ class VaadinComponentsTest {
     @Test
     fun upload() {
         val ctor = registerUpload()
-        val element = createUpload()
+        val element = VaadinTagName.upload()
         assertRegistered("vaadin-upload", element)
         assertMember(element, "accept")
         assertMember(element, "capture")
@@ -1770,14 +1687,14 @@ class VaadinComponentsTest {
     @Test
     fun verticalLayout() {
         val ctor = registerVerticalLayout()
-        val element = createVerticalLayout()
+        val element = VaadinTagName.verticalLayout()
         assertRegistered("vaadin-vertical-layout", element)
     }
 
     @Test
     fun virtualList() {
         val ctor = registerVirtualList()
-        val element = createVirtualList()
+        val element = VaadinTagName.virtualList()
         assertRegistered("vaadin-virtual-list", element)
         assertMember(element, "firstVisibleIndex")
         assertMember(element, "itemAccessibleNameGenerator")

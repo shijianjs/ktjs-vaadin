@@ -174,10 +174,6 @@ private external object SelectElementModule {
 /** Imports `@vaadin/select/src/vaadin-select.js`, registering `<vaadin-select>`, and returns the element class. */
 fun registerSelect(): web.components.CustomElementConstructor<SelectElement> = SelectElementModule.Select
 
-/** Creates a `<vaadin-select>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createSelect(configure: SelectElement.() -> Unit = {}): SelectElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.select).apply(configure)
-
 /** Typed attributes of `<vaadin-select>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * A space-separated list of IDs referencing the elements that

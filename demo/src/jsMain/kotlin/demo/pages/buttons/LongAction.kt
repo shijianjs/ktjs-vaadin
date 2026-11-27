@@ -7,8 +7,7 @@ import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.style.RESET
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachStyledShadow
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.progressbar.createProgressBar
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import web.cssom.number
 import web.dom.clickEvent
@@ -22,9 +21,9 @@ import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
  * second click cannot arrive because the button is disabled for exactly as long as the bar moves.
  */
 class LongAction : CustomElementAdapter() {
-    private val perform = createButton().addTheme(ButtonVariants.primary)
+    private val perform = VaadinTagName.button().addTheme(ButtonVariants.primary)
 
-    private val progress = createProgressBar { value = 0.0 }.apply { inlineStyle.flex = number(1.0) }
+    private val progress = VaadinTagName.progressBar { value = 0.0 }.apply { inlineStyle.flex = number(1.0) }
 
     /** Text on the action button. */
     var performLabel: String = ""

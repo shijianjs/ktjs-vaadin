@@ -31,10 +31,6 @@ private external object GridTreeColumnElementModule {
 /** Imports `@vaadin/grid/src/vaadin-grid-tree-column.js`, registering `<vaadin-grid-tree-column>`, and returns the element class. */
 fun registerGridTreeColumn(): web.components.CustomElementConstructor<GridTreeColumnElement> = GridTreeColumnElementModule.GridTreeColumn
 
-/** Creates a `<vaadin-grid-tree-column>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createGridTreeColumn(configure: GridTreeColumnElement.() -> Unit = {}): GridTreeColumnElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.gridTreeColumn).apply(configure)
-
 /** Typed attributes of `<vaadin-grid-tree-column>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * Automatically sets the width of the column based on the column contents when this is set to `true`.

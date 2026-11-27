@@ -5,7 +5,7 @@ import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.vaadin.formlayout.FormLayoutElement
 import io.github.shijianjs.ktjs.vaadin.formlayout.FormLayoutResponsiveStep
 import io.github.shijianjs.ktjs.vaadin.formlayout.StringOrDouble
-import io.github.shijianjs.ktjs.vaadin.formlayout.createFormLayout
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import js.objects.unsafeJso
 import web.html.HTMLElement
 
@@ -18,7 +18,7 @@ import web.html.HTMLElement
  */
 internal class WizardLayout : CustomElementAdapter() {
     private val form: FormLayoutElement =
-        createFormLayout().apply {
+        VaadinTagName.formLayout().apply {
             responsiveSteps =
                 arrayOf(
                     unsafeJso<FormLayoutResponsiveStep> {

@@ -16,6 +16,8 @@ import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.query
 import web.dom.document
 import web.html.HTMLElement
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/upload/test/slots.test.js`.
@@ -43,7 +45,7 @@ class SlotsTest {
         attached.clear()
     }
 
-    private fun newUpload(): UploadElement = attach(createUpload())
+    private fun newUpload(): UploadElement = attach(VaadinTagName.upload())
 
     private fun slotText(upload: UploadElement, selector: String): String = query(upload, selector)!!.textContent ?: ""
 

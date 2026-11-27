@@ -199,10 +199,6 @@ private external object DatePickerElementModule {
 /** Imports `@vaadin/date-picker/src/vaadin-date-picker.js`, registering `<vaadin-date-picker>`, and returns the element class. */
 fun registerDatePicker(): web.components.CustomElementConstructor<DatePickerElement> = DatePickerElementModule.DatePicker
 
-/** Creates a `<vaadin-date-picker>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createDatePicker(configure: DatePickerElement.() -> Unit = {}): DatePickerElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.datePicker).apply(configure)
-
 /** Typed attributes of `<vaadin-date-picker>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * A space-separated list of IDs referencing the elements that

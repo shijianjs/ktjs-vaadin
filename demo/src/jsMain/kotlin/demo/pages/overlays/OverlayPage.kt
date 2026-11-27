@@ -21,8 +21,7 @@ import demo.ui.PageFrame
 import demo.ui.PageMeta
 import js.objects.unsafeJso
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.overlay.createOverlay
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.dom.clickEvent
 import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
@@ -33,12 +32,12 @@ internal class OverlayPage : DemoPage() {
     private val frame = PageFrame(ENTRY)
 
     /** The buttons of the three examples; only their labels depend on the language. */
-    private val openButton: ButtonElement = createButton()
-    private val overlayClose: ButtonElement = createButton()
-    private val modelessClose: ButtonElement = createButton()
-    private val openModeless: ButtonElement = createButton()
-    private val sizedClose: ButtonElement = createButton()
-    private val openSized: ButtonElement = createButton()
+    private val openButton: ButtonElement = VaadinTagName.button()
+    private val overlayClose: ButtonElement = VaadinTagName.button()
+    private val modelessClose: ButtonElement = VaadinTagName.button()
+    private val openModeless: ButtonElement = VaadinTagName.button()
+    private val sizedClose: ButtonElement = VaadinTagName.button()
+    private val openSized: ButtonElement = VaadinTagName.button()
 
     init {
         frame.mount(this)
@@ -46,7 +45,7 @@ internal class OverlayPage : DemoPage() {
         val basic = SectionBlock.NAME { show() }
         texts.bind(basic.heading) { it.basicHeading }
         texts.bind(basic.hint) { it.basicHint }
-        val overlay = createOverlay()
+        val overlay = VaadinTagName.overlay()
         overlay.dataset["test"] = "overlay-basic"
         overlay.withBackdrop = true
         val bareOverlay = paragraph()
@@ -63,7 +62,7 @@ internal class OverlayPage : DemoPage() {
         val modeless = SectionBlock.NAME { show() }
         texts.bind(modeless.heading) { it.modelessHeading }
         texts.bind(modeless.hint) { it.modelessHint }
-        val modelessOverlay = createOverlay()
+        val modelessOverlay = VaadinTagName.overlay()
         modelessOverlay.withBackdrop = false
         modelessOverlay.modeless = true
         val modelessBody = paragraph()
@@ -80,7 +79,7 @@ internal class OverlayPage : DemoPage() {
         val sized = SectionBlock.NAME { show() }
         texts.bind(sized.heading) { it.sizedHeading }
         texts.bind(sized.hint) { it.sizedHint }
-        val sizedOverlay = createOverlay()
+        val sizedOverlay = VaadinTagName.overlay()
         val longContent = Col.NAME { }
         val scrollableContent = paragraph()
         texts.bind(scrollableContent) { it.scrollableContent }

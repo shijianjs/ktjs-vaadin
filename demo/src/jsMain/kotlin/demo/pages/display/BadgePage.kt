@@ -32,17 +32,10 @@ import demo.ui.listen
 import kotlin.js.JsAny
 import kotlin.js.unsafeCast
 import io.github.shijianjs.ktjs.vaadin.badge.BadgeElement
-import io.github.shijianjs.ktjs.vaadin.badge.createBadge
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.combobox.ComboBoxEvents
-import io.github.shijianjs.ktjs.vaadin.combobox.createComboBox
 import io.github.shijianjs.ktjs.vaadin.grid.GridColumnElement
-import io.github.shijianjs.ktjs.vaadin.grid.createGrid
-import io.github.shijianjs.ktjs.vaadin.grid.createGridColumn
-import io.github.shijianjs.ktjs.vaadin.icon.createIcon
 import io.github.shijianjs.ktjs.vaadin.icons.registerVaadinIcons
-import io.github.shijianjs.ktjs.vaadin.tabs.createTab
-import io.github.shijianjs.ktjs.vaadin.tabs.createTabs
 import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLElement
@@ -87,12 +80,12 @@ private const val SIMULATED_PERMISSIONS =
 
 /** A text badge; [themes] are theme variants such as `BadgeVariants.success` or `BadgeVariants.filled`. */
 private fun textBadge(text: String, vararg themes: BadgeVariant): BadgeElement =
-    createBadge { textContent = text }.addTheme(*themes)
+    VaadinTagName.badge { textContent = text }.addTheme(*themes)
 
 /** An icon badge; the icon sits in the `icon` slot and the label in a span, so the label can be rebound. */
 private fun iconBadge(icon: String, vararg themes: BadgeVariant): BadgeElement =
-    createBadge().addTheme(*themes).also { badge ->
-        badge.append(createIcon { this.icon = icon }.also { it.slot = "icon" })
+    VaadinTagName.badge().addTheme(*themes).also { badge ->
+        badge.append(VaadinTagName.icon { this.icon = icon }.also { it.slot = "icon" })
         badge.append(HtmlTagName.span())
     }
 
@@ -263,11 +256,11 @@ internal class BadgePage : DemoPage() {
 
     private val frame = PageFrame(ENTRY)
 
-    private val permissions = createGrid()
+    private val permissions = VaadinTagName.grid()
 
-    private val reports = createGrid()
+    private val reports = VaadinTagName.grid()
 
-    private val professionCombo = createComboBox()
+    private val professionCombo = VaadinTagName.comboBox()
 
     private val chips = Row.NAME { }
 
@@ -312,7 +305,7 @@ internal class BadgePage : DemoPage() {
 
     /** A boolean column of the permissions table; the field is read through [granted]. */
     private fun permissionColumn(copy: (BadgeTexts) -> String, granted: (PermissionRow) -> Boolean?): GridColumnElement {
-        val column = createGridColumn {
+        val column = VaadinTagName.gridColumn {
             renderer = { cell, _, model ->
                 cell.replaceChildren(permissionBadge(granted(model.item.unsafeCast<PermissionRow>()) == true))
             }
@@ -344,16 +337,16 @@ internal class BadgePage : DemoPage() {
         selectedProfessions.add(key)
         val copy = texts.current
         val label = copy.professionName(key)
-        val clear = createButton().addTheme(ButtonVariants.tertiary)
+        val clear = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
         clear.ariaLabel = copy.clearFilter(label)
         clear.title = copy.clearFilter(label)
         clear.inlineStyle.height = 1.5.rem
         clear.inlineStyle.minWidth = 1.5.rem
         clear.inlineStyle.margin = Margin(0.px, 0.px)
         clear.inlineStyle.padding = Padding(0.px, 0.px)
-        clear.append(createIcon { icon = "vaadin:close" })
+        clear.append(VaadinTagName.icon { icon = "vaadin:close" })
         clear.clickEvent.addHandler { removeProfession(key) }
-        val chip = createBadge()
+        val chip = VaadinTagName.badge()
         chip.inlineStyle.paddingRight = 0.px
         val chipLabel = HtmlTagName.span()
         texts.bind(chipLabel, { copy -> copy.professionName(key) }) { chipLabel.textContent = it }
@@ -381,7 +374,7 @@ internal class BadgePage : DemoPage() {
         val labelSection = SectionBlock.NAME { show() }
         texts.bind(labelSection.heading) { it.labelHeading }
         texts.bind(labelSection.hint) { it.labelHint }
-        val numeric = createBadge { number = 4.0 }
+        val numeric = VaadinTagName.badge { number = 4.0 }
         numeric.dataset["test"] = "badge"
         val pendingBadge = textBadge("")
         texts.bind(pendingBadge) { it.pending }
@@ -456,7 +449,7 @@ internal class BadgePage : DemoPage() {
         texts.bind(iconOnly.heading) { it.iconOnlyHeading }
         texts.bind(iconOnly.hint) { it.iconOnlyHint }
         permissions.inlineStyle.height = 14.rem
-        val nameColumn = createGridColumn { path = "name" }
+        val nameColumn = VaadinTagName.gridColumn { path = "name" }
         texts.bind(nameColumn, { it.name }) { nameColumn.header = it }
         permissions.append(
             nameColumn,
@@ -481,7 +474,7 @@ internal class BadgePage : DemoPage() {
         texts.bind(numberSection.heading) { it.numberHeading }
         texts.bind(numberSection.hint) { it.numberHint }
         fun numberBadge(number: Double, copy: (BadgeTexts) -> String, vararg themes: BadgeVariant): BadgeElement {
-            val badge = createBadge { this.number = number }
+            val badge = VaadinTagName.badge { this.number = number }
             if (themes.isNotEmpty()) badge.addTheme(*themes)
             texts.bind(badge, copy) { badge.textContent = it }
             return badge
@@ -505,14 +498,14 @@ internal class BadgePage : DemoPage() {
         texts.bind(highlight.heading) { it.highlightHeading }
         texts.bind(highlight.hint) { it.highlightHint }
         reports.inlineStyle.height = 14.rem
-        val reportColumn = createGridColumn { path = "report" }
+        val reportColumn = VaadinTagName.gridColumn { path = "report" }
         texts.bind(reportColumn, { it.report }) { reportColumn.header = it }
-        val dueColumn = createGridColumn { path = "due" }
+        val dueColumn = VaadinTagName.gridColumn { path = "due" }
         texts.bind(dueColumn, { it.dueDate }) { dueColumn.header = it }
-        val assigneeColumn = createGridColumn { path = "assignee" }
+        val assigneeColumn = VaadinTagName.gridColumn { path = "assignee" }
         texts.bind(assigneeColumn, { it.assignee }) { assigneeColumn.header = it }
         val statusColumn =
-            createGridColumn {
+            VaadinTagName.gridColumn {
                 renderer = { cell, _, model -> cell.replaceChildren(statusBadge(model.item.unsafeCast<ReportRow>().status)) }
             }
         texts.bind(statusColumn, { it.status }) { statusColumn.header = it }
@@ -538,14 +531,14 @@ internal class BadgePage : DemoPage() {
         val counter = SectionBlock.NAME { show() }
         texts.bind(counter.heading) { it.counterHeading }
         texts.bind(counter.hint) { it.counterHint }
-        val tabs = createTabs()
+        val tabs = VaadinTagName.tabs()
         fun counterTab(copy: (BadgeTexts) -> String, count: Double): HTMLElement {
-            val tab = createTab()
+            val tab = VaadinTagName.tab()
             val label = HtmlTagName.span()
             texts.bind(label, copy) { label.textContent = it }
             tab.append(label)
             tab.append(
-                createBadge { number = count }.addTheme(BadgeVariants.filled, BadgeVariants.numberOnly).also { badge ->
+                VaadinTagName.badge { number = count }.addTheme(BadgeVariants.filled, BadgeVariants.numberOnly).also { badge ->
                     texts.bind(badge, { copy -> copy.unreadMessages }) { badge.textContent = it }
                 },
             )
@@ -564,10 +557,10 @@ internal class BadgePage : DemoPage() {
         val dot = SectionBlock.NAME { show() }
         texts.bind(dot.heading) { it.dotHeading }
         texts.bind(dot.hint) { it.dotHint }
-        val download = createButton().addTheme(ButtonVariants.icon)
+        val download = VaadinTagName.button().addTheme(ButtonVariants.icon)
         texts.bind(download, { it.downloads }) { download.ariaLabel = it }
-        download.append(createIcon { icon = "lumo:download" })
-        val completed = createBadge { number = 3.0 }.addTheme(BadgeVariants.dot, BadgeVariants.success)
+        download.append(VaadinTagName.icon { icon = "lumo:download" })
+        val completed = VaadinTagName.badge { number = 3.0 }.addTheme(BadgeVariants.dot, BadgeVariants.success)
         texts.bind(completed) { it.completedLower }
         completed.slot = "suffix"
         completed.inlineStyle.position = Position.absolute
@@ -588,9 +581,9 @@ internal class BadgePage : DemoPage() {
         val live = SectionBlock.NAME { show() }
         texts.bind(live.heading) { it.liveHeading }
         texts.bind(live.hint) { it.liveHint }
-        val liveBadge = createBadge { number = 0.0 }
+        val liveBadge = VaadinTagName.badge { number = 0.0 }
         liveBadge.dataset["test"] = "badge-live"
-        val addOne = createButton().addTheme(ButtonVariants.tertiary)
+        val addOne = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
         texts.bind(addOne) { it.addOne }
         addOne.clickEvent.addHandler { liveBadge.number += 1.0 }
         live.body.append(ExampleBox.NAME { add(Row.NAME { add(liveBadge, addOne) }) })

@@ -181,10 +181,6 @@ private external object SplitLayoutElementModule {
 /** Imports `@vaadin/split-layout/src/vaadin-split-layout.js`, registering `<vaadin-split-layout>`, and returns the element class. */
 fun registerSplitLayout(): web.components.CustomElementConstructor<SplitLayoutElement> = SplitLayoutElementModule.SplitLayout
 
-/** Creates a `<vaadin-split-layout>` element. Reading its tag registers the element, so no explicit `register…` call is needed here. */
-fun createSplitLayout(configure: SplitLayoutElement.() -> Unit = {}): SplitLayoutElement =
-    web.dom.document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.splitLayout).apply(configure)
-
 /** Typed attributes of `<vaadin-split-layout>`: read and write them through an `Attribute` instead of a name string. */
 /**
  * The split layout's orientation. Possible values are: `horizontal|vertical`.
