@@ -63,52 +63,58 @@ private class ValueChangeTexts(
     val serverEmpty: String,
     val serverPrefix: String,
     val empty: String,
-) : Localized
+) : Localized {
 
-private val valueChangeEnglish: ValueChangeTexts =
-    ValueChangeTexts(
-        i18nLang = Langs.EN,
-        heading = "Value change modes",
-        hint = "ValueChangeMode is a Flow server-side API without a web-component counterpart; this " +
-            "example simulates the four modes with local timers, and the server received line shows " +
-            "the value the server would end up with.",
-        syncMode = "Sync mode",
-        onChange = "on change (default)",
-        lazy = "lazy (400 ms debounce)",
-        timeout = "timeout (every 400 ms)",
-        typedEmpty = "Typed here: (empty)",
-        typedPrefix = "Typed here: ",
-        serverEmpty = "Server received: (empty)",
-        serverPrefix = "Server received: ",
-        empty = "(empty)",
+    companion object {
+
+    val english: ValueChangeTexts =
+        ValueChangeTexts(
+            i18nLang = Langs.EN,
+            heading = "Value change modes",
+            hint = "ValueChangeMode is a Flow server-side API without a web-component counterpart; this " +
+                "example simulates the four modes with local timers, and the server received line shows " +
+                "the value the server would end up with.",
+            syncMode = "Sync mode",
+            onChange = "on change (default)",
+            lazy = "lazy (400 ms debounce)",
+            timeout = "timeout (every 400 ms)",
+            typedEmpty = "Typed here: (empty)",
+            typedPrefix = "Typed here: ",
+            serverEmpty = "Server received: (empty)",
+            serverPrefix = "Server received: ",
+            empty = "(empty)",
+        )
+
+
+    private val valueChangeChinese: ValueChangeTexts =
+        ValueChangeTexts(
+            i18nLang = Langs.ZH_HANS,
+            heading = "值变化模式",
+            hint = "ValueChangeMode 是 Flow 的服务端 API，Web Component 没有对应属性；这里用本地定时器模拟四种模式，" +
+                "“服务端收到”一行就是服务端最终会拿到的值。",
+            syncMode = "同步模式",
+            onChange = "on change（默认）",
+            lazy = "lazy（400 ms 防抖）",
+            timeout = "timeout（每 400 ms）",
+            typedEmpty = "输入框内容：（空）",
+            typedPrefix = "输入框内容：",
+            serverEmpty = "服务端收到：（空）",
+            serverPrefix = "服务端收到：",
+            empty = "（空）",
+        )
+
+
+    val translations: Translations<ValueChangeTexts> = Translations(
+        english,
+        valueChangeChinese,
     )
 
-private val valueChangeChinese: ValueChangeTexts =
-    ValueChangeTexts(
-        i18nLang = Langs.ZH_HANS,
-        heading = "值变化模式",
-        hint = "ValueChangeMode 是 Flow 的服务端 API，Web Component 没有对应属性；这里用本地定时器模拟四种模式，" +
-            "“服务端收到”一行就是服务端最终会拿到的值。",
-        syncMode = "同步模式",
-        onChange = "on change（默认）",
-        lazy = "lazy（400 ms 防抖）",
-        timeout = "timeout（每 400 ms）",
-        typedEmpty = "输入框内容：（空）",
-        typedPrefix = "输入框内容：",
-        serverEmpty = "服务端收到：（空）",
-        serverPrefix = "服务端收到：",
-        empty = "（空）",
-    )
-
-private val valueChangeTexts: Translations<ValueChangeTexts> = Translations(
-    valueChangeEnglish,
-    valueChangeChinese,
-)
-
-/**
- * Simulates Flow's `ValueChangeMode`, which is a server-side API without a web-component
- * counterpart. The select switches when the client value is copied to the "server" read-out.
- */
+    /**
+     * Simulates Flow's `ValueChangeMode`, which is a server-side API without a web-component
+     * counterpart. The select switches when the client value is copied to the "server" read-out.
+     */
+    }
+}
 internal fun valueChangeModesSection(
     field: HTMLElement,
     valueChanged: EventType<Event>,
@@ -150,10 +156,10 @@ internal fun valueChangeModesSection(
     val modes =
         VaadinTagName.select {
             label = ""
-            items = modeItems(valueChangeEnglish)
+            items = modeItems(ValueChangeTexts.english)
             value = VALUE_CHANGE_ON_CHANGE
         }
-    valueChangeTexts.bind(modes) { modes.label = it.syncMode }
+    ValueChangeTexts.translations.bind(modes) { modes.label = it.syncMode }
 
     fun nowTyped(copy: ValueChangeTexts) {
         val text = lastTyped
@@ -169,7 +175,7 @@ internal fun valueChangeModesSection(
         cancelTimer()
         val value = readValue()
         lastSynced = value
-        nowSynced(valueChangeTexts.current)
+        nowSynced(ValueChangeTexts.translations.current)
     }
 
     modes.listen(SelectEvents.valueChanged) {
@@ -179,7 +185,7 @@ internal fun valueChangeModesSection(
 
     field.listen(valueChanged) {
         lastTyped = readValue()
-        nowTyped(valueChangeTexts.current)
+        nowTyped(ValueChangeTexts.translations.current)
         when (mode) {
             VALUE_CHANGE_EAGER -> showSynced()
             VALUE_CHANGE_LAZY -> {
@@ -192,12 +198,12 @@ internal fun valueChangeModesSection(
     field.listen(change) { showSynced() }
 
     val section = SectionBlock.NAME { show() }
-    valueChangeTexts.bind(section.heading) { textContent = it.heading }
-    valueChangeTexts.bind(section.hint) { textContent = it.hint }
+    ValueChangeTexts.translations.bind(section.heading) { textContent = it.heading }
+    ValueChangeTexts.translations.bind(section.hint) { textContent = it.hint }
     section.body.append(ExampleBox.NAME { add(Col.NAME { add(modes, field, typed.root, synced.root) }) })
 
     return ValueChangeSection(section) {
-        val copy = valueChangeTexts.current
+        val copy = ValueChangeTexts.translations.current
         modes.items = modeItems(copy)
         modes.value = mode
         nowTyped(copy)

@@ -29,7 +29,7 @@ internal class CardContentScroller : CustomElementAdapter() {
         }
 
     init {
-        cardTranslations.bind(text) { text.textContent = "${it.longText} ${it.samiText}" }
+        CardTexts.translations.bind(text) { text.textContent = "${it.longText} ${it.samiText}" }
         attachShadowRoot().append(scroller)
     }
 

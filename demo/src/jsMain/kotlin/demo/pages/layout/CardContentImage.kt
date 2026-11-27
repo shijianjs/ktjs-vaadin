@@ -20,7 +20,7 @@ internal class CardContentImage : CustomElementAdapter() {
     private val caption = HtmlTagName.div()
 
     init {
-        cardTranslations.bind(caption) { caption.textContent = it.shortText }
+        CardTexts.translations.bind(caption) { caption.textContent = it.shortText }
         attachShadowRoot().append(
             HtmlTagName.div().apply {
                 append(

@@ -25,8 +25,8 @@ internal class CardHeader : CustomElementAdapter() {
     private val headingNode = HtmlTagName.h2()
 
     init {
-        cardTranslations.bind(kicker) { kicker.textContent = it.exoticNorth }
-        cardTranslations.bind(headingNode) { headingNode.textContent = it.lapland }
+        CardTexts.translations.bind(kicker) { kicker.textContent = it.exoticNorth }
+        CardTexts.translations.bind(headingNode) { headingNode.textContent = it.lapland }
         attachShadowRoot().append(
             HtmlTagName.div().apply {
                 inlineStyle.lineHeight = number(1.25)

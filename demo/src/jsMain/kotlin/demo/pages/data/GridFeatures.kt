@@ -70,12 +70,12 @@ internal class PersonDetails : CustomElementAdapter() {
     private val stateField: TextFieldElement = readOnlyField()
 
     init {
-        gridTranslations.bind(emailField) { emailField.label = it.fieldEmailAddress }
-        gridTranslations.bind(phoneField) { phoneField.label = it.fieldPhone }
-        gridTranslations.bind(streetField) { streetField.label = it.fieldStreet }
-        gridTranslations.bind(zipField) { zipField.label = it.fieldZip }
-        gridTranslations.bind(cityField) { cityField.label = it.fieldCity }
-        gridTranslations.bind(stateField) { stateField.label = it.fieldState }
+        GridTexts.translations.bind(emailField) { emailField.label = it.fieldEmailAddress }
+        GridTexts.translations.bind(phoneField) { phoneField.label = it.fieldPhone }
+        GridTexts.translations.bind(streetField) { streetField.label = it.fieldStreet }
+        GridTexts.translations.bind(zipField) { zipField.label = it.fieldZip }
+        GridTexts.translations.bind(cityField) { cityField.label = it.fieldCity }
+        GridTexts.translations.bind(stateField) { stateField.label = it.fieldState }
         fields.append(emailField, phoneField, streetField, zipField, cityField, stateField)
         attachShadowRoot().append(fields)
     }
@@ -107,7 +107,7 @@ internal fun dragGrid(items: MutableList<Person>, onDragStart: (Int) -> Unit): G
     val nameColumn = VaadinTagName.gridColumn {
         renderer = { root, _, model -> root.textContent = "${itemText(model.item, "firstName")} ${itemText(model.item, "lastName")}" }
     }
-    gridTranslations.bind(nameColumn) { nameColumn.header = it.columnFullName }
+    GridTexts.translations.bind(nameColumn) { nameColumn.header = it.columnFullName }
     grid.append(nameColumn, VaadinTagName.gridColumn { path = "profession" })
     grid.listen(GridEvents.gridDragstart) { event ->
         grid.dropMode = GridDropModes.onGrid
@@ -124,7 +124,7 @@ internal fun themedGrid(variant: GridVariant): GridElement {
     val nameColumn = VaadinTagName.gridColumn {
         path = "firstName"
     }
-    gridTranslations.bind(nameColumn) { nameColumn.header = it.columnFirstShort }
+    GridTexts.translations.bind(nameColumn) { nameColumn.header = it.columnFirstShort }
     grid.append(nameColumn, VaadinTagName.gridColumn { path = "lastName" }, VaadinTagName.gridColumn { path = "email" })
     return grid
 }

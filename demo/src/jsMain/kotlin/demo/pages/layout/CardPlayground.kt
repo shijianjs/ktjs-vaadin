@@ -63,10 +63,10 @@ internal class CardPlayground : CustomElementAdapter() {
         }
         preview.append(playground)
 
-        cardTranslations.bind(titleNode) { titleNode.textContent = it.lapland }
-        cardTranslations.bind(subtitleNode) { subtitleNode.textContent = it.exoticNorth }
-        cardTranslations.bind(suffixBadge) { suffixBadge.textContent = it.arctic }
-        cardTranslations.bind(footerButton) { footerButton.textContent = it.bookVacation }
+        CardTexts.translations.bind(titleNode) { titleNode.textContent = it.lapland }
+        CardTexts.translations.bind(subtitleNode) { subtitleNode.textContent = it.exoticNorth }
+        CardTexts.translations.bind(suffixBadge) { suffixBadge.textContent = it.arctic }
+        CardTexts.translations.bind(footerButton) { footerButton.textContent = it.bookVacation }
 
         attachShadowRoot().append(preview, controls())
     }
@@ -97,11 +97,11 @@ internal class CardPlayground : CustomElementAdapter() {
         playground.append(*nodes.values.toTypedArray())
 
         val slotGroup = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
-        cardTranslations.bind(slotGroup) { slotGroup.label = it.slotsLabel }
+        CardTexts.translations.bind(slotGroup) { slotGroup.label = it.slotsLabel }
         val mediaSlotBox = playgroundCheckbox("media", "")
-        cardTranslations.bind(mediaSlotBox) { mediaSlotBox.label = it.mediaSlot }
+        CardTexts.translations.bind(mediaSlotBox) { mediaSlotBox.label = it.mediaSlot }
         val contentSlotBox = playgroundCheckbox("content", "")
-        cardTranslations.bind(contentSlotBox) { contentSlotBox.label = it.contentSlot }
+        CardTexts.translations.bind(contentSlotBox) { contentSlotBox.label = it.contentSlot }
         slotGroup.append(
             mediaSlotBox,
             playgroundCheckbox("header-prefix", "Header Prefix"),
@@ -118,16 +118,16 @@ internal class CardPlayground : CustomElementAdapter() {
                 items = selectOptions("Image", "Icon", "Avatar")
                 value = "0"
             }
-        cardTranslations.bind(mediaSelect) { mediaSelect.label = it.mediaLabel }
+        CardTexts.translations.bind(mediaSelect) { mediaSelect.label = it.mediaLabel }
         val contentSelect =
             VaadinTagName.select {
                 items = selectOptions("Text", "Scroller", "Image & Text")
                 value = "0"
             }
-        cardTranslations.bind(contentSelect) { contentSelect.label = it.contentLabel }
+        CardTexts.translations.bind(contentSelect) { contentSelect.label = it.contentLabel }
 
         val themeGroup = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
-        cardTranslations.bind(themeGroup) { themeGroup.label = it.themeLabel }
+        CardTexts.translations.bind(themeGroup) { themeGroup.label = it.themeLabel }
         themeGroup.append(
             playgroundCheckbox("outlined", "Outlined"),
             playgroundCheckbox("elevated", "Elevated"),

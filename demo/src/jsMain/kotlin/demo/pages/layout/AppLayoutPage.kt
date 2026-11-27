@@ -3,8 +3,6 @@ package demo.pages.layout
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.dom.i18n.Langs
-import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -53,90 +51,6 @@ import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 import io.github.shijianjs.ktjs.vaadin.grid.GridVariants
 
-private val english: AppLayoutTexts =
-    AppLayoutTexts(
-        i18nLang = Langs.EN,
-        basicHeading = "Basic usage",
-        basicHint = "An application consists of a content area, a navbar and a drawer; the drawer is a " +
-            "fixed column on wide screens and a toggleable overlay on narrow ones.",
-        myApp = "MyApp",
-        contentText = "The content area is filled through the default slot.",
-        navbarHeading = "Navbar",
-        navbarHint = "The navbar is the header above the content area; it can hold the application title, " +
-            "primary actions or secondary navigation.",
-        dashboard = "Dashboard",
-        orders = "Orders",
-        customers = "Customers",
-        products = "Products",
-        contentArea = "Content area",
-        placementHeading = "Navbar placement",
-        placementHint = "By default the navbar sits on top; with primarySection set to drawer the drawer " +
-            "takes the full height and the navbar moves above the content on the right, where it usually " +
-            "holds the title and actions of the current view.",
-        dashboardContent = "Dashboard content",
-        togglePrimary = "Toggle primarySection",
-        scrollingHeading = "Scrolling behavior",
-        scrollingHint = "The layout grows with its content by default and the page scrolls. Give the " +
-            "layout a fixed height and let the content area fill it to scroll inside the content area " +
-            "instead.",
-        autoHeight = "Auto height",
-        fixedHeight = "Full height",
-        bottomHeading = "Bottom navbar on small touchscreens",
-        bottomHint = "With --vaadin-app-layout-touch-optimized enabled, the navbar touch-optimized slot " +
-            "is shown at the bottom of the screen, as fitted for a handful of primary destinations on " +
-            "mobile.",
-        viewTitleContent = "View title and content",
-        secondaryHeading = "Secondary navigation",
-        secondaryHint = "The drawer holds the main navigation while the navbar carries the title of the " +
-            "current view and the secondary navigation that belongs to it.",
-        all = "All",
-        open = "Open",
-        completed = "Completed",
-        cancelled = "Cancelled",
-        orderList = "Order list",
-    )
-
-private val chinese: AppLayoutTexts =
-    AppLayoutTexts(
-        i18nLang = Langs.ZH_HANS,
-        basicHeading = "基本用法",
-        basicHint = "应用由内容区、导航栏与抽屉组成：抽屉在宽屏上是固定栏，窄屏时变成由抽屉开关控制的浮层。",
-        myApp = "我的应用",
-        contentText = "内容区由默认插槽填充。",
-        navbarHeading = "导航栏",
-        navbarHint = "navbar 是内容区上方的头部，可以放应用名、主工具栏或次级导航。",
-        dashboard = "仪表盘",
-        orders = "订单",
-        customers = "客户",
-        products = "产品",
-        contentArea = "内容区",
-        placementHeading = "导航栏位置",
-        placementHint = "默认导航栏在顶部；把 primarySection 设为 drawer 后抽屉占满整个高度，导航栏移到右侧内容区上方，" +
-            "常用来放当前视图的标题与次级操作。",
-        dashboardContent = "仪表盘内容",
-        togglePrimary = "切换 primarySection",
-        scrollingHeading = "滚动行为",
-        scrollingHint = "布局默认随内容增高，页面自己滚动；给布局设固定高度并让内容区撑满，长内容就在内容区内部滚动。",
-        autoHeight = "自动高度",
-        fixedHeight = "固定高度",
-        bottomHeading = "小屏底部导航栏",
-        bottomHint = "打开 --vaadin-app-layout-touch-optimized 后，放在 navbar touch-optimized 插槽里的导航会显示在" +
-            "屏幕底部，适合移动端的少数几个主目的地。",
-        viewTitleContent = "视图标题与内容",
-        secondaryHeading = "次级导航",
-        secondaryHint = "抽屉放大类导航，navbar 里放当前视图的标题与只与该视图相关的次级导航。",
-        all = "全部",
-        open = "进行中",
-        completed = "已完成",
-        cancelled = "已取消",
-        orderList = "订单列表",
-    )
-
-private val appLayoutTexts: Translations<AppLayoutTexts> = Translations(
-    english,
-    chinese,
-)
-
 internal class AppLayoutPage : DemoPage() {
 
     private val frame = PageFrame(ENTRY)
@@ -151,26 +65,26 @@ internal class AppLayoutPage : DemoPage() {
         fun drawer(): AppDrawer = AppDrawer.NAME().also { drawers += it }
 
         fun content(copy: (AppLayoutTexts) -> String): AppContent =
-            AppContent.NAME().also { node -> appLayoutTexts.bind(node) { node.show(copy(it)) } }
+            AppContent.NAME().also { node -> AppLayoutTexts.translations.bind(node) { node.show(copy(it)) } }
 
         fun link(icon: String? = null, copy: (AppLayoutTexts) -> String): NavLink =
-            NavLink.NAME().also { node -> appLayoutTexts.bind(node) { node.show(copy(it), icon) } }
+            NavLink.NAME().also { node -> AppLayoutTexts.translations.bind(node) { node.show(copy(it), icon) } }
 
         fun navTitle(copy: (AppLayoutTexts) -> String): HTMLElement {
             val node = HtmlTagName.h3()
-            appLayoutTexts.bind(node) { node.textContent = copy(it) }
+            AppLayoutTexts.translations.bind(node) { node.textContent = copy(it) }
             node.slot = "navbar"
             node.inlineStyle.margin = Margin(0.px, 0.px)
             return node
         }
 
         val basic = SectionBlock.NAME { show() }
-        appLayoutTexts.bind(basic.heading) { textContent = it.basicHeading }
-        appLayoutTexts.bind(basic.hint) { textContent = it.basicHint }
+        AppLayoutTexts.translations.bind(basic.heading) { textContent = it.basicHeading }
+        AppLayoutTexts.translations.bind(basic.hint) { textContent = it.basicHint }
         val layout = boxedAppLayout(22.rem)
         layout.dataTestAttr.value = "app-layout"
         val navbar = AppNavbar.NAME()
-        appLayoutTexts.bind(navbar.captionNode) { textContent = it.myApp }
+        AppLayoutTexts.translations.bind(navbar.captionNode) { textContent = it.myApp }
         layout.append(navbar, drawer(), content { it.contentText })
         val readout = Readout("drawerOpened = false")
         layout.listen(AppLayoutEvents.drawerOpenedChanged) {
@@ -180,8 +94,8 @@ internal class AppLayoutPage : DemoPage() {
         body.append(basic.root)
 
         val navbarSection = SectionBlock.NAME { show() }
-        appLayoutTexts.bind(navbarSection.heading) { textContent = it.navbarHeading }
-        appLayoutTexts.bind(navbarSection.hint) { textContent = it.navbarHint }
+        AppLayoutTexts.translations.bind(navbarSection.heading) { textContent = it.navbarHeading }
+        AppLayoutTexts.translations.bind(navbarSection.hint) { textContent = it.navbarHint }
         val navbarLayout = boxedAppLayout(12.rem)
         navbarLayout.dataTestAttr.value = "app-layout-navbar"
         val navLinks = VaadinTagName.horizontalLayout().apply {
@@ -202,12 +116,12 @@ internal class AppLayoutPage : DemoPage() {
         body.append(navbarSection.root)
 
         val placement = SectionBlock.NAME { show() }
-        appLayoutTexts.bind(placement.heading) { textContent = it.placementHeading }
-        appLayoutTexts.bind(placement.hint) { textContent = it.placementHint }
+        AppLayoutTexts.translations.bind(placement.heading) { textContent = it.placementHeading }
+        AppLayoutTexts.translations.bind(placement.hint) { textContent = it.placementHint }
         val sideLayout = boxedAppLayout(20.rem) { primarySection = AppLayoutPrimarySections.drawer }
         sideLayout.dataTestAttr.value = "app-layout-placement"
         val sideNavbar = AppNavbar.NAME()
-        appLayoutTexts.bind(sideNavbar.captionNode) { textContent = it.dashboard }
+        AppLayoutTexts.translations.bind(sideNavbar.captionNode) { textContent = it.dashboard }
         sideLayout.append(sideNavbar, drawer(), content { it.dashboardContent })
         val placementReadout = Readout("primarySection = drawer")
         val placementButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary).apply {
@@ -222,13 +136,13 @@ internal class AppLayoutPage : DemoPage() {
                 placementReadout.set("primarySection = ${next.unsafeCast<String>()}")
             }
         }
-        appLayoutTexts.bind(placementButton) { textContent = it.togglePrimary }
+        AppLayoutTexts.translations.bind(placementButton) { textContent = it.togglePrimary }
         placement.body.append(ExampleBox.NAME { add(Col.NAME { add(sideLayout, Row.NAME { add(placementButton, placementReadout.root) }) }) })
         body.append(placement.root)
 
         val scrolling = SectionBlock.NAME { show() }
-        appLayoutTexts.bind(scrolling.heading) { textContent = it.scrollingHeading }
-        appLayoutTexts.bind(scrolling.hint) { textContent = it.scrollingHint }
+        AppLayoutTexts.translations.bind(scrolling.heading) { textContent = it.scrollingHeading }
+        AppLayoutTexts.translations.bind(scrolling.hint) { textContent = it.scrollingHint }
         val autoFrame = HtmlTagName.div().apply {
             inlineStyle.border = Border(1.px, LineStyle.solid, `var`(LumoCustomProperties.CONTRAST_20PCT))
             inlineStyle.borderRadius = `var`(LumoCustomProperties.BORDER_RADIUS_L)
@@ -258,15 +172,15 @@ internal class AppLayoutPage : DemoPage() {
         )
         fullFrame.append(fullLayout)
         val autoCard = ExampleBox.NAME { add(autoFrame) }
-        appLayoutTexts.bind(autoCard) { setCaption(it.autoHeight) }
+        AppLayoutTexts.translations.bind(autoCard) { setCaption(it.autoHeight) }
         val fullCard = ExampleBox.NAME { add(fullFrame) }
-        appLayoutTexts.bind(fullCard) { setCaption(it.fixedHeight) }
+        AppLayoutTexts.translations.bind(fullCard) { setCaption(it.fixedHeight) }
         scrolling.body.append(autoCard, fullCard)
         body.append(scrolling.root)
 
         val bottomNavbar = SectionBlock.NAME { show() }
-        appLayoutTexts.bind(bottomNavbar.heading) { textContent = it.bottomHeading }
-        appLayoutTexts.bind(bottomNavbar.hint) { textContent = it.bottomHint }
+        AppLayoutTexts.translations.bind(bottomNavbar.heading) { textContent = it.bottomHeading }
+        AppLayoutTexts.translations.bind(bottomNavbar.hint) { textContent = it.bottomHint }
         val bottomLayout = boxedAppLayout(18.rem)
         bottomLayout.dataTestAttr.value = "app-layout-bottom"
         bottomLayout.setCustomProperty(AppLayoutCustomProperties.TOUCH_OPTIMIZED, "true")
@@ -290,12 +204,12 @@ internal class AppLayoutPage : DemoPage() {
         body.append(bottomNavbar.root)
 
         val secondary = SectionBlock.NAME { show() }
-        appLayoutTexts.bind(secondary.heading) { textContent = it.secondaryHeading }
-        appLayoutTexts.bind(secondary.hint) { textContent = it.secondaryHint }
+        AppLayoutTexts.translations.bind(secondary.heading) { textContent = it.secondaryHeading }
+        AppLayoutTexts.translations.bind(secondary.hint) { textContent = it.secondaryHint }
         val secondaryLayout = boxedAppLayout(22.rem) { primarySection = AppLayoutPrimarySections.drawer }
         secondaryLayout.dataTestAttr.value = "app-layout-secondary"
         val drawerTitle = HtmlTagName.h3()
-        appLayoutTexts.bind(drawerTitle) { textContent = it.myApp }
+        AppLayoutTexts.translations.bind(drawerTitle) { textContent = it.myApp }
         drawerTitle.slot = "drawer"
         drawerTitle.inlineStyle.margin = `var`(LumoCustomProperties.SPACE_M)
         val secondaryNavbar = VaadinTagName.verticalLayout().apply {
@@ -303,7 +217,7 @@ internal class AppLayoutPage : DemoPage() {
             inlineStyle.padding = Padding(`var`(LumoCustomProperties.SPACE_S), `var`(LumoCustomProperties.SPACE_M))
         }
         val orderHeading = HtmlTagName.h4()
-        appLayoutTexts.bind(orderHeading) { textContent = it.orders }
+        AppLayoutTexts.translations.bind(orderHeading) { textContent = it.orders }
         orderHeading.inlineStyle.margin = Margin(0.px, 0.px)
         secondaryNavbar.append(
             VaadinTagName.horizontalLayout().apply {
@@ -334,7 +248,7 @@ internal class AppLayoutPage : DemoPage() {
         secondary.body.append(ExampleBox.NAME { add(secondaryLayout) })
         body.append(secondary.root)
 
-        appLayoutTexts.bind(this) { showCopy(it) }
+        AppLayoutTexts.translations.bind(this) { showCopy(it) }
     }
 
     /** Writes the page's copy into the nodes that are not bound one by one. */

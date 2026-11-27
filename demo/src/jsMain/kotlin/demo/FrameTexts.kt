@@ -16,24 +16,30 @@ internal class FrameTexts(
     val docsLink: String,
     val sourceLink: String,
     val apiLink: String,
-) : Localized
+) : Localized {
 
-private val english: FrameTexts = FrameTexts(
-    i18nLang = Langs.EN,
-    docsLink = "Vaadin documentation",
-    sourceLink = "Kotlin source",
-    apiLink = "Kotlin API reference",
-)
+    companion object {
 
-private val chinese: FrameTexts = FrameTexts(
-    i18nLang = Langs.ZH_HANS,
-    docsLink = "Vaadin 官方文档",
-    sourceLink = "查看 Kotlin 源码",
-    apiLink = "Kotlin API 文档",
-)
+    private val english: FrameTexts = FrameTexts(
+        i18nLang = Langs.EN,
+        docsLink = "Vaadin documentation",
+        sourceLink = "Kotlin source",
+        apiLink = "Kotlin API reference",
+    )
 
-/** The frame's copy per language. */
-internal val frameTexts: Translations<FrameTexts> = Translations(
-    english,
-    chinese,
-)
+
+    private val chinese: FrameTexts = FrameTexts(
+        i18nLang = Langs.ZH_HANS,
+        docsLink = "Vaadin 官方文档",
+        sourceLink = "查看 Kotlin 源码",
+        apiLink = "Kotlin API 文档",
+    )
+
+    /** The frame's copy per language. */
+
+    val translations: Translations<FrameTexts> = Translations(
+        english,
+        chinese,
+    )
+    }
+}

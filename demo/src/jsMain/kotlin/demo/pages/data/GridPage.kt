@@ -132,7 +132,7 @@ internal class GridPage : DemoPage() {
         appendGridDataBinding()
         appendGridSorting()
         appendGridFeatures()
-        gridTranslations.bind(this) { showCopy(it) }
+        GridTexts.translations.bind(this) { showCopy(it) }
     }
 
     /** Writes the page's copy into the nodes that are not bound one by one. */
@@ -141,7 +141,7 @@ internal class GridPage : DemoPage() {
         setTitle(meta.titleFor(copy.i18nLang))
         setSummary(meta.summaryFor(copy.i18nLang))
 
-        // Cells draw their copy from `gridTranslations.current`, so their grids have to render them again.
+        // Cells draw their copy from `GridTexts.translations.current`, so their grids have to render them again.
         cells.forEach { it.clearCache() }
         showSelection()
         showSortState()
@@ -156,36 +156,36 @@ internal class GridPage : DemoPage() {
     /** A section whose heading and hint are both bound to the table. */
     private fun section(heading: (GridTexts) -> String, hint: (GridTexts) -> String): SectionBlock =
         SectionBlock.NAME { show() }.apply {
-            gridTranslations.bind(this.heading) { textContent = heading(it) }
-            gridTranslations.bind(this.hint) { textContent = hint(it) }
+            GridTexts.translations.bind(this.heading) { textContent = heading(it) }
+            GridTexts.translations.bind(this.hint) { textContent = hint(it) }
         }
 
     /** Writes the example's caption: the box's own caption line, so the language switch rewrites it in place. */
     private fun ExampleBox.bindCaption(field: (GridTexts) -> String) {
-        gridTranslations.bind(caption) { textContent = field(it) }
+        GridTexts.translations.bind(caption) { textContent = field(it) }
     }
 
     /** Binds a column header: `header` is a property, so it needs its own setter. */
     private fun header(column: GridColumnElement, field: (GridTexts) -> String) {
-        gridTranslations.bind(column) { column.header = field(it) }
+        GridTexts.translations.bind(column) { column.header = field(it) }
     }
 
     /** A plain text node bound to the table. */
     private fun textNode(field: (GridTexts) -> String, vararg setup: (HTMLElement) -> Unit): HTMLElement =
         HtmlTagName.span().also { node ->
             setup.forEach { it(node) }
-            gridTranslations.bind(node) { node.textContent = field(it) }
+            GridTexts.translations.bind(node) { node.textContent = field(it) }
         }
 
     /** A grid of this page; tracked so a language switch can redraw its cells. */
     private fun grid(height: Length = 18.rem): GridElement = newGrid(height).also { cells += it }
 
     private fun showSelection() {
-        selectionReadout.set(gridTranslations.current.selectedRows(selectedRows))
+        selectionReadout.set(GridTexts.translations.current.selectedRows(selectedRows))
     }
 
     private fun showSortState() {
-        val copy = gridTranslations.current
+        val copy = GridTexts.translations.current
         directionReadout.set(
             when (sortState) {
                 SortState.NONE -> copy.sortNone
@@ -196,7 +196,7 @@ internal class GridPage : DemoPage() {
     }
 
     private fun showMenuSelection() {
-        val copy = gridTranslations.current
+        val copy = GridTexts.translations.current
         if (menuPerson.isEmpty()) {
             menuReadout.set(copy.noMenuSelected)
         } else {
@@ -205,7 +205,7 @@ internal class GridPage : DemoPage() {
     }
 
     private fun showSingleSelection() {
-        val copy = gridTranslations.current
+        val copy = GridTexts.translations.current
         val name = singleName
         if (name == null) {
             singleReadout.set(copy.noRow)
@@ -215,19 +215,19 @@ internal class GridPage : DemoPage() {
     }
 
     private fun showMultiSelection() {
-        multiReadout.set(gridTranslations.current.multiCount(multiNames.size) + multiNames.joinToString(", "))
+        multiReadout.set(GridTexts.translations.current.multiCount(multiNames.size) + multiNames.joinToString(", "))
     }
 
     private fun showRangeSelection() {
-        rangeReadout.set(gridTranslations.current.rangeCount(rangeSelectedIds.size))
+        rangeReadout.set(GridTexts.translations.current.rangeCount(rangeSelectedIds.size))
     }
 
     private fun showPage() {
-        pageReadout.set(gridTranslations.current.pageOf(pageIndex + 1, pageCount))
+        pageReadout.set(GridTexts.translations.current.pageOf(pageIndex + 1, pageCount))
     }
 
     private fun showFocus() {
-        focusInfo.value = gridTranslations.current.cellFocusLines(focusSectionName, focusRow, focusColumn, focusPerson)
+        focusInfo.value = GridTexts.translations.current.cellFocusLines(focusSectionName, focusRow, focusColumn, focusPerson)
     }
 
     // region Basic usage
@@ -283,7 +283,7 @@ internal class GridPage : DemoPage() {
             width = "6rem"
             flexGrow = 0.0
             renderer = { root, _, model ->
-                val copy = gridTranslations.current
+                val copy = GridTexts.translations.current
                 root.textContent = if (itemFlag(model.item, "subscriber")) copy.yes else copy.no
             }
         }
@@ -334,7 +334,7 @@ internal class GridPage : DemoPage() {
             autoWidth = true
             flexGrow = 0.0
             renderer = { root, _, _ ->
-                val copy = gridTranslations.current
+                val copy = GridTexts.translations.current
                 root.append(VaadinTagName.button { textContent = copy.edit }.addTheme(ButtonVariants.tertiaryInline))
             }
         }
@@ -353,7 +353,7 @@ internal class GridPage : DemoPage() {
         grouped.fill(people(6))
         val nameGroup = VaadinTagName.gridColumnGroup()
         nameGroup.append(VaadinTagName.gridColumn { path = "firstName" }, VaadinTagName.gridColumn { path = "lastName" })
-        gridTranslations.bind(nameGroup) { nameGroup.header = it.columnName }
+        GridTexts.translations.bind(nameGroup) { nameGroup.header = it.columnName }
         val addressGroup = VaadinTagName.gridColumnGroup()
         addressGroup.append(
             VaadinTagName.gridColumn { path = "address.street" },
@@ -361,7 +361,7 @@ internal class GridPage : DemoPage() {
             VaadinTagName.gridColumn { path = "address.zip" },
             VaadinTagName.gridColumn { path = "address.state" },
         )
-        gridTranslations.bind(addressGroup) { addressGroup.header = it.columnAddress }
+        GridTexts.translations.bind(addressGroup) { addressGroup.header = it.columnAddress }
         grouped.append(nameGroup, addressGroup)
         columns.body.append(ExampleBox.NAME { bindCaption { it.groupingCaption }; add(grouped) })
 
@@ -370,12 +370,12 @@ internal class GridPage : DemoPage() {
         headed.fill(people(6))
         val totalMembers = textNode({ it.totalMembers })
         val subscriberHeader = GridHeader.NAME { show("", "vaadin:info-circle", "") }
-        gridTranslations.bind(subscriberHeader) { subscriberHeader.label = it.columnSubscriber }
-        gridTranslations.bind(subscriberHeader) { subscriberHeader.tooltip = it.subscriberTooltip }
+        GridTexts.translations.bind(subscriberHeader) { subscriberHeader.label = it.columnSubscriber }
+        GridTexts.translations.bind(subscriberHeader) { subscriberHeader.tooltip = it.subscriberTooltip }
         val subscriberCount = textNode({ it.subscriberCount })
         val membershipHeader = GridHeader.NAME { show("", "vaadin:info-circle", "") }
-        gridTranslations.bind(membershipHeader) { membershipHeader.label = it.membershipHeading }
-        gridTranslations.bind(membershipHeader) { membershipHeader.tooltip = it.membershipTooltip }
+        GridTexts.translations.bind(membershipHeader) { membershipHeader.label = it.membershipHeading }
+        GridTexts.translations.bind(membershipHeader) { membershipHeader.tooltip = it.membershipTooltip }
         val membershipBreakdown = textNode({ it.membershipBreakdown })
         val headedName = VaadinTagName.gridColumn {
             path = "displayName"
@@ -385,7 +385,7 @@ internal class GridPage : DemoPage() {
         val subscriberColumnHeaded = VaadinTagName.gridColumn {
             headerRenderer = { root, _ -> root.replaceChildren(subscriberHeader) }
             renderer = { root, _, model ->
-                val copy = gridTranslations.current
+                val copy = GridTexts.translations.current
                 root.textContent = if (itemFlag(model.item, "subscriber")) copy.yes else copy.no
             }
             footerRenderer = { root, _ -> root.replaceChildren(subscriberCount) }
@@ -407,7 +407,7 @@ internal class GridPage : DemoPage() {
             VaadinTagName.gridColumn { path = "firstName"; resizable = true },
             VaadinTagName.gridColumn { path = "lastName"; resizable = true },
         )
-        gridTranslations.bind(rearrangeName) { rearrangeName.header = it.columnName }
+        GridTexts.translations.bind(rearrangeName) { rearrangeName.header = it.columnName }
         val rearrangeAddress = VaadinTagName.gridColumnGroup()
         rearrangeAddress.append(
             VaadinTagName.gridColumn { path = "address.street"; resizable = true },
@@ -415,7 +415,7 @@ internal class GridPage : DemoPage() {
             VaadinTagName.gridColumn { path = "address.zip"; resizable = true },
             VaadinTagName.gridColumn { path = "address.state"; resizable = true },
         )
-        gridTranslations.bind(rearrangeAddress) { rearrangeAddress.header = it.columnAddress }
+        GridTexts.translations.bind(rearrangeAddress) { rearrangeAddress.header = it.columnAddress }
         rearrange.append(rearrangeName, rearrangeAddress)
         columns.body.append(ExampleBox.NAME { bindCaption { it.rearrangeCaption }; add(rearrange) })
 
@@ -434,7 +434,7 @@ internal class GridPage : DemoPage() {
 
         fun toggle(column: GridColumnElement, field: (GridTexts) -> String) =
             VaadinTagName.checkbox { checked = true }.also { box ->
-                gridTranslations.bind(box) { box.label = field(it) }
+                GridTexts.translations.bind(box) { box.label = field(it) }
                 box.listen(CheckboxEvents.checkedChanged) { column.hiddenProperty = !box.checked }
             }
 
@@ -454,7 +454,7 @@ internal class GridPage : DemoPage() {
 
         // Lazy loading through a data provider, with a search term that clears the cache.
         val providerGrid = grid(16.rem)
-        val searchField = VaadinTagName.textField().also { field -> gridTranslations.bind(field) { field.placeholder = it.search } }
+        val searchField = VaadinTagName.textField().also { field -> GridTexts.translations.bind(field) { field.placeholder = it.search } }
         searchField.inlineStyle.width = 50.pct
         searchField.append(VaadinTagName.icon { icon = "vaadin:search"; slot = "prefix" })
         var searchTerm = ""
@@ -482,7 +482,7 @@ internal class GridPage : DemoPage() {
 
         // External filtering: the items array is replaced on every keystroke.
         val externalGrid = grid(16.rem)
-        val externalSearch = VaadinTagName.textField().also { field -> gridTranslations.bind(field) { field.placeholder = it.search } }
+        val externalSearch = VaadinTagName.textField().also { field -> GridTexts.translations.bind(field) { field.placeholder = it.search } }
         externalSearch.inlineStyle.width = 50.pct
         externalSearch.append(VaadinTagName.icon { icon = "vaadin:search"; slot = "prefix" })
         externalGrid.fill(sourcePeople)
@@ -581,13 +581,13 @@ internal class GridPage : DemoPage() {
         val emptyInvite =
             HtmlTagName.p().also { node ->
                 node.className = MUTED
-                gridTranslations.bind(node) { node.textContent = it.noInvite }
+                GridTexts.translations.bind(node) { node.textContent = it.noInvite }
             }
         val inviteName = VaadinTagName.gridColumn { path = "displayName"; autoWidth = true }
         header(inviteName) { it.columnName }
         val inviteManage = VaadinTagName.gridColumn {
             renderer = { root, _, model ->
-                val copy = gridTranslations.current
+                val copy = GridTexts.translations.current
                 val personId = itemId(model.item)
                 root.append(
                     VaadinTagName.button { textContent = "" }.addTheme(ButtonVariants.error, ButtonVariants.tertiary, ButtonVariants.icon).apply {
@@ -607,7 +607,7 @@ internal class GridPage : DemoPage() {
         inviteGrid.append(inviteName, VaadinTagName.gridColumn { path = "email" }, VaadinTagName.gridColumn { path = "address.phone" }, inviteManage)
         inviteGrid.hidden = hidden(true)
         val inviteButton = VaadinTagName.button().addTheme(ButtonVariants.primary)
-        gridTranslations.bind(inviteButton) { inviteButton.textContent = it.sendInvite }
+        GridTexts.translations.bind(inviteButton) { inviteButton.textContent = it.sendInvite }
         inviteButton.clickEvent.addHandler {
             val id = invitedCombo.value.toIntOrNull() ?: return@addHandler
             val person = people(8).firstOrNull { it.id == id } ?: return@addHandler
@@ -679,13 +679,13 @@ internal class GridPage : DemoPage() {
         }
 
         val ascendingButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
-        gridTranslations.bind(ascendingButton) { ascendingButton.textContent = it.ascending }
+        GridTexts.translations.bind(ascendingButton) { ascendingButton.textContent = it.ascending }
         ascendingButton.clickEvent.addHandler { applyDirection(SortState.ASCENDING) }
         val descendingButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
-        gridTranslations.bind(descendingButton) { descendingButton.textContent = it.descending }
+        GridTexts.translations.bind(descendingButton) { descendingButton.textContent = it.descending }
         descendingButton.clickEvent.addHandler { applyDirection(SortState.DESCENDING) }
         val clearButton = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
-        gridTranslations.bind(clearButton) { clearButton.textContent = it.clear }
+        GridTexts.translations.bind(clearButton) { clearButton.textContent = it.clear }
         clearButton.clickEvent.addHandler { applyDirection(SortState.NONE) }
 
         sorting.body.append(
@@ -741,7 +741,7 @@ internal class GridPage : DemoPage() {
             flexGrow = 0.0
             frozen = true
             renderer = { root, _, model ->
-                val copy = gridTranslations.current
+                val copy = GridTexts.translations.current
                 val open = model.detailsOpened == true
                 root.append(
                     VaadinTagName.button { textContent = "" }.addTheme(ButtonVariants.tertiary, ButtonVariants.icon).apply {
@@ -771,7 +771,7 @@ internal class GridPage : DemoPage() {
         val noEmployees =
             HtmlTagName.span().also { node ->
                 node.slot = "empty-state"
-                gridTranslations.bind(node) { node.textContent = it.noEmployees }
+                GridTexts.translations.bind(node) { node.textContent = it.noEmployees }
             }
         grid.append(
             VaadinTagName.gridColumn { path = "firstName" },
@@ -811,7 +811,7 @@ internal class GridPage : DemoPage() {
                 return@addHandler
             }
             personName = itemText(context.item, "displayName")
-            val copy = gridTranslations.current
+            val copy = GridTexts.translations.current
             menu.items = menuItems(copy.edit, copy.delete, copy.sendEmail, copy.call)
         }
         menu.append(menuGrid)
@@ -844,7 +844,7 @@ internal class GridPage : DemoPage() {
         val tooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
         // The generator runs for every cell the pointer enters; the column path decides the text.
         tooltip.generator = { context ->
-            val copy = gridTranslations.current
+            val copy = GridTexts.translations.current
             val path = js("(context) => context && context.column ? String(context.column.path) : ''")(context) as String
             val item = js("(context) => context && context.item ? context.item : null")(context)
             when (path) {
@@ -870,11 +870,11 @@ internal class GridPage : DemoPage() {
             VaadinTagName.gridColumn { path = "email" },
             VaadinTagName.gridColumn { path = "profession" },
         )
-        gridTranslations.bind(focusInfo) { focusInfo.label = it.focusInfoLabel }
+        GridTexts.translations.bind(focusInfo) { focusInfo.label = it.focusInfoLabel }
         focusInfo.inlineStyle.width = 100.pct
         focusInfo.inlineStyle.marginTop = `var`(LumoCustomProperties.SPACE_L)
         focusGrid.listen(GridEvents.cellFocus) { event ->
-            val copy = gridTranslations.current
+            val copy = GridTexts.translations.current
             val context = focusGrid.getEventContext(event)
             focusSectionName = context.section?.let { js("(section) => String(section)")(it) as String } ?: copy.notAvailable
             focusRow = context.index?.let { "${it.toInt()}" } ?: copy.notAvailable
@@ -893,19 +893,19 @@ internal class GridPage : DemoPage() {
         val scrollLog = EventLog(4)
 
         val goFirst = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
-        gridTranslations.bind(goFirst) { goFirst.textContent = it.goRow1 }
+        GridTexts.translations.bind(goFirst) { goFirst.textContent = it.goRow1 }
         goFirst.clickEvent.addHandler {
             scrollGrid.scrollToIndex(0.0)
             scrollLog.add("scrollToIndex(0)")
         }
         val goFiftieth = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
-        gridTranslations.bind(goFiftieth) { goFiftieth.textContent = it.goRow50 }
+        GridTexts.translations.bind(goFiftieth) { goFiftieth.textContent = it.goRow50 }
         goFiftieth.clickEvent.addHandler {
             scrollGrid.scrollToIndex(49.0)
             scrollLog.add("scrollToIndex(49)")
         }
         val goLast = VaadinTagName.button().addTheme(ButtonVariants.tertiary)
-        gridTranslations.bind(goLast) { goLast.textContent = it.goRow200 }
+        GridTexts.translations.bind(goLast) { goLast.textContent = it.goRow200 }
         goLast.clickEvent.addHandler {
             scrollGrid.scrollToIndex(199.0)
             scrollLog.add("scrollToIndex(199)")
@@ -1109,7 +1109,7 @@ internal class GridPage : DemoPage() {
         partGrid.append(VaadinTagName.gridColumn { path = "lastName" }, VaadinTagName.gridColumn { path = "profession" }, ratingColumn)
         partGrid.cellPartNameGenerator = { column, model ->
             var parts = ""
-            if (headerStartsWith(column, gridTranslations.current.columnRating)) parts += " font-weight-bold"
+            if (headerStartsWith(column, GridTexts.translations.current.columnRating)) parts += " font-weight-bold"
             val rating = itemRating(model.item)
             parts +=
                 when {
