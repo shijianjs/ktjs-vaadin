@@ -598,8 +598,9 @@ klibs.io 从 Maven Central 与 GitHub 自动抓取，无需提交元数据文件
   - `Main.kt`：唯一入口。`index.html` 里是 `<ktjs-demo-layout id="demo">`，浏览器负责创建元素，
     `main()` 只做 `mount(LayoutConfig(...))`；`LayoutConfig` 是一个配置对象，新增一项就加一个字段，
     不要把参数继续加到 `mount` 的签名上。
-  - `site/SiteMenu.kt` / `site/SiteTexts.kt`：`siteMenu()` 把 `Catalog.ENTRIES` 串成 kit 的
-    `DemoMenu`（组、图标、页面工厂都在这里），`siteTexts` 是 kit `Translations<SiteTexts>` 的实现。
+  - `site/SiteMenu.kt` / `site/SiteTexts.kt`：`object SiteMenu { val menu }` 把 `Catalog.ENTRIES` 串成 kit 的
+    `DemoMenu`（组、图标、页面工厂都在这里），`object SiteTexts { val translations }` 是 kit
+    `Translations<SiteTexts>` 的实现。
     **组与条目只有一份声明**：抽屉分组、总览页的分组标题与图标都从它读，不要在页面里再写一遍。
   - `site/LegacyPage.kt`：`PageSwapHost`（`<ktjs-page-swap>`）与 `RebuiltPage`。**这是过渡态**：绝大多数
     页面仍在构建时用 `tr(zh, en)` 取文案，切语言只能整页重建（示例里的组件状态会丢）。逐页迁到 kit 页
