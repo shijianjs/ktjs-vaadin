@@ -54,45 +54,6 @@ private external interface ReportRow {
     var status: String
 }
 
-/** Local stand-in for `getReports()` of the docs backend. */
-private const val SIMULATED_REPORTS =
-    """
-    [
-      {"report": "Q3 revenue", "due": "Mar 12, 2026", "assignee": "Ada Lovelace", "status": "completed"},
-      {"report": "Customer survey", "due": "Mar 18, 2026", "assignee": "Grace Hopper", "status": "in-progress"},
-      {"report": "Roadmap", "due": "Apr 2, 2026", "assignee": "Margaret Hamilton", "status": "on-hold"},
-      {"report": "Budget review", "due": "Apr 9, 2026", "assignee": "Frances Allen", "status": "cancelled"}
-    ]
-    """
-
-/** Local stand-in for `getUserPermissions()` of the docs backend. */
-private const val SIMULATED_PERMISSIONS =
-    """
-    [
-      {"name": "Ada Lovelace", "view": true, "comment": true, "edit": true},
-      {"name": "Grace Hopper", "view": true, "comment": true, "edit": false},
-      {"name": "Margaret Hamilton", "view": true, "comment": false, "edit": false},
-      {"name": "Frances Allen", "view": false, "comment": false, "edit": false}
-    ]
-    """
-
-/** A text badge; [themes] are theme variants such as `BadgeVariants.success` or `BadgeVariants.filled`. */
-private fun textBadge(text: String, vararg themes: BadgeVariant): BadgeElement =
-    VaadinTagName.badge { textContent = text }.addTheme(*themes)
-
-/** An icon badge; the icon sits in the `icon` slot and the label in a span, so the label can be rebound. */
-private fun iconBadge(icon: String, vararg themes: BadgeVariant): BadgeElement =
-    VaadinTagName.badge().addTheme(*themes).also { badge ->
-        badge.append(VaadinTagName.icon { this.icon = icon }.also { it.slot = BadgeSlots.icon })
-        badge.append(HtmlTagName.span())
-    }
-
-/** The span an [iconBadge] keeps its label in. */
-private fun BadgeElement.labelSpan(): HTMLElement = children.item(1) as HTMLElement
-
-/** The four professions the interactive example offers, in the order they appear. */
-private val PROFESSIONS = listOf("engineer", "designer", "product-manager", "researcher")
-
 internal class BadgePage : DemoPage() {
 
     private val frame = PageFrame(ENTRY)
@@ -445,7 +406,9 @@ internal class BadgePage : DemoPage() {
         syncFilters()
     }
 
-    companion object : BadgePageDefaultReference() {        val ENTRY: CatalogEntry =
+    companion object : BadgePageDefaultReference() {
+
+        val ENTRY: CatalogEntry =
             CatalogEntry(
                 id = "badge",
                 group = Groups.DISPLAY,
@@ -459,5 +422,45 @@ internal class BadgePage : DemoPage() {
                 kitPage = { BadgePage.NAME() },
             )
 
-}
+        // ---- the page's own fixtures and builders, so they are not file-scope declarations ----
+
+    /** Local stand-in for `getReports()` of the docs backend. */
+    private const val SIMULATED_REPORTS =
+        """
+        [
+          {"report": "Q3 revenue", "due": "Mar 12, 2026", "assignee": "Ada Lovelace", "status": "completed"},
+          {"report": "Customer survey", "due": "Mar 18, 2026", "assignee": "Grace Hopper", "status": "in-progress"},
+          {"report": "Roadmap", "due": "Apr 2, 2026", "assignee": "Margaret Hamilton", "status": "on-hold"},
+          {"report": "Budget review", "due": "Apr 9, 2026", "assignee": "Frances Allen", "status": "cancelled"}
+        ]
+        """
+
+    /** Local stand-in for `getUserPermissions()` of the docs backend. */
+    private const val SIMULATED_PERMISSIONS =
+        """
+        [
+          {"name": "Ada Lovelace", "view": true, "comment": true, "edit": true},
+          {"name": "Grace Hopper", "view": true, "comment": true, "edit": false},
+          {"name": "Margaret Hamilton", "view": true, "comment": false, "edit": false},
+          {"name": "Frances Allen", "view": false, "comment": false, "edit": false}
+        ]
+        """
+
+    /** A text badge; [themes] are theme variants such as `BadgeVariants.success` or `BadgeVariants.filled`. */
+    private fun textBadge(text: String, vararg themes: BadgeVariant): BadgeElement =
+        VaadinTagName.badge { textContent = text }.addTheme(*themes)
+
+    /** An icon badge; the icon sits in the `icon` slot and the label in a span, so the label can be rebound. */
+    private fun iconBadge(icon: String, vararg themes: BadgeVariant): BadgeElement =
+        VaadinTagName.badge().addTheme(*themes).also { badge ->
+            badge.append(VaadinTagName.icon { this.icon = icon }.also { it.slot = BadgeSlots.icon })
+            badge.append(HtmlTagName.span())
+        }
+
+    /** The span an [iconBadge] keeps its label in. */
+    private fun BadgeElement.labelSpan(): HTMLElement = children.item(1) as HTMLElement
+
+    /** The four professions the interactive example offers, in the order they appear. */
+    private val PROFESSIONS = listOf("engineer", "designer", "product-manager", "researcher")
+    }
 }

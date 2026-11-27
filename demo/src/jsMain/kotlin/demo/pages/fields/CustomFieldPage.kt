@@ -347,11 +347,10 @@ internal class CustomFieldPage : DemoPage() {
                 required = true
                 inlineStyle.width = 9.rem
             }
+    /** A bare input announces itself twice: the placeholder and the label screen readers hear. */
+    private fun HTMLInputElement.nativeText(text: String) {
+        placeholder = text
+        ariaLabel = text
     }
-}
-
-/** A bare input announces itself twice: the placeholder and the label screen readers hear. */
-private fun HTMLInputElement.nativeText(text: String) {
-    placeholder = text
-    ariaLabel = text
+    }
 }

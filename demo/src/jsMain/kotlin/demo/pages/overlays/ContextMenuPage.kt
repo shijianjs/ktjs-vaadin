@@ -52,28 +52,6 @@ import web.cssom.ClassName
 import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
 import io.github.shijianjs.ktjs.vaadin.menubar.MenuBarVariants
 
-/** One menu entry: a label, optionally disabled, with a submenu, a class or a tooltip. */
-private fun entry(
-    text: String,
-    disabled: Boolean = false,
-    children: Array<ContextMenuItemData>? = null,
-    className: String? = null,
-    tooltip: String? = null,
-    tooltipPosition: String? = null,
-): ContextMenuItemData =
-    unsafeJso {
-        this.text = text
-        this.disabled = disabled
-        this.children = children
-        this.className = className
-        this.tooltip = tooltip
-        this.tooltipPosition = tooltipPosition
-    }
-
-/** A divider entry. */
-private fun divider(): ContextMenuItemData =
-    unsafeJso { component = HTMLElementOrString("hr") }
-
 internal class ContextMenuPage : DemoPage() {
 
     private val frame = PageFrame(ENTRY)
@@ -568,6 +546,29 @@ internal class ContextMenuPage : DemoPage() {
                 component = HTMLElementOrString(node)
                 this.children = children
             }
+
+        /** One menu entry: a label, optionally disabled, with a submenu, a class or a tooltip. */
+        private fun entry(
+            text: String,
+            disabled: Boolean = false,
+            children: Array<ContextMenuItemData>? = null,
+            className: String? = null,
+            tooltip: String? = null,
+            tooltipPosition: String? = null,
+        ): ContextMenuItemData =
+            unsafeJso {
+                this.text = text
+                this.disabled = disabled
+                this.children = children
+                this.className = className
+                this.tooltip = tooltip
+                this.tooltipPosition = tooltipPosition
+            }
+
+        /** A divider entry. */
+        private fun divider(): ContextMenuItemData =
+            unsafeJso { component = HTMLElementOrString("hr") }
+
         private val contextMenuTexts: Translations<ContextMenuTexts> = Translations(
             english,
             chinese,

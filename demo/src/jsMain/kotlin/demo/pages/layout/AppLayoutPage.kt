@@ -260,7 +260,9 @@ internal class AppLayoutPage : DemoPage() {
 
     }
 
-    companion object : AppLayoutPageDefaultReference() {        val ENTRY: CatalogEntry =
+    companion object : AppLayoutPageDefaultReference() {
+
+        val ENTRY: CatalogEntry =
             CatalogEntry(
                 id = "app-layout",
                 group = Groups.LAYOUT,
@@ -279,34 +281,34 @@ internal class AppLayoutPage : DemoPage() {
                 kitPage = { AppLayoutPage.NAME() },
             )
 
-}
+    }
 
-/**
- * An app layout example that stays inside its card. The layout fixes its drawer to the viewport,
- * so paint containment is what keeps the drawer and the navbar inside the example instead of over
- * the page chrome.
- */
-private fun boxedAppLayout(
-    height: Length? = null,
-    configure: AppLayoutElement.() -> Unit = {},
-): AppLayoutElement {
-    val layout = VaadinTagName.appLayout(configure)
-    if (height != null) layout.inlineStyle.height = height
-    layout.inlineStyle.contain = Contain.paint
-    return layout
-}
+    /**
+     * An app layout example that stays inside its card. The layout fixes its drawer to the viewport,
+     * so paint containment is what keeps the drawer and the navbar inside the example instead of over
+     * the page chrome.
+     */
+    private fun boxedAppLayout(
+        height: Length? = null,
+        configure: AppLayoutElement.() -> Unit = {},
+    ): AppLayoutElement {
+        val layout = VaadinTagName.appLayout(configure)
+        if (height != null) layout.inlineStyle.height = height
+        layout.inlineStyle.contain = Contain.paint
+        return layout
+    }
 
-/** A grid of demo people used by the scrolling examples of the app layout page. */private fun appPeopleGrid(rows: Int, allRowsVisible: Boolean): GridElement {
-    val grid = VaadinTagName.grid()
-    grid.items = gridItems(people(rows))
-    grid.allRowsVisible = allRowsVisible
-    grid.append(
-        VaadinTagName.gridColumn { path = "firstName" },
-        VaadinTagName.gridColumn { path = "lastName" },
-        VaadinTagName.gridColumn { path = "email" },
-        VaadinTagName.gridColumn { path = "profession" },
-    )
-    return grid
-
-}
+    /** A grid of demo people used by the scrolling examples of the app layout page. */
+    private fun appPeopleGrid(rows: Int, allRowsVisible: Boolean): GridElement {
+        val grid = VaadinTagName.grid()
+        grid.items = gridItems(people(rows))
+        grid.allRowsVisible = allRowsVisible
+        grid.append(
+            VaadinTagName.gridColumn { path = "firstName" },
+            VaadinTagName.gridColumn { path = "lastName" },
+            VaadinTagName.gridColumn { path = "email" },
+            VaadinTagName.gridColumn { path = "profession" },
+        )
+        return grid
+    }
 }
