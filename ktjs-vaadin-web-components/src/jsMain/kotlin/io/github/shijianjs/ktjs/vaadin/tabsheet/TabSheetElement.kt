@@ -78,12 +78,12 @@ object TabSheetEvents {
     /**
      * Fired when the `items` property changes.
      */
-    val itemsChanged: web.events.EventType<web.events.Event>
+    val itemsChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Array<io.github.shijianjs.ktjs.vaadin.tabs.TabElement>>>>
         get() = web.events.EventType("items-changed")
 
     /**
      * Fired when the `selected` property changes.
      */
-    val selectedChanged: web.events.EventType<web.events.Event>
+    val selectedChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Double>>>
         get() = web.events.EventType("selected-changed")
 }

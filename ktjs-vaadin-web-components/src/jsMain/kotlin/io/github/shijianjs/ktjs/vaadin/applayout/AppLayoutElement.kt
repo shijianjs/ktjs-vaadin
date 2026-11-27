@@ -184,18 +184,18 @@ object AppLayoutEvents {
     /**
      * Fired when the `drawerOpened` property changes.
      */
-    val drawerOpenedChanged: web.events.EventType<web.events.Event>
+    val drawerOpenedChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Boolean>>>
         get() = web.events.EventType("drawer-opened-changed")
 
     /**
      * Fired when the `overlay` property changes.
      */
-    val overlayChanged: web.events.EventType<web.events.Event>
+    val overlayChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Boolean>>>
         get() = web.events.EventType("overlay-changed")
 
     /**
      * Fired when the `primarySection` property changes.
      */
-    val primarySectionChanged: web.events.EventType<web.events.Event>
+    val primarySectionChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<String>>>
         get() = web.events.EventType("primary-section-changed")
 }

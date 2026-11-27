@@ -92,6 +92,6 @@ object GridTreeToggleEvents {
     /**
      * Fired when the `expanded` property changes.
      */
-    val expandedChanged: web.events.EventType<web.events.Event>
+    val expandedChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Boolean>>>
         get() = web.events.EventType("expanded-changed")
 }

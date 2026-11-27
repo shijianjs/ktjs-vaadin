@@ -263,7 +263,7 @@ object DialogEvents {
     /**
      * Fired when the dialog drag is started.
      */
-    val dragStart: web.events.EventType<web.events.Event>
+    val dragStart: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.dialog.DialogResizeDimensions>>
         get() = web.events.EventType("drag-start")
 
     /**
@@ -275,7 +275,7 @@ object DialogEvents {
     /**
      * Fired when the `opened` property changes.
      */
-    val openedChanged: web.events.EventType<web.events.Event>
+    val openedChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Boolean>>>
         get() = web.events.EventType("opened-changed")
 
     /**
@@ -287,6 +287,6 @@ object DialogEvents {
     /**
      * Fired when the dialog resize is started.
      */
-    val resizeStart: web.events.EventType<web.events.Event>
+    val resizeStart: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.dialog.DialogResizeDimensions>>
         get() = web.events.EventType("resize-start")
 }

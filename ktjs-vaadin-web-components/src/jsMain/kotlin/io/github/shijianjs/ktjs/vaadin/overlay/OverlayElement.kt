@@ -138,13 +138,13 @@ object OverlayEvents {
     /**
      * Fired when the `opened` property changes.
      */
-    val openedChanged: web.events.EventType<web.events.Event>
+    val openedChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Boolean>>>
         get() = web.events.EventType("opened-changed")
 
     /**
      * Fired when the opened overlay is about to be closed. Calling `preventDefault()` on the event cancels the closing.
      */
-    val vaadinOverlayClose: web.events.EventType<web.events.Event>
+    val vaadinOverlayClose: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.overlay.OverlayCloseDetail>>
         get() = web.events.EventType("vaadin-overlay-close")
 
     /**
@@ -162,18 +162,18 @@ object OverlayEvents {
     /**
      * Fired before the overlay is closed on Escape key press. Calling `preventDefault()` on the event cancels the closing.
      */
-    val vaadinOverlayEscapePress: web.events.EventType<web.events.Event>
+    val vaadinOverlayEscapePress: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.SourceEventDetail<web.keyboard.KeyboardEvent>>>
         get() = web.events.EventType("vaadin-overlay-escape-press")
 
     /**
      * Fired after the overlay is opened.
      */
-    val vaadinOverlayOpen: web.events.EventType<web.events.Event>
+    val vaadinOverlayOpen: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.overlay.OverlayDetail>>
         get() = web.events.EventType("vaadin-overlay-open")
 
     /**
      * Fired before the overlay is closed on outside click. Calling `preventDefault()` on the event cancels the closing.
      */
-    val vaadinOverlayOutsideClick: web.events.EventType<web.events.Event>
+    val vaadinOverlayOutsideClick: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.SourceEventDetail<web.mouse.MouseEvent>>>
         get() = web.events.EventType("vaadin-overlay-outside-click")
 }

@@ -169,6 +169,6 @@ object GridSelectionColumnEvents {
     /**
      * Fired when the `selectAll` property changes.
      */
-    val selectAllChanged: web.events.EventType<web.events.Event>
+    val selectAllChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Boolean>>>
         get() = web.events.EventType("select-all-changed")
 }

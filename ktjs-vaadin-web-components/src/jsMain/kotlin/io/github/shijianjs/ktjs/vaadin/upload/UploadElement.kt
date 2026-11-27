@@ -231,72 +231,72 @@ object UploadEvents {
     /**
      * Fired when a file is removed from the list.
      */
-    val fileRemove: web.events.EventType<web.events.Event>
+    val fileRemove: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.upload.UploadFileRemoveDetail>>
         get() = web.events.EventType("file-remove")
 
     /**
      * Fired when the `files` property changes.
      */
-    val filesChanged: web.events.EventType<web.events.Event>
+    val filesChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Array<io.github.shijianjs.ktjs.vaadin.upload.UploadFile>>>>
         get() = web.events.EventType("files-changed")
 
     /**
      * Fired when the `maxFilesReached` property changes.
      */
-    val maxFilesReachedChanged: web.events.EventType<web.events.Event>
+    val maxFilesReachedChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Boolean>>>
         get() = web.events.EventType("max-files-reached-changed")
 
     /**
      * Fired when upload abort is requested. If the default is prevented, the upload is not aborted.
      */
-    val uploadAbort: web.events.EventType<web.events.Event>
+    val uploadAbort: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.upload.UploadTransferDetail>>
         get() = web.events.EventType("upload-abort")
 
     /**
      * Fired before the XHR is opened. Useful for changing the request URL. If the default is prevented, the XHR is not opened.
      */
-    val uploadBefore: web.events.EventType<web.events.Event>
+    val uploadBefore: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.upload.UploadTransferDetail>>
         get() = web.events.EventType("upload-before")
 
     /**
      * Fired when the upload process fails.
      */
-    val uploadError: web.events.EventType<web.events.Event>
+    val uploadError: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.upload.UploadTransferDetail>>
         get() = web.events.EventType("upload-error")
 
     /**
      * Fired as many times as the progress is updated.
      */
-    val uploadProgress: web.events.EventType<web.events.Event>
+    val uploadProgress: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.upload.UploadTransferDetail>>
         get() = web.events.EventType("upload-progress")
 
     /**
      * Fired when the XHR has been opened but not sent yet. Useful for appending data to the FormData or modifying request parameters. If the default is prevented, the request is not sent.
      */
-    val uploadRequest: web.events.EventType<web.events.Event>
+    val uploadRequest: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.upload.UploadRequestDetail>>
         get() = web.events.EventType("upload-request")
 
     /**
      * Fired when the server response is received, before the component analyzes it. If the default is prevented, the component returns and the listener can handle `xhr` and `file` directly; otherwise the normal flow checks `xhr.status` and `file.error`, which can be modified to force a custom outcome.
      */
-    val uploadResponse: web.events.EventType<web.events.Event>
+    val uploadResponse: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.upload.UploadTransferDetail>>
         get() = web.events.EventType("upload-response")
 
     /**
      * Fired when retry upload is requested. If the default is prevented, the retry is not performed.
      */
-    val uploadRetry: web.events.EventType<web.events.Event>
+    val uploadRetry: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.upload.UploadTransferDetail>>
         get() = web.events.EventType("upload-retry")
 
     /**
      * Fired when the XHR is sent.
      */
-    val uploadStart: web.events.EventType<web.events.Event>
+    val uploadStart: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.upload.UploadTransferDetail>>
         get() = web.events.EventType("upload-start")
 
     /**
      * Fired when the upload process succeeds.
      */
-    val uploadSuccess: web.events.EventType<web.events.Event>
+    val uploadSuccess: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.upload.UploadTransferDetail>>
         get() = web.events.EventType("upload-success")
 }

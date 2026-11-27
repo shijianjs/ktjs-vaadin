@@ -115,6 +115,6 @@ object RadioButtonEvents {
     /**
      * Fired when the `checked` property changes.
      */
-    val checkedChanged: web.events.EventType<web.events.Event>
+    val checkedChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Boolean>>>
         get() = web.events.EventType("checked-changed")
 }

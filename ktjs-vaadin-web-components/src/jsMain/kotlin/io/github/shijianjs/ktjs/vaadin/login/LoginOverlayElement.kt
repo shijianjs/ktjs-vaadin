@@ -155,19 +155,19 @@ object LoginOverlayEvents {
     /**
      * Fired when the `description` property changes.
      */
-    val descriptionChanged: web.events.EventType<web.events.Event>
+    val descriptionChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<String>>>
         get() = web.events.EventType("description-changed")
 
     /**
      * Fired when the `disabled` property changes.
      */
-    val disabledChanged: web.events.EventType<web.events.Event>
+    val disabledChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Boolean>>>
         get() = web.events.EventType("disabled-changed")
 
     /**
      * Fired when the `error` property changes.
      */
-    val errorChanged: web.events.EventType<web.events.Event>
+    val errorChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Boolean>>>
         get() = web.events.EventType("error-changed")
 
     /**

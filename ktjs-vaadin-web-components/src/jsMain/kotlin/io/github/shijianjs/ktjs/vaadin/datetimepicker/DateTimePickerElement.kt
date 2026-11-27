@@ -343,7 +343,7 @@ object DateTimePickerEvents {
     /**
      * Fired when the `invalid` property changes.
      */
-    val invalidChanged: web.events.EventType<web.events.Event>
+    val invalidChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Boolean>>>
         get() = web.events.EventType("invalid-changed")
 
     /**
@@ -361,6 +361,6 @@ object DateTimePickerEvents {
     /**
      * Fired when the `value` property changes.
      */
-    val valueChanged: web.events.EventType<web.events.Event>
+    val valueChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<String>>>
         get() = web.events.EventType("value-changed")
 }

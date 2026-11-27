@@ -74,12 +74,12 @@ object GridSorterEvents {
     /**
      * Fired when the `direction` property changes.
      */
-    val directionChanged: web.events.EventType<web.events.Event>
+    val directionChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<String?>>>
         get() = web.events.EventType("direction-changed")
 
     /**
      * Fired when the `path` or `direction` property changes.
      */
-    val sorterChanged: web.events.EventType<web.events.Event>
+    val sorterChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.grid.GridSorterChangedDetail>>
         get() = web.events.EventType("sorter-changed")
 }

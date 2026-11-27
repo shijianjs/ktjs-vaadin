@@ -165,6 +165,6 @@ object GridSortColumnEvents {
     /**
      * Fired when the `direction` property changes.
      */
-    val directionChanged: web.events.EventType<web.events.Event>
+    val directionChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<String?>>>
         get() = web.events.EventType("direction-changed")
 }

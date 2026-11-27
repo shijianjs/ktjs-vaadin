@@ -220,6 +220,6 @@ object TooltipEvents {
     /**
      * Fired when the tooltip text content is changed.
      */
-    val contentChanged: web.events.EventType<web.events.Event>
+    val contentChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ContentDetail>>
         get() = web.events.EventType("content-changed")
 }

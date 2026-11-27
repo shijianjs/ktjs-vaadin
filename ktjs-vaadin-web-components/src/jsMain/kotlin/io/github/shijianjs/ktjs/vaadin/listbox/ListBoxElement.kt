@@ -85,18 +85,18 @@ object ListBoxEvents {
     /**
      * Fired when the `items` property changes.
      */
-    val itemsChanged: web.events.EventType<web.events.Event>
+    val itemsChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Array<web.dom.Element>>>>
         get() = web.events.EventType("items-changed")
 
     /**
      * Fired when the `selected` property changes. Not fired in multiple selection mode.
      */
-    val selectedChanged: web.events.EventType<web.events.Event>
+    val selectedChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Double>>>
         get() = web.events.EventType("selected-changed")
 
     /**
      * Fired when the `selectedValues` property changes. Not fired in single selection mode.
      */
-    val selectedValuesChanged: web.events.EventType<web.events.Event>
+    val selectedValuesChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Array<Double>>>>
         get() = web.events.EventType("selected-values-changed")
 }

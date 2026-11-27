@@ -974,9 +974,11 @@ const packages = fs
 
 const registry = new Map();
 const declarations = [];
+const packageDirs = new Map();
 
 for (const entry of packages) {
   const pkg = entry.name;
+  packageDirs.set(pkg, entry.dir);
   for (const module of entry.manifest.modules) {
     for (const declaration of module.declarations || []) {
       const record = {
@@ -1311,23 +1313,157 @@ function collectEvents(declaration) {
 }
 
 // Events whose payload is known. The manifests say `CustomEvent` and stop there — the shape lives in
-// the component's `.d.ts` (`type MenuBarItemSelectedEvent = CustomEvent<{ value: MenuBarItem }>`), out
-// of the generator's reach. Naming the detail here types the emitted `EventType`, so a caller reads
-// `event.detail.value` instead of casting the whole event to `dynamic`.
+// the component's `.d.ts` (`type MenuBarItemSelectedEvent = CustomEvent<{ value: MenuBarItem }>`), so the
+// payload is read from there (see `eventDetailKotlin`). `{ value: T }` becomes one generic detail type;
+// every other shape is named here, and its interface is declared by hand next to the component.
 //
-// The detail interface itself is maintained by hand next to the component's other types
-// (`menubar/MenuBarTypes.kt`), for the same reason the manifest stops at `CustomEvent`.
-const EVENT_DETAILS = new Map([
-  ['@vaadin/menu-bar|item-selected', 'io.github.shijianjs.ktjs.vaadin.menubar.MenuBarItemSelectedDetail'],
+// A shape the table does not know is reported, not guessed: the event stays `EventType<Event>` so the
+// gap is visible instead of being filled with `dynamic`.
+const VAADIN_EVENTS = 'io.github.shijianjs.ktjs.vaadin.events';
+const EVENT_DETAIL_OVERRIDES = new Map([
+  ['{ width: string; height: string; top: string; left: string }', 'io.github.shijianjs.ktjs.vaadin.dialog.DialogResizeDimensions'],
+  ['{ shiftClick: boolean; fromSorterClick: boolean }', 'io.github.shijianjs.ktjs.vaadin.grid.GridSorterChangedDetail'],
+  ['{ overlay: HTMLElement }', 'io.github.shijianjs.ktjs.vaadin.overlay.OverlayDetail'],
+  ['{ overlay: HTMLElement; sourceEvent?: Event }', 'io.github.shijianjs.ktjs.vaadin.overlay.OverlayCloseDetail'],
+  ['{ sourceEvent: MouseEvent }', `${VAADIN_EVENTS}.SourceEventDetail<web.mouse.MouseEvent>`],
+  ['{ sourceEvent: KeyboardEvent }', `${VAADIN_EVENTS}.SourceEventDetail<web.keyboard.KeyboardEvent>`],
+  ['{ content: string }', `${VAADIN_EVENTS}.ContentDetail`],
+  ['{ file: File }', 'io.github.shijianjs.ktjs.vaadin.upload.UploadFileEventDetail'],
+  ['{ file: UploadFile }', 'io.github.shijianjs.ktjs.vaadin.upload.UploadFileRemoveDetail'],
+  ['{ file: UploadFile; error: string }', 'io.github.shijianjs.ktjs.vaadin.upload.UploadFileRejectDetail'],
+  ['{ xhr: XMLHttpRequest; file: UploadFile }', 'io.github.shijianjs.ktjs.vaadin.upload.UploadTransferDetail'],
+  [
+    '{ xhr: XMLHttpRequest; file: UploadFile; uploadFormat: UploadFormat; requestBody: FormData | File; formData?: FormData }',
+    'io.github.shijianjs.ktjs.vaadin.upload.UploadRequestDetail',
+  ],
 ]);
+
+/** The typed `.d.ts` files a package ships: at the root and under `src/`. */
+function declarationFiles(dir) {
+  const pick = (parent) =>
+    fs.existsSync(parent)
+      ? fs
+          .readdirSync(parent)
+          .filter((name) => name.endsWith('.d.ts'))
+          .map((name) => path.join(parent, name))
+      : [];
+  return [...pick(dir), ...pick(path.join(dir, 'src'))];
+}
+
+/** `type Name = <body>;` pairs, with `;` inside an object or generic body not ending the alias. */
+function scanTypeAliases(text) {
+  const result = [];
+  const start = /(?:export\s+)?type\s+([A-Za-z_$][\w$]*)(?:<[^>]*>)?\s*=\s*/g;
+  let match;
+  while ((match = start.exec(text))) {
+    let depth = 0;
+    let end = -1;
+    for (let i = start.lastIndex; i < text.length; i++) {
+      const ch = text[i];
+      if (ch === '<' || ch === '{' || ch === '[' || ch === '(') depth += 1;
+      else if (ch === '>' || ch === '}' || ch === ']' || ch === ')') depth -= 1;
+      else if (ch === ';' && depth <= 0) {
+        end = i;
+        break;
+      }
+    }
+    if (end < 0) break;
+    result.push([match[1], text.slice(start.lastIndex, end).replace(/\s+/g, ' ').trim()]);
+    start.lastIndex = end + 1;
+  }
+  return result;
+}
+
+const typeAliasesCache = new Map();
+const eventAliasCache = new Map();
+
+/** Every `type` alias a package declares, by name. */
+function typeAliases(pkg, dir) {
+  let aliases = typeAliasesCache.get(pkg);
+  if (aliases) return aliases;
+  aliases = new Map();
+  for (const file of declarationFiles(dir)) {
+    for (const [name, body] of scanTypeAliases(fs.readFileSync(file, 'utf8'))) {
+      if (!aliases.has(name)) aliases.set(name, body);
+    }
+  }
+  typeAliasesCache.set(pkg, aliases);
+  return aliases;
+}
+
+/** The alias each event's `*EventMap` entry points at. */
+function eventAliases(pkg, dir) {
+  let events = eventAliasCache.get(pkg);
+  if (events) return events;
+  events = new Map();
+  for (const file of declarationFiles(dir)) {
+    const text = fs.readFileSync(file, 'utf8');
+    for (const map of text.matchAll(/interface\s+\w+EventMap\s*\{([^}]*)\}/g)) {
+      for (const entry of map[1].matchAll(/'([^']+)':\s*([A-Za-z_$][\w$]*)/g)) {
+        if (!events.has(entry[1])) events.set(entry[1], entry[2]);
+      }
+    }
+  }
+  eventAliasCache.set(pkg, events);
+  return events;
+}
+
+function followAliases(text, aliases) {
+  let value = text.trim();
+  for (let i = 0; i < 4 && /^[A-Za-z_$][\w$]*$/.test(value) && aliases.has(value); i += 1) {
+    value = aliases.get(value);
+  }
+  return value;
+}
+
+/** One spelling of an object shape: upstream writes `{ a: X; }` in one place and `{ a: X }` in another. */
+function normalizeShape(text) {
+  return text.replace(/\s+/g, ' ').replace(/;\s*\}/g, ' }').trim();
+}
+
+/** Events that ended up with a typed detail, and payloads upstream declares that stayed untyped. */
+const typedEvents = [];
+const untypedPayloads = [];
+
+/** The Kotlin `detail` type of one event, or `null` when upstream declares no payload for it. */
+function eventDetailKotlin(declaration, event) {
+  const dir = packageDirs.get(declaration.pkg);
+  if (!dir) return null;
+  const alias = eventAliases(declaration.pkg, dir).get(event.name);
+  if (!alias) return null;
+  const aliases = typeAliases(declaration.pkg, dir);
+  const body = followAliases(aliases.get(alias) ?? '', aliases);
+  const wrapped = /^(?:CustomEvent|UploadEvent)\s*<(.+)>$/s.exec(body);
+  if (!wrapped) return null;
+  const inner = followAliases(wrapped[1], aliases);
+  const value = /^\{\s*value:\s*(.+?)\s*\}$/s.exec(inner);
+  if (value) {
+    const mapped = mapType(followAliases(value[1], aliases), declaration.pkg);
+    if (mapped.includes('JsAny')) {
+      untypedPayloads.push(`${declaration.pkg}|${event.name}: ${inner}`);
+      return null;
+    }
+    const detail = `${VAADIN_EVENTS}.ValueDetail<${mapped}>`;
+    typedEvents.push(`${declaration.pkg}|${event.name}`);
+    return detail;
+  }
+  const override = EVENT_DETAIL_OVERRIDES.get(normalizeShape(inner));
+  if (override) {
+    typedEvents.push(`${declaration.pkg}|${event.name}`);
+  } else {
+    untypedPayloads.push(`${declaration.pkg}|${event.name}: ${inner}`);
+  }
+  return override ?? null;
+}
 
 /** The Kotlin type of one event: a `CustomEvent` of its detail where the payload is known, else `Event`. */
 function eventTypeType(declaration, event) {
-  const detail = EVENT_DETAILS.get(`${declaration.pkg}|${event.name}`);
+  const detail = eventDetailKotlin(declaration, event);
   return detail
     ? `web.events.EventType<web.events.CustomEvent<${detail}>>`
     : 'web.events.EventType<web.events.Event>';
 }
+
 
 function collectAttributes(declaration) {
   const result = new Map();
@@ -1838,3 +1974,4 @@ walk(TEST_OUT);
 
 for (const warning of warnings) console.warn(`warning: ${warning}`);
 console.log(`generated ${written.size} files`);
+console.log(`typed ${typedEvents.length} event payloads; ${untypedPayloads.length} declared but untyped`);

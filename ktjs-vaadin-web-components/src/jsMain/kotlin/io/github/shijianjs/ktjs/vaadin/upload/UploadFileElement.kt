@@ -151,18 +151,18 @@ object UploadFileEvents {
     /**
      * Fired when the abort button is pressed to request aborting the upload of this file.
      */
-    val fileAbort: web.events.EventType<web.events.Event>
+    val fileAbort: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.upload.UploadFileEventDetail>>
         get() = web.events.EventType("file-abort")
 
     /**
      * Fired when the retry button is pressed to request retrying the upload of this file.
      */
-    val fileRetry: web.events.EventType<web.events.Event>
+    val fileRetry: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.upload.UploadFileEventDetail>>
         get() = web.events.EventType("file-retry")
 
     /**
      * Fired when the start button is pressed to request starting the upload of this file.
      */
-    val fileStart: web.events.EventType<web.events.Event>
+    val fileStart: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.upload.UploadFileEventDetail>>
         get() = web.events.EventType("file-start")
 }

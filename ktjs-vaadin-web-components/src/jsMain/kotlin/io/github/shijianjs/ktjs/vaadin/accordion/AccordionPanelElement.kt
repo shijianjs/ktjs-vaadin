@@ -75,6 +75,6 @@ object AccordionPanelEvents {
     /**
      * Fired when the `opened` property changes.
      */
-    val openedChanged: web.events.EventType<web.events.Event>
+    val openedChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Boolean>>>
         get() = web.events.EventType("opened-changed")
 }

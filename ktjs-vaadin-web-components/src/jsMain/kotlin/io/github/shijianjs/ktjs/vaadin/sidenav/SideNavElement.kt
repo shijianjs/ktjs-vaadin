@@ -150,6 +150,6 @@ object SideNavEvents {
     /**
      * Fired when the `collapsed` property changes.
      */
-    val collapsedChanged: web.events.EventType<web.events.Event>
+    val collapsedChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<Boolean>>>
         get() = web.events.EventType("collapsed-changed")
 }
