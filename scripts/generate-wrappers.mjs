@@ -1589,6 +1589,84 @@ function emitMixin(declaration) {
   writeFile(path.join(kotlinDir(declaration.pkg), `${declaration.kotlinName}.kt`), content);
 }
 
+// ---------------------------------------------------------------------------
+// Slots
+//
+// The manifests say nothing machine-readable about slots: the list is prose (`Component's slots`
+// tables in a few descriptions) and `<slot name="…">` in the render. A slot belongs to the element
+// whose render writes it, so a tag's slots are those of the file declaring the class plus the files
+// declaring the mixins it uses — a mixin renders as part of the same element. The prose table is
+// merged on top because it is the only place naming pseudo-slots (app-layout's `touch-optimized`
+// never appears as a `<slot name>`).
+
+const slotCache = new Map();
+
+function slotNamesIn(file) {
+  let names = slotCache.get(file);
+  if (names) return names;
+  names = new Set();
+  if (fs.existsSync(file)) {
+    const text = fs.readFileSync(file, 'utf8');
+    for (const match of text.matchAll(/<slot\s+name="([^"]+)"/g)) names.add(match[1]);
+  }
+  slotCache.set(file, names);
+  return names;
+}
+
+/** The rows of a `Slot name | Description` markdown table in a declaration's description. */
+function describedSlots(description) {
+  const rows = new Map();
+  const lines = (description || '').split('\n');
+  const start = lines.findIndex((line) => /^\s*Slot name\s*\|/.test(line));
+  if (start < 0) return rows;
+  for (const line of lines.slice(start + 2)) {
+    if (!line.includes('|')) break;
+    const name = line.split('|')[0].trim().replace(/`/g, '').trim();
+    if (!name) break;
+    rows.set(name, line.slice(line.indexOf('|') + 1).trim());
+  }
+  return rows;
+}
+
+/** Every slot a tag accepts, with the description the manifest gives it when there is one. */
+function slotsOf(declaration) {
+  const described = describedSlots(declaration.description);
+  const names = new Set([...described.keys()].filter((name) => name !== 'no name'));
+  const visit = (current, depth) => {
+    if (!current || depth > 6) return;
+    const dir = packageDirs.get(current.pkg);
+    if (dir && current.module) {
+      for (const name of slotNamesIn(path.join(dir, current.module))) names.add(name);
+    }
+    for (const mixin of directMixins(current)) visit(mixin.declaration, depth + 1);
+  };
+  visit(declaration, 0);
+  return [...names].filter((name) => !name.includes('$')).sort().map((name) => [name, described.get(name)]);
+}
+
+function emitSlots(declaration) {
+  const slots = slotsOf(declaration);
+  if (slots.length === 0) return;
+  const objectName = `${declaration.name}Slots`;
+  const doc = [
+    '/**',
+    ` * Slot names of \`<${declaration.tagName}>\`.`,
+    ' *',
+    " * Read from the element's own render together with the mixins it uses (a mixin renders as part of",
+    ' * the same element), and from the manifest slot table where the package documents one — that is',
+    " * where a pseudo-slot such as app-layout's `touch-optimized` is named. `slot` itself is a `String`,",
+    ' * so these constants are what keeps a slot name from being retyped at every call site.',
+    ' */',
+    `object ${objectName} {`,
+  ];
+  for (const [name, description] of slots) {
+    if (description) doc.push('    /**', `     * ${description.replace(/\*\//g, '* /')}`, '     */');
+    doc.push(`    const val ${id(camel(name))}: String = "${name}"`);
+  }
+  doc.push('}');
+  writeFile(path.join(kotlinDir(declaration.pkg), `${objectName}.kt`), `${header(declaration.pkg)}\n${doc.join('\n')}`);
+}
+
 function emitClass(declaration) {
   const superType = superclassOf(declaration);
   const base = typeof superType === 'string' ? superType : superType ? superType.kotlinFqn : null;
@@ -1866,7 +1944,10 @@ function emitVaadinTagName() {
 for (const declaration of declarations) {
   if (!declaration.isExported) continue;
   if (declaration.kind === 'mixin') emitMixin(declaration);
-  else if (declaration.kind === 'class') emitClass(declaration);
+  else if (declaration.kind === 'class') {
+    emitClass(declaration);
+    if (declaration.tagName) emitSlots(declaration);
+  }
 }
 
 emitVaadinTagName();
