@@ -251,6 +251,37 @@ class ShowcaseTest {
         assertTrue(drawerOpened(page), "the toggle opens the drawer again")
     }
 
+    /**
+     * The chrome hides the docs menu with `hidden` when a demo has no docs URL, and the attribute has
+     * to actually take the element out of the layout — the layout is the one place where a rule on the
+     * slotted content could beat the UA's `[hidden]`. So this probes inside the real actions row.
+     */
+    @RetryingTest(maxAttempts = 2)
+    fun `hidden takes a slotted child out of the actions row`(page: Page) {
+        @Suppress("UNCHECKED_CAST")
+        val probe = page.evaluate(
+            """() => {
+                const layout = document.querySelector('ktjs-demo-layout').shadowRoot
+                    .querySelector('vaadin-horizontal-layout');
+                const element = document.createElement('div');
+                element.textContent = 'probe';
+                layout.appendChild(element);
+                const read = () => ({
+                    height: element.getBoundingClientRect().height,
+                    display: getComputedStyle(element).display,
+                });
+                const shown = read();
+                element.setAttribute('hidden', '');
+                const hidden = read();
+                element.remove();
+                return { shown, hidden };
+            }""",
+        ) as Map<String, Map<String, Any>>
+        assertTrue((probe["shown"]?.get("height") as? Number)?.toDouble()?.let { it > 0.0 } == true, "the probe has a box before being hidden")
+        assertEquals(0.0, (probe["hidden"]?.get("height") as? Number)?.toDouble(), "hidden drops the probe's box")
+        assertEquals("none", probe["hidden"]?.get("display"), "hidden renders as display: none")
+    }
+
     /** Reads the app layout's own state: the drawer element stays in the light DOM when closed. */
     private fun drawerOpened(page: Page): Boolean = page.evaluate(
         """() => document.querySelector('ktjs-demo-layout').shadowRoot
