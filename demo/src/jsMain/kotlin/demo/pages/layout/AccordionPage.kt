@@ -2,7 +2,7 @@ package demo.pages.layout
 
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Col
-import io.github.shijianjs.ktjs.dom.element.Hidden
+import io.github.shijianjs.ktjs.dom.element.hidden
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
@@ -100,15 +100,15 @@ internal class AccordionPage : DemoPage() {
                 textField("CVV"),) }
         wizard.append(
             step(customerIcon, { it.customerStep }, { it.continueLabel }, customerForm) {
-                customerIcon.hidden = Hidden(false)
+                customerIcon.hidden = hidden(false)
                 wizard.opened = 1.0
             },
             step(billingIcon, { it.billingStep }, { it.continueLabel }, billingForm) {
-                billingIcon.hidden = Hidden(false)
+                billingIcon.hidden = hidden(false)
                 wizard.opened = 2.0
             },
             step(paymentIcon, { it.paymentStep }, { it.finish }, paymentForm) {
-                paymentIcon.hidden = Hidden(false)
+                paymentIcon.hidden = hidden(false)
                 wizard.opened = -1.0
             },
         )
