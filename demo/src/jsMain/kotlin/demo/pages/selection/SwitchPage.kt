@@ -18,6 +18,7 @@ import demo.ui.PageMeta
 import demo.ui.Readout
 import demo.ui.listen
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
+import io.github.shijianjs.ktjs.vaadin.switch.SwitchSlots
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.switch.SwitchElement
 import io.github.shijianjs.ktjs.vaadin.switch.SwitchEvents
@@ -65,7 +66,7 @@ internal class SwitchPage : DemoPage() {
         val features = SectionBlock.NAME { show() }
         switchTexts.bind(features.heading) { textContent = it.featuresHeading }
         switchTexts.bind(features.hint) { textContent = it.featuresHint }
-        autosaveTooltip.slot = "tooltip"
+        autosaveTooltip.slot = SwitchSlots.tooltip
         autosave.append(autosaveTooltip)
         features.body.append(ExampleBox.NAME { add(autosave) })
         body.append(features.root)

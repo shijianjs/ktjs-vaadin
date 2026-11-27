@@ -6,6 +6,9 @@ import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
+import io.github.shijianjs.ktjs.vaadin.horizontallayout.HorizontalLayoutSlots
+import io.github.shijianjs.ktjs.vaadin.tabsheet.TabSheetSlots
+import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldSlots
 import web.aria.AriaRole
 import web.aria.menu
 import web.aria.menuitem
@@ -227,7 +230,7 @@ internal class PopoverPage : DemoPage() {
         popoverTexts.bind(rangeInput) { rangeInput.label = it.searchRange }
         rangeInput.id = ElementId("popover-range-field")
         rangeInput.inlineStyle.width = 340.px
-        rangeInput.append(VaadinTagName.icon { icon = "lumo:dropdown" }.also { it.slot = "suffix" })
+        rangeInput.append(VaadinTagName.icon { icon = "lumo:dropdown" }.also { it.slot = TextFieldSlots.suffix })
         popoverTexts.bind(presets) { presets.label = it.commonRanges }
         popoverTexts.bind(presets) { presets.placeholder = it.selectPreset }
         presets.inlineStyle.width = 100.pct
@@ -296,12 +299,12 @@ internal class PopoverPage : DemoPage() {
                         `var`(VaadinSharedCustomProperties.PADDING_L),
                         `var`(VaadinSharedCustomProperties.PADDING_S),
                     )
-                append(panelHeadingNode, markAllRead.also { it.slot = "end" })
+                append(panelHeadingNode, markAllRead.also { it.slot = HorizontalLayoutSlots.end })
             }
         popoverTexts.bind(unreadTab) { unreadTab.textContent = it.unread }
         popoverTexts.bind(allTab) { allTab.textContent = it.all }
         val tabs = VaadinTagName.tabs { append(unreadTab, allTab) }
-        tabs.slot = "tabs"
+        tabs.slot = TabSheetSlots.tabs
         val tabSheet = VaadinTagName.tabsheet { addTheme(TabSheetVariants.tabsSmall, TabSheetVariants.noPadding, TabSheetVariants.noBorder) }
         tabSheet.append(tabs)
         tabSheet.append(HtmlTagName.div { append(unreadList) }.apply { setAttribute("tab", "unread-tab") })

@@ -6,6 +6,7 @@ import io.github.shijianjs.ktjs.dom.element.hidden
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
+import io.github.shijianjs.ktjs.vaadin.accordion.AccordionPanelSlots
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
@@ -67,7 +68,7 @@ internal class AccordionPage : DemoPage() {
         ): AccordionPanelElement {
             val panel = VaadinTagName.accordionPanel()
             val headingNode = VaadinTagName.accordionHeading()
-            headingNode.slot = "summary"
+            headingNode.slot = AccordionPanelSlots.summary
             val titleNode = HtmlTagName.span()
             accordionTexts.bind(titleNode) { titleNode.textContent = copy(it) }
             headingNode.append(VaadinTagName.horizontalLayout { addTheme(HorizontalLayoutVariants.spacing) }.apply { append(titleNode, icon) })

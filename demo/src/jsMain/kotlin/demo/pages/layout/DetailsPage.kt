@@ -7,6 +7,8 @@ import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
+import io.github.shijianjs.ktjs.vaadin.badge.BadgeSlots
+import io.github.shijianjs.ktjs.vaadin.details.DetailsSlots
 import web.cssom.AlignItems
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -113,9 +115,9 @@ internal class DetailsPage : DemoPage() {
         detailsTexts.bind(summarySection.hint) { textContent = it.summaryHint }
         customDetails.dataTestAttr.value = "details-custom-summary"
         val summaryNode = VaadinTagName.detailsSummary()
-        summaryNode.slot = "summary"
+        summaryNode.slot = DetailsSlots.summary
         errorBadge.addTheme(BadgeVariants.error)
-        errorBadge.append(VaadinTagName.icon { icon = "vaadin:exclamation-circle" }.apply { slot = "icon" }, errorsSuffix)
+        errorBadge.append(VaadinTagName.icon { icon = "vaadin:exclamation-circle" }.apply { slot = BadgeSlots.icon }, errorsSuffix)
         summaryNode.append(
             VaadinTagName.horizontalLayout { addTheme(HorizontalLayoutVariants.spacing) }.apply {
                 inlineStyle.alignItems = AlignItems.center

@@ -1,6 +1,8 @@
 package demo.pages.buttons
 
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.vaadin.button.ButtonSlots
+import io.github.shijianjs.ktjs.vaadin.horizontallayout.HorizontalLayoutSlots
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.Catalog
 import demo.ui.REPO_SOURCE_ROOT
@@ -91,9 +93,9 @@ internal class ButtonPage : DemoPage() {
 
     private val dialogDeleteButton = VaadinTagName.button().addTheme(ButtonVariants.error)
 
-    private val dialogCancelButton = VaadinTagName.button().apply { slot = "end" }
+    private val dialogCancelButton = VaadinTagName.button().apply { slot = HorizontalLayoutSlots.end }
 
-    private val dialogCreateButton = VaadinTagName.button().addTheme(ButtonVariants.primary).apply { slot = "end" }
+    private val dialogCreateButton = VaadinTagName.button().addTheme(ButtonVariants.primary).apply { slot = HorizontalLayoutSlots.end }
 
     private val links = mutableListOf<HTMLAnchorElement>()
 
@@ -142,10 +144,10 @@ internal class ButtonPage : DemoPage() {
         if (addItemButton.childElementCount == 0) {
             addItemButton.append(VaadinTagName.icon { icon = "vaadin:plus" })
             closeButton.append(VaadinTagName.icon { icon = "vaadin:close" })
-            closeTooltip.slot = "tooltip"
+            closeTooltip.slot = ButtonSlots.tooltip
             closeButton.append(closeTooltip)
-            leftButton.append(VaadinTagName.icon { icon = "vaadin:arrow-left" }.apply { slot = "prefix" })
-            rightButton.append(VaadinTagName.icon { icon = "vaadin:arrow-right" }.apply { slot = "suffix" })
+            leftButton.append(VaadinTagName.icon { icon = "vaadin:arrow-left" }.apply { slot = ButtonSlots.prefix })
+            rightButton.append(VaadinTagName.icon { icon = "vaadin:arrow-right" }.apply { slot = ButtonSlots.suffix })
         }
         section.body.append(ExampleBox.NAME { add(Row.NAME { add(addItemButton, closeButton, leftButton, rightButton) }) })
         return section.root

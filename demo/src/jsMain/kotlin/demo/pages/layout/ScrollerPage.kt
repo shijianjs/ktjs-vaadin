@@ -6,6 +6,7 @@ import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.vaadin.card.CardSlots
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
@@ -67,7 +68,7 @@ internal class ScrollerPage : DemoPage() {
         scroller.inlineStyle.maxHeight = 18.rem
         scroller.append(eventMarkdown)
         eventCard.inlineStyle.maxWidth = 25.rem
-        addToCalendar.slot = "footer"
+        addToCalendar.slot = CardSlots.footer
         eventCard.append(scroller, addToCalendar)
         basic.body.append(ExampleBox.NAME { add(eventCard) })
         body.append(basic.root)

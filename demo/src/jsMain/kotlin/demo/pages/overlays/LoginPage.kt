@@ -6,6 +6,7 @@ import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
+import io.github.shijianjs.ktjs.vaadin.login.LoginOverlaySlots
 import web.cssom.Color
 import web.cssom.TextAlign
 import web.cssom.deg
@@ -149,14 +150,14 @@ internal class LoginPage : DemoPage() {
         loginTexts.bind(overlayParts.hint) { textContent = it.partsHint }
         val codeOverlay = VaadinTagName.loginOverlay { opened = false }
         codeOverlay.noAutofocus = true
-        val codeField = VaadinTagName.integerField { slot = "custom-form-area" }
+        val codeField = VaadinTagName.integerField { slot = LoginOverlaySlots.customFormArea }
         loginTexts.bind(codeField) { codeField.label = it.oneTimeCode }
         codeOverlay.append(codeField)
         val footerOverlay = VaadinTagName.loginOverlay { opened = false }
         footerOverlay.noAutofocus = true
         val footerNote = HtmlTagName.p()
         loginTexts.bind(footerNote) { textContent = it.privacyNote }
-        footerNote.slot = "footer"
+        footerNote.slot = LoginOverlaySlots.footer
         footerNote.inlineStyle.textAlign = TextAlign.center
         footerOverlay.append(footerNote)
         val openCode = openOverlay(codeOverlay)

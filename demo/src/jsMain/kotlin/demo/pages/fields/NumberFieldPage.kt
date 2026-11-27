@@ -9,6 +9,8 @@ import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.vaadin.formlayout.FormItemSlots
+import io.github.shijianjs.ktjs.vaadin.numberfield.NumberFieldSlots
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.CatalogEntry
 import demo.Catalog
@@ -92,7 +94,7 @@ internal class NumberFieldPage : DemoPage() {
 
         fun labelNode(copy: (NumberFieldTexts) -> String): HTMLElement =
             HtmlTagName.label().apply {
-                slot = "label"
+                slot = FormItemSlots.label
                 numberFieldTexts.bind(this) { textContent = copy(it) }
             }
 
@@ -103,10 +105,10 @@ internal class NumberFieldPage : DemoPage() {
         balance.value = "200"
         numberFieldTexts.bind(balance) { balance.label = it.balance }
         balance.dataTestAttr.value = "number-field-basic"
-        balance.append(HtmlTagName.span { textContent = "$" }.apply { slot = "prefix" })
+        balance.append(HtmlTagName.span { textContent = "$" }.apply { slot = NumberFieldSlots.prefix })
         val balanceEur = number { it.balance }
         balanceEur.value = "200"
-        balanceEur.append(HtmlTagName.span { textContent = "€" }.apply { slot = "suffix" })
+        balanceEur.append(HtmlTagName.span { textContent = "€" }.apply { slot = NumberFieldSlots.suffix })
         balance.listen(NumberFieldEvents.valueChanged) { showBalance() }
         val basicLayout =
             VaadinTagName.formLayout {
@@ -127,7 +129,7 @@ internal class NumberFieldPage : DemoPage() {
         val adultsItem = VaadinTagName.formItem()
         adultsItem.append(labelNode { it.adults }, adults)
         val childrenItem = VaadinTagName.formItem()
-        val childrenLabel = HtmlTagName.label().apply { slot = "label" }
+        val childrenLabel = HtmlTagName.label().apply { slot = FormItemSlots.label }
         val childrenTitle = HtmlTagName.span()
         numberFieldTexts.bind(childrenTitle) { childrenTitle.textContent = it.children }
         val childrenAge = HtmlTagName.span()
@@ -217,12 +219,12 @@ internal class NumberFieldPage : DemoPage() {
         numberFieldTexts.bind(featured) { featured.placeholder = it.placeholder }
         featured.clearButtonVisible = true
         featured.dataTestAttr.value = "number-field-features"
-        val featuredTooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
+        val featuredTooltip = VaadinTagName.tooltip().apply { slot = NumberFieldSlots.tooltip }
         numberFieldTexts.bind(featuredTooltip) { featuredTooltip.text = it.tooltipText }
         featured.append(
             featuredTooltip,
-            HtmlTagName.span { textContent = "$" }.apply { slot = "prefix" },
-            VaadinTagName.icon { icon = "vaadin:dollar" }.apply { slot = "suffix" },
+            HtmlTagName.span { textContent = "$" }.apply { slot = NumberFieldSlots.prefix },
+            VaadinTagName.icon { icon = "vaadin:dollar" }.apply { slot = NumberFieldSlots.suffix },
         )
         features.body.append(ExampleBox.NAME { add(featured) })
         body.append(features.root)

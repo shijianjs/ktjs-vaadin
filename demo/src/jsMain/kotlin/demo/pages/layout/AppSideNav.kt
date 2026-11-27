@@ -6,6 +6,7 @@ import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
+import io.github.shijianjs.ktjs.vaadin.sidenav.SideNavItemSlots
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.sidenav.SideNavElement
@@ -45,7 +46,7 @@ internal class AppSideNav : CustomElementAdapter() {
         VaadinTagName.sideNavItem().apply {
             val label = HtmlTagName.span()
             appSideNavTexts.bind(label) { label.textContent = copy(it) }
-            append(VaadinTagName.icon { icon = iconName }.apply { slot = "prefix" }, label)
+            append(VaadinTagName.icon { icon = iconName }.apply { slot = SideNavItemSlots.prefix }, label)
         }
 
     companion object : AppSideNavDefaultReference(name = "demo-app-side-nav") {

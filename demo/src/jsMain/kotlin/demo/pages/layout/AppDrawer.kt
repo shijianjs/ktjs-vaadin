@@ -3,6 +3,7 @@ package demo.pages.layout
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.vaadin.applayout.AppLayoutSlots
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 
 /**
@@ -18,7 +19,7 @@ internal class AppDrawer : CustomElementAdapter() {
     }
 
     override fun connectedCallback() {
-        slot = "drawer"
+        slot = AppLayoutSlots.drawer
     }
 
     companion object : AppDrawerDefaultReference()

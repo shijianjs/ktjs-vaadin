@@ -9,6 +9,7 @@ import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldSlots
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.CatalogEntry
 import demo.Catalog
@@ -77,7 +78,7 @@ internal class EmailFieldPage : DemoPage() {
         emailFieldTexts.bind(emailField) { emailField.helperText = it.helper }
         emailFieldTexts.bind(emailField) { emailField.errorMessage = it.invalidMessage }
         emailField.dataTestAttr.value = "email-field"
-        emailField.append(VaadinTagName.icon { icon = "lumo:user" }.apply { slot = "prefix" })
+        emailField.append(VaadinTagName.icon { icon = "lumo:user" }.apply { slot = TextFieldSlots.prefix })
         fun syncValidity() {
             showValidity()
         }
@@ -98,11 +99,11 @@ internal class EmailFieldPage : DemoPage() {
         emailFieldTexts.bind(featureField) { featureField.label = it.label }
         emailFieldTexts.bind(featureField) { featureField.helperText = it.helperText }
         emailFieldTexts.bind(featureField) { featureField.placeholder = it.placeholder }
-        val featureTooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
+        val featureTooltip = VaadinTagName.tooltip().apply { slot = TextFieldSlots.tooltip }
         emailFieldTexts.bind(featureTooltip) { featureTooltip.text = it.tooltipText }
         featureField.append(
             featureTooltip,
-            VaadinTagName.icon { icon = "vaadin:envelope" }.apply { slot = "prefix" },
+            VaadinTagName.icon { icon = "vaadin:envelope" }.apply { slot = TextFieldSlots.prefix },
         )
         features.body.append(ExampleBox.NAME { add(featureField) })
         body.append(features.root)

@@ -6,6 +6,7 @@ import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
+import io.github.shijianjs.ktjs.vaadin.horizontallayout.HorizontalLayoutSlots
 import web.cssom.AlignItems
 import web.cssom.px
 import web.cssom.rem
@@ -101,7 +102,7 @@ internal class NotificationPage : DemoPage() {
     }
 
     private fun closeButton(bar: HTMLElement, copy: NotificationTexts, onClick: () -> Unit) {
-        bar.append(CloseIcon.NAME { show(copy.close, onClick) }.also { it.slot = "end" })
+        bar.append(CloseIcon.NAME { show(copy.close, onClick) }.also { it.slot = HorizontalLayoutSlots.end })
     }
 
     private fun actionButton(
@@ -111,7 +112,7 @@ internal class NotificationPage : DemoPage() {
         onClick: () -> Unit,
     ) {
         val button = VaadinTagName.button { textContent = label }
-        if (slotEnd) button.slot = "end"
+        if (slotEnd) button.slot = HorizontalLayoutSlots.end
         button.clickEvent.addHandler { onClick() }
         bar.append(button)
     }

@@ -7,6 +7,7 @@ import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.element.setCustomProperty
+import io.github.shijianjs.ktjs.vaadin.applayout.AppLayoutSlots
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
@@ -73,7 +74,7 @@ internal class AppLayoutPage : DemoPage() {
         fun navTitle(copy: (AppLayoutTexts) -> String): HTMLElement {
             val node = HtmlTagName.h3()
             AppLayoutTexts.translations.bind(node) { node.textContent = copy(it) }
-            node.slot = "navbar"
+            node.slot = AppLayoutSlots.navbar
             node.inlineStyle.margin = Margin(0.px, 0.px)
             return node
         }
@@ -99,7 +100,7 @@ internal class AppLayoutPage : DemoPage() {
         val navbarLayout = boxedAppLayout(12.rem)
         navbarLayout.dataTestAttr.value = "app-layout-navbar"
         val navLinks = VaadinTagName.horizontalLayout().apply {
-            slot = "navbar"
+            slot = AppLayoutSlots.navbar
             inlineStyle.flex = number(1.0)
             inlineStyle.height = 2.25.rem
             inlineStyle.justifyContent = JustifyContent.center
@@ -185,7 +186,7 @@ internal class AppLayoutPage : DemoPage() {
         bottomLayout.dataTestAttr.value = "app-layout-bottom"
         bottomLayout.setCustomProperty(AppLayoutCustomProperties.TOUCH_OPTIMIZED, "true")
         val bottomNav = VaadinTagName.horizontalLayout().apply {
-            slot = "navbar touch-optimized"
+            slot = "${AppLayoutSlots.navbar} ${AppLayoutSlots.touchOptimized}"
             inlineStyle.width = 100.pct
             inlineStyle.justifyContent = JustifyContent.spaceEvenly
             append(
@@ -210,10 +211,10 @@ internal class AppLayoutPage : DemoPage() {
         secondaryLayout.dataTestAttr.value = "app-layout-secondary"
         val drawerTitle = HtmlTagName.h3()
         AppLayoutTexts.translations.bind(drawerTitle) { textContent = it.myApp }
-        drawerTitle.slot = "drawer"
+        drawerTitle.slot = AppLayoutSlots.drawer
         drawerTitle.inlineStyle.margin = `var`(LumoCustomProperties.SPACE_M)
         val secondaryNavbar = VaadinTagName.verticalLayout().apply {
-            slot = "navbar"
+            slot = AppLayoutSlots.navbar
             inlineStyle.padding = Padding(`var`(LumoCustomProperties.SPACE_S), `var`(LumoCustomProperties.SPACE_M))
         }
         val orderHeading = HtmlTagName.h4()

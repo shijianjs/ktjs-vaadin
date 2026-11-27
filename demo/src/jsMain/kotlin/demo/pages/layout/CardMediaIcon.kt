@@ -4,6 +4,7 @@ import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
+import io.github.shijianjs.ktjs.vaadin.card.CardSlots
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import web.cssom.`var`
@@ -26,7 +27,7 @@ internal class CardMediaIcon : CustomElementAdapter() {
 
     /** The host is the slot the card reads; an attribute may not be set before the element connects. */
     override fun connectedCallback() {
-        slot = "media"
+        slot = CardSlots.media
     }
 
     companion object : CardMediaIconDefaultReference(name = "demo-card-media-icon")

@@ -7,6 +7,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.vaadin.menubar.MenuBarSlots
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
@@ -439,7 +440,7 @@ internal class MenuBarPage : DemoPage() {
             )
         }
         tooltipBar.addTheme(MenuBarVariants.icon)
-        tooltipBar.append(VaadinTagName.tooltip().apply { slot = "tooltip" })
+        tooltipBar.append(VaadinTagName.tooltip().apply { slot = MenuBarSlots.tooltip })
         tooltips.body.append(ExampleBox.NAME { add(tooltipBar) })
         body.append(tooltips.root)
 

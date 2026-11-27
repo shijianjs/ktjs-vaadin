@@ -8,6 +8,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
+import io.github.shijianjs.ktjs.vaadin.textarea.TextAreaSlots
 import web.cssom.Margin
 import web.cssom.`var`
 import web.cssom.pct
@@ -117,12 +118,12 @@ internal class TextAreaPage : DemoPage() {
         textAreaTexts.bind(featureField) { featureField.placeholder = it.placeholder }
         featureField.clearButtonVisible = true
         featureField.inlineStyle.width = 100.pct
-        val tooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
+        val tooltip = VaadinTagName.tooltip().apply { slot = TextAreaSlots.tooltip }
         textAreaTexts.bind(tooltip) { tooltip.text = it.tooltipText }
         featureField.append(
             tooltip,
-            VaadinTagName.icon { icon = "vaadin:vaadin-h" }.apply { slot = "prefix" },
-            HtmlTagName.span { textContent = ":)" }.apply { slot = "suffix" },
+            VaadinTagName.icon { icon = "vaadin:vaadin-h" }.apply { slot = TextAreaSlots.prefix },
+            HtmlTagName.span { textContent = ":)" }.apply { slot = TextAreaSlots.suffix },
         )
         features.body.append(ExampleBox.NAME { add(featureField) })
         body.append(features.root)

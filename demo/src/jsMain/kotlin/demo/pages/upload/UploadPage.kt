@@ -22,6 +22,7 @@ import demo.ui.Readout
 import demo.ui.jsObject
 import demo.ui.listen
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
+import io.github.shijianjs.ktjs.vaadin.upload.UploadSlots
 import web.cssom.BoxSizing
 import web.cssom.`var`
 import web.cssom.Border
@@ -313,7 +314,7 @@ internal class UploadPage : DemoPage() {
         val primaryButton = VaadinTagName.button { textContent = "" }
         uploadTexts.bind(primaryButton) { textContent = it.uploadPdf }
         primaryButton.addTheme(ButtonVariants.primary)
-        primaryButton.slot = "add-button"
+        primaryButton.slot = UploadSlots.addButton
         val buttonUpload = mockedUpload {
             maxFiles = 1.0
             accept = "application/pdf,.pdf"
@@ -347,11 +348,11 @@ internal class UploadPage : DemoPage() {
         val privacy = HtmlTagName.a { textContent = ""; href = "https://vaadin.com/privacy-policy" }
         uploadTexts.bind(privacy) { privacy.textContent = it.privacyPolicy }
         val dropLabelHolder = HtmlTagName.span().apply {
-            slot = "drop-label"
+            slot = UploadSlots.dropLabel
             append(dropLabelText, privacy)
         }
         dropLabel.append(
-            VaadinTagName.icon { icon = "vaadin:cloud-upload" }.apply { slot = "drop-label-icon" },
+            VaadinTagName.icon { icon = "vaadin:cloud-upload" }.apply { slot = UploadSlots.dropLabelIcon },
             dropLabelHolder,
         )
         val dropCaption = HtmlTagName.p()

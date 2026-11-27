@@ -15,6 +15,7 @@ import demo.bi
 import demo.ui.PageFrame
 import demo.ui.PageMeta
 import demo.dataColspanAttr
+import io.github.shijianjs.ktjs.vaadin.formlayout.FormItemSlots
 import js.objects.unsafeJso
 import io.github.shijianjs.ktjs.vaadin.emailfield.EmailFieldElement
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
@@ -47,7 +48,7 @@ internal class FormLayoutPage : DemoPage() {
 
         fun item(copy: (FormLayoutTexts) -> String, field: HTMLElement): HTMLElement {
             val formItem = VaadinTagName.formItem()
-            val labelNode = HtmlTagName.label().apply { slot = "label" }
+            val labelNode = HtmlTagName.label().apply { slot = FormItemSlots.label }
             formLayoutTexts.bind(labelNode) { labelNode.textContent = copy(it) }
             formItem.append(labelNode, field)
             return formItem

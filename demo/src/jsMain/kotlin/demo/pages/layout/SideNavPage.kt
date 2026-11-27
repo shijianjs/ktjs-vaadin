@@ -7,6 +7,9 @@ import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
+import io.github.shijianjs.ktjs.vaadin.badge.BadgeSlots
+import io.github.shijianjs.ktjs.vaadin.sidenav.SideNavItemSlots
+import io.github.shijianjs.ktjs.vaadin.sidenav.SideNavSlots
 import web.cssom.pct
 import web.cssom.rem
 import web.html.HTMLElement
@@ -76,7 +79,7 @@ internal class SideNavPage : DemoPage() {
                     configure()
                 }
             sideNavTexts.bind(node) { node.textContent = copy(it) }
-            if (iconName != null) node.append(VaadinTagName.icon { icon = iconName }.apply { slot = "prefix" })
+            if (iconName != null) node.append(VaadinTagName.icon { icon = iconName }.apply { slot = SideNavItemSlots.prefix })
             return node
         }
 
@@ -91,7 +94,7 @@ internal class SideNavPage : DemoPage() {
 
         fun badgeSuffix(copy: (SideNavTexts) -> String): io.github.shijianjs.ktjs.vaadin.badge.BadgeElement {
             val badge = VaadinTagName.badge { number = 12.0 }.addTheme(BadgeVariants.filled, BadgeVariants.numberOnly)
-            badge.slot = "suffix"
+            badge.slot = SideNavItemSlots.suffix
             sideNavTexts.bind(badge) { badge.ariaLabel = copy(it) }
             return badge
         }
@@ -138,9 +141,9 @@ internal class SideNavPage : DemoPage() {
                 item({ it.inbox }, "vaadin:envelope", "/inbox") { append(badgeSuffix { it.unreadMessages }) },
                 item({ it.calendar }, "vaadin:calendar", "/calendar") {
                     val badge = VaadinTagName.badge().addTheme(BadgeVariants.error, BadgeVariants.iconOnly)
-                    badge.slot = "suffix"
+                    badge.slot = SideNavItemSlots.suffix
                     sideNavTexts.bind(badge) { badge.ariaLabel = it.upcomingAppointment }
-                    badge.append(VaadinTagName.icon { icon = "vaadin:bell" }.apply { slot = "icon" })
+                    badge.append(VaadinTagName.icon { icon = "vaadin:bell" }.apply { slot = BadgeSlots.icon })
                     append(badge)
                 },
             )
@@ -154,16 +157,16 @@ internal class SideNavPage : DemoPage() {
         val messages =
             item({ it.messages }, "vaadin:envelope", "/messages") {
                 append(
-                    item({ it.inbox }, "vaadin:inbox", "/inbox") { slot = "children" },
-                    item({ it.sent }, "vaadin:paperplane", "/sent") { slot = "children" },
-                    item({ it.trash }, "vaadin:trash", "/trash") { slot = "children" },
+                    item({ it.inbox }, "vaadin:inbox", "/inbox") { slot = SideNavItemSlots.children },
+                    item({ it.sent }, "vaadin:paperplane", "/sent") { slot = SideNavItemSlots.children },
+                    item({ it.trash }, "vaadin:trash", "/trash") { slot = SideNavItemSlots.children },
                 )
             }
         val admin =
             item({ it.admin }, "vaadin:cog") {
                 append(
-                    item({ it.users }, "vaadin:group", "/users") { slot = "children" },
-                    item({ it.permissions }, "vaadin:key", "/permissions") { slot = "children" },
+                    item({ it.users }, "vaadin:group", "/users") { slot = SideNavItemSlots.children },
+                    item({ it.permissions }, "vaadin:key", "/permissions") { slot = SideNavItemSlots.children },
                 )
             }
         val hierarchyNav = navOf(messages, admin)
@@ -176,7 +179,7 @@ internal class SideNavPage : DemoPage() {
         sideNavTexts.bind(labelled.hint) { textContent = it.labelledHint }
         fun labelNode(copy: (SideNavTexts) -> String): HTMLElement =
             HtmlTagName.span().also { node ->
-                node.slot = "label"
+                node.slot = SideNavSlots.label
                 sideNavTexts.bind(node) { node.textContent = copy(it) }
             }
         val messagesNav =

@@ -6,6 +6,8 @@ import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
+import io.github.shijianjs.ktjs.vaadin.button.ButtonSlots
+import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldSlots
 import web.cssom.Border
 import web.cssom.None
 import web.cssom.Padding
@@ -51,22 +53,22 @@ internal class TooltipPage : DemoPage() {
         tooltipTexts.bind(buttonWithTooltip) { textContent = it.hoverMe }
         val buttonTooltip = VaadinTagName.tooltip()
         tooltipTexts.bind(buttonTooltip) { buttonTooltip.text = it.buttonHint }
-        buttonTooltip.slot = "tooltip"
+        buttonTooltip.slot = ButtonSlots.tooltip
         buttonWithTooltip.append(buttonTooltip)
         val fieldWithTooltip = VaadinTagName.textField()
         tooltipTexts.bind(fieldWithTooltip) { fieldWithTooltip.label = it.fieldLabel }
         tooltipTexts.bind(fieldWithTooltip) { fieldWithTooltip.placeholder = it.fieldPlaceholder }
         val fieldTooltip = VaadinTagName.tooltip()
         tooltipTexts.bind(fieldTooltip) { fieldTooltip.text = it.fieldHint }
-        fieldTooltip.slot = "tooltip"
+        fieldTooltip.slot = TextFieldSlots.tooltip
         fieldWithTooltip.append(fieldTooltip)
         val searchField = VaadinTagName.textField()
         tooltipTexts.bind(searchField) { searchField.placeholder = it.search }
         val searchTooltip = VaadinTagName.tooltip()
         tooltipTexts.bind(searchTooltip) { searchTooltip.text = it.exactPhrase }
-        searchTooltip.slot = "tooltip"
+        searchTooltip.slot = TextFieldSlots.tooltip
         searchField.append(
-            VaadinTagName.icon { icon = "lumo:search" }.also { it.slot = "prefix" },
+            VaadinTagName.icon { icon = "lumo:search" }.also { it.slot = TextFieldSlots.prefix },
             searchTooltip,
         )
         slotted.body.append(ExampleBox.NAME { add(Row.NAME { add(buttonWithTooltip, fieldWithTooltip, searchField) }) })
@@ -99,7 +101,7 @@ internal class TooltipPage : DemoPage() {
         tooltipTexts.bind(manualField) { manualField.placeholder = it.search }
         val manualTooltip = VaadinTagName.tooltip { manual = true }
         tooltipTexts.bind(manualTooltip) { manualTooltip.text = it.exactPhrase }
-        manualTooltip.slot = "tooltip"
+        manualTooltip.slot = TextFieldSlots.tooltip
         val infoButton = VaadinTagName.button { textContent = "" }.addTheme(ButtonVariants.tertiary).apply {
             inlineStyle.padding = Padding(0.px, 0.px)
             inlineStyle.border = Border(0.px, None.none)
@@ -107,8 +109,8 @@ internal class TooltipPage : DemoPage() {
             append(VaadinTagName.icon { icon = "vaadin:info-circle" })
             clickEvent.addHandler { manualTooltip.opened = !manualTooltip.opened }
         }
-        infoButton.slot = "suffix"
-        manualField.append(VaadinTagName.icon { icon = "lumo:search" }.also { it.slot = "prefix" }, manualTooltip, infoButton)
+        infoButton.slot = TextFieldSlots.suffix
+        manualField.append(VaadinTagName.icon { icon = "lumo:search" }.also { it.slot = TextFieldSlots.prefix }, manualTooltip, infoButton)
         manualSection.body.append(ExampleBox.NAME { add(manualField) })
         body.append(manualSection.root)
 

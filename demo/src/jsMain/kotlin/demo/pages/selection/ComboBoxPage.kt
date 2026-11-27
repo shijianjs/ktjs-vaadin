@@ -10,6 +10,7 @@ import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.element.setCustomProperty
+import io.github.shijianjs.ktjs.vaadin.combobox.ComboBoxSlots
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.CatalogEntry
 import demo.Catalog
@@ -99,11 +100,11 @@ internal class ComboBoxPage : DemoPage() {
         comboBoxTexts.bind(featured) { featured.placeholder = it.placeholder }
         featured.clearButtonVisible = true
         featured.items = jsArray("""["Value"]""")
-        val featuredTooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
+        val featuredTooltip = VaadinTagName.tooltip().apply { slot = ComboBoxSlots.tooltip }
         comboBoxTexts.bind(featuredTooltip) { featuredTooltip.text = it.tooltip }
         featured.append(
             featuredTooltip,
-            VaadinTagName.icon { icon = "vaadin:search" }.apply { slot = "prefix" },
+            VaadinTagName.icon { icon = "vaadin:search" }.apply { slot = ComboBoxSlots.prefix },
         )
         features.body.append(ExampleBox.NAME { add(featured) })
         body.append(features.root)

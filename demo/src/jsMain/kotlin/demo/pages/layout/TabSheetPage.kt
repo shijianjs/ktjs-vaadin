@@ -7,6 +7,7 @@ import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
+import io.github.shijianjs.ktjs.vaadin.tabsheet.TabSheetSlots
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
@@ -78,9 +79,9 @@ internal class TabSheetPage : DemoPage() {
         val prefixSuffix = SectionBlock.NAME { show() }
         tabSheetTexts.bind(prefixSuffix.heading) { textContent = it.prefixHeading }
         tabSheetTexts.bind(prefixSuffix.hint) { textContent = it.prefixHint }
-        closeAll.slot = "prefix"
+        closeAll.slot = TabSheetSlots.prefix
         adornedParts.sheet.append(closeAll)
-        addTab.slot = "suffix"
+        addTab.slot = TabSheetSlots.suffix
         addTab.addTheme(ButtonVariants.icon)
         addTab.append(VaadinTagName.icon { icon = "vaadin:plus" })
         adornedParts.sheet.append(addTab)
@@ -194,7 +195,7 @@ internal class TabSheetPage : DemoPage() {
             if (theme != null) sheet.addTheme(theme)
             val ids = listOf("$key-dashboard", "$key-payment", "$key-shipping")
             val tabs = ids.map { id -> VaadinTagName.tab().apply { this.id = ElementId(id) } }
-            val tabsBar = VaadinTagName.tabs { slot = "tabs" }
+            val tabsBar = VaadinTagName.tabs { slot = TabSheetSlots.tabs }
             tabs.forEach { tabsBar.append(it) }
             sheet.append(tabsBar)
             val panels =

@@ -8,6 +8,8 @@ import io.github.shijianjs.ktjs.demo.page.Readout
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
+import io.github.shijianjs.ktjs.vaadin.grid.GridSlots
+import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldSlots
 import web.aria.AriaExpanded
 import web.aria.`false`
 import web.aria.`true`
@@ -456,7 +458,7 @@ internal class GridPage : DemoPage() {
         val providerGrid = grid(16.rem)
         val searchField = VaadinTagName.textField().also { field -> GridTexts.translations.bind(field) { field.placeholder = it.search } }
         searchField.inlineStyle.width = 50.pct
-        searchField.append(VaadinTagName.icon { icon = "vaadin:search"; slot = "prefix" })
+        searchField.append(VaadinTagName.icon { icon = "vaadin:search"; slot = TextFieldSlots.prefix })
         var searchTerm = ""
         val sourcePeople = people(24)
         providerGrid.dataProvider = { params, callback ->
@@ -484,7 +486,7 @@ internal class GridPage : DemoPage() {
         val externalGrid = grid(16.rem)
         val externalSearch = VaadinTagName.textField().also { field -> GridTexts.translations.bind(field) { field.placeholder = it.search } }
         externalSearch.inlineStyle.width = 50.pct
-        externalSearch.append(VaadinTagName.icon { icon = "vaadin:search"; slot = "prefix" })
+        externalSearch.append(VaadinTagName.icon { icon = "vaadin:search"; slot = TextFieldSlots.prefix })
         externalGrid.fill(sourcePeople)
         val externalName = VaadinTagName.gridColumn {
             width = "230px"
@@ -770,7 +772,7 @@ internal class GridPage : DemoPage() {
         val grid = grid(10.rem)
         val noEmployees =
             HtmlTagName.span().also { node ->
-                node.slot = "empty-state"
+                node.slot = GridSlots.emptyState
                 GridTexts.translations.bind(node) { node.textContent = it.noEmployees }
             }
         grid.append(
@@ -841,7 +843,7 @@ internal class GridPage : DemoPage() {
             birthdayColumn,
             statusColumn,
         )
-        val tooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
+        val tooltip = VaadinTagName.tooltip().apply { slot = GridSlots.tooltip }
         // The generator runs for every cell the pointer enters; the column path decides the text.
         tooltip.generator = { context ->
             val copy = GridTexts.translations.current

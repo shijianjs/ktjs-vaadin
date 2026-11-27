@@ -7,6 +7,8 @@ import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
+import io.github.shijianjs.ktjs.vaadin.badge.BadgeSlots
+import io.github.shijianjs.ktjs.vaadin.button.ButtonSlots
 import web.cssom.Margin
 import web.cssom.Padding
 import web.cssom.Position
@@ -81,7 +83,7 @@ private fun textBadge(text: String, vararg themes: BadgeVariant): BadgeElement =
 /** An icon badge; the icon sits in the `icon` slot and the label in a span, so the label can be rebound. */
 private fun iconBadge(icon: String, vararg themes: BadgeVariant): BadgeElement =
     VaadinTagName.badge().addTheme(*themes).also { badge ->
-        badge.append(VaadinTagName.icon { this.icon = icon }.also { it.slot = "icon" })
+        badge.append(VaadinTagName.icon { this.icon = icon }.also { it.slot = BadgeSlots.icon })
         badge.append(HtmlTagName.span())
     }
 
@@ -399,7 +401,7 @@ internal class BadgePage : DemoPage() {
         download.append(VaadinTagName.icon { icon = "lumo:download" })
         val completed = VaadinTagName.badge { number = 3.0 }.addTheme(BadgeVariants.dot, BadgeVariants.success)
         BadgeTexts.translations.bind(completed) { textContent = it.completedLower }
-        completed.slot = "suffix"
+        completed.slot = ButtonSlots.suffix
         completed.inlineStyle.position = Position.absolute
         completed.inlineStyle.top = 0.3.em
         completed.inlineStyle.right = 0.3.em

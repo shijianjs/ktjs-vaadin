@@ -9,6 +9,8 @@ import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.vaadin.radiogroup.RadioButtonSlots
+import io.github.shijianjs.ktjs.vaadin.radiogroup.RadioGroupSlots
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.CatalogEntry
 import demo.Catalog
@@ -136,7 +138,7 @@ internal class RadioGroupPage : DemoPage() {
         val labeled = VaadinTagName.radioGroup().addTheme(RadioGroupVariants.vertical)
         radioGroupTexts.bind(labeled) { labeled.label = it.label }
         radioGroupTexts.bind(labeled) { labeled.helperText = it.helperText }
-        val tooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
+        val tooltip = VaadinTagName.tooltip().apply { slot = RadioGroupSlots.tooltip }
         radioGroupTexts.bind(tooltip) { tooltip.text = it.tooltipText }
         labeled.append(tooltip)
         option(labeled, "1") { it.item1 }
@@ -191,7 +193,7 @@ internal class RadioGroupPage : DemoPage() {
         val visaExpires = HtmlTagName.span()
         radioGroupTexts.bind(visaExpires) { visaExpires.textContent = it.expires }
         visaBox.append(visaLine, visaExpires)
-        visaBox.slot = "label"
+        visaBox.slot = RadioButtonSlots.label
         visa.append(visaBox)
         val other = VaadinTagName.radioButton { value = "-1" }
         val otherBox = Col.NAME { }
@@ -201,7 +203,7 @@ internal class RadioGroupPage : DemoPage() {
         val otherHint = HtmlTagName.span()
         radioGroupTexts.bind(otherHint) { otherHint.textContent = it.enterCardNumber }
         otherBox.append(otherLine, otherHint)
-        otherBox.slot = "label"
+        otherBox.slot = RadioButtonSlots.label
         other.append(otherBox)
         cardGroup.append(visa, other)
         val cardNumber = VaadinTagName.textField()
@@ -236,7 +238,7 @@ internal class RadioGroupPage : DemoPage() {
             val node = VaadinTagName.radioButton { value = "${person.id}" }
             val box = Col.NAME { }
             box.className = RADIO_OPTION
-            box.slot = "label"
+            box.slot = RadioButtonSlots.label
             val accountLine = HtmlTagName.span()
             radioGroupTexts.bind(accountLine) { accountLine.textContent = it.account(person.id) }
             val holderLine = HtmlTagName.span()

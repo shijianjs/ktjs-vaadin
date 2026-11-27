@@ -9,6 +9,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
+import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldSlots
 import web.cssom.Margin
 import web.cssom.`var`
 import web.cssom.em
@@ -109,9 +110,9 @@ internal class PasswordFieldPage : DemoPage() {
         passwordFieldTexts.bind(featureField) { featureField.helperText = it.helperText }
         passwordFieldTexts.bind(featureField) { featureField.placeholder = it.placeholder }
         featureField.clearButtonVisible = true
-        val tooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
+        val tooltip = VaadinTagName.tooltip().apply { slot = TextFieldSlots.tooltip }
         passwordFieldTexts.bind(tooltip) { tooltip.text = it.tooltipText }
-        featureField.append(tooltip, VaadinTagName.icon { icon = "vaadin:lock" }.apply { slot = "prefix" })
+        featureField.append(tooltip, VaadinTagName.icon { icon = "vaadin:lock" }.apply { slot = TextFieldSlots.prefix })
         features.body.append(ExampleBox.NAME { add(featureField) })
         body.append(features.root)
 
@@ -174,10 +175,10 @@ internal class PasswordFieldPage : DemoPage() {
         advanced.pattern = PASSWORD_HELPER_PATTERN
         passwordFieldTexts.bind(advanced) { advanced.errorMessage = it.invalidPassword }
         advanced.inlineStyle.width = 14.em
-        strengthCheck.slot = "suffix"
+        strengthCheck.slot = TextFieldSlots.suffix
         strengthCheck.hidden = hidden(true)
         val helperSlot = HtmlTagName.div()
-        helperSlot.slot = "helper"
+        helperSlot.slot = TextFieldSlots.helper
         val strengthPrefix = HtmlTagName.span()
         passwordFieldTexts.bind(strengthPrefix) { strengthPrefix.textContent = it.strengthPrefix }
         helperSlot.append(strengthPrefix, strengthText)

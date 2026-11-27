@@ -4,6 +4,7 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
 import io.github.shijianjs.ktjs.vaadin.avatar.AvatarElement
+import io.github.shijianjs.ktjs.vaadin.card.CardSlots
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.vaadin.avatar.AvatarVariants
@@ -23,7 +24,7 @@ internal class CardMediaAvatar : CustomElementAdapter() {
 
     /** The host is the slot the card reads; an attribute may not be set before the element connects. */
     override fun connectedCallback() {
-        slot = "media"
+        slot = CardSlots.media
     }
 
     /** Sets the initials the avatar shows. */

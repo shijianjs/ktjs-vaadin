@@ -17,6 +17,7 @@ import demo.bi
 import demo.ui.EventLog
 import demo.ui.PageFrame
 import demo.ui.PageMeta
+import io.github.shijianjs.ktjs.vaadin.breadcrumbs.BreadcrumbsItemSlots
 import js.objects.unsafeJso
 import io.github.shijianjs.ktjs.vaadin.breadcrumbs.BreadcrumbsElement
 import io.github.shijianjs.ktjs.vaadin.breadcrumbs.BreadcrumbsI18n
@@ -251,7 +252,7 @@ internal class BreadcrumbsPage : DemoPage() {
                         onPath?.invoke(path)
                     }
                 }
-                if (iconName != null) append(VaadinTagName.icon { icon = iconName }.apply { slot = "prefix" })
+                if (iconName != null) append(VaadinTagName.icon { icon = iconName }.apply { slot = BreadcrumbsItemSlots.prefix })
             }
     }
 }

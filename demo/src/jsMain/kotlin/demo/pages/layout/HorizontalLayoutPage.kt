@@ -6,6 +6,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
+import io.github.shijianjs.ktjs.vaadin.horizontallayout.HorizontalLayoutSlots
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import web.cssom.AlignItems
@@ -104,11 +105,11 @@ internal class HorizontalLayoutPage : DemoPage() {
         horizontalLayoutTexts.bind(horizontalAlignment.hint) { textContent = it.horizontalHint }
         val startBox = Box.NAME { show("") }.also { horizontalLayoutTexts.bind(it) { textContent = it.start } }
         val middleBox = Box.NAME { show("") }.also { node ->
-            node.slot = "middle"
+            node.slot = HorizontalLayoutSlots.middle
             horizontalLayoutTexts.bind(node) { textContent = it.middle }
         }
         val endBox = Box.NAME { show("") }.also { node ->
-            node.slot = "end"
+            node.slot = HorizontalLayoutSlots.end
             horizontalLayoutTexts.bind(node) { textContent = it.middle }
         }
         horizontalAlignment.body.append(

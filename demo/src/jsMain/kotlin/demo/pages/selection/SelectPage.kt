@@ -8,6 +8,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
+import io.github.shijianjs.ktjs.vaadin.select.SelectSlots
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.element.setCustomProperty
@@ -73,9 +74,9 @@ internal class SelectPage : DemoPage() {
         sortBy.items = selectItems(SORT_ITEMS_JSON)
         selectTexts.bind(sortBy) { sortBy.helperText = it.helper }
         selectTexts.bind(sortBy) { sortBy.placeholder = it.placeholder }
-        val tooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
+        val tooltip = VaadinTagName.tooltip().apply { slot = SelectSlots.tooltip }
         selectTexts.bind(tooltip) { tooltip.text = it.tooltipText }
-        sortBy.append(tooltip, VaadinTagName.icon { icon = "vaadin:vaadin-h" }.apply { slot = "prefix" })
+        sortBy.append(tooltip, VaadinTagName.icon { icon = "vaadin:vaadin-h" }.apply { slot = SelectSlots.prefix })
         features.body.append(ExampleBox.NAME { add(sortBy) })
         body.append(features.root)
 
@@ -141,7 +142,7 @@ internal class SelectPage : DemoPage() {
         selectTexts.bind(customLabel.heading) { textContent = it.customLabelHeading }
         selectTexts.bind(customLabel.hint) { textContent = it.customLabelHint }
         val assignee = field { it.assignee }
-        val assigneeBox = VaadinTagName.selectListBox().apply { slot = "overlay" }
+        val assigneeBox = VaadinTagName.selectListBox().apply { slot = SelectSlots.overlay }
         employees.forEach { person ->
             assigneeBox.append(
                 VaadinTagName.selectItem {
@@ -164,7 +165,7 @@ internal class SelectPage : DemoPage() {
         selectTexts.bind(presentation.hint) { textContent = it.presentationHint }
         val doctors = field { it.chooseDoctor }
         doctors.style.width = "15em"
-        val doctorBox = VaadinTagName.selectListBox().apply { slot = "overlay" }
+        val doctorBox = VaadinTagName.selectListBox().apply { slot = SelectSlots.overlay }
         employees.forEach { person ->
             doctorBox.append(
                 VaadinTagName.selectItem { value = "${person.id}" }.apply {

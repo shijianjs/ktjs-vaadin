@@ -10,6 +10,7 @@ import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.vaadin.datepicker.DatePickerSlots
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.CatalogEntry
 import demo.Catalog
@@ -383,10 +384,10 @@ internal class DatePickerPage : DemoPage() {
         datePickerTexts.bind(featuredPicker) { featuredPicker.helperText = it.helperText }
         datePickerTexts.bind(featuredPicker) { featuredPicker.placeholder = it.placeholder }
         featuredPicker.clearButtonVisible = true
-        val tooltip = VaadinTagName.tooltip { slot = "tooltip" }
+        val tooltip = VaadinTagName.tooltip { slot = DatePickerSlots.tooltip }
         datePickerTexts.bind(tooltip) { tooltip.text = it.tooltipText }
         featuredPicker.append(tooltip)
-        featuredPicker.append(VaadinTagName.icon { icon = "vaadin:vaadin-h" }.apply { slot = "prefix" })
+        featuredPicker.append(VaadinTagName.icon { icon = "vaadin:vaadin-h" }.apply { slot = DatePickerSlots.prefix })
         basics.body.append(ExampleBox.NAME { add(featuredPicker) })
         body.append(basics.root)
 

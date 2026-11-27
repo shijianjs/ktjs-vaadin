@@ -5,6 +5,7 @@ import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
+import io.github.shijianjs.ktjs.vaadin.card.CardSlots
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.card.CardElement
 import io.github.shijianjs.ktjs.vaadin.checkboxgroup.CheckboxGroupEvents
@@ -48,13 +49,13 @@ internal class CardPlayground : CustomElementAdapter() {
 
     private val header = CardHeader.NAME()
 
-    private val titleNode = CardSlotText.NAME { show("title", "") }
+    private val titleNode = CardSlotText.NAME { show(CardSlots.title, "") }
 
-    private val subtitleNode = CardSlotText.NAME { show("subtitle", "") }
+    private val subtitleNode = CardSlotText.NAME { show(CardSlots.subtitle, "") }
 
-    private val suffixBadge = VaadinTagName.badge().addTheme(BadgeVariants.success).apply { slot = "header-suffix" }
+    private val suffixBadge = VaadinTagName.badge().addTheme(BadgeVariants.success).apply { slot = CardSlots.headerSuffix }
 
-    private val footerButton = VaadinTagName.button().apply { slot = "footer" }
+    private val footerButton = VaadinTagName.button().apply { slot = CardSlots.footer }
 
     init {
         preview.style.apply {
@@ -86,7 +87,7 @@ internal class CardPlayground : CustomElementAdapter() {
         val nodes =
             linkedMapOf(
                 "media" to mediaNode,
-                "header-prefix" to VaadinTagName.avatar { abbr = "L" }.apply { slot = "header-prefix" },
+                "header-prefix" to VaadinTagName.avatar { abbr = "L" }.apply { slot = CardSlots.headerPrefix },
                 "header" to header,
                 "title" to titleNode,
                 "subtitle" to subtitleNode,

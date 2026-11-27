@@ -5,6 +5,7 @@ import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
+import io.github.shijianjs.ktjs.vaadin.card.CardSlots
 import web.cssom.Auto
 import web.cssom.Display
 import web.cssom.ObjectFit
@@ -43,7 +44,7 @@ internal class CardMediaImage : CustomElementAdapter() {
      * media example pins [fixedWidth] instead, so the thumbnail keeps the size the docs show.
      */
     override fun connectedCallback() {
-        slot = "media"
+        slot = CardSlots.media
         inlineStyle.display = Display.block
         show(fixedWidth)
     }

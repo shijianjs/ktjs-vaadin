@@ -6,6 +6,7 @@ import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
+import io.github.shijianjs.ktjs.vaadin.masterdetaillayout.MasterDetailLayoutSlots
 import web.aria.AriaCurrent
 import web.aria.`false`
 import web.aria.`true`
@@ -83,7 +84,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         val detailForm = VaadinTagName.formLayout { autoResponsive = true }
         detailForm.append(firstName, lastName, emailField, phoneField)
         val detail = HtmlTagName.div().apply {
-            slot = "detail"
+            slot = MasterDetailLayoutSlots.detail
             inlineStyle.padding = `var`(LumoCustomProperties.SPACE_M)
             append(detailName, detailForm)
         }
@@ -141,7 +142,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         val sizedMaster = HtmlTagName.div()
         masterDetailLayoutTexts.bind(sizedMaster) { textContent = it.master12 }
         val sizedDetail = HtmlTagName.div().apply {
-            slot = "detail"
+            slot = MasterDetailLayoutSlots.detail
             inlineStyle.padding = `var`(LumoCustomProperties.SPACE_M)
         }
         masterDetailLayoutTexts.bind(sizedDetail) { textContent = it.detail16 }
@@ -174,7 +175,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         val orientedMaster = HtmlTagName.div()
         masterDetailLayoutTexts.bind(orientedMaster) { textContent = it.master }
         val orientedDetail = HtmlTagName.div().apply {
-            slot = "detail"
+            slot = MasterDetailLayoutSlots.detail
             inlineStyle.padding = `var`(LumoCustomProperties.SPACE_M)
         }
         masterDetailLayoutTexts.bind(orientedDetail) { textContent = it.detail }
@@ -208,7 +209,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         val overlayMaster = HtmlTagName.div()
         masterDetailLayoutTexts.bind(overlayMaster) { textContent = it.master }
         val overlayDetail = HtmlTagName.div().apply {
-            slot = "detail"
+            slot = MasterDetailLayoutSlots.detail
             inlineStyle.padding = `var`(LumoCustomProperties.SPACE_M)
         }
         masterDetailLayoutTexts.bind(overlayDetail) { textContent = it.detail }
@@ -262,7 +263,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         }
         placeholderLayout.dataTestAttr.value = "master-detail-placeholder"
         val placeholderDetail = HtmlTagName.div().apply {
-            slot = "detail"
+            slot = MasterDetailLayoutSlots.detail
             inlineStyle.padding = `var`(LumoCustomProperties.SPACE_M)
         }
         masterDetailLayoutTexts.bind(placeholderDetail) { textContent = it.adaDetails }
@@ -282,7 +283,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
             members.append(row)
         }
         val placeholder = HtmlTagName.div().apply {
-            slot = "detail-placeholder"
+            slot = MasterDetailLayoutSlots.detailPlaceholder
             inlineStyle.padding = `var`(LumoCustomProperties.SPACE_M)
         }
         masterDetailLayoutTexts.bind(placeholder) { textContent = it.selectMember }
@@ -300,7 +301,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         val innerMaster = HtmlTagName.div()
         masterDetailLayoutTexts.bind(innerMaster) { textContent = it.innerMaster }
         val innerDetail = HtmlTagName.div().apply {
-            slot = "detail"
+            slot = MasterDetailLayoutSlots.detail
             inlineStyle.padding = `var`(LumoCustomProperties.SPACE_S)
         }
         masterDetailLayoutTexts.bind(innerDetail) { textContent = it.innerDetail }
@@ -314,7 +315,7 @@ internal class MasterDetailLayoutPage : DemoPage() {
         masterDetailLayoutTexts.bind(outerMaster) { textContent = it.outerMaster }
         outer.append(
             outerMaster,
-            HtmlTagName.div().apply { slot = "detail"; append(inner) },
+            HtmlTagName.div().apply { slot = MasterDetailLayoutSlots.detail; append(inner) },
         )
         nestingSection.body.append(ExampleBox.NAME { add(outer) })
         body.append(nestingSection.root)

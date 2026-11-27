@@ -9,6 +9,7 @@ import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.vaadin.datetimepicker.DateTimePickerSlots
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.CatalogEntry
 import demo.Catalog
@@ -285,7 +286,7 @@ internal class DateTimePickerPage : DemoPage() {
         dateTimePickerTexts.bind(featuredPicker) { featuredPicker.helperText = it.helperText }
         dateTimePickerTexts.bind(featuredPicker) { featuredPicker.datePlaceholder = it.dateWord }
         dateTimePickerTexts.bind(featuredPicker) { featuredPicker.timePlaceholder = it.timeWord }
-        val tooltip = VaadinTagName.tooltip { slot = "tooltip" }
+        val tooltip = VaadinTagName.tooltip { slot = DateTimePickerSlots.tooltip }
         dateTimePickerTexts.bind(tooltip) { tooltip.text = it.tooltipText }
         featuredPicker.append(tooltip)
         basics.body.append(ExampleBox.NAME { add(featuredPicker) })

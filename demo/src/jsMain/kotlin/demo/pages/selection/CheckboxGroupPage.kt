@@ -9,6 +9,7 @@ import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.vaadin.checkboxgroup.CheckboxGroupSlots
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import demo.CatalogEntry
 import demo.Catalog
@@ -115,7 +116,7 @@ internal class CheckboxGroupPage : DemoPage() {
         val languages = VaadinTagName.checkboxGroup().addTheme(CheckboxGroupVariants.vertical)
         checkboxGroupTexts.bind(languages) { languages.label = it.label }
         checkboxGroupTexts.bind(languages) { languages.helperText = it.helper }
-        val tooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
+        val tooltip = VaadinTagName.tooltip().apply { slot = CheckboxGroupSlots.tooltip }
         checkboxGroupTexts.bind(tooltip) { tooltip.text = it.tooltipText }
         val item1 = VaadinTagName.checkbox { value = "1" }
         checkboxGroupTexts.bind(item1) { textContent = it.item1 }

@@ -4,6 +4,7 @@ import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.vaadin.applayout.AppLayoutSlots
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import web.cssom.AlignItems
@@ -46,7 +47,7 @@ internal class AppNavbar : CustomElementAdapter() {
     }
 
     override fun connectedCallback() {
-        slot = "navbar"
+        slot = AppLayoutSlots.navbar
     }
 
     companion object : AppNavbarDefaultReference()

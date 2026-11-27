@@ -9,6 +9,7 @@ import demo.bi
 import demo.ui.PageMeta
 import demo.ui.REPO_SOURCE_ROOT
 import demo.ui.listen
+import io.github.shijianjs.ktjs.vaadin.timepicker.TimePickerSlots
 import js.objects.unsafeJso
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
@@ -265,9 +266,9 @@ internal class TimePickerPage : DemoPage() {
         timePickerTexts.bind(featuredPicker) { featuredPicker.helperText = it.helper }
         timePickerTexts.bind(featuredPicker) { featuredPicker.placeholder = it.placeholder }
         timePickerTexts.bind(featuredTooltip) { featuredTooltip.text = it.tooltip }
-        featuredTooltip.slot = "tooltip"
+        featuredTooltip.slot = TimePickerSlots.tooltip
         featuredPicker.append(featuredTooltip)
-        featuredPicker.append(VaadinTagName.icon { icon = "vaadin:vaadin-h" }.apply { slot = "prefix" })
+        featuredPicker.append(VaadinTagName.icon { icon = "vaadin:vaadin-h" }.apply { slot = TimePickerSlots.prefix })
         section.body.append(ExampleBox.NAME { add(featuredPicker) })
         body.append(section.root)
     }

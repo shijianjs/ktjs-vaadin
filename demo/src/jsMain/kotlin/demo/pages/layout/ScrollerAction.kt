@@ -2,6 +2,7 @@ package demo.pages.layout
 
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.vaadin.button.ButtonSlots
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
@@ -23,7 +24,7 @@ internal class ScrollerAction : CustomElementAdapter() {
     /** Sets the label and the prefix icon. */
     fun show(label: String, icon: String) {
         updateLabel(label)
-        button.append(VaadinTagName.icon { this.icon = icon }.apply { slot = "prefix" })
+        button.append(VaadinTagName.icon { this.icon = icon }.apply { slot = ButtonSlots.prefix })
     }
 
     /** Rewrites the label; the icon stays. */

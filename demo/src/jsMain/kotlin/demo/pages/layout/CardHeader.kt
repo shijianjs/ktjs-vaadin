@@ -4,6 +4,7 @@ import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
+import io.github.shijianjs.ktjs.vaadin.card.CardSlots
 import web.cssom.TextTransform
 import web.cssom.number
 import web.cssom.rem
@@ -36,7 +37,7 @@ internal class CardHeader : CustomElementAdapter() {
     }
 
     override fun connectedCallback() {
-        slot = "header"
+        slot = CardSlots.header
     }
 
     companion object : CardHeaderDefaultReference(name = "demo-card-header")

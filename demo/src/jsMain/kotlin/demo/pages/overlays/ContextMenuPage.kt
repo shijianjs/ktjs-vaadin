@@ -6,6 +6,7 @@ import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
+import io.github.shijianjs.ktjs.vaadin.menubar.MenuBarSlots
 import web.cssom.TextAlign
 import web.cssom.`var`
 import web.cssom.Border
@@ -326,7 +327,7 @@ internal class ContextMenuPage : DemoPage() {
                 ),
             )
         }
-        tooltipMenu.append(VaadinTagName.tooltip().also { it.slot = "tooltip" })
+        tooltipMenu.append(VaadinTagName.tooltip().also { it.slot = MenuBarSlots.tooltip })
         val tooltipTable = personGrid(people(4))
         tooltipTable.bindHeaders(contextMenuTexts, { it.firstNameHeader }, { it.lastNameHeader }, { it.emailHeader }, { it.professionHeader })
         tooltipMenu.append(tooltipTable.grid)

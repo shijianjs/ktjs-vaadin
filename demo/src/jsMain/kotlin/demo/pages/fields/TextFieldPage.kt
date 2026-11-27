@@ -8,6 +8,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
+import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldSlots
 import web.cssom.Margin
 import web.cssom.`var`
 import web.cssom.px
@@ -83,7 +84,7 @@ internal class TextFieldPage : DemoPage() {
         val address = field { it.streetAddress }
         address.value = "Ruukinkatu 2"
         address.clearButtonVisible = true
-        address.append(VaadinTagName.icon { icon = "vaadin:map-map-marker" }.apply { slot = "prefix" })
+        address.append(VaadinTagName.icon { icon = "vaadin:map-map-marker" }.apply { slot = TextFieldSlots.prefix })
         textFieldTexts.bind(nameField) { nameField.label = it.name }
         textFieldTexts.bind(nameField) { nameField.placeholder = it.namePlaceholder }
         textFieldTexts.bind(nameField) { nameField.helperText = it.nameHelper }
@@ -117,12 +118,12 @@ internal class TextFieldPage : DemoPage() {
         textFieldTexts.bind(featureField) { featureField.helperText = it.helperText }
         textFieldTexts.bind(featureField) { featureField.placeholder = it.placeholder }
         featureField.clearButtonVisible = true
-        val featureTooltip = VaadinTagName.tooltip().apply { slot = "tooltip" }
+        val featureTooltip = VaadinTagName.tooltip().apply { slot = TextFieldSlots.tooltip }
         textFieldTexts.bind(featureTooltip) { featureTooltip.text = it.tooltipText }
         featureField.append(
             featureTooltip,
-            VaadinTagName.icon { icon = "vaadin:vaadin-h" }.apply { slot = "prefix" },
-            HtmlTagName.span { textContent = ":)" }.apply { slot = "suffix" },
+            VaadinTagName.icon { icon = "vaadin:vaadin-h" }.apply { slot = TextFieldSlots.prefix },
+            HtmlTagName.span { textContent = ":)" }.apply { slot = TextFieldSlots.suffix },
         )
         features.body.append(ExampleBox.NAME { add(featureField) })
         body.append(features.root)
