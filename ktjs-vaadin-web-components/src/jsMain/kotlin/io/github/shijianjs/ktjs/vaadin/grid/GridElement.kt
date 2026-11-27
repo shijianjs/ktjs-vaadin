@@ -459,43 +459,43 @@ object GridEvents {
     /**
      * Fired when the `activeItem` property changes.
      */
-    val activeItemChanged: web.events.EventType<web.events.Event>
+    val activeItemChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ItemValueDetail<io.github.shijianjs.ktjs.vaadin.grid.GridItem>>>
         get() = web.events.EventType("active-item-changed")
 
     /**
      * Fired when the cell is activated with click or keyboard.
      */
-    val cellActivate: web.events.EventType<web.events.Event>
+    val cellActivate: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.grid.GridItemModelDetail>>
         get() = web.events.EventType("cell-activate")
 
     /**
      * Fired when a cell is focused with click or keyboard navigation. Use the `context` property to read event details.
      */
-    val cellFocus: web.events.EventType<web.events.Event>
+    val cellFocus: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.grid.GridCellFocusDetail>>
         get() = web.events.EventType("cell-focus")
 
     /**
      * Fired when the columns in the grid are reordered.
      */
-    val columnReorder: web.events.EventType<web.events.Event>
+    val columnReorder: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.grid.GridColumnsDetail>>
         get() = web.events.EventType("column-reorder")
 
     /**
      * Fired when the grid column resize is finished.
      */
-    val columnResize: web.events.EventType<web.events.Event>
+    val columnResize: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.grid.GridColumnResizeDetail>>
         get() = web.events.EventType("column-resize")
 
     /**
      * Fired when the `dataProvider` property changes.
      */
-    val dataProviderChanged: web.events.EventType<web.events.Event>
+    val dataProviderChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ValueDetail<io.github.shijianjs.ktjs.vaadin.grid.GridDataProvider>>>
         get() = web.events.EventType("data-provider-changed")
 
     /**
      * Fired when the `expandedItems` property changes.
      */
-    val expandedItemsChanged: web.events.EventType<web.events.Event>
+    val expandedItemsChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ItemsValueDetail<io.github.shijianjs.ktjs.vaadin.grid.GridItem>>>
         get() = web.events.EventType("expanded-items-changed")
 
     /**
@@ -507,19 +507,19 @@ object GridEvents {
     /**
      * Fired when starting to drag grid rows.
      */
-    val gridDragstart: web.events.EventType<web.events.Event>
+    val gridDragstart: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.grid.GridDragStartDetail<io.github.shijianjs.ktjs.vaadin.grid.GridItem>>>
         get() = web.events.EventType("grid-dragstart")
 
     /**
      * Fired when a drop occurs on top of the grid.
      */
-    val gridDrop: web.events.EventType<web.events.Event>
+    val gridDrop: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.grid.GridDropDetail<io.github.shijianjs.ktjs.vaadin.grid.GridItem>>>
         get() = web.events.EventType("grid-drop")
 
     /**
      * Fired when the user selects or deselects an item through the selection column.
      */
-    val itemToggle: web.events.EventType<web.events.Event>
+    val itemToggle: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.grid.GridItemToggleDetail<io.github.shijianjs.ktjs.vaadin.grid.GridItem>>>
         get() = web.events.EventType("item-toggle")
 
     /**
@@ -531,7 +531,7 @@ object GridEvents {
     /**
      * Fired when the `selectedItems` property changes.
      */
-    val selectedItemsChanged: web.events.EventType<web.events.Event>
+    val selectedItemsChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ItemsValueDetail<io.github.shijianjs.ktjs.vaadin.grid.GridItem>>>
         get() = web.events.EventType("selected-items-changed")
 
     /**

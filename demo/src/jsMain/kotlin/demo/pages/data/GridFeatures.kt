@@ -27,25 +27,6 @@ import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldElement
 import io.github.shijianjs.ktjs.vaadin.grid.GridVariant
 
-// region Event detail readers
-
-internal fun detailValue(event: Event): JsAny? =
-    js("(event) => event.detail == null || event.detail.value === undefined ? null : event.detail.value")(event)
-
-internal fun detailField(event: Event, key: String): JsAny? =
-    js("(event, key) => event.detail == null ? null : event.detail[key]")(event, key)
-
-internal fun detailString(event: Event, key: String): String =
-    js("(event, key) => event.detail == null || event.detail[key] == null ? '' : String(event.detail[key])")(event, key) as String
-
-internal fun detailFlag(event: Event, key: String): Boolean =
-    js("(event, key) => !!(event.detail && event.detail[key])")(event, key) as Boolean
-
-internal fun detailItems(event: Event, key: String): Array<JsAny> =
-    js("(event, key) => event.detail && Array.isArray(event.detail[key]) ? event.detail[key] : []")(event, key) as Array<JsAny>
-
-// endregion
-
 /**
  * `<vaadin-demo-person-details>`: six read-only fields in the row details panel, wrapping into rows —
  * the same flex-wrap rule the docs use.
@@ -111,7 +92,7 @@ internal fun dragGrid(items: MutableList<Person>, onDragStart: (Int) -> Unit): G
     grid.append(nameColumn, VaadinTagName.gridColumn { path = "profession" })
     grid.listen(GridEvents.gridDragstart) { event ->
         grid.dropMode = GridDropModes.onGrid
-        onDragStart(itemId(detailItems(event, "draggedItems").firstOrNull()))
+        onDragStart(itemId(event.detail.draggedItems.firstOrNull()))
     }
     grid.listen(GridEvents.gridDragend) { grid.dropMode = null }
     return grid

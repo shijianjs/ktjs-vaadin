@@ -36,6 +36,7 @@ import io.github.shijianjs.ktjs.vaadin.checkbox.CheckboxEvents
 import io.github.shijianjs.ktjs.vaadin.contextmenu.ContextMenuEvents
 import io.github.shijianjs.ktjs.vaadin.grid.ColumnRenderings
 import io.github.shijianjs.ktjs.vaadin.grid.GridColumnElement
+import io.github.shijianjs.ktjs.vaadin.grid.GridDropLocations
 import io.github.shijianjs.ktjs.vaadin.grid.GridDropModes
 import io.github.shijianjs.ktjs.vaadin.grid.GridElement
 import io.github.shijianjs.ktjs.vaadin.grid.GridEventSections
@@ -724,7 +725,7 @@ internal class GridPage : DemoPage() {
         clickGrid.append(clickName, VaadinTagName.gridColumn { path = "profession" })
         clickGrid.rowDetailsRenderer = { root, _, model -> root.append(PersonDetails.NAME { show(model.item) }) }
         clickGrid.listen(GridEvents.activeItemChanged) { event ->
-            val item = detailValue(event)
+            val item = event.detail.value
             if (item == null) {
                 clickGrid.detailsOpenedItems = emptyArray()
             } else {
@@ -801,7 +802,7 @@ internal class GridPage : DemoPage() {
         var personName = ""
         menu.listen(ContextMenuEvents.itemSelected) { event ->
             menuPerson = personName
-            menuValue = detailField(event, "value")?.let { itemText(it, "text") } ?: ""
+            menuValue = event.detail.value.text ?: ""
             showMenuSelection()
         }
         // The menu is the parent of the grid, so stopping propagation for header cells keeps the menu
@@ -937,13 +938,13 @@ internal class GridPage : DemoPage() {
         header(reorderName) { it.columnName }
         reorderGrid.append(reorderName, VaadinTagName.gridColumn { path = "profession" })
         reorderGrid.listen(GridEvents.gridDragstart) { event ->
-            draggedId = itemId(detailItems(event, "draggedItems").firstOrNull())
+            draggedId = itemId(event.detail.draggedItems.firstOrNull())
             reorderGrid.dropMode = GridDropModes.between
         }
         reorderGrid.listen(GridEvents.gridDragend) { reorderGrid.dropMode = null }
         reorderGrid.listen(GridEvents.gridDrop) { event ->
-            val targetId = itemId(detailField(event, "dropTargetItem"))
-            val below = detailString(event, "dropLocation") == "below"
+            val targetId = itemId(event.detail.dropTargetItem)
+            val below = event.detail.dropLocation == GridDropLocations.below
             val draggedPerson = reorderItems.firstOrNull { it.id == draggedId }
             val targetPerson = reorderItems.firstOrNull { it.id == targetId }
             if (draggedPerson != null && targetPerson != null && draggedPerson != targetPerson) {
@@ -1010,7 +1011,7 @@ internal class GridPage : DemoPage() {
             VaadinTagName.gridColumn { path = "email" },
         )
         singleGrid.listen(GridEvents.activeItemChanged) { event ->
-            val item = detailValue(event)
+            val item = event.detail.value
             if (item == null) {
                 singleGrid.selectedItems = emptyArray()
                 singleName = null
@@ -1047,9 +1048,9 @@ internal class GridPage : DemoPage() {
         )
         var anchorId = -1
         rangeGrid.listen(GridEvents.itemToggle) { event ->
-            val toggledId = itemId(detailField(event, "item"))
-            val selected = detailFlag(event, "selected")
-            val shift = detailFlag(event, "shiftKey")
+            val toggledId = itemId(event.detail.item)
+            val selected = event.detail.selected
+            val shift = event.detail.shiftKey
             if (anchorId < 0) anchorId = toggledId
             if (shift) {
                 val anchor = rangeGrid.items?.toList()?.indexOfFirst { itemId(it) == anchorId } ?: -1

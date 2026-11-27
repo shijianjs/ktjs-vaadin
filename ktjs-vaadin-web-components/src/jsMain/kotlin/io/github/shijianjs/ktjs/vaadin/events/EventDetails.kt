@@ -27,3 +27,23 @@ external interface ContentDetail {
     /** The tooltip's new content. */
     val content: String
 }
+
+/**
+ * The `detail` of an event that reports a single item, which upstream types as `TItem`: the combo box's
+ * `selected-item-changed`, the grid's `active-item-changed`.
+ *
+ * Upstream also allows the item to be dropped, hence the nullable — `{ value: TItem | null | undefined }`.
+ */
+external interface ItemValueDetail<T> {
+    /** The selected item, or `null` when nothing is selected. */
+    val value: T?
+}
+
+/**
+ * The `detail` of an event that reports a set of items, which upstream types as `TItem[]`: the grid's
+ * `selected-items-changed`, the multi-select combo box's `selected-items-changed`.
+ */
+external interface ItemsValueDetail<T> {
+    /** The items, in the order the component reports them. */
+    val value: Array<T>
+}

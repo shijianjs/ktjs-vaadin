@@ -486,7 +486,7 @@ object ComboBoxEvents {
     /**
      * Fired when the `selectedItem` property changes.
      */
-    val selectedItemChanged: web.events.EventType<web.events.Event>
+    val selectedItemChanged: web.events.EventType<web.events.CustomEvent<io.github.shijianjs.ktjs.vaadin.events.ItemValueDetail<kotlin.js.JsAny>>>
         get() = web.events.EventType("selected-item-changed")
 
     /**

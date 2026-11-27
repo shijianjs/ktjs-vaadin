@@ -29,6 +29,20 @@ object GridDropModes {
     inline val onTop: GridDropMode get() = GridDropMode("on-top")
 }
 
+/** Upstream `'above'` | `'below'` | `'empty'` | `'on-top'`. */
+sealed external interface GridDropLocation
+
+/** Wraps a value from JavaScript. Prefer the constants in [GridDropLocations]. */
+fun GridDropLocation(value: String): GridDropLocation = unsafeCast(value)
+
+/** All values of [GridDropLocation]. */
+object GridDropLocations {
+    inline val above: GridDropLocation get() = GridDropLocation("above")
+    inline val below: GridDropLocation get() = GridDropLocation("below")
+    inline val empty: GridDropLocation get() = GridDropLocation("empty")
+    inline val onTop: GridDropLocation get() = GridDropLocation("on-top")
+}
+
 /** Upstream `'append'` | `'prepend'`. */
 sealed external interface GridMultiSortPriority
 
