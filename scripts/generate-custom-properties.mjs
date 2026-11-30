@@ -383,8 +383,14 @@ for (const [owner, group] of groups) {
     Length: 'var(LumoCustomProperties.SPACE_M)',
   }
   const sample = [...members].find(([, member]) => examples[member.type])
+  // `setCustomProperty`, not `inlineStyle[...]`: the typed index does not reach a `--*` declaration
+  // (CSSStyleDeclaration only indexes its supported property names), so it would write an expando.
   const exampleLines = sample
-    ? [' * ```kotlin', ` * inlineStyle[${type}.${sample[0]}] = ${examples[sample[1].type]}`, ' * ```']
+    ? [
+        ' * ```kotlin',
+        ` * setCustomProperty(${type}.${sample[0]}, ${examples[sample[1].type]})`,
+        ' * ```',
+      ]
     : []
   const lines = [
     MARKER,
