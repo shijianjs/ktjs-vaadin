@@ -3,6 +3,17 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+configurations.configureEach {
+    resolutionStrategy.dependencySubstitution {
+        // `ktjs-demo-kit`'s POM asks for the *released* wrapper, and this build produces that very
+        // module from source. Two npm workspaces with one name are rejected at install time
+        // (EDUPLICATEWORKSPACE), so the released coordinate is swapped for the project: the copy
+        // being edited is the only one.
+        substitute(module("io.github.shijianjs:ktjs-vaadin-web-components"))
+            .using(project(":ktjs-vaadin-web-components"))
+    }
+}
+
 kotlin {
     js {
         useEsModules()
@@ -22,8 +33,7 @@ kotlin {
             // Wrapper modules used by the demo.
             implementation(project(":ktjs-vaadin-web-components"))
             // The demo shell: layout, drawer, menus, router and i18n are one package, shared with every
-            // other `ktjs-*` demo. It is not released yet — the working tree in `ktjs-dom-kit` publishes
-            // `0.1.0-SNAPSHOT` to `mavenLocal`.
+            // other `ktjs-*` demo.
             implementation(libs.ktjs.demo.kit.js)
             // The component index draws a group's mark with the same icons the drawer uses.
             implementation(libs.ktjs.iconify.icon.js)
