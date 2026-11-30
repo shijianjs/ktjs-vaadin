@@ -4,9 +4,9 @@ import kotlin.js.JsAny
 import kotlin.js.js
 import kotlin.js.unsafeCast
 import web.events.Event
-import web.events.EventTargetLike
+import web.events.EventTarget
 import web.events.EventType
-import web.events.addEventListener
+import web.events.addEventHandler
 
 /**
  * Subscribes [handler] to the Vaadin custom event [type].
@@ -14,8 +14,8 @@ import web.events.addEventListener
  * The generators emit typed `EventType` constants (`TextFieldEvents.valueChanged`, ...) so the
  * subscription stays checked; this alias just keeps call sites short.
  */
-fun <E : Event> EventTargetLike.listen(type: EventType<E>, handler: (E) -> Unit) {
-    addEventListener(type, handler)
+fun <E : Event> EventTarget.listen(type: EventType<E>, handler: (E) -> Unit) {
+    addEventHandler(type, handler)
 }
 
 /**
