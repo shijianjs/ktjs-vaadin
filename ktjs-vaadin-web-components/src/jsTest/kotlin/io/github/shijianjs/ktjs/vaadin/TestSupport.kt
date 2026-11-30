@@ -7,6 +7,7 @@ import kotlin.js.Promise
 import kotlin.js.js
 import web.dom.document
 import web.html.HTMLElement
+import web.timers.setTimeout
 import web.window.window
 
 /**
@@ -130,7 +131,7 @@ internal fun nextMicrotask(): Promise<Unit> = Promise.resolve(Unit)
 
 /** Resolves after [milliseconds], mirroring `aTimeout`. */
 internal fun timeout(milliseconds: Int): Promise<Unit> = Promise { resolve, _ ->
-    js("(resolve, ms) => setTimeout(() => resolve(), ms)")(resolve, milliseconds)
+    setTimeout({ resolve(Unit) }, milliseconds)
 }
 
 /** Dispatches a bubbling, composed `CustomEvent` with [detail] and returns it. */
