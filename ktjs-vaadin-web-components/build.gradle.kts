@@ -40,7 +40,7 @@ kotlin {
             // packages that release together.
             npmVersions.keys
                 .filter { it.startsWith("@vaadin/") }
-                .forEach { implementation(npm(it, npmVersions.getValue(it))) }
+                .forEach { npm(it, npmVersions.getValue(it)) }
         }
         jsTest.dependencies {
             implementation(kotlin("test"))

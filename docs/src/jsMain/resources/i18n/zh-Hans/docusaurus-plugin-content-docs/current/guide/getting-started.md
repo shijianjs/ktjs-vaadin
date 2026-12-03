@@ -29,7 +29,7 @@ kotlin {
     js {
         browser()
         compilerOptions {
-            target = "es2015"
+            target = "es2020"
         }
     }
 }
