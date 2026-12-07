@@ -86,7 +86,7 @@ object FieldBaseCustomProperties {
     val ICON_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-input-field-icon-color")
     /** `--vaadin-input-field-icon-size`. */
     val ICON_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-input-field-icon-size")
-    /** `--vaadin-input-field-invalid-background`. */
+    /** `--vaadin-input-field-invalid-background`. Feeds `background-color`. */
     val INVALID_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-input-field-invalid-background")
     /** `--vaadin-input-field-invalid-hover-highlight`. */
     val INVALID_HOVER_HIGHLIGHT: CustomPropertyName<Color> = CustomPropertyName("--vaadin-input-field-invalid-hover-highlight")
