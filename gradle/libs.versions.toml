@@ -33,14 +33,14 @@ hutool = "5.8.48"
 # Maven Central.
 ktjs-docusaurus = "3.10.2-kt.3"
 ktjs-docusaurus-gradle-plugin = "3.10.2-kt.1"
-ktjs-docusaurus-kit = "0.1.1"
+ktjs-docusaurus-kit = "0.1.2"
 
 # Siblings from this account, all consumed as SNAPSHOTs from `mavenLocal` while the demo/docs
 # refactor is in flight: the typed attribute layer (`ktjs-wrapper-kit`), the demo shell
 # (`ktjs-demo-kit`) and the processor that writes the elements' tag references (`ktjs-dom-kit-ksp`).
 ktjs-wrapper-kit = "0.1.0"
-ktjs-demo-kit = "0.1.0-SNAPSHOT"
-ktjs-dom-kit = "0.2.0-SNAPSHOT"
+ktjs-demo-kit = "0.2.0"
+ktjs-dom-kit = "0.3.0"
 # The kit's KSP processor carries its own version in that build (0.1.0 while the klib is 0.2.0),
 # so it needs a ref of its own; one shared ref would pin the klib back to the older build.
 ktjs-dom-kit-ksp = "0.1.0"
@@ -63,15 +63,15 @@ junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher
 
 ktjs-wrapper-kit = { module = "io.github.shijianjs:ktjs-wrapper-kit", version.ref = "ktjs-wrapper-kit" }
 # The demo shell is consumed as its JS variant: the demo page links it directly.
-ktjs-demo-kit-js = { module = "io.github.shijianjs:ktjs-demo-kit-js", version.ref = "ktjs-demo-kit" }
+ktjs-demo-kit-js = { module = "io.github.shijianjs:ktjs-demo-kit", version.ref = "ktjs-demo-kit" }
 ktjs-dom-kit-ksp = { module = "io.github.shijianjs:ktjs-dom-kit-ksp", version.ref = "ktjs-dom-kit-ksp" }
-ktjs-iconify-icon-js = { module = "io.github.shijianjs:ktjs-iconify-icon-js", version.ref = "ktjs-iconify-icon" }
+ktjs-iconify-icon-js = { module = "io.github.shijianjs:ktjs-iconify-icon", version.ref = "ktjs-iconify-icon" }
 
 ktjs-docusaurus = { module = "io.github.shijianjs:ktjs-docusaurus", version.ref = "ktjs-docusaurus" }
 ktjs-docusaurus-kit = { module = "io.github.shijianjs:ktjs-docusaurus-kit", version.ref = "ktjs-docusaurus-kit" }
 # The kit's browser half is a klib *resource*, not a type anyone compiles against, so it is
 # resolved with `@klib` from the `-js` coordinate; that suffix cannot be expressed here.
-ktjs-docusaurus-kit-js = { module = "io.github.shijianjs:ktjs-docusaurus-kit-js", version.ref = "ktjs-docusaurus-kit" }
+ktjs-docusaurus-kit-js = { module = "io.github.shijianjs:ktjs-docusaurus-kit", version.ref = "ktjs-docusaurus-kit" }
 
 [plugins]
 # The Kotlin Gradle plugin is declared once, in the root build (`apply false`). Modules apply
