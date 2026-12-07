@@ -51,7 +51,7 @@ fun main() {
             docsUrl = Site.DOCS_URL,
             apiUrl = Site.API_URL,
             sourceUrl = Site.SOURCE_URL,
-            logoSrc = "img/ktjs-vaadin-logo.png",
+            logoSrc = "img/ktjs-vaadin-logo.svg",
         ),
     )
 }

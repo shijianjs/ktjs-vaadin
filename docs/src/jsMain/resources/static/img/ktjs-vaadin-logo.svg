@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024" role="img" aria-label="ktjs-vaadin logo">
+  <title>ktjs-vaadin logo</title>
+  <defs>
+    <linearGradient id="windowFill" x1="328" y1="228" x2="704" y2="744" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0038ed"/>
+      <stop offset=".45" stop-color="#0061ff"/>
+      <stop offset="1" stop-color="#0035d6"/>
+    </linearGradient>
+    <linearGradient id="windowEdge" x1="512" y1="224" x2="512" y2="752" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00d7ff"/>
+      <stop offset=".3" stop-color="#0066ff"/>
+      <stop offset="1" stop-color="#0013b7"/>
+    </linearGradient>
+    <linearGradient id="folderBack" x1="204" y1="160" x2="204" y2="772" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#35d8f2"/>
+      <stop offset=".24" stop-color="#167fff"/>
+      <stop offset=".68" stop-color="#0035e9"/>
+      <stop offset="1" stop-color="#0013b7"/>
+    </linearGradient>
+    <linearGradient id="folderFront" x1="320" y1="544" x2="508" y2="840" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0032d8"/>
+      <stop offset=".43" stop-color="#006ffb"/>
+      <stop offset="1" stop-color="#00d9f3"/>
+    </linearGradient>
+    <linearGradient id="paperFill" x1="460" y1="512" x2="928" y2="512" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c4d3ff"/>
+      <stop offset=".4" stop-color="#d8eaff"/>
+      <stop offset="1" stop-color="#f5ffff"/>
+    </linearGradient>
+    <linearGradient id="documentFill" x1="636" y1="516" x2="932" y2="516" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a8d3ff"/>
+      <stop offset="1" stop-color="#c6eaff"/>
+    </linearGradient>
+    <linearGradient id="headerFill" x1="604" y1="224" x2="604" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00c9ff"/>
+      <stop offset=".48" stop-color="#0077ff"/>
+      <stop offset="1" stop-color="#0039e7"/>
+    </linearGradient>
+    <linearGradient id="envelopeFill" x1="704" y1="568" x2="900" y2="808" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0085ff"/>
+      <stop offset=".5" stop-color="#00b7f7"/>
+      <stop offset="1" stop-color="#0073ff"/>
+    </linearGradient>
+    <linearGradient id="flapEdge" x1="796" y1="552" x2="796" y2="820" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#efffff"/>
+      <stop offset=".6" stop-color="#a6f6ff"/>
+      <stop offset="1" stop-color="#8cecff"/>
+    </linearGradient>
+    <linearGradient id="flapFill" x1="532" y1="160" x2="528" y2="724" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffd600"/>
+      <stop offset=".23" stop-color="#ff9a39"/>
+      <stop offset=".49" stop-color="#ff49c5"/>
+      <stop offset=".7" stop-color="#d23ef8"/>
+      <stop offset="1" stop-color="#8244ff"/>
+    </linearGradient>
+    <linearGradient id="flapLight" x1="112" y1="708" x2="692" y2="176" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b98dff" stop-opacity=".65"/>
+      <stop offset=".45" stop-color="#ffb5f0" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff33d" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="rimLight" x1="108" y1="164" x2="696" y2="176" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b6fcff"/>
+      <stop offset="1" stop-color="#fff4a1"/>
+    </linearGradient>
+    <linearGradient id="rowFill" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#8ebaf5"/>
+      <stop offset="1" stop-color="#a9cdfb"/>
+    </linearGradient>
+    <linearGradient id="buttonFill" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ff9b9e"/>
+      <stop offset="1" stop-color="#ff3b69"/>
+    </linearGradient>
+  </defs>
+
+
+
+  <g id="application-window">
+    <path fill="url(#windowEdge)" d="M140 220H868C912 220 948 256 948 300V696C948 740 916 776 868 776H140C96 776 60 740 60 696V300C60 256 96 220 140 220Z"/>
+    <path fill="url(#windowFill)" d="M144 228H864C908 228 940 260 940 304V692C940 732 908 764 864 764H144C100 764 72 732 72 692V304C72 260 100 228 144 228Z"/>
+  </g>
+
+  <g id="browser-controls">
+    <circle cx="770" cy="290" r="17" fill="url(#buttonFill)"/>
+    <circle cx="830" cy="290" r="17" fill="url(#buttonFill)"/>
+    <circle cx="889" cy="290" r="17" fill="#00f4a0"/>
+    <path fill="#fff" opacity=".35" d="M756 284C757 275 765 270 773 272 765 272 760 277 756 284ZM816 284C817 275 825 270 833 272 825 272 820 277 816 284ZM875 284C876 275 884 270 892 272 884 272 879 277 875 284Z"/>
+  </g>
+
+  <g id="browser-content">
+    <path fill="#0050ec" opacity=".45" d="M368 344H936V740H368Z"/>
+    <path fill="url(#paperFill)" d="M368 340H928V724H368Z"/>
+    <path fill="url(#headerFill)" d="M368 228H868C912 228 940 260 940 304V340H368Z"/>
+    <path fill="#a8e9ff" opacity=".8" d="M368 224H868C908 224 940 256 944 292 936 256 908 232 868 232H368Z"/>
+    <path fill="#f6ffff" opacity=".35" d="M608 344H624V720H608Z"/>
+  </g>
+
+  <g id="document-lines" fill="url(#rowFill)">
+    <path d="M468 380H564C576 380 584 388 584 400V408C584 420 576 428 564 428H468C456 428 448 420 448 408V400C448 388 456 380 468 380Z"/>
+    <path d="M468 456H564C576 456 584 464 584 472 584 480 576 488 564 488H468C456 488 448 480 448 472 448 464 456 456 468 456Z"/>
+    <path d="M468 516H564C576 516 584 524 584 532 584 544 576 548 564 548H468C456 548 448 544 448 532 448 524 456 516 468 516Z"/>
+    <path d="M468 580H564C576 580 584 588 584 596 584 604 576 612 564 612H468C456 612 448 604 448 596 448 588 456 580 468 580Z"/>
+  </g>
+
+  <g id="document-cards" fill="url(#documentFill)">
+    <path d="M656 380H880C892 380 900 388 900 400V476C900 488 892 496 880 496H656C644 496 636 488 636 476V400C636 388 644 380 656 380Z"/>
+    <path d="M656 520H740C752 520 760 528 760 540V608C760 620 752 628 740 628H656C644 628 636 620 636 608V540C636 528 644 520 656 520Z"/>
+    <path d="M792 520H880C892 520 900 528 900 540V608C900 620 892 628 880 628H792C780 628 772 620 772 608V540C772 528 780 520 792 520Z"/>
+    <path d="M656 636H740C752 636 760 644 760 656V684C760 696 752 704 740 704H656C644 704 636 696 636 684V656C636 644 644 636 656 636Z"/>
+  </g>
+
+  <g id="folder-back">
+    <path fill="#0015b9" opacity=".65" d="M88 740 332 496 444 612 316 776H140C112 776 96 764 88 740Z"/>
+    <path fill="url(#folderBack)" d="M88 540V272C88 204 136 156 200 156H284C328 156 356 184 356 232V304L188 544 100 748C92 740 88 728 88 712Z"/>
+    <path fill="url(#rimLight)" d="M88 540V272C88 204 136 156 200 156H284C320 156 344 176 352 208 340 180 320 164 284 164H200C140 164 96 208 96 272V532Z"/>
+  </g>
+
+  <g id="folder-front">
+    <path fill="#0038b8" opacity=".65" d="M196 648 372 492 628 760C672 808 652 852 596 852H436C396 852 376 840 348 812Z"/>
+    <path fill="url(#folderFront)" d="M192 640 372 492 628 756C668 796 656 844 600 844H440C400 844 380 836 352 808Z"/>
+    <path fill="#00e1ff" opacity=".45" d="M372 492 628 756C656 784 664 812 644 828 660 804 648 784 624 760L368 496Z"/>
+  </g>
+
+  <g id="floppy-disk">
+    <path fill="#0037c8" opacity=".55" d="M720 556H760L820 676 872 576C884 556 904 548 932 552 960 556 972 576 960 604L864 788C848 820 828 836 800 832 780 828 764 812 752 788L664 604C648 576 676 552 700 556Z"/>
+    <path fill="url(#flapEdge)" d="M716 544H752L812 668 864 568C876 548 900 540 928 544 960 548 976 572 960 604L864 784C848 812 828 828 804 824 784 820 768 804 756 780L668 596C652 568 676 544 696 544Z"/>
+    <path fill="url(#flapFill)" d="M700 552H748L812 680 864 576C876 556 900 548 924 552 952 556 964 572 952 600L860 776C848 800 828 816 808 812 788 808 776 792 764 768L676 592C664 568 676 552 700 552Z"/>
+    <path fill="#fff" opacity=".65" d="M676 588 764 764C776 788 788 804 808 808 788 808 776 792 760 768L672 592C664 576 668 564 680 556 672 568 672 576 676 588Z"/>
+  </g>
+
+  <g id="golden-upper-ribbon">
+    <path fill="#0046b2" opacity=".35" d="M104 532 468 188C496 164 520 156 556 160H692C724 160 732 180 708 204L112 748C92 768 68 756 64 728V604C64 572 80 552 104 532Z"/>
+    <path fill="url(#flapEdge)" d="M104 524 464 180C492 156 516 148 552 152H692C720 152 732 172 708 196L112 740C92 760 68 748 64 720V600C64 568 80 544 104 524Z"/>
+    <path fill="url(#flapFill)" d="M108 528 468 184C496 160 520 156 552 156H692C716 156 724 172 704 192L108 732C92 748 72 740 68 716V600C68 568 84 548 108 528Z"/>
+    <path fill="url(#flapLight)" d="M108 528 468 184C496 160 520 156 552 156H692C712 156 720 168 708 184 712 168 700 164 688 164H552C520 164 500 168 476 188L112 532C88 552 76 572 72 600 72 568 84 548 108 528Z"/>
+  </g>
+</svg>

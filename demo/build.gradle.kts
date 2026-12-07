@@ -105,6 +105,29 @@ val copyLumoStyles = tasks.register<Copy>("copyLumoStyles") {
 kotlin.sourceSets.getByName("jsMain").resources.srcDir(copyLumoStyles)
 
 // ---------------------------------------------------------------------------------------------
+// Site mark
+//
+// The logo lives with the site's static files, so the demo does not keep a second copy of it: the
+// build copies it into the demo resources with the same `img/` layout the site uses.
+// ---------------------------------------------------------------------------------------------
+val brandTarget = layout.buildDirectory.dir("generated/brand")
+
+val brandAssets = tasks.register<Copy>("brandAssets") {
+    description = "Copies the repository logo into the demo resources."
+    from(rootProject.file("docs/src/jsMain/resources/static/img/ktjs-vaadin-logo.svg")) {
+        into("img")
+    }
+    into(brandTarget)
+    // A copy task leaves behind what the source no longer has, so a renamed brand asset would
+    // survive in the demo's resources and ship on Pages.
+    doFirst {
+        brandTarget.get().asFile.deleteRecursively()
+    }
+}
+
+kotlin.sourceSets.getByName("jsMain").resources.srcDir(brandAssets)
+
+// ---------------------------------------------------------------------------------------------
 // End-to-end suite
 //
 // The suite lives in `src/jvmTest`, so the demo stays one KMP module instead of carrying a second

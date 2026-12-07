@@ -72,9 +72,9 @@ fun docusaurusConfig(): Config = unsafeJso {
     url = SITE_URL
     baseUrl = SITE_BASE_URL
     // The same file the landing page and the navbar use, so the browser tab costs no extra download.
-    // `ktjs-vaadin-logo.png` is the shared ktjs mark the template ships; replace it in place when the
+    // `ktjs-vaadin-logo.svg` is the shared ktjs mark the template ships; replace it in place when the
     // kit gets a logo of its own.
-    favicon = "img/ktjs-vaadin-logo.png"
+    favicon = "img/ktjs-vaadin-logo.svg"
     trailingSlash = true
     // A broken internal link fails the build instead of shipping a 404 to the Pages site.
     onBrokenLinks = ReportingSeverities.`throw`
@@ -148,7 +148,7 @@ fun docusaurusConfig(): Config = unsafeJso {
             // The same file the favicon and the hero use; `alt` is left out because the title next to
             // it already names the site.
             logo = unsafeJso<NavbarLogo> {
-                src = "img/ktjs-vaadin-logo.png"
+                src = "img/ktjs-vaadin-logo.svg"
                 width = StringOrDouble(32.0)
                 height = StringOrDouble(32.0)
             }
