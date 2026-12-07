@@ -2,13 +2,13 @@
 package io.github.shijianjs.ktjs.vaadin.tabs
 
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.FontWeight
 import web.cssom.Length
 import web.cssom.LineHeight
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/tabs` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/tabs` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -22,39 +22,39 @@ import web.cssom.LineHeight
  */
 object TabsCustomProperties {
     /** `--vaadin-tab-background`. Feeds `background`. */
-    val TAB_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-tab-background")
+    val TAB_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-tab-background")
     /** `--vaadin-tab-border-color`. */
-    val TAB_BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-tab-border-color")
+    val TAB_BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-tab-border-color")
     /** `--vaadin-tab-border-radius`. Feeds `border-radius`. */
-    val TAB_BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-tab-border-radius")
+    val TAB_BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-tab-border-radius")
     /** `--vaadin-tab-border-width`. Feeds `border`. */
-    val TAB_BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-tab-border-width")
+    val TAB_BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-tab-border-width")
     /** `--vaadin-tab-font-size`. Feeds `font-size`. */
-    val TAB_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-tab-font-size")
+    val TAB_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-tab-font-size")
     /** `--vaadin-tab-font-weight`. Feeds `font-weight`. */
-    val TAB_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-tab-font-weight")
+    val TAB_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-tab-font-weight")
     /** `--vaadin-tab-gap`. Feeds `gap`. */
-    val TAB_GAP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-tab-gap")
+    val TAB_GAP: PropertyName<Length> = PropertyName("--vaadin-tab-gap")
     /** `--vaadin-tab-line-height`. Feeds `line-height`. */
-    val TAB_LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-tab-line-height")
+    val TAB_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-tab-line-height")
     /** `--vaadin-tab-padding`. Feeds `padding`. */
-    val TAB_PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-tab-padding")
+    val TAB_PADDING: PropertyName<Length> = PropertyName("--vaadin-tab-padding")
     /** `--vaadin-tab-text-color`. Feeds `color`. */
-    val TAB_TEXT_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-tab-text-color")
+    val TAB_TEXT_COLOR: PropertyName<Color> = PropertyName("--vaadin-tab-text-color")
     /** `--vaadin-tabs-background`. Feeds `background`. */
-    val BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-tabs-background")
+    val BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-tabs-background")
     /** `--vaadin-tabs-border-color`. */
-    val BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-tabs-border-color")
+    val BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-tabs-border-color")
     /** `--vaadin-tabs-border-radius`. Feeds `border-radius`. */
-    val BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-tabs-border-radius")
+    val BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-tabs-border-radius")
     /** `--vaadin-tabs-border-width`. Feeds `border`. */
-    val BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-tabs-border-width")
+    val BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-tabs-border-width")
     /** `--vaadin-tabs-font-size`. */
-    val FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-tabs-font-size")
+    val FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-tabs-font-size")
     /** `--vaadin-tabs-font-weight`. */
-    val FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-tabs-font-weight")
+    val FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-tabs-font-weight")
     /** `--vaadin-tabs-gap`. Feeds `gap`. */
-    val GAP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-tabs-gap")
+    val GAP: PropertyName<Length> = PropertyName("--vaadin-tabs-gap")
     /** `--vaadin-tabs-padding`. Feeds `padding`. */
-    val PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-tabs-padding")
+    val PADDING: PropertyName<Length> = PropertyName("--vaadin-tabs-padding")
 }

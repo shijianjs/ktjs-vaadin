@@ -2,11 +2,11 @@
 package io.github.shijianjs.ktjs.vaadin.splitlayout
 
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.Length
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/split-layout` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/split-layout` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -20,15 +20,15 @@ import web.cssom.Length
  */
 object SplitLayoutCustomProperties {
     /** `--vaadin-split-layout-handle-background`. Feeds `background`. */
-    val HANDLE_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-split-layout-handle-background")
+    val HANDLE_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-split-layout-handle-background")
     /** `--vaadin-split-layout-handle-size`. */
-    val HANDLE_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-split-layout-handle-size")
+    val HANDLE_SIZE: PropertyName<Length> = PropertyName("--vaadin-split-layout-handle-size")
     /** `--vaadin-split-layout-handle-target-size`. */
-    val HANDLE_TARGET_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-split-layout-handle-target-size")
+    val HANDLE_TARGET_SIZE: PropertyName<Length> = PropertyName("--vaadin-split-layout-handle-target-size")
     /** `--vaadin-split-layout-splitter-background`. Feeds `background`. */
-    val SPLITTER_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-split-layout-splitter-background")
+    val SPLITTER_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-split-layout-splitter-background")
     /** `--vaadin-split-layout-splitter-size`. */
-    val SPLITTER_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-split-layout-splitter-size")
+    val SPLITTER_SIZE: PropertyName<Length> = PropertyName("--vaadin-split-layout-splitter-size")
     /** `--vaadin-split-layout-splitter-target-size`. */
-    val SPLITTER_TARGET_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-split-layout-splitter-target-size")
+    val SPLITTER_TARGET_SIZE: PropertyName<Length> = PropertyName("--vaadin-split-layout-splitter-target-size")
 }

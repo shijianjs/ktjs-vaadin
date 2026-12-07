@@ -7,7 +7,7 @@ import io.github.shijianjs.ktjs.dom.css.dsl.invoke
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import web.cssom.Background
 import web.cssom.Border
-import web.cssom.CustomPropertyName
+import web.cssom.PropertyName
 import web.cssom.Display
 import web.cssom.LineStyle
 import web.cssom.px
@@ -31,7 +31,7 @@ internal class SwatchChip : CustomElementAdapter() {
         inlineStyle.height = 3.rem
         inlineStyle.borderRadius = `var`(LumoCustomProperties.BORDER_RADIUS_M)
         inlineStyle.border = Border(1.px, LineStyle.solid, `var`(LumoCustomProperties.CONTRAST_20PCT))
-        inlineStyle.background = `var`(CustomPropertyName<Background>(cssVariable))
+        inlineStyle.background = `var`(PropertyName<Background>(cssVariable))
     }
 
     override fun connectedCallback() {

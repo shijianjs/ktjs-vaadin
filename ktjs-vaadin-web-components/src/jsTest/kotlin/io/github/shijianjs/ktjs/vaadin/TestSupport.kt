@@ -1,7 +1,7 @@
 package io.github.shijianjs.ktjs.vaadin
 
 import js.reflect.unsafeCast
-import csstype.Properties
+import web.cssom.StandardProperties
 import kotlin.js.JsAny
 import kotlin.js.Promise
 import kotlin.js.js
@@ -181,7 +181,7 @@ internal fun <T : HTMLElement> on(element: T, type: String, handler: (web.events
  * `inlineStyle`. This klib ships against `ktjs-wrapper-kit` alone, so the test source set is the one
  * place that repeats the cast rather than taking the whole DOM kit for a single property.
  */
-internal val HTMLElement.typedStyle: Properties
+internal val HTMLElement.typedStyle: StandardProperties
     get() = unsafeCast(style)
 
 /** Reads a computed CSS property of [element], mirroring `getComputedStyle(element).getPropertyValue()`. */

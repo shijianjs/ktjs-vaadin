@@ -26,6 +26,7 @@ import web.cssom.ClassName
 import io.github.shijianjs.ktjs.dom.css.dsl.className
 import io.github.shijianjs.ktjs.vaadin.badge.BadgeVariants
 import io.github.shijianjs.ktjs.vaadin.card.CardVariants
+import io.github.shijianjs.ktjs.dom.css.dsl.invoke
 
 internal class CardPage : DemoPage() {
 

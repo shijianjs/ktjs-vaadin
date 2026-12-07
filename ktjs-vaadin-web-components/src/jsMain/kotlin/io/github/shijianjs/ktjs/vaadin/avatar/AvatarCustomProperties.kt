@@ -2,12 +2,12 @@
 package io.github.shijianjs.ktjs.vaadin.avatar
 
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.FontWeight
 import web.cssom.Length
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/avatar` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/avatar` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -21,21 +21,21 @@ import web.cssom.Length
  */
 object AvatarCustomProperties {
     /** `--vaadin-avatar-background`. Feeds `background`, `background-color`. */
-    val BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-avatar-background")
+    val BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-avatar-background")
     /** `--vaadin-avatar-border-color`. */
-    val BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-avatar-border-color")
+    val BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-avatar-border-color")
     /** `--vaadin-avatar-border-width`. Feeds `outline`. */
-    val BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-avatar-border-width")
+    val BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-avatar-border-width")
     /** `--vaadin-avatar-font-size`. Feeds `font-size`. */
-    val FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-avatar-font-size")
+    val FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-avatar-font-size")
     /** `--vaadin-avatar-font-weight`. Feeds `font-weight`. */
-    val FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-avatar-font-weight")
+    val FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-avatar-font-weight")
     /** `--vaadin-avatar-outline-width`. Feeds `margin-inline-start`, `border`, `margin`. */
-    val OUTLINE_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-avatar-outline-width")
+    val OUTLINE_WIDTH: PropertyName<Length> = PropertyName("--vaadin-avatar-outline-width")
     /** `--vaadin-avatar-size`. Feeds `font-size`. */
-    val SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-avatar-size")
+    val SIZE: PropertyName<Length> = PropertyName("--vaadin-avatar-size")
     /** `--vaadin-avatar-text-color`. Feeds `color`. */
-    val TEXT_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-avatar-text-color")
+    val TEXT_COLOR: PropertyName<Color> = PropertyName("--vaadin-avatar-text-color")
     /** `--vaadin-avatar-user-color`. Feeds `background-color`, `color`, `box-shadow`. */
-    val USER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-avatar-user-color")
+    val USER_COLOR: PropertyName<Color> = PropertyName("--vaadin-avatar-user-color")
 }

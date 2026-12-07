@@ -3,13 +3,13 @@ package io.github.shijianjs.ktjs.vaadin.dialog
 
 import web.cssom.BoxShadow
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.FontWeight
 import web.cssom.Length
 import web.cssom.LineHeight
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/dialog` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/dialog` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -23,35 +23,35 @@ import web.cssom.LineHeight
  */
 object DialogCustomProperties {
     /** `--vaadin-dialog-background`. Feeds `background`. */
-    val BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-dialog-background")
+    val BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-dialog-background")
     /** `--vaadin-dialog-border-color`. */
-    val BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-dialog-border-color")
+    val BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-dialog-border-color")
     /** `--vaadin-dialog-border-radius`. Feeds `border-radius`. */
-    val BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-dialog-border-radius")
+    val BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-dialog-border-radius")
     /** `--vaadin-dialog-border-width`. Feeds `border`. */
-    val BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-dialog-border-width")
+    val BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-dialog-border-width")
     /** `--vaadin-dialog-max-width`. Feeds `max-width`. */
-    val MAX_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-dialog-max-width")
+    val MAX_WIDTH: PropertyName<Length> = PropertyName("--vaadin-dialog-max-width")
     /** `--vaadin-dialog-min-width`. Feeds `min-width`. */
-    val MIN_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-dialog-min-width")
+    val MIN_WIDTH: PropertyName<Length> = PropertyName("--vaadin-dialog-min-width")
     /** `--vaadin-dialog-overflow-indicator-color`. */
-    val OVERFLOW_INDICATOR_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-dialog-overflow-indicator-color")
+    val OVERFLOW_INDICATOR_COLOR: PropertyName<Color> = PropertyName("--vaadin-dialog-overflow-indicator-color")
     /** `--vaadin-dialog-overflow-indicator-height`. */
-    val OVERFLOW_INDICATOR_HEIGHT: CustomPropertyName<Length> = CustomPropertyName("--vaadin-dialog-overflow-indicator-height")
+    val OVERFLOW_INDICATOR_HEIGHT: PropertyName<Length> = PropertyName("--vaadin-dialog-overflow-indicator-height")
     /** `--vaadin-dialog-padding`. Feeds `padding`. */
-    val PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-dialog-padding")
+    val PADDING: PropertyName<Length> = PropertyName("--vaadin-dialog-padding")
     /** `--vaadin-dialog-shadow`. Feeds `box-shadow`. */
-    val SHADOW: CustomPropertyName<BoxShadow> = CustomPropertyName("--vaadin-dialog-shadow")
+    val SHADOW: PropertyName<BoxShadow> = PropertyName("--vaadin-dialog-shadow")
     /** `--vaadin-dialog-text-color`. Feeds `color`. */
-    val TEXT_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-dialog-text-color")
+    val TEXT_COLOR: PropertyName<Color> = PropertyName("--vaadin-dialog-text-color")
     /** `--vaadin-dialog-title-color`. Feeds `color`. */
-    val TITLE_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-dialog-title-color")
+    val TITLE_COLOR: PropertyName<Color> = PropertyName("--vaadin-dialog-title-color")
     /** `--vaadin-dialog-title-font-size`. Feeds `font-size`. */
-    val TITLE_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-dialog-title-font-size")
+    val TITLE_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-dialog-title-font-size")
     /** `--vaadin-dialog-title-font-weight`. Feeds `font-weight`. */
-    val TITLE_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-dialog-title-font-weight")
+    val TITLE_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-dialog-title-font-weight")
     /** `--vaadin-dialog-title-line-height`. Feeds `line-height`. */
-    val TITLE_LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-dialog-title-line-height")
+    val TITLE_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-dialog-title-line-height")
     /** `--vaadin-dialog-toolbar-gap`. Feeds `gap`. */
-    val TOOLBAR_GAP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-dialog-toolbar-gap")
+    val TOOLBAR_GAP: PropertyName<Length> = PropertyName("--vaadin-dialog-toolbar-gap")
 }

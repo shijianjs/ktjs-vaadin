@@ -2,12 +2,12 @@
 package io.github.shijianjs.ktjs.vaadin.accordion
 
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.FontWeight
 import web.cssom.Length
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/accordion` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/accordion` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -21,23 +21,23 @@ import web.cssom.Length
  */
 object AccordionCustomProperties {
     /** `--vaadin-accordion-heading-background`. */
-    val HEADING_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-accordion-heading-background")
+    val HEADING_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-accordion-heading-background")
     /** `--vaadin-accordion-heading-border-color`. */
-    val HEADING_BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-accordion-heading-border-color")
+    val HEADING_BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-accordion-heading-border-color")
     /** `--vaadin-accordion-heading-border-radius`. */
-    val HEADING_BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-accordion-heading-border-radius")
+    val HEADING_BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-accordion-heading-border-radius")
     /** `--vaadin-accordion-heading-border-width`. */
-    val HEADING_BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-accordion-heading-border-width")
+    val HEADING_BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-accordion-heading-border-width")
     /** `--vaadin-accordion-heading-font-size`. */
-    val HEADING_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-accordion-heading-font-size")
+    val HEADING_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-accordion-heading-font-size")
     /** `--vaadin-accordion-heading-font-weight`. */
-    val HEADING_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-accordion-heading-font-weight")
+    val HEADING_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-accordion-heading-font-weight")
     /** `--vaadin-accordion-heading-gap`. */
-    val HEADING_GAP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-accordion-heading-gap")
+    val HEADING_GAP: PropertyName<Length> = PropertyName("--vaadin-accordion-heading-gap")
     /** `--vaadin-accordion-heading-height`. */
-    val HEADING_HEIGHT: CustomPropertyName<Length> = CustomPropertyName("--vaadin-accordion-heading-height")
+    val HEADING_HEIGHT: PropertyName<Length> = PropertyName("--vaadin-accordion-heading-height")
     /** `--vaadin-accordion-heading-padding`. */
-    val HEADING_PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-accordion-heading-padding")
+    val HEADING_PADDING: PropertyName<Length> = PropertyName("--vaadin-accordion-heading-padding")
     /** `--vaadin-accordion-heading-text-color`. */
-    val HEADING_TEXT_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-accordion-heading-text-color")
+    val HEADING_TEXT_COLOR: PropertyName<Color> = PropertyName("--vaadin-accordion-heading-text-color")
 }

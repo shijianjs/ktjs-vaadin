@@ -2,14 +2,14 @@
 package io.github.shijianjs.ktjs.vaadin.messagelist
 
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.FontWeight
 import web.cssom.JustifyContent
 import web.cssom.Length
 import web.cssom.LineHeight
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/message-list` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/message-list` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -23,63 +23,63 @@ import web.cssom.LineHeight
  */
 object MessageListCustomProperties {
     /** `--vaadin-message-attachment-background`. Feeds `background`. */
-    val MESSAGE_ATTACHMENT_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-message-attachment-background")
+    val MESSAGE_ATTACHMENT_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-message-attachment-background")
     /** `--vaadin-message-attachment-border-color`. */
-    val MESSAGE_ATTACHMENT_BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-message-attachment-border-color")
+    val MESSAGE_ATTACHMENT_BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-message-attachment-border-color")
     /** `--vaadin-message-attachment-border-radius`. Feeds `border-radius`. */
-    val MESSAGE_ATTACHMENT_BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-message-attachment-border-radius")
+    val MESSAGE_ATTACHMENT_BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-message-attachment-border-radius")
     /** `--vaadin-message-attachment-border-width`. Feeds `border`. */
-    val MESSAGE_ATTACHMENT_BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-message-attachment-border-width")
+    val MESSAGE_ATTACHMENT_BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-message-attachment-border-width")
     /** `--vaadin-message-attachment-font-size`. Feeds `font-size`. */
-    val MESSAGE_ATTACHMENT_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-message-attachment-font-size")
+    val MESSAGE_ATTACHMENT_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-message-attachment-font-size")
     /** `--vaadin-message-attachment-font-weight`. Feeds `font-weight`. */
-    val MESSAGE_ATTACHMENT_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-message-attachment-font-weight")
+    val MESSAGE_ATTACHMENT_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-message-attachment-font-weight")
     /** `--vaadin-message-attachment-gap`. Feeds `gap`. */
-    val MESSAGE_ATTACHMENT_GAP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-message-attachment-gap")
+    val MESSAGE_ATTACHMENT_GAP: PropertyName<Length> = PropertyName("--vaadin-message-attachment-gap")
     /** `--vaadin-message-attachment-line-height`. Feeds `line-height`. */
-    val MESSAGE_ATTACHMENT_LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-message-attachment-line-height")
+    val MESSAGE_ATTACHMENT_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-message-attachment-line-height")
     /** `--vaadin-message-attachment-padding`. Feeds `padding`. */
-    val MESSAGE_ATTACHMENT_PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-message-attachment-padding")
+    val MESSAGE_ATTACHMENT_PADDING: PropertyName<Length> = PropertyName("--vaadin-message-attachment-padding")
     /** `--vaadin-message-attachment-text-color`. Feeds `color`. */
-    val MESSAGE_ATTACHMENT_TEXT_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-message-attachment-text-color")
+    val MESSAGE_ATTACHMENT_TEXT_COLOR: PropertyName<Color> = PropertyName("--vaadin-message-attachment-text-color")
     /** `--vaadin-message-attachments-alignment`. Feeds `justify-content`. */
-    val MESSAGE_ATTACHMENTS_ALIGNMENT: CustomPropertyName<JustifyContent> = CustomPropertyName("--vaadin-message-attachments-alignment")
+    val MESSAGE_ATTACHMENTS_ALIGNMENT: PropertyName<JustifyContent> = PropertyName("--vaadin-message-attachments-alignment")
     /** `--vaadin-message-content-background`. Feeds `background`. */
-    val MESSAGE_CONTENT_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-message-content-background")
+    val MESSAGE_CONTENT_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-message-content-background")
     /** `--vaadin-message-content-border-radius`. Feeds `border-radius`. */
-    val MESSAGE_CONTENT_BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-message-content-border-radius")
+    val MESSAGE_CONTENT_BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-message-content-border-radius")
     /** `--vaadin-message-content-padding`. Feeds `padding`. */
-    val MESSAGE_CONTENT_PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-message-content-padding")
+    val MESSAGE_CONTENT_PADDING: PropertyName<Length> = PropertyName("--vaadin-message-content-padding")
     /** `--vaadin-message-font-size`. Feeds `font-size`. */
-    val MESSAGE_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-message-font-size")
+    val MESSAGE_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-message-font-size")
     /** `--vaadin-message-font-weight`. Feeds `font-weight`. */
-    val MESSAGE_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-message-font-weight")
+    val MESSAGE_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-message-font-weight")
     /** `--vaadin-message-gap`. Feeds `gap`. */
-    val MESSAGE_GAP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-message-gap")
+    val MESSAGE_GAP: PropertyName<Length> = PropertyName("--vaadin-message-gap")
     /** `--vaadin-message-header-line-height`. Feeds `line-height`. */
-    val MESSAGE_HEADER_LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-message-header-line-height")
+    val MESSAGE_HEADER_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-message-header-line-height")
     /** `--vaadin-message-line-height`. Feeds `line-height`. */
-    val MESSAGE_LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-message-line-height")
+    val MESSAGE_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-message-line-height")
     /** `--vaadin-message-list-max-width`. Feeds `max-width`. */
-    val MAX_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-message-list-max-width")
+    val MAX_WIDTH: PropertyName<Length> = PropertyName("--vaadin-message-list-max-width")
     /** `--vaadin-message-list-padding`. Feeds `padding`, `scroll-padding`. */
-    val PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-message-list-padding")
+    val PADDING: PropertyName<Length> = PropertyName("--vaadin-message-list-padding")
     /** `--vaadin-message-name-color`. Feeds `color`. */
-    val MESSAGE_NAME_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-message-name-color")
+    val MESSAGE_NAME_COLOR: PropertyName<Color> = PropertyName("--vaadin-message-name-color")
     /** `--vaadin-message-name-font-size`. Feeds `font-size`. */
-    val MESSAGE_NAME_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-message-name-font-size")
+    val MESSAGE_NAME_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-message-name-font-size")
     /** `--vaadin-message-name-font-weight`. Feeds `font-weight`. */
-    val MESSAGE_NAME_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-message-name-font-weight")
+    val MESSAGE_NAME_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-message-name-font-weight")
     /** `--vaadin-message-padding`. Feeds `padding`. */
-    val MESSAGE_PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-message-padding")
+    val MESSAGE_PADDING: PropertyName<Length> = PropertyName("--vaadin-message-padding")
     /** `--vaadin-message-text-color`. Feeds `color`. */
-    val MESSAGE_TEXT_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-message-text-color")
+    val MESSAGE_TEXT_COLOR: PropertyName<Color> = PropertyName("--vaadin-message-text-color")
     /** `--vaadin-message-time-color`. Feeds `color`. */
-    val MESSAGE_TIME_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-message-time-color")
+    val MESSAGE_TIME_COLOR: PropertyName<Color> = PropertyName("--vaadin-message-time-color")
     /** `--vaadin-message-time-font-size`. Feeds `font-size`. */
-    val MESSAGE_TIME_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-message-time-font-size")
+    val MESSAGE_TIME_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-message-time-font-size")
     /** `--vaadin-message-time-font-weight`. Feeds `font-weight`. */
-    val MESSAGE_TIME_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-message-time-font-weight")
+    val MESSAGE_TIME_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-message-time-font-weight")
     /** `--vaadin-message-user-color`. */
-    val MESSAGE_USER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-message-user-color")
+    val MESSAGE_USER_COLOR: PropertyName<Color> = PropertyName("--vaadin-message-user-color")
 }

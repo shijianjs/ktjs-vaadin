@@ -3,11 +3,11 @@ package io.github.shijianjs.ktjs.vaadin.progressbar
 
 import web.cssom.AnimationDuration
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.Length
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/progress-bar` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/progress-bar` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -21,21 +21,21 @@ import web.cssom.Length
  */
 object ProgressBarCustomProperties {
     /** `--vaadin-progress-bar-animation-duration`. Feeds `animation`. */
-    val ANIMATION_DURATION: CustomPropertyName<AnimationDuration> = CustomPropertyName("--vaadin-progress-bar-animation-duration")
+    val ANIMATION_DURATION: PropertyName<AnimationDuration> = PropertyName("--vaadin-progress-bar-animation-duration")
     /** `--vaadin-progress-bar-background`. Feeds `background`. */
-    val BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-progress-bar-background")
+    val BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-progress-bar-background")
     /** `--vaadin-progress-bar-border-color`. */
-    val BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-progress-bar-border-color")
+    val BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-progress-bar-border-color")
     /** `--vaadin-progress-bar-border-radius`. Feeds `border-radius`. */
-    val BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-progress-bar-border-radius")
+    val BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-progress-bar-border-radius")
     /** `--vaadin-progress-bar-border-width`. Feeds `border`, `border-width`. */
-    val BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-progress-bar-border-width")
+    val BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-progress-bar-border-width")
     /** `--vaadin-progress-bar-height`. Feeds `height`. */
-    val HEIGHT: CustomPropertyName<Length> = CustomPropertyName("--vaadin-progress-bar-height")
+    val HEIGHT: PropertyName<Length> = PropertyName("--vaadin-progress-bar-height")
     /** `--vaadin-progress-bar-padding`. */
-    val PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-progress-bar-padding")
+    val PADDING: PropertyName<Length> = PropertyName("--vaadin-progress-bar-padding")
     /** `--vaadin-progress-bar-value-background`. Feeds `background`. */
-    val VALUE_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-progress-bar-value-background")
+    val VALUE_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-progress-bar-value-background")
     /** `--vaadin-progress-value`. Feeds `width`. */
-    val PROGRESS_VALUE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-progress-value")
+    val PROGRESS_VALUE: PropertyName<Length> = PropertyName("--vaadin-progress-value")
 }

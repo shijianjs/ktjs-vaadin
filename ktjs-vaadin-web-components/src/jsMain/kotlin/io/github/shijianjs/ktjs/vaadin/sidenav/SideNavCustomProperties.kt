@@ -2,13 +2,13 @@
 package io.github.shijianjs.ktjs.vaadin.sidenav
 
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.FontWeight
 import web.cssom.Length
 import web.cssom.LineHeight
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/side-nav` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/side-nav` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -22,35 +22,35 @@ import web.cssom.LineHeight
  */
 object SideNavCustomProperties {
     /** `--vaadin-side-nav-child-indent`. Feeds `width`. */
-    val CHILD_INDENT: CustomPropertyName<Length> = CustomPropertyName("--vaadin-side-nav-child-indent")
+    val CHILD_INDENT: PropertyName<Length> = PropertyName("--vaadin-side-nav-child-indent")
     /** `--vaadin-side-nav-item-background`. Feeds `background`. */
-    val ITEM_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-side-nav-item-background")
+    val ITEM_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-side-nav-item-background")
     /** `--vaadin-side-nav-item-border-color`. */
-    val ITEM_BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-side-nav-item-border-color")
+    val ITEM_BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-side-nav-item-border-color")
     /** `--vaadin-side-nav-item-border-radius`. Feeds `border-radius`. */
-    val ITEM_BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-side-nav-item-border-radius")
+    val ITEM_BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-side-nav-item-border-radius")
     /** `--vaadin-side-nav-item-border-width`. Feeds `border`. */
-    val ITEM_BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-side-nav-item-border-width")
+    val ITEM_BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-side-nav-item-border-width")
     /** `--vaadin-side-nav-item-font-size`. Feeds `font-size`. */
-    val ITEM_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-side-nav-item-font-size")
+    val ITEM_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-side-nav-item-font-size")
     /** `--vaadin-side-nav-item-font-weight`. Feeds `font-weight`. */
-    val ITEM_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-side-nav-item-font-weight")
+    val ITEM_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-side-nav-item-font-weight")
     /** `--vaadin-side-nav-item-gap`. Feeds `gap`. */
-    val ITEM_GAP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-side-nav-item-gap")
+    val ITEM_GAP: PropertyName<Length> = PropertyName("--vaadin-side-nav-item-gap")
     /** `--vaadin-side-nav-item-line-height`. Feeds `line-height`. */
-    val ITEM_LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-side-nav-item-line-height")
+    val ITEM_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-side-nav-item-line-height")
     /** `--vaadin-side-nav-item-padding`. */
-    val ITEM_PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-side-nav-item-padding")
+    val ITEM_PADDING: PropertyName<Length> = PropertyName("--vaadin-side-nav-item-padding")
     /** `--vaadin-side-nav-item-text-color`. Feeds `color`. */
-    val ITEM_TEXT_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-side-nav-item-text-color")
+    val ITEM_TEXT_COLOR: PropertyName<Color> = PropertyName("--vaadin-side-nav-item-text-color")
     /** `--vaadin-side-nav-items-gap`. Feeds `gap`. */
-    val ITEMS_GAP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-side-nav-items-gap")
+    val ITEMS_GAP: PropertyName<Length> = PropertyName("--vaadin-side-nav-items-gap")
     /** `--vaadin-side-nav-label-color`. Feeds `color`. */
-    val LABEL_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-side-nav-label-color")
+    val LABEL_COLOR: PropertyName<Color> = PropertyName("--vaadin-side-nav-label-color")
     /** `--vaadin-side-nav-label-font-size`. Feeds `font-size`. */
-    val LABEL_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-side-nav-label-font-size")
+    val LABEL_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-side-nav-label-font-size")
     /** `--vaadin-side-nav-label-font-weight`. Feeds `font-weight`. */
-    val LABEL_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-side-nav-label-font-weight")
+    val LABEL_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-side-nav-label-font-weight")
     /** `--vaadin-side-nav-label-line-height`. Feeds `line-height`. */
-    val LABEL_LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-side-nav-label-line-height")
+    val LABEL_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-side-nav-label-line-height")
 }

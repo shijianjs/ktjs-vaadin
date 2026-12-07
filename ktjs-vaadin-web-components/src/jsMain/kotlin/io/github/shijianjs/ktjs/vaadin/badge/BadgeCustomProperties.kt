@@ -2,14 +2,14 @@
 package io.github.shijianjs.ktjs.vaadin.badge
 
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.FontFamily
 import web.cssom.FontWeight
 import web.cssom.Length
 import web.cssom.LineHeight
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/badge` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/badge` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -23,25 +23,25 @@ import web.cssom.LineHeight
  */
 object BadgeCustomProperties {
     /** `--vaadin-badge-background`. Feeds `background`. */
-    val BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-badge-background")
+    val BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-badge-background")
     /** `--vaadin-badge-border-color`. Feeds `border-color`, `border`. */
-    val BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-badge-border-color")
+    val BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-badge-border-color")
     /** `--vaadin-badge-border-radius`. Feeds `border-radius`. */
-    val BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-badge-border-radius")
+    val BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-badge-border-radius")
     /** `--vaadin-badge-border-width`. */
-    val BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-badge-border-width")
+    val BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-badge-border-width")
     /** `--vaadin-badge-font-family`. Feeds `font-family`. */
-    val FONT_FAMILY: CustomPropertyName<FontFamily> = CustomPropertyName("--vaadin-badge-font-family")
+    val FONT_FAMILY: PropertyName<FontFamily> = PropertyName("--vaadin-badge-font-family")
     /** `--vaadin-badge-font-size`. Feeds `font-size`. */
-    val FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-badge-font-size")
+    val FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-badge-font-size")
     /** `--vaadin-badge-font-weight`. Feeds `font-weight`. */
-    val FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-badge-font-weight")
+    val FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-badge-font-weight")
     /** `--vaadin-badge-gap`. Feeds `gap`. */
-    val GAP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-badge-gap")
+    val GAP: PropertyName<Length> = PropertyName("--vaadin-badge-gap")
     /** `--vaadin-badge-line-height`. Feeds `line-height`. */
-    val LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-badge-line-height")
+    val LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-badge-line-height")
     /** `--vaadin-badge-padding`. Feeds `padding`. */
-    val PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-badge-padding")
+    val PADDING: PropertyName<Length> = PropertyName("--vaadin-badge-padding")
     /** `--vaadin-badge-text-color`. Feeds `color`. */
-    val TEXT_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-badge-text-color")
+    val TEXT_COLOR: PropertyName<Color> = PropertyName("--vaadin-badge-text-color")
 }

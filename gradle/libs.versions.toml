@@ -17,10 +17,8 @@ dokka = "2.3.0"
 detekt = "2.0.0-alpha.7"
 maven-publish = "0.37.0"
 
-# JetBrains' Kotlin/JS type wrappers. csstype appends its own upstream version, so it needs a
-# separate ref rather than sharing `kotlin-wrappers`.
-kotlin-wrappers = "2026.11.4"
-kotlin-wrappers-csstype = "2026.11.4-3.2.4"
+# JetBrains' Kotlin/JS type wrappers.
+kotlin-wrappers = "2026.12.0"
 
 # Test stack: the browser suite and the Playwright end-to-end demo suite (JUnit 5 + Hutool's static
 # server); `junit-pioneer` only carries the in-memory filesystem the e2e cases use.
@@ -41,8 +39,8 @@ ktjs-docusaurus-kit = "0.1.1"
 # refactor is in flight: the typed attribute layer (`ktjs-wrapper-kit`), the demo shell
 # (`ktjs-demo-kit`) and the processor that writes the elements' tag references (`ktjs-dom-kit-ksp`).
 ktjs-wrapper-kit = "0.1.0"
-ktjs-demo-kit = "0.1.0"
-ktjs-dom-kit = "0.2.0"
+ktjs-demo-kit = "0.1.0-SNAPSHOT"
+ktjs-dom-kit = "0.2.0-SNAPSHOT"
 # The kit's KSP processor carries its own version in that build (0.1.0 while the klib is 0.2.0),
 # so it needs a ref of its own; one shared ref would pin the klib back to the older build.
 ktjs-dom-kit-ksp = "0.1.0"
@@ -57,10 +55,6 @@ webpack = "5.108.1"
 
 [libraries]
 kotlin-browser = { module = "org.jetbrains.kotlin-wrappers:kotlin-browser", version.ref = "kotlin-wrappers" }
-# Test-only: `csstype.Properties` types the `style` object so the jsTest assertions stop passing
-# string declarations. The klib's own surface stays free of it.
-kotlin-csstype = { module = "org.jetbrains.kotlin-wrappers:kotlin-csstype", version.ref = "kotlin-wrappers-csstype" }
-
 playwright = { module = "com.microsoft.playwright:playwright", version.ref = "playwright" }
 hutool-all = { module = "cn.hutool:hutool-all", version.ref = "hutool" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }

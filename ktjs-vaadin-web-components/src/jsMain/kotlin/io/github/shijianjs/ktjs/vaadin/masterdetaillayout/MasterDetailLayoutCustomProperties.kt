@@ -3,11 +3,11 @@ package io.github.shijianjs.ktjs.vaadin.masterdetaillayout
 
 import web.cssom.BoxShadow
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.Length
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/master-detail-layout` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/master-detail-layout` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -21,13 +21,13 @@ import web.cssom.Length
  */
 object MasterDetailLayoutCustomProperties {
     /** `--vaadin-master-detail-layout-backdrop`. */
-    val BACKDROP: CustomPropertyName<Color> = CustomPropertyName("--vaadin-master-detail-layout-backdrop")
+    val BACKDROP: PropertyName<Color> = PropertyName("--vaadin-master-detail-layout-backdrop")
     /** `--vaadin-master-detail-layout-border-color`. Feeds `border-color`. */
-    val BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-master-detail-layout-border-color")
+    val BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-master-detail-layout-border-color")
     /** `--vaadin-master-detail-layout-border-width`. Feeds `border-width`. */
-    val BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-master-detail-layout-border-width")
+    val BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-master-detail-layout-border-width")
     /** `--vaadin-master-detail-layout-detail-background`. Feeds `background`. */
-    val DETAIL_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-master-detail-layout-detail-background")
+    val DETAIL_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-master-detail-layout-detail-background")
     /** `--vaadin-master-detail-layout-detail-shadow`. Feeds `box-shadow`. */
-    val DETAIL_SHADOW: CustomPropertyName<BoxShadow> = CustomPropertyName("--vaadin-master-detail-layout-detail-shadow")
+    val DETAIL_SHADOW: PropertyName<BoxShadow> = PropertyName("--vaadin-master-detail-layout-detail-shadow")
 }

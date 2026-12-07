@@ -2,13 +2,13 @@
 package io.github.shijianjs.ktjs.vaadin.item
 
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.Display
 import web.cssom.Length
+import web.cssom.PropertyName
 import web.cssom.TextAlign
 
 /**
- * The custom properties of `@vaadin/item` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/item` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -22,19 +22,19 @@ import web.cssom.TextAlign
  */
 object ItemCustomProperties {
     /** `--vaadin-item-border-radius`. Feeds `border-radius`. */
-    val BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-item-border-radius")
+    val BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-item-border-radius")
     /** `--vaadin-item-checkmark-color`. Feeds `color`. */
-    val CHECKMARK_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-item-checkmark-color")
+    val CHECKMARK_COLOR: PropertyName<Color> = PropertyName("--vaadin-item-checkmark-color")
     /** `--vaadin-item-checkmark-display`. Feeds `display`. */
-    val CHECKMARK_DISPLAY: CustomPropertyName<Display> = CustomPropertyName("--vaadin-item-checkmark-display")
+    val CHECKMARK_DISPLAY: PropertyName<Display> = PropertyName("--vaadin-item-checkmark-display")
     /** `--vaadin-item-gap`. Feeds `gap`, `column-gap`. */
-    val GAP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-item-gap")
+    val GAP: PropertyName<Length> = PropertyName("--vaadin-item-gap")
     /** `--vaadin-item-height`. Feeds `height`. */
-    val HEIGHT: CustomPropertyName<Length> = CustomPropertyName("--vaadin-item-height")
+    val HEIGHT: PropertyName<Length> = PropertyName("--vaadin-item-height")
     /** `--vaadin-item-overlay-padding`. Feeds `padding`, `inset`, `border-width`. */
-    val OVERLAY_PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-item-overlay-padding")
+    val OVERLAY_PADDING: PropertyName<Length> = PropertyName("--vaadin-item-overlay-padding")
     /** `--vaadin-item-padding`. Feeds `padding`. */
-    val PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-item-padding")
+    val PADDING: PropertyName<Length> = PropertyName("--vaadin-item-padding")
     /** `--vaadin-item-text-align`. Feeds `justify-content`. */
-    val TEXT_ALIGN: CustomPropertyName<TextAlign> = CustomPropertyName("--vaadin-item-text-align")
+    val TEXT_ALIGN: PropertyName<TextAlign> = PropertyName("--vaadin-item-text-align")
 }

@@ -4,13 +4,13 @@ package io.github.shijianjs.ktjs.vaadin.slider
 import web.cssom.BoxShadow
 import web.cssom.Color
 import web.cssom.Cursor
-import web.cssom.CustomPropertyName
 import web.cssom.FontWeight
 import web.cssom.Length
 import web.cssom.LineHeight
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/slider` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/slider` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -24,67 +24,67 @@ import web.cssom.LineHeight
  */
 object SliderCustomProperties {
     /** `--vaadin-slider-bubble-arrow-border-radius`. Feeds `border-start-start-radius`. */
-    val BUBBLE_ARROW_BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-slider-bubble-arrow-border-radius")
+    val BUBBLE_ARROW_BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-slider-bubble-arrow-border-radius")
     /** `--vaadin-slider-bubble-arrow-size`. */
-    val BUBBLE_ARROW_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-slider-bubble-arrow-size")
+    val BUBBLE_ARROW_SIZE: PropertyName<Length> = PropertyName("--vaadin-slider-bubble-arrow-size")
     /** `--vaadin-slider-bubble-background`. */
-    val BUBBLE_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-slider-bubble-background")
+    val BUBBLE_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-slider-bubble-background")
     /** `--vaadin-slider-bubble-border-color`. */
-    val BUBBLE_BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-slider-bubble-border-color")
+    val BUBBLE_BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-slider-bubble-border-color")
     /** `--vaadin-slider-bubble-border-radius`. */
-    val BUBBLE_BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-slider-bubble-border-radius")
+    val BUBBLE_BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-slider-bubble-border-radius")
     /** `--vaadin-slider-bubble-border-width`. */
-    val BUBBLE_BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-slider-bubble-border-width")
+    val BUBBLE_BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-slider-bubble-border-width")
     /** `--vaadin-slider-bubble-font-size`. Feeds `font-size`. */
-    val BUBBLE_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-slider-bubble-font-size")
+    val BUBBLE_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-slider-bubble-font-size")
     /** `--vaadin-slider-bubble-font-weight`. Feeds `font-weight`. */
-    val BUBBLE_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-slider-bubble-font-weight")
+    val BUBBLE_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-slider-bubble-font-weight")
     /** `--vaadin-slider-bubble-line-height`. Feeds `line-height`. */
-    val BUBBLE_LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-slider-bubble-line-height")
+    val BUBBLE_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-slider-bubble-line-height")
     /** `--vaadin-slider-bubble-offset`. Feeds `margin-top`, `margin-bottom`. */
-    val BUBBLE_OFFSET: CustomPropertyName<Length> = CustomPropertyName("--vaadin-slider-bubble-offset")
+    val BUBBLE_OFFSET: PropertyName<Length> = PropertyName("--vaadin-slider-bubble-offset")
     /** `--vaadin-slider-bubble-padding`. */
-    val BUBBLE_PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-slider-bubble-padding")
+    val BUBBLE_PADDING: PropertyName<Length> = PropertyName("--vaadin-slider-bubble-padding")
     /** `--vaadin-slider-bubble-shadow`. Feeds `box-shadow`. */
-    val BUBBLE_SHADOW: CustomPropertyName<BoxShadow> = CustomPropertyName("--vaadin-slider-bubble-shadow")
+    val BUBBLE_SHADOW: PropertyName<BoxShadow> = PropertyName("--vaadin-slider-bubble-shadow")
     /** `--vaadin-slider-bubble-text-color`. Feeds `color`. */
-    val BUBBLE_TEXT_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-slider-bubble-text-color")
+    val BUBBLE_TEXT_COLOR: PropertyName<Color> = PropertyName("--vaadin-slider-bubble-text-color")
     /** `--vaadin-slider-fill-background`. Feeds `background`. */
-    val FILL_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-slider-fill-background")
+    val FILL_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-slider-fill-background")
     /** `--vaadin-slider-fill-border-color`. */
-    val FILL_BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-slider-fill-border-color")
+    val FILL_BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-slider-fill-border-color")
     /** `--vaadin-slider-fill-border-width`. Feeds `box-shadow`. */
-    val FILL_BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-slider-fill-border-width")
+    val FILL_BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-slider-fill-border-width")
     /** `--vaadin-slider-marks-color`. Feeds `color`. */
-    val MARKS_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-slider-marks-color")
+    val MARKS_COLOR: PropertyName<Color> = PropertyName("--vaadin-slider-marks-color")
     /** `--vaadin-slider-marks-font-size`. Feeds `font-size`. */
-    val MARKS_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-slider-marks-font-size")
+    val MARKS_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-slider-marks-font-size")
     /** `--vaadin-slider-marks-font-weight`. Feeds `font-weight`. */
-    val MARKS_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-slider-marks-font-weight")
+    val MARKS_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-slider-marks-font-weight")
     /** `--vaadin-slider-thumb-background`. Feeds `background`. */
-    val THUMB_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-slider-thumb-background")
+    val THUMB_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-slider-thumb-background")
     /** `--vaadin-slider-thumb-border-color`. Feeds `border-color`. */
-    val THUMB_BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-slider-thumb-border-color")
+    val THUMB_BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-slider-thumb-border-color")
     /** `--vaadin-slider-thumb-border-radius`. Feeds `border-radius`. */
-    val THUMB_BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-slider-thumb-border-radius")
+    val THUMB_BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-slider-thumb-border-radius")
     /** `--vaadin-slider-thumb-border-width`. Feeds `border`, `border-width`. */
-    val THUMB_BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-slider-thumb-border-width")
+    val THUMB_BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-slider-thumb-border-width")
     /** `--vaadin-slider-thumb-cursor`. Feeds `cursor`. */
-    val THUMB_CURSOR: CustomPropertyName<Cursor> = CustomPropertyName("--vaadin-slider-thumb-cursor")
+    val THUMB_CURSOR: PropertyName<Cursor> = PropertyName("--vaadin-slider-thumb-cursor")
     /** `--vaadin-slider-thumb-cursor-active`. Feeds `cursor`. */
-    val THUMB_CURSOR_ACTIVE: CustomPropertyName<Cursor> = CustomPropertyName("--vaadin-slider-thumb-cursor-active")
+    val THUMB_CURSOR_ACTIVE: PropertyName<Cursor> = PropertyName("--vaadin-slider-thumb-cursor-active")
     /** `--vaadin-slider-thumb-height`. */
-    val THUMB_HEIGHT: CustomPropertyName<Length> = CustomPropertyName("--vaadin-slider-thumb-height")
+    val THUMB_HEIGHT: PropertyName<Length> = PropertyName("--vaadin-slider-thumb-height")
     /** `--vaadin-slider-thumb-width`. Feeds `margin-inline-start`. */
-    val THUMB_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-slider-thumb-width")
+    val THUMB_WIDTH: PropertyName<Length> = PropertyName("--vaadin-slider-thumb-width")
     /** `--vaadin-slider-track-background`. Feeds `background`. */
-    val TRACK_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-slider-track-background")
+    val TRACK_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-slider-track-background")
     /** `--vaadin-slider-track-border-color`. */
-    val TRACK_BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-slider-track-border-color")
+    val TRACK_BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-slider-track-border-color")
     /** `--vaadin-slider-track-border-radius`. Feeds `border-radius`. */
-    val TRACK_BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-slider-track-border-radius")
+    val TRACK_BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-slider-track-border-radius")
     /** `--vaadin-slider-track-border-width`. Feeds `border`. */
-    val TRACK_BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-slider-track-border-width")
+    val TRACK_BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-slider-track-border-width")
     /** `--vaadin-slider-track-height`. Feeds `height`. */
-    val TRACK_HEIGHT: CustomPropertyName<Length> = CustomPropertyName("--vaadin-slider-track-height")
+    val TRACK_HEIGHT: PropertyName<Length> = PropertyName("--vaadin-slider-track-height")
 }

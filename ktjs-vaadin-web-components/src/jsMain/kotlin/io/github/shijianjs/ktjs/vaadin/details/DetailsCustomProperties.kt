@@ -2,12 +2,12 @@
 package io.github.shijianjs.ktjs.vaadin.details
 
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.FontWeight
 import web.cssom.Length
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/details` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/details` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -21,23 +21,23 @@ import web.cssom.Length
  */
 object DetailsCustomProperties {
     /** `--vaadin-details-summary-background`. */
-    val SUMMARY_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-details-summary-background")
+    val SUMMARY_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-details-summary-background")
     /** `--vaadin-details-summary-border-color`. */
-    val SUMMARY_BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-details-summary-border-color")
+    val SUMMARY_BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-details-summary-border-color")
     /** `--vaadin-details-summary-border-radius`. */
-    val SUMMARY_BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-details-summary-border-radius")
+    val SUMMARY_BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-details-summary-border-radius")
     /** `--vaadin-details-summary-border-width`. */
-    val SUMMARY_BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-details-summary-border-width")
+    val SUMMARY_BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-details-summary-border-width")
     /** `--vaadin-details-summary-font-size`. */
-    val SUMMARY_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-details-summary-font-size")
+    val SUMMARY_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-details-summary-font-size")
     /** `--vaadin-details-summary-font-weight`. */
-    val SUMMARY_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-details-summary-font-weight")
+    val SUMMARY_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-details-summary-font-weight")
     /** `--vaadin-details-summary-gap`. */
-    val SUMMARY_GAP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-details-summary-gap")
+    val SUMMARY_GAP: PropertyName<Length> = PropertyName("--vaadin-details-summary-gap")
     /** `--vaadin-details-summary-height`. */
-    val SUMMARY_HEIGHT: CustomPropertyName<Length> = CustomPropertyName("--vaadin-details-summary-height")
+    val SUMMARY_HEIGHT: PropertyName<Length> = PropertyName("--vaadin-details-summary-height")
     /** `--vaadin-details-summary-padding`. */
-    val SUMMARY_PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-details-summary-padding")
+    val SUMMARY_PADDING: PropertyName<Length> = PropertyName("--vaadin-details-summary-padding")
     /** `--vaadin-details-summary-text-color`. */
-    val SUMMARY_TEXT_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-details-summary-text-color")
+    val SUMMARY_TEXT_COLOR: PropertyName<Color> = PropertyName("--vaadin-details-summary-text-color")
 }

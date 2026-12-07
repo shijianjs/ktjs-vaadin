@@ -3,11 +3,11 @@ package io.github.shijianjs.ktjs.vaadin.popover
 
 import web.cssom.BoxShadow
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.Length
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/popover` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/popover` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -21,31 +21,31 @@ import web.cssom.Length
  */
 object PopoverCustomProperties {
     /** `--vaadin-popover-arrow-border-radius`. Feeds `border-start-start-radius`. */
-    val ARROW_BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-popover-arrow-border-radius")
+    val ARROW_BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-popover-arrow-border-radius")
     /** `--vaadin-popover-arrow-inset`. */
-    val ARROW_INSET: CustomPropertyName<Length> = CustomPropertyName("--vaadin-popover-arrow-inset")
+    val ARROW_INSET: PropertyName<Length> = PropertyName("--vaadin-popover-arrow-inset")
     /** `--vaadin-popover-arrow-size`. */
-    val ARROW_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-popover-arrow-size")
+    val ARROW_SIZE: PropertyName<Length> = PropertyName("--vaadin-popover-arrow-size")
     /** `--vaadin-popover-background`. Feeds `background`. */
-    val BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-popover-background")
+    val BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-popover-background")
     /** `--vaadin-popover-border-color`. Feeds `border`. */
-    val BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-popover-border-color")
+    val BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-popover-border-color")
     /** `--vaadin-popover-border-radius`. Feeds `border-radius`. */
-    val BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-popover-border-radius")
+    val BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-popover-border-radius")
     /** `--vaadin-popover-border-width`. */
-    val BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-popover-border-width")
+    val BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-popover-border-width")
     /** `--vaadin-popover-offset-bottom`. Feeds `margin-bottom`. */
-    val OFFSET_BOTTOM: CustomPropertyName<Length> = CustomPropertyName("--vaadin-popover-offset-bottom")
+    val OFFSET_BOTTOM: PropertyName<Length> = PropertyName("--vaadin-popover-offset-bottom")
     /** `--vaadin-popover-offset-end`. Feeds `margin-inline-end`. */
-    val OFFSET_END: CustomPropertyName<Length> = CustomPropertyName("--vaadin-popover-offset-end")
+    val OFFSET_END: PropertyName<Length> = PropertyName("--vaadin-popover-offset-end")
     /** `--vaadin-popover-offset-start`. Feeds `inset-inline`, `margin-inline-start`. */
-    val OFFSET_START: CustomPropertyName<Length> = CustomPropertyName("--vaadin-popover-offset-start")
+    val OFFSET_START: PropertyName<Length> = PropertyName("--vaadin-popover-offset-start")
     /** `--vaadin-popover-offset-top`. Feeds `margin-top`, `inset-block`. */
-    val OFFSET_TOP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-popover-offset-top")
+    val OFFSET_TOP: PropertyName<Length> = PropertyName("--vaadin-popover-offset-top")
     /** `--vaadin-popover-padding`. Feeds `padding`. */
-    val PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-popover-padding")
+    val PADDING: PropertyName<Length> = PropertyName("--vaadin-popover-padding")
     /** `--vaadin-popover-shadow`. Feeds `box-shadow`. */
-    val SHADOW: CustomPropertyName<BoxShadow> = CustomPropertyName("--vaadin-popover-shadow")
+    val SHADOW: PropertyName<BoxShadow> = PropertyName("--vaadin-popover-shadow")
     /** `--vaadin-popover-text-color`. Feeds `color`. */
-    val TEXT_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-popover-text-color")
+    val TEXT_COLOR: PropertyName<Color> = PropertyName("--vaadin-popover-text-color")
 }

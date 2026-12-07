@@ -2,12 +2,12 @@
 package io.github.shijianjs.ktjs.vaadin.scroller
 
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.Length
 import web.cssom.NumberType
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/scroller` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/scroller` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -21,15 +21,15 @@ import web.cssom.NumberType
  */
 object ScrollerCustomProperties {
     /** `--vaadin-scroller-overflow-indicator-bottom-opacity`. Feeds `opacity`. */
-    val OVERFLOW_INDICATOR_BOTTOM_OPACITY: CustomPropertyName<NumberType> = CustomPropertyName("--vaadin-scroller-overflow-indicator-bottom-opacity")
+    val OVERFLOW_INDICATOR_BOTTOM_OPACITY: PropertyName<NumberType> = PropertyName("--vaadin-scroller-overflow-indicator-bottom-opacity")
     /** `--vaadin-scroller-overflow-indicator-color`. */
-    val OVERFLOW_INDICATOR_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-scroller-overflow-indicator-color")
+    val OVERFLOW_INDICATOR_COLOR: PropertyName<Color> = PropertyName("--vaadin-scroller-overflow-indicator-color")
     /** `--vaadin-scroller-overflow-indicator-height`. */
-    val OVERFLOW_INDICATOR_HEIGHT: CustomPropertyName<Length> = CustomPropertyName("--vaadin-scroller-overflow-indicator-height")
+    val OVERFLOW_INDICATOR_HEIGHT: PropertyName<Length> = PropertyName("--vaadin-scroller-overflow-indicator-height")
     /** `--vaadin-scroller-overflow-indicator-top-opacity`. Feeds `opacity`. */
-    val OVERFLOW_INDICATOR_TOP_OPACITY: CustomPropertyName<NumberType> = CustomPropertyName("--vaadin-scroller-overflow-indicator-top-opacity")
+    val OVERFLOW_INDICATOR_TOP_OPACITY: PropertyName<NumberType> = PropertyName("--vaadin-scroller-overflow-indicator-top-opacity")
     /** `--vaadin-scroller-padding-block`. Feeds `padding`, `translate`. */
-    val PADDING_BLOCK: CustomPropertyName<Length> = CustomPropertyName("--vaadin-scroller-padding-block")
+    val PADDING_BLOCK: PropertyName<Length> = PropertyName("--vaadin-scroller-padding-block")
     /** `--vaadin-scroller-padding-inline`. Feeds `inset`, `margin-inline`. */
-    val PADDING_INLINE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-scroller-padding-inline")
+    val PADDING_INLINE: PropertyName<Length> = PropertyName("--vaadin-scroller-padding-inline")
 }
