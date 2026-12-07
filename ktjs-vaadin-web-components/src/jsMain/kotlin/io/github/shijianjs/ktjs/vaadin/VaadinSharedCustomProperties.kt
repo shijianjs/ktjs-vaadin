@@ -4,11 +4,11 @@ package io.github.shijianjs.ktjs.vaadin
 import web.cssom.AnimationDuration
 import web.cssom.Color
 import web.cssom.Cursor
-import web.cssom.CustomPropertyName
 import web.cssom.Length
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `the components that share it` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `the components that share it` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -22,77 +22,77 @@ import web.cssom.Length
  */
 object VaadinSharedCustomProperties {
     /** `--vaadin-background-color`. Feeds `background`, `color`. */
-    val BACKGROUND_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-background-color")
+    val BACKGROUND_COLOR: PropertyName<Color> = PropertyName("--vaadin-background-color")
     /** `--vaadin-background-container`. Feeds `background`, `background-color`. */
-    val BACKGROUND_CONTAINER: CustomPropertyName<Color> = CustomPropertyName("--vaadin-background-container")
+    val BACKGROUND_CONTAINER: PropertyName<Color> = PropertyName("--vaadin-background-container")
     /** `--vaadin-background-container-strong`. Feeds `background`. */
-    val BACKGROUND_CONTAINER_STRONG: CustomPropertyName<Color> = CustomPropertyName("--vaadin-background-container-strong")
+    val BACKGROUND_CONTAINER_STRONG: PropertyName<Color> = PropertyName("--vaadin-background-container-strong")
     /** `--vaadin-border-color`. Feeds `border`, `border-color`, `box-shadow`, `border-block-start`, `border-left`. */
-    val BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-border-color")
+    val BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-border-color")
     /** `--vaadin-border-color-secondary`. Feeds `border`, `box-shadow`, `border-bottom`, `background`, `border-top`. */
-    val BORDER_COLOR_SECONDARY: CustomPropertyName<Color> = CustomPropertyName("--vaadin-border-color-secondary")
+    val BORDER_COLOR_SECONDARY: PropertyName<Color> = PropertyName("--vaadin-border-color-secondary")
     /** `--vaadin-clickable-cursor`. Feeds `cursor`. */
-    val CLICKABLE_CURSOR: CustomPropertyName<Cursor> = CustomPropertyName("--vaadin-clickable-cursor")
+    val CLICKABLE_CURSOR: PropertyName<Cursor> = PropertyName("--vaadin-clickable-cursor")
     /** `--vaadin-disabled-cursor`. Feeds `cursor`. */
-    val DISABLED_CURSOR: CustomPropertyName<Cursor> = CustomPropertyName("--vaadin-disabled-cursor")
+    val DISABLED_CURSOR: PropertyName<Cursor> = PropertyName("--vaadin-disabled-cursor")
     /** `--vaadin-divider-color`. Feeds `background`, `border-color`. */
-    val DIVIDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-divider-color")
+    val DIVIDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-divider-color")
     /** `--vaadin-focus-ring-color`. Feeds `caret-color`, `outline-color`, `border-color`, `https`. */
-    val FOCUS_RING_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-focus-ring-color")
+    val FOCUS_RING_COLOR: PropertyName<Color> = PropertyName("--vaadin-focus-ring-color")
     /** `--vaadin-focus-ring-width`. Feeds `margin-top`, `margin-bottom`, `outline-offset`, `outline`, `border`, `margin`, `inset`, `width`, `translate`, `border-top`, `top`, `border-bottom`, `bottom`, `inset-block`, `inset-inline`, `outline-width`. */
-    val FOCUS_RING_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-focus-ring-width")
+    val FOCUS_RING_WIDTH: PropertyName<Length> = PropertyName("--vaadin-focus-ring-width")
     /** `--vaadin-gap-l`. Feeds `margin-top`. */
-    val GAP_L: CustomPropertyName<Length> = CustomPropertyName("--vaadin-gap-l")
+    val GAP_L: PropertyName<Length> = PropertyName("--vaadin-gap-l")
     /** `--vaadin-gap-m`. Feeds `translate`. */
-    val GAP_M: CustomPropertyName<Length> = CustomPropertyName("--vaadin-gap-m")
+    val GAP_M: PropertyName<Length> = PropertyName("--vaadin-gap-m")
     /** `--vaadin-gap-s`. Feeds `gap`, `margin-top`, `padding-block-end`, `margin-inline-end`. */
-    val GAP_S: CustomPropertyName<Length> = CustomPropertyName("--vaadin-gap-s")
+    val GAP_S: PropertyName<Length> = PropertyName("--vaadin-gap-s")
     /** `--vaadin-gap-xl`. */
-    val GAP_XL: CustomPropertyName<Length> = CustomPropertyName("--vaadin-gap-xl")
+    val GAP_XL: PropertyName<Length> = PropertyName("--vaadin-gap-xl")
     /** `--vaadin-gap-xs`. Feeds `padding-inline`, `margin-block`, `margin-inline`, `gap`, `margin-top`, `padding-bottom`. */
-    val GAP_XS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-gap-xs")
+    val GAP_XS: PropertyName<Length> = PropertyName("--vaadin-gap-xs")
     /** `--vaadin-padding-block-container`. Feeds `padding`, `margin-bottom`, `padding-block`, `margin`, `scroll-padding`. */
-    val PADDING_BLOCK_CONTAINER: CustomPropertyName<Length> = CustomPropertyName("--vaadin-padding-block-container")
+    val PADDING_BLOCK_CONTAINER: PropertyName<Length> = PropertyName("--vaadin-padding-block-container")
     /** `--vaadin-padding-inline-container`. Feeds `padding-inline-start`, `padding-inline-end`, `margin-inline`. */
-    val PADDING_INLINE_CONTAINER: CustomPropertyName<Length> = CustomPropertyName("--vaadin-padding-inline-container")
+    val PADDING_INLINE_CONTAINER: PropertyName<Length> = PropertyName("--vaadin-padding-inline-container")
     /** `--vaadin-padding-l`. */
-    val PADDING_L: CustomPropertyName<Length> = CustomPropertyName("--vaadin-padding-l")
+    val PADDING_L: PropertyName<Length> = PropertyName("--vaadin-padding-l")
     /** `--vaadin-padding-m`. Feeds `padding-inline-start`, `padding`. */
-    val PADDING_M: CustomPropertyName<Length> = CustomPropertyName("--vaadin-padding-m")
+    val PADDING_M: PropertyName<Length> = PropertyName("--vaadin-padding-m")
     /** `--vaadin-padding-s`. Feeds `padding-inline`, `padding-inline-start`, `padding-inline-end`. */
-    val PADDING_S: CustomPropertyName<Length> = CustomPropertyName("--vaadin-padding-s")
+    val PADDING_S: PropertyName<Length> = PropertyName("--vaadin-padding-s")
     /** `--vaadin-padding-xl`. Feeds `padding-block`. */
-    val PADDING_XL: CustomPropertyName<Length> = CustomPropertyName("--vaadin-padding-xl")
+    val PADDING_XL: PropertyName<Length> = PropertyName("--vaadin-padding-xl")
     /** `--vaadin-padding-xs`. Feeds `padding`. */
-    val PADDING_XS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-padding-xs")
+    val PADDING_XS: PropertyName<Length> = PropertyName("--vaadin-padding-xs")
     /** `--vaadin-radio-button-dot-size`. Feeds `width`, `height`, `border`. */
-    val RADIO_BUTTON_DOT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-radio-button-dot-size")
+    val RADIO_BUTTON_DOT_SIZE: PropertyName<Length> = PropertyName("--vaadin-radio-button-dot-size")
     /** `--vaadin-radius-l`. Feeds `border-radius`. */
-    val RADIUS_L: CustomPropertyName<Length> = CustomPropertyName("--vaadin-radius-l")
+    val RADIUS_L: PropertyName<Length> = PropertyName("--vaadin-radius-l")
     /** `--vaadin-radius-m`. Feeds `border-radius`. */
-    val RADIUS_M: CustomPropertyName<Length> = CustomPropertyName("--vaadin-radius-m")
+    val RADIUS_M: PropertyName<Length> = PropertyName("--vaadin-radius-m")
     /** `--vaadin-radius-s`. Feeds `border-radius`. */
-    val RADIUS_S: CustomPropertyName<Length> = CustomPropertyName("--vaadin-radius-s")
+    val RADIUS_S: PropertyName<Length> = PropertyName("--vaadin-radius-s")
     /** `--vaadin-spinner-animation-duration`. Feeds `animation`. */
-    val SPINNER_ANIMATION_DURATION: CustomPropertyName<AnimationDuration> = CustomPropertyName("--vaadin-spinner-animation-duration")
+    val SPINNER_ANIMATION_DURATION: PropertyName<AnimationDuration> = PropertyName("--vaadin-spinner-animation-duration")
     /** `--vaadin-spinner-color`. */
-    val SPINNER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-spinner-color")
+    val SPINNER_COLOR: PropertyName<Color> = PropertyName("--vaadin-spinner-color")
     /** `--vaadin-spinner-size`. Feeds `height`, `width`. */
-    val SPINNER_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-spinner-size")
+    val SPINNER_SIZE: PropertyName<Length> = PropertyName("--vaadin-spinner-size")
     /** `--vaadin-text-color`. Feeds `color`, `background`, `background-color`. */
-    val TEXT_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-text-color")
+    val TEXT_COLOR: PropertyName<Color> = PropertyName("--vaadin-text-color")
     /** `--vaadin-text-color-disabled`. Feeds `color`, `background`, `border-color`. */
-    val TEXT_COLOR_DISABLED: CustomPropertyName<Color> = CustomPropertyName("--vaadin-text-color-disabled")
+    val TEXT_COLOR_DISABLED: PropertyName<Color> = PropertyName("--vaadin-text-color-disabled")
     /** `--vaadin-text-color-secondary`. Feeds `color`, `background`. */
-    val TEXT_COLOR_SECONDARY: CustomPropertyName<Color> = CustomPropertyName("--vaadin-text-color-secondary")
+    val TEXT_COLOR_SECONDARY: PropertyName<Color> = PropertyName("--vaadin-text-color-secondary")
     /** `--vaadin-user-color`. */
-    val USER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-user-color")
+    val USER_COLOR: PropertyName<Color> = PropertyName("--vaadin-user-color")
     /** `--vaadin-user-color-7`. */
-    val USER_COLOR_7: CustomPropertyName<Color> = CustomPropertyName("--vaadin-user-color-7")
+    val USER_COLOR_7: PropertyName<Color> = PropertyName("--vaadin-user-color-7")
     /** `--vaadin-user-color-8`. */
-    val USER_COLOR_8: CustomPropertyName<Color> = CustomPropertyName("--vaadin-user-color-8")
+    val USER_COLOR_8: PropertyName<Color> = PropertyName("--vaadin-user-color-8")
     /** `--vaadin-user-color-9`. */
-    val USER_COLOR_9: CustomPropertyName<Color> = CustomPropertyName("--vaadin-user-color-9")
+    val USER_COLOR_9: PropertyName<Color> = PropertyName("--vaadin-user-color-9")
     /** `--vaadin-user-tag-color`. Feeds `background-color`, `color`. */
-    val USER_TAG_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-user-tag-color")
+    val USER_TAG_COLOR: PropertyName<Color> = PropertyName("--vaadin-user-tag-color")
 }

@@ -2,12 +2,12 @@
 package io.github.shijianjs.ktjs.vaadin.applayout
 
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.Length
+import web.cssom.PropertyName
 import web.cssom.TransitionDuration
 
 /**
- * The custom properties of `@vaadin/app-layout` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/app-layout` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -21,33 +21,33 @@ import web.cssom.TransitionDuration
  */
 object AppLayoutCustomProperties {
     /** `--vaadin-app-layout-drawer-background`. Feeds `background`. */
-    val DRAWER_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-app-layout-drawer-background")
+    val DRAWER_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-app-layout-drawer-background")
     /** `--vaadin-app-layout-drawer-offset-left`. Feeds `padding-inline-start`, `inset-inline-start`. */
-    val DRAWER_OFFSET_LEFT: CustomPropertyName<Length> = CustomPropertyName("--vaadin-app-layout-drawer-offset-left")
+    val DRAWER_OFFSET_LEFT: PropertyName<Length> = PropertyName("--vaadin-app-layout-drawer-offset-left")
     /** `--vaadin-app-layout-drawer-overlay`. */
-    val DRAWER_OVERLAY: CustomPropertyName<String> = CustomPropertyName("--vaadin-app-layout-drawer-overlay")
+    val DRAWER_OVERLAY: PropertyName<String> = PropertyName("--vaadin-app-layout-drawer-overlay")
     /** `--vaadin-app-layout-drawer-width`. */
-    val DRAWER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-app-layout-drawer-width")
+    val DRAWER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-app-layout-drawer-width")
     /** `--vaadin-app-layout-navbar-background`. Feeds `background`. */
-    val NAVBAR_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-app-layout-navbar-background")
+    val NAVBAR_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-app-layout-navbar-background")
     /** `--vaadin-app-layout-navbar-gap`. Feeds `gap`. */
-    val NAVBAR_GAP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-app-layout-navbar-gap")
+    val NAVBAR_GAP: PropertyName<Length> = PropertyName("--vaadin-app-layout-navbar-gap")
     /** `--vaadin-app-layout-navbar-offset-bottom`. Feeds `padding-bottom`, `bottom`. */
-    val NAVBAR_OFFSET_BOTTOM: CustomPropertyName<Length> = CustomPropertyName("--vaadin-app-layout-navbar-offset-bottom")
+    val NAVBAR_OFFSET_BOTTOM: PropertyName<Length> = PropertyName("--vaadin-app-layout-navbar-offset-bottom")
     /** `--vaadin-app-layout-navbar-offset-left`. Feeds `inset-inline`, `padding-inline-start`. */
-    val NAVBAR_OFFSET_LEFT: CustomPropertyName<Length> = CustomPropertyName("--vaadin-app-layout-navbar-offset-left")
+    val NAVBAR_OFFSET_LEFT: PropertyName<Length> = PropertyName("--vaadin-app-layout-navbar-offset-left")
     /** `--vaadin-app-layout-navbar-offset-top`. Feeds `padding-top`, `top`. */
-    val NAVBAR_OFFSET_TOP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-app-layout-navbar-offset-top")
+    val NAVBAR_OFFSET_TOP: PropertyName<Length> = PropertyName("--vaadin-app-layout-navbar-offset-top")
     /** `--vaadin-app-layout-navbar-padding-bottom`. Feeds `padding-bottom`. */
-    val NAVBAR_PADDING_BOTTOM: CustomPropertyName<Length> = CustomPropertyName("--vaadin-app-layout-navbar-padding-bottom")
+    val NAVBAR_PADDING_BOTTOM: PropertyName<Length> = PropertyName("--vaadin-app-layout-navbar-padding-bottom")
     /** `--vaadin-app-layout-navbar-padding-inline-end`. Feeds `padding-inline-end`. */
-    val NAVBAR_PADDING_INLINE_END: CustomPropertyName<Length> = CustomPropertyName("--vaadin-app-layout-navbar-padding-inline-end")
+    val NAVBAR_PADDING_INLINE_END: PropertyName<Length> = PropertyName("--vaadin-app-layout-navbar-padding-inline-end")
     /** `--vaadin-app-layout-navbar-padding-inline-start`. Feeds `padding-inline-start`. */
-    val NAVBAR_PADDING_INLINE_START: CustomPropertyName<Length> = CustomPropertyName("--vaadin-app-layout-navbar-padding-inline-start")
+    val NAVBAR_PADDING_INLINE_START: PropertyName<Length> = PropertyName("--vaadin-app-layout-navbar-padding-inline-start")
     /** `--vaadin-app-layout-navbar-padding-top`. Feeds `padding-top`. */
-    val NAVBAR_PADDING_TOP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-app-layout-navbar-padding-top")
+    val NAVBAR_PADDING_TOP: PropertyName<Length> = PropertyName("--vaadin-app-layout-navbar-padding-top")
     /** `--vaadin-app-layout-touch-optimized`. */
-    val TOUCH_OPTIMIZED: CustomPropertyName<String> = CustomPropertyName("--vaadin-app-layout-touch-optimized")
+    val TOUCH_OPTIMIZED: PropertyName<String> = PropertyName("--vaadin-app-layout-touch-optimized")
     /** `--vaadin-app-layout-transition-duration`. Feeds `transition`. */
-    val TRANSITION_DURATION: CustomPropertyName<TransitionDuration> = CustomPropertyName("--vaadin-app-layout-transition-duration")
+    val TRANSITION_DURATION: PropertyName<TransitionDuration> = PropertyName("--vaadin-app-layout-transition-duration")
 }

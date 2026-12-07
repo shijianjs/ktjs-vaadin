@@ -3,13 +3,13 @@ package io.github.shijianjs.ktjs.vaadin.tooltip
 
 import web.cssom.BoxShadow
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.FontWeight
 import web.cssom.Length
 import web.cssom.LineHeight
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/tooltip` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/tooltip` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -23,33 +23,33 @@ import web.cssom.LineHeight
  */
 object TooltipCustomProperties {
     /** `--vaadin-tooltip-background`. Feeds `background`. */
-    val BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-tooltip-background")
+    val BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-tooltip-background")
     /** `--vaadin-tooltip-border-color`. */
-    val BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-tooltip-border-color")
+    val BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-tooltip-border-color")
     /** `--vaadin-tooltip-border-radius`. Feeds `border-radius`. */
-    val BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-tooltip-border-radius")
+    val BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-tooltip-border-radius")
     /** `--vaadin-tooltip-border-width`. Feeds `border`. */
-    val BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-tooltip-border-width")
+    val BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-tooltip-border-width")
     /** `--vaadin-tooltip-font-size`. Feeds `font-size`. */
-    val FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-tooltip-font-size")
+    val FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-tooltip-font-size")
     /** `--vaadin-tooltip-font-weight`. Feeds `font-weight`. */
-    val FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-tooltip-font-weight")
+    val FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-tooltip-font-weight")
     /** `--vaadin-tooltip-line-height`. Feeds `line-height`. */
-    val LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-tooltip-line-height")
+    val LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-tooltip-line-height")
     /** `--vaadin-tooltip-max-width`. Feeds `max-width`. */
-    val MAX_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-tooltip-max-width")
+    val MAX_WIDTH: PropertyName<Length> = PropertyName("--vaadin-tooltip-max-width")
     /** `--vaadin-tooltip-offset-bottom`. Feeds `margin-bottom`. */
-    val OFFSET_BOTTOM: CustomPropertyName<Length> = CustomPropertyName("--vaadin-tooltip-offset-bottom")
+    val OFFSET_BOTTOM: PropertyName<Length> = PropertyName("--vaadin-tooltip-offset-bottom")
     /** `--vaadin-tooltip-offset-end`. Feeds `margin-inline-end`. */
-    val OFFSET_END: CustomPropertyName<Length> = CustomPropertyName("--vaadin-tooltip-offset-end")
+    val OFFSET_END: PropertyName<Length> = PropertyName("--vaadin-tooltip-offset-end")
     /** `--vaadin-tooltip-offset-start`. Feeds `margin-inline-start`. */
-    val OFFSET_START: CustomPropertyName<Length> = CustomPropertyName("--vaadin-tooltip-offset-start")
+    val OFFSET_START: PropertyName<Length> = PropertyName("--vaadin-tooltip-offset-start")
     /** `--vaadin-tooltip-offset-top`. Feeds `margin-top`. */
-    val OFFSET_TOP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-tooltip-offset-top")
+    val OFFSET_TOP: PropertyName<Length> = PropertyName("--vaadin-tooltip-offset-top")
     /** `--vaadin-tooltip-padding`. Feeds `padding`. */
-    val PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-tooltip-padding")
+    val PADDING: PropertyName<Length> = PropertyName("--vaadin-tooltip-padding")
     /** `--vaadin-tooltip-shadow`. Feeds `box-shadow`. */
-    val SHADOW: CustomPropertyName<BoxShadow> = CustomPropertyName("--vaadin-tooltip-shadow")
+    val SHADOW: PropertyName<BoxShadow> = PropertyName("--vaadin-tooltip-shadow")
     /** `--vaadin-tooltip-text-color`. Feeds `color`. */
-    val TEXT_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-tooltip-text-color")
+    val TEXT_COLOR: PropertyName<Color> = PropertyName("--vaadin-tooltip-text-color")
 }

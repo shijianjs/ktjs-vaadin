@@ -3,11 +3,11 @@ package io.github.shijianjs.ktjs.vaadin.notification
 
 import web.cssom.BoxShadow
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.Length
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/notification` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/notification` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -21,21 +21,21 @@ import web.cssom.Length
  */
 object NotificationCustomProperties {
     /** `--vaadin-notification-background`. Feeds `background`. */
-    val BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-notification-background")
+    val BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-notification-background")
     /** `--vaadin-notification-border-color`. */
-    val BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-notification-border-color")
+    val BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-notification-border-color")
     /** `--vaadin-notification-border-radius`. Feeds `border-radius`. */
-    val BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-notification-border-radius")
+    val BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-notification-border-radius")
     /** `--vaadin-notification-border-width`. Feeds `border`. */
-    val BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-notification-border-width")
+    val BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-notification-border-width")
     /** `--vaadin-notification-container-gap`. */
-    val CONTAINER_GAP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-notification-container-gap")
+    val CONTAINER_GAP: PropertyName<Length> = PropertyName("--vaadin-notification-container-gap")
     /** `--vaadin-notification-padding`. Feeds `padding`. */
-    val PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-notification-padding")
+    val PADDING: PropertyName<Length> = PropertyName("--vaadin-notification-padding")
     /** `--vaadin-notification-shadow`. Feeds `box-shadow`. */
-    val SHADOW: CustomPropertyName<BoxShadow> = CustomPropertyName("--vaadin-notification-shadow")
+    val SHADOW: PropertyName<BoxShadow> = PropertyName("--vaadin-notification-shadow")
     /** `--vaadin-notification-viewport-inset`. */
-    val VIEWPORT_INSET: CustomPropertyName<Length> = CustomPropertyName("--vaadin-notification-viewport-inset")
+    val VIEWPORT_INSET: PropertyName<Length> = PropertyName("--vaadin-notification-viewport-inset")
     /** `--vaadin-notification-width`. Feeds `width`. */
-    val WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-notification-width")
+    val WIDTH: PropertyName<Length> = PropertyName("--vaadin-notification-width")
 }

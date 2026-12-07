@@ -4,14 +4,14 @@ package io.github.shijianjs.ktjs.vaadin.fieldbase
 import web.cssom.Border
 import web.cssom.Color
 import web.cssom.Content
-import web.cssom.CustomPropertyName
 import web.cssom.FontWeight
 import web.cssom.Length
 import web.cssom.LineHeight
 import web.cssom.NumberType
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/field-base` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/field-base` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -25,99 +25,99 @@ import web.cssom.NumberType
  */
 object FieldBaseCustomProperties {
     /** `--vaadin-field-default-width`. Feeds `width`. */
-    val DEFAULT_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-field-default-width")
+    val DEFAULT_WIDTH: PropertyName<Length> = PropertyName("--vaadin-field-default-width")
     /** `--vaadin-input-field-autofill-background`. */
-    val AUTOFILL_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-input-field-autofill-background")
+    val AUTOFILL_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-input-field-autofill-background")
     /** `--vaadin-input-field-autofill-color`. */
-    val AUTOFILL_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-input-field-autofill-color")
+    val AUTOFILL_COLOR: PropertyName<Color> = PropertyName("--vaadin-input-field-autofill-color")
     /** `--vaadin-input-field-background`. Feeds `background`. */
-    val BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-input-field-background")
+    val BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-input-field-background")
     /** `--vaadin-input-field-border-color`. */
-    val BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-input-field-border-color")
+    val BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-input-field-border-color")
     /** `--vaadin-input-field-border-radius`. */
-    val BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-input-field-border-radius")
+    val BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-input-field-border-radius")
     /** `--vaadin-input-field-border-width`. Feeds `inset`, `border`, `border-block`, `outline-offset`. */
-    val BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-input-field-border-width")
+    val BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-input-field-border-width")
     /** `--vaadin-input-field-bottom-end-radius`. */
-    val BOTTOM_END_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-input-field-bottom-end-radius")
+    val BOTTOM_END_RADIUS: PropertyName<Length> = PropertyName("--vaadin-input-field-bottom-end-radius")
     /** `--vaadin-input-field-bottom-start-radius`. */
-    val BOTTOM_START_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-input-field-bottom-start-radius")
+    val BOTTOM_START_RADIUS: PropertyName<Length> = PropertyName("--vaadin-input-field-bottom-start-radius")
     /** `--vaadin-input-field-button-text-color`. Feeds `color`. */
-    val BUTTON_TEXT_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-input-field-button-text-color")
+    val BUTTON_TEXT_COLOR: PropertyName<Color> = PropertyName("--vaadin-input-field-button-text-color")
     /** `--vaadin-input-field-container-gap`. */
-    val CONTAINER_GAP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-input-field-container-gap")
+    val CONTAINER_GAP: PropertyName<Length> = PropertyName("--vaadin-input-field-container-gap")
     /** `--vaadin-input-field-disabled-background`. Feeds `background-color`. */
-    val DISABLED_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-input-field-disabled-background")
+    val DISABLED_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-input-field-disabled-background")
     /** `--vaadin-input-field-disabled-text-color`. */
-    val DISABLED_TEXT_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-input-field-disabled-text-color")
+    val DISABLED_TEXT_COLOR: PropertyName<Color> = PropertyName("--vaadin-input-field-disabled-text-color")
     /** `--vaadin-input-field-disabled-value-color`. */
-    val DISABLED_VALUE_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-input-field-disabled-value-color")
+    val DISABLED_VALUE_COLOR: PropertyName<Color> = PropertyName("--vaadin-input-field-disabled-value-color")
     /** `--vaadin-input-field-error-color`. Feeds `color`. */
-    val ERROR_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-input-field-error-color")
+    val ERROR_COLOR: PropertyName<Color> = PropertyName("--vaadin-input-field-error-color")
     /** `--vaadin-input-field-error-font-size`. Feeds `font-size`. */
-    val ERROR_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-input-field-error-font-size")
+    val ERROR_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-input-field-error-font-size")
     /** `--vaadin-input-field-error-font-weight`. Feeds `font-weight`. */
-    val ERROR_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-input-field-error-font-weight")
+    val ERROR_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-input-field-error-font-weight")
     /** `--vaadin-input-field-error-line-height`. Feeds `line-height`. */
-    val ERROR_LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-input-field-error-line-height")
+    val ERROR_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-input-field-error-line-height")
     /** `--vaadin-input-field-focused-label-color`. Feeds `color`. */
-    val FOCUSED_LABEL_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-input-field-focused-label-color")
+    val FOCUSED_LABEL_COLOR: PropertyName<Color> = PropertyName("--vaadin-input-field-focused-label-color")
     /** `--vaadin-input-field-gap`. Feeds `gap`. */
-    val GAP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-input-field-gap")
+    val GAP: PropertyName<Length> = PropertyName("--vaadin-input-field-gap")
     /** `--vaadin-input-field-height`. Feeds `min-height`. */
-    val HEIGHT: CustomPropertyName<Length> = CustomPropertyName("--vaadin-input-field-height")
+    val HEIGHT: PropertyName<Length> = PropertyName("--vaadin-input-field-height")
     /** `--vaadin-input-field-helper-color`. Feeds `color`. */
-    val HELPER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-input-field-helper-color")
+    val HELPER_COLOR: PropertyName<Color> = PropertyName("--vaadin-input-field-helper-color")
     /** `--vaadin-input-field-helper-font-size`. Feeds `font-size`. */
-    val HELPER_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-input-field-helper-font-size")
+    val HELPER_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-input-field-helper-font-size")
     /** `--vaadin-input-field-helper-font-weight`. Feeds `font-weight`. */
-    val HELPER_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-input-field-helper-font-weight")
+    val HELPER_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-input-field-helper-font-weight")
     /** `--vaadin-input-field-helper-line-height`. Feeds `line-height`. */
-    val HELPER_LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-input-field-helper-line-height")
+    val HELPER_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-input-field-helper-line-height")
     /** `--vaadin-input-field-helper-spacing`. */
-    val HELPER_SPACING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-input-field-helper-spacing")
+    val HELPER_SPACING: PropertyName<Length> = PropertyName("--vaadin-input-field-helper-spacing")
     /** `--vaadin-input-field-hover-highlight`. */
-    val HOVER_HIGHLIGHT: CustomPropertyName<Color> = CustomPropertyName("--vaadin-input-field-hover-highlight")
+    val HOVER_HIGHLIGHT: PropertyName<Color> = PropertyName("--vaadin-input-field-hover-highlight")
     /** `--vaadin-input-field-hover-highlight-opacity`. Feeds `opacity`. */
-    val HOVER_HIGHLIGHT_OPACITY: CustomPropertyName<NumberType> = CustomPropertyName("--vaadin-input-field-hover-highlight-opacity")
+    val HOVER_HIGHLIGHT_OPACITY: PropertyName<NumberType> = PropertyName("--vaadin-input-field-hover-highlight-opacity")
     /** `--vaadin-input-field-hovered-label-color`. Feeds `color`. */
-    val HOVERED_LABEL_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-input-field-hovered-label-color")
+    val HOVERED_LABEL_COLOR: PropertyName<Color> = PropertyName("--vaadin-input-field-hovered-label-color")
     /** `--vaadin-input-field-icon-color`. */
-    val ICON_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-input-field-icon-color")
+    val ICON_COLOR: PropertyName<Color> = PropertyName("--vaadin-input-field-icon-color")
     /** `--vaadin-input-field-icon-size`. */
-    val ICON_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-input-field-icon-size")
+    val ICON_SIZE: PropertyName<Length> = PropertyName("--vaadin-input-field-icon-size")
     /** `--vaadin-input-field-invalid-background`. Feeds `background-color`. */
-    val INVALID_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-input-field-invalid-background")
+    val INVALID_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-input-field-invalid-background")
     /** `--vaadin-input-field-invalid-hover-highlight`. */
-    val INVALID_HOVER_HIGHLIGHT: CustomPropertyName<Color> = CustomPropertyName("--vaadin-input-field-invalid-hover-highlight")
+    val INVALID_HOVER_HIGHLIGHT: PropertyName<Color> = PropertyName("--vaadin-input-field-invalid-hover-highlight")
     /** `--vaadin-input-field-label-color`. Feeds `color`. */
-    val LABEL_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-input-field-label-color")
+    val LABEL_COLOR: PropertyName<Color> = PropertyName("--vaadin-input-field-label-color")
     /** `--vaadin-input-field-label-font-size`. Feeds `font-size`. */
-    val LABEL_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-input-field-label-font-size")
+    val LABEL_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-input-field-label-font-size")
     /** `--vaadin-input-field-label-font-weight`. Feeds `font-weight`. */
-    val LABEL_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-input-field-label-font-weight")
+    val LABEL_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-input-field-label-font-weight")
     /** `--vaadin-input-field-label-line-height`. Feeds `line-height`. */
-    val LABEL_LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-input-field-label-line-height")
+    val LABEL_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-input-field-label-line-height")
     /** `--vaadin-input-field-padding`. */
-    val PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-input-field-padding")
+    val PADDING: PropertyName<Length> = PropertyName("--vaadin-input-field-padding")
     /** `--vaadin-input-field-placeholder-color`. Feeds `color`. */
-    val PLACEHOLDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-input-field-placeholder-color")
+    val PLACEHOLDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-input-field-placeholder-color")
     /** `--vaadin-input-field-readonly-border`. Feeds `border`. */
-    val READONLY_BORDER: CustomPropertyName<Border> = CustomPropertyName("--vaadin-input-field-readonly-border")
+    val READONLY_BORDER: PropertyName<Border> = PropertyName("--vaadin-input-field-readonly-border")
     /** `--vaadin-input-field-required-indicator`. Feeds `content`. */
-    val REQUIRED_INDICATOR: CustomPropertyName<Content> = CustomPropertyName("--vaadin-input-field-required-indicator")
+    val REQUIRED_INDICATOR: PropertyName<Content> = PropertyName("--vaadin-input-field-required-indicator")
     /** `--vaadin-input-field-required-indicator-color`. Feeds `color`. */
-    val REQUIRED_INDICATOR_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-input-field-required-indicator-color")
+    val REQUIRED_INDICATOR_COLOR: PropertyName<Color> = PropertyName("--vaadin-input-field-required-indicator-color")
     /** `--vaadin-input-field-top-end-radius`. Feeds `border-radius`. */
-    val TOP_END_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-input-field-top-end-radius")
+    val TOP_END_RADIUS: PropertyName<Length> = PropertyName("--vaadin-input-field-top-end-radius")
     /** `--vaadin-input-field-top-start-radius`. Feeds `border-radius`. */
-    val TOP_START_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-input-field-top-start-radius")
+    val TOP_START_RADIUS: PropertyName<Length> = PropertyName("--vaadin-input-field-top-start-radius")
     /** `--vaadin-input-field-value-color`. Feeds `color`, `caret-color`. */
-    val VALUE_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-input-field-value-color")
+    val VALUE_COLOR: PropertyName<Color> = PropertyName("--vaadin-input-field-value-color")
     /** `--vaadin-input-field-value-font-size`. Feeds `font-size`. */
-    val VALUE_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-input-field-value-font-size")
+    val VALUE_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-input-field-value-font-size")
     /** `--vaadin-input-field-value-font-weight`. Feeds `font-weight`. */
-    val VALUE_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-input-field-value-font-weight")
+    val VALUE_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-input-field-value-font-weight")
     /** `--vaadin-input-field-value-line-height`. Feeds `line-height`. */
-    val VALUE_LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-input-field-value-line-height")
+    val VALUE_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-input-field-value-line-height")
 }

@@ -5,6 +5,7 @@ import io.github.shijianjs.ktjs.dom.css.cssSheet
 import web.cssom.ClassName
 import web.cssom.CSSStyleSheet
 import web.cssom.px
+import io.github.shijianjs.ktjs.dom.css.dsl.invoke
 
 /** Secondary copy. Declared once, referenced by both the sheet and the paragraphs that carry it. */
 val MUTED: ClassName = ClassName("muted")

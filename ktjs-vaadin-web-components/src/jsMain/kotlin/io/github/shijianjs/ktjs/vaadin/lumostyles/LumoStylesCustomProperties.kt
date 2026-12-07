@@ -3,11 +3,11 @@ package io.github.shijianjs.ktjs.vaadin.lumostyles
 
 import web.cssom.Background
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.Length
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/lumo-styles` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/lumo-styles` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -21,29 +21,29 @@ import web.cssom.Length
  */
 object LumoStylesCustomProperties {
     /** `--vaadin-radio-button-background-hover`. Feeds `background`. */
-    val RADIO_BUTTON_BACKGROUND_HOVER: CustomPropertyName<Background> = CustomPropertyName("--vaadin-radio-button-background-hover")
+    val RADIO_BUTTON_BACKGROUND_HOVER: PropertyName<Background> = PropertyName("--vaadin-radio-button-background-hover")
     /** `--vaadin-radio-button-disabled-background`. Feeds `background-color`. */
-    val RADIO_BUTTON_DISABLED_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-radio-button-disabled-background")
+    val RADIO_BUTTON_DISABLED_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-radio-button-disabled-background")
     /** `--vaadin-radio-button-disabled-dot-color`. Feeds `border-color`. */
-    val RADIO_BUTTON_DISABLED_DOT_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-radio-button-disabled-dot-color")
+    val RADIO_BUTTON_DISABLED_DOT_COLOR: PropertyName<Color> = PropertyName("--vaadin-radio-button-disabled-dot-color")
     /** `--vaadin-selection-color`. Feeds `background-color`. */
-    val SELECTION_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-selection-color")
+    val SELECTION_COLOR: PropertyName<Color> = PropertyName("--vaadin-selection-color")
     /** `--vaadin-selection-color-text`. Feeds `color`. */
-    val SELECTION_COLOR_TEXT: CustomPropertyName<Color> = CustomPropertyName("--vaadin-selection-color-text")
+    val SELECTION_COLOR_TEXT: PropertyName<Color> = PropertyName("--vaadin-selection-color-text")
     /** `--vaadin-user-color-0`. */
-    val USER_COLOR_0: CustomPropertyName<Color> = CustomPropertyName("--vaadin-user-color-0")
+    val USER_COLOR_0: PropertyName<Color> = PropertyName("--vaadin-user-color-0")
     /** `--vaadin-user-color-1`. */
-    val USER_COLOR_1: CustomPropertyName<Color> = CustomPropertyName("--vaadin-user-color-1")
+    val USER_COLOR_1: PropertyName<Color> = PropertyName("--vaadin-user-color-1")
     /** `--vaadin-user-color-2`. */
-    val USER_COLOR_2: CustomPropertyName<Color> = CustomPropertyName("--vaadin-user-color-2")
+    val USER_COLOR_2: PropertyName<Color> = PropertyName("--vaadin-user-color-2")
     /** `--vaadin-user-color-3`. */
-    val USER_COLOR_3: CustomPropertyName<Color> = CustomPropertyName("--vaadin-user-color-3")
+    val USER_COLOR_3: PropertyName<Color> = PropertyName("--vaadin-user-color-3")
     /** `--vaadin-user-color-4`. */
-    val USER_COLOR_4: CustomPropertyName<Color> = CustomPropertyName("--vaadin-user-color-4")
+    val USER_COLOR_4: PropertyName<Color> = PropertyName("--vaadin-user-color-4")
     /** `--vaadin-user-color-5`. */
-    val USER_COLOR_5: CustomPropertyName<Color> = CustomPropertyName("--vaadin-user-color-5")
+    val USER_COLOR_5: PropertyName<Color> = PropertyName("--vaadin-user-color-5")
     /** `--vaadin-user-color-6`. */
-    val USER_COLOR_6: CustomPropertyName<Color> = CustomPropertyName("--vaadin-user-color-6")
+    val USER_COLOR_6: PropertyName<Color> = PropertyName("--vaadin-user-color-6")
     /** `--vaadin-user-tag-offset`. Feeds `margin`. */
-    val USER_TAG_OFFSET: CustomPropertyName<Length> = CustomPropertyName("--vaadin-user-tag-offset")
+    val USER_TAG_OFFSET: PropertyName<Length> = PropertyName("--vaadin-user-tag-offset")
 }

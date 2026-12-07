@@ -2,12 +2,12 @@
 package io.github.shijianjs.ktjs.vaadin.icon
 
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.FontFamily
 import web.cssom.Length
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/icon` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/icon` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -21,13 +21,13 @@ import web.cssom.Length
  */
 object IconCustomProperties {
     /** `--vaadin-icon-baseline-font-family`. Feeds `font-family`. */
-    val BASELINE_FONT_FAMILY: CustomPropertyName<FontFamily> = CustomPropertyName("--vaadin-icon-baseline-font-family")
+    val BASELINE_FONT_FAMILY: PropertyName<FontFamily> = PropertyName("--vaadin-icon-baseline-font-family")
     /** `--vaadin-icon-color`. Feeds `color`. */
-    val COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-icon-color")
+    val COLOR: PropertyName<Color> = PropertyName("--vaadin-icon-color")
     /** `--vaadin-icon-size`. Feeds `height`, `width`, `margin-inline-start`, `padding`, `margin`, `ring`, `grid-template-columns`. */
-    val SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-icon-size")
+    val SIZE: PropertyName<Length> = PropertyName("--vaadin-icon-size")
     /** `--vaadin-icon-stroke-width`. Feeds `stroke-width`. */
-    val STROKE_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-icon-stroke-width")
+    val STROKE_WIDTH: PropertyName<Length> = PropertyName("--vaadin-icon-stroke-width")
     /** `--vaadin-icon-visual-size`. Feeds `mask`, `mask-size`, `font-size`, `width`, `height`. */
-    val VISUAL_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-icon-visual-size")
+    val VISUAL_SIZE: PropertyName<Length> = PropertyName("--vaadin-icon-visual-size")
 }

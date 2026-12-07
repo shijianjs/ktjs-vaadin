@@ -4,13 +4,13 @@ package io.github.shijianjs.ktjs.vaadin.card
 import web.cssom.AspectRatio
 import web.cssom.BoxShadow
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.FontWeight
 import web.cssom.Length
 import web.cssom.LineHeight
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/card` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/card` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -24,35 +24,35 @@ import web.cssom.LineHeight
  */
 object CardCustomProperties {
     /** `--vaadin-card-background`. Feeds `background`. */
-    val BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-card-background")
+    val BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-card-background")
     /** `--vaadin-card-border-color`. Feeds `border`, `outline`. */
-    val BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-card-border-color")
+    val BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-card-border-color")
     /** `--vaadin-card-border-radius`. Feeds `border-radius`. */
-    val BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-card-border-radius")
+    val BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-card-border-radius")
     /** `--vaadin-card-border-width`. */
-    val BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-card-border-width")
+    val BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-card-border-width")
     /** `--vaadin-card-gap`. */
-    val GAP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-card-gap")
+    val GAP: PropertyName<Length> = PropertyName("--vaadin-card-gap")
     /** `--vaadin-card-media-aspect-ratio`. Feeds `aspect-ratio`. */
-    val MEDIA_ASPECT_RATIO: CustomPropertyName<AspectRatio> = CustomPropertyName("--vaadin-card-media-aspect-ratio")
+    val MEDIA_ASPECT_RATIO: PropertyName<AspectRatio> = PropertyName("--vaadin-card-media-aspect-ratio")
     /** `--vaadin-card-padding`. */
-    val PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-card-padding")
+    val PADDING: PropertyName<Length> = PropertyName("--vaadin-card-padding")
     /** `--vaadin-card-shadow`. Feeds `box-shadow`. */
-    val SHADOW: CustomPropertyName<BoxShadow> = CustomPropertyName("--vaadin-card-shadow")
+    val SHADOW: PropertyName<BoxShadow> = PropertyName("--vaadin-card-shadow")
     /** `--vaadin-card-subtitle-color`. Feeds `color`. */
-    val SUBTITLE_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-card-subtitle-color")
+    val SUBTITLE_COLOR: PropertyName<Color> = PropertyName("--vaadin-card-subtitle-color")
     /** `--vaadin-card-subtitle-font-size`. Feeds `font-size`. */
-    val SUBTITLE_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-card-subtitle-font-size")
+    val SUBTITLE_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-card-subtitle-font-size")
     /** `--vaadin-card-subtitle-font-weight`. Feeds `font-weight`. */
-    val SUBTITLE_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-card-subtitle-font-weight")
+    val SUBTITLE_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-card-subtitle-font-weight")
     /** `--vaadin-card-subtitle-line-height`. Feeds `line-height`. */
-    val SUBTITLE_LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-card-subtitle-line-height")
+    val SUBTITLE_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-card-subtitle-line-height")
     /** `--vaadin-card-title-color`. Feeds `color`. */
-    val TITLE_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-card-title-color")
+    val TITLE_COLOR: PropertyName<Color> = PropertyName("--vaadin-card-title-color")
     /** `--vaadin-card-title-font-size`. Feeds `font-size`. */
-    val TITLE_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-card-title-font-size")
+    val TITLE_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-card-title-font-size")
     /** `--vaadin-card-title-font-weight`. Feeds `font-weight`. */
-    val TITLE_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-card-title-font-weight")
+    val TITLE_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-card-title-font-weight")
     /** `--vaadin-card-title-line-height`. Feeds `line-height`. */
-    val TITLE_LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-card-title-line-height")
+    val TITLE_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-card-title-line-height")
 }

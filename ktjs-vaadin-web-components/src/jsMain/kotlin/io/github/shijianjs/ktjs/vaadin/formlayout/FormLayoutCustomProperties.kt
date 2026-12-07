@@ -2,13 +2,13 @@
 package io.github.shijianjs.ktjs.vaadin.formlayout
 
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.FontWeight
 import web.cssom.Length
 import web.cssom.LineHeight
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/form-layout` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/form-layout` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -22,19 +22,19 @@ import web.cssom.LineHeight
  */
 object FormLayoutCustomProperties {
     /** `--vaadin-form-item-label-color`. Feeds `color`. */
-    val FORM_ITEM_LABEL_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-form-item-label-color")
+    val FORM_ITEM_LABEL_COLOR: PropertyName<Color> = PropertyName("--vaadin-form-item-label-color")
     /** `--vaadin-form-item-label-font-size`. Feeds `font-size`. */
-    val FORM_ITEM_LABEL_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-form-item-label-font-size")
+    val FORM_ITEM_LABEL_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-form-item-label-font-size")
     /** `--vaadin-form-item-label-font-weight`. Feeds `font-weight`. */
-    val FORM_ITEM_LABEL_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-form-item-label-font-weight")
+    val FORM_ITEM_LABEL_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-form-item-label-font-weight")
     /** `--vaadin-form-item-label-line-height`. Feeds `line-height`. */
-    val FORM_ITEM_LABEL_LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-form-item-label-line-height")
+    val FORM_ITEM_LABEL_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-form-item-label-line-height")
     /** `--vaadin-form-layout-column-spacing`. */
-    val COLUMN_SPACING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-form-layout-column-spacing")
+    val COLUMN_SPACING: PropertyName<Length> = PropertyName("--vaadin-form-layout-column-spacing")
     /** `--vaadin-form-layout-label-spacing`. */
-    val LABEL_SPACING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-form-layout-label-spacing")
+    val LABEL_SPACING: PropertyName<Length> = PropertyName("--vaadin-form-layout-label-spacing")
     /** `--vaadin-form-layout-label-width`. */
-    val LABEL_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-form-layout-label-width")
+    val LABEL_WIDTH: PropertyName<Length> = PropertyName("--vaadin-form-layout-label-width")
     /** `--vaadin-form-layout-row-spacing`. */
-    val ROW_SPACING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-form-layout-row-spacing")
+    val ROW_SPACING: PropertyName<Length> = PropertyName("--vaadin-form-layout-row-spacing")
 }

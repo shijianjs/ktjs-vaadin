@@ -2,14 +2,14 @@
 package io.github.shijianjs.ktjs.vaadin.switch
 
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.FontWeight
 import web.cssom.Length
 import web.cssom.LineHeight
+import web.cssom.PropertyName
 import web.cssom.Scale
 
 /**
- * The custom properties of `@vaadin/switch` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/switch` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -23,43 +23,43 @@ import web.cssom.Scale
  */
 object SwitchCustomProperties {
     /** `--vaadin-switch-background`. Feeds `background`. */
-    val BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-switch-background")
+    val BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-switch-background")
     /** `--vaadin-switch-border-color`. Feeds `border-color`. */
-    val BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-switch-border-color")
+    val BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-switch-border-color")
     /** `--vaadin-switch-border-radius`. Feeds `border-radius`. */
-    val BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-switch-border-radius")
+    val BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-switch-border-radius")
     /** `--vaadin-switch-border-width`. Feeds `border-width`. */
-    val BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-switch-border-width")
+    val BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-switch-border-width")
     /** `--vaadin-switch-gap`. */
-    val GAP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-switch-gap")
+    val GAP: PropertyName<Length> = PropertyName("--vaadin-switch-gap")
     /** `--vaadin-switch-height`. */
-    val HEIGHT: CustomPropertyName<Length> = CustomPropertyName("--vaadin-switch-height")
+    val HEIGHT: PropertyName<Length> = PropertyName("--vaadin-switch-height")
     /** `--vaadin-switch-icon-color`. Feeds `color`. */
-    val ICON_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-switch-icon-color")
+    val ICON_COLOR: PropertyName<Color> = PropertyName("--vaadin-switch-icon-color")
     /** `--vaadin-switch-icon-size`. Feeds `mask-size`. */
-    val ICON_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-switch-icon-size")
+    val ICON_SIZE: PropertyName<Length> = PropertyName("--vaadin-switch-icon-size")
     /** `--vaadin-switch-label-color`. Feeds `color`. */
-    val LABEL_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-switch-label-color")
+    val LABEL_COLOR: PropertyName<Color> = PropertyName("--vaadin-switch-label-color")
     /** `--vaadin-switch-label-font-size`. Feeds `font-size`. */
-    val LABEL_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-switch-label-font-size")
+    val LABEL_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-switch-label-font-size")
     /** `--vaadin-switch-label-font-weight`. Feeds `font-weight`. */
-    val LABEL_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-switch-label-font-weight")
+    val LABEL_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-switch-label-font-weight")
     /** `--vaadin-switch-label-line-height`. */
-    val LABEL_LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-switch-label-line-height")
+    val LABEL_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-switch-label-line-height")
     /** `--vaadin-switch-marker-border-color`. */
-    val MARKER_BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-switch-marker-border-color")
+    val MARKER_BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-switch-marker-border-color")
     /** `--vaadin-switch-marker-border-radius`. */
-    val MARKER_BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-switch-marker-border-radius")
+    val MARKER_BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-switch-marker-border-radius")
     /** `--vaadin-switch-marker-border-width`. Feeds `border`, `outline-offset`. */
-    val MARKER_BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-switch-marker-border-width")
+    val MARKER_BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-switch-marker-border-width")
     /** `--vaadin-switch-marker-color`. Feeds `background`. */
-    val MARKER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-switch-marker-color")
+    val MARKER_COLOR: PropertyName<Color> = PropertyName("--vaadin-switch-marker-color")
     /** `--vaadin-switch-marker-height`. */
-    val MARKER_HEIGHT: CustomPropertyName<Length> = CustomPropertyName("--vaadin-switch-marker-height")
+    val MARKER_HEIGHT: PropertyName<Length> = PropertyName("--vaadin-switch-marker-height")
     /** `--vaadin-switch-marker-scale`. Feeds `scale`. */
-    val MARKER_SCALE: CustomPropertyName<Scale> = CustomPropertyName("--vaadin-switch-marker-scale")
+    val MARKER_SCALE: PropertyName<Scale> = PropertyName("--vaadin-switch-marker-scale")
     /** `--vaadin-switch-marker-width`. */
-    val MARKER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-switch-marker-width")
+    val MARKER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-switch-marker-width")
     /** `--vaadin-switch-width`. */
-    val WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-switch-width")
+    val WIDTH: PropertyName<Length> = PropertyName("--vaadin-switch-width")
 }

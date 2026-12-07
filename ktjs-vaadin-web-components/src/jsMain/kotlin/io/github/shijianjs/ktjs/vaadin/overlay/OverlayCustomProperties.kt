@@ -4,16 +4,16 @@ package io.github.shijianjs.ktjs.vaadin.overlay
 import web.cssom.AnimationDuration
 import web.cssom.BoxShadow
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.Length
 import web.cssom.NumberType
+import web.cssom.PropertyName
 import web.cssom.Scale
 import web.cssom.Transform
 import web.cssom.TransitionDuration
 import web.cssom.TransitionTimingFunction
 
 /**
- * The custom properties of `@vaadin/overlay` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/overlay` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -27,33 +27,33 @@ import web.cssom.TransitionTimingFunction
  */
 object OverlayCustomProperties {
     /** `--vaadin-overlay-animation-delay`. Feeds `animation-delay`. */
-    val ANIMATION_DELAY: CustomPropertyName<TransitionDuration> = CustomPropertyName("--vaadin-overlay-animation-delay")
+    val ANIMATION_DELAY: PropertyName<TransitionDuration> = PropertyName("--vaadin-overlay-animation-delay")
     /** `--vaadin-overlay-animation-duration`. Feeds `animation-duration`, `transition-duration`, `animation-delay`, `transition-delay`. */
-    val ANIMATION_DURATION: CustomPropertyName<AnimationDuration> = CustomPropertyName("--vaadin-overlay-animation-duration")
+    val ANIMATION_DURATION: PropertyName<AnimationDuration> = PropertyName("--vaadin-overlay-animation-duration")
     /** `--vaadin-overlay-animation-timing-function`. Feeds `animation-timing-function`. */
-    val ANIMATION_TIMING_FUNCTION: CustomPropertyName<TransitionTimingFunction> = CustomPropertyName("--vaadin-overlay-animation-timing-function")
+    val ANIMATION_TIMING_FUNCTION: PropertyName<TransitionTimingFunction> = PropertyName("--vaadin-overlay-animation-timing-function")
     /** `--vaadin-overlay-backdrop-background`. Feeds `background`. */
-    val BACKDROP_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-overlay-backdrop-background")
+    val BACKDROP_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-overlay-backdrop-background")
     /** `--vaadin-overlay-background`. Feeds `background`. */
-    val BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-overlay-background")
+    val BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-overlay-background")
     /** `--vaadin-overlay-border-radius`. Feeds `border-radius`. */
-    val BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-overlay-border-radius")
+    val BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-overlay-border-radius")
     /** `--vaadin-overlay-border-width`. Feeds `border`. */
-    val BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-overlay-border-width")
+    val BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-overlay-border-width")
     /** `--vaadin-overlay-opacity-closed`. Feeds `opacity`. */
-    val OPACITY_CLOSED: CustomPropertyName<NumberType> = CustomPropertyName("--vaadin-overlay-opacity-closed")
+    val OPACITY_CLOSED: PropertyName<NumberType> = PropertyName("--vaadin-overlay-opacity-closed")
     /** `--vaadin-overlay-scale-closed`. Feeds `scale`. */
-    val SCALE_CLOSED: CustomPropertyName<Scale> = CustomPropertyName("--vaadin-overlay-scale-closed")
+    val SCALE_CLOSED: PropertyName<Scale> = PropertyName("--vaadin-overlay-scale-closed")
     /** `--vaadin-overlay-shadow`. Feeds `box-shadow`. */
-    val SHADOW: CustomPropertyName<BoxShadow> = CustomPropertyName("--vaadin-overlay-shadow")
+    val SHADOW: PropertyName<BoxShadow> = PropertyName("--vaadin-overlay-shadow")
     /** `--vaadin-overlay-text-color`. Feeds `color`. */
-    val TEXT_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-overlay-text-color")
+    val TEXT_COLOR: PropertyName<Color> = PropertyName("--vaadin-overlay-text-color")
     /** `--vaadin-overlay-transform-closed`. Feeds `transform`. */
-    val TRANSFORM_CLOSED: CustomPropertyName<Transform> = CustomPropertyName("--vaadin-overlay-transform-closed")
+    val TRANSFORM_CLOSED: PropertyName<Transform> = PropertyName("--vaadin-overlay-transform-closed")
     /** `--vaadin-overlay-translate-closed`. Feeds `translate`. */
-    val TRANSLATE_CLOSED: CustomPropertyName<Length> = CustomPropertyName("--vaadin-overlay-translate-closed")
+    val TRANSLATE_CLOSED: PropertyName<Length> = PropertyName("--vaadin-overlay-translate-closed")
     /** `--vaadin-overlay-viewport-bottom`. Feeds `inset`, `bottom`. */
-    val VIEWPORT_BOTTOM: CustomPropertyName<Length> = CustomPropertyName("--vaadin-overlay-viewport-bottom")
+    val VIEWPORT_BOTTOM: PropertyName<Length> = PropertyName("--vaadin-overlay-viewport-bottom")
     /** `--vaadin-overlay-viewport-inset`. Feeds `inset`. */
-    val VIEWPORT_INSET: CustomPropertyName<Length> = CustomPropertyName("--vaadin-overlay-viewport-inset")
+    val VIEWPORT_INSET: PropertyName<Length> = PropertyName("--vaadin-overlay-viewport-inset")
 }

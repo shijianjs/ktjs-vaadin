@@ -2,13 +2,13 @@
 package io.github.shijianjs.ktjs.vaadin.upload
 
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.FontWeight
 import web.cssom.Length
 import web.cssom.LineHeight
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/upload` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/upload` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -22,81 +22,81 @@ import web.cssom.LineHeight
  */
 object UploadCustomProperties {
     /** `--vaadin-spinner-width`. Feeds `border`, `mask-image`, `margin`. */
-    val SPINNER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-spinner-width")
+    val SPINNER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-spinner-width")
     /** `--vaadin-upload-background`. Feeds `background`. */
-    val BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-upload-background")
+    val BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-upload-background")
     /** `--vaadin-upload-border`. */
-    val BORDER: CustomPropertyName<Color> = CustomPropertyName("--vaadin-upload-border")
+    val BORDER: PropertyName<Color> = PropertyName("--vaadin-upload-border")
     /** `--vaadin-upload-border-color`. */
-    val BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-upload-border-color")
+    val BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-upload-border-color")
     /** `--vaadin-upload-border-radius`. Feeds `border-radius`. */
-    val BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-upload-border-radius")
+    val BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-upload-border-radius")
     /** `--vaadin-upload-border-width`. Feeds `border`. */
-    val BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-upload-border-width")
+    val BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-upload-border-width")
     /** `--vaadin-upload-drop-label-color`. Feeds `color`. */
-    val DROP_LABEL_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-upload-drop-label-color")
+    val DROP_LABEL_COLOR: PropertyName<Color> = PropertyName("--vaadin-upload-drop-label-color")
     /** `--vaadin-upload-drop-label-font-size`. Feeds `font-size`. */
-    val DROP_LABEL_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-upload-drop-label-font-size")
+    val DROP_LABEL_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-upload-drop-label-font-size")
     /** `--vaadin-upload-drop-label-font-weight`. Feeds `font-weight`. */
-    val DROP_LABEL_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-upload-drop-label-font-weight")
+    val DROP_LABEL_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-upload-drop-label-font-weight")
     /** `--vaadin-upload-drop-label-gap`. Feeds `gap`. */
-    val DROP_LABEL_GAP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-upload-drop-label-gap")
+    val DROP_LABEL_GAP: PropertyName<Length> = PropertyName("--vaadin-upload-drop-label-gap")
     /** `--vaadin-upload-drop-label-line-height`. Feeds `line-height`. */
-    val DROP_LABEL_LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-upload-drop-label-line-height")
+    val DROP_LABEL_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-upload-drop-label-line-height")
     /** `--vaadin-upload-file-border-radius`. Feeds `border-radius`. */
-    val FILE_BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-upload-file-border-radius")
+    val FILE_BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-upload-file-border-radius")
     /** `--vaadin-upload-file-button-background`. Feeds `background`. */
-    val FILE_BUTTON_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-upload-file-button-background")
+    val FILE_BUTTON_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-upload-file-button-background")
     /** `--vaadin-upload-file-button-border-color`. */
-    val FILE_BUTTON_BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-upload-file-button-border-color")
+    val FILE_BUTTON_BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-upload-file-button-border-color")
     /** `--vaadin-upload-file-button-border-radius`. Feeds `border-radius`. */
-    val FILE_BUTTON_BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-upload-file-button-border-radius")
+    val FILE_BUTTON_BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-upload-file-button-border-radius")
     /** `--vaadin-upload-file-button-border-width`. Feeds `border`. */
-    val FILE_BUTTON_BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-upload-file-button-border-width")
+    val FILE_BUTTON_BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-upload-file-button-border-width")
     /** `--vaadin-upload-file-button-padding`. Feeds `padding`. */
-    val FILE_BUTTON_PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-upload-file-button-padding")
+    val FILE_BUTTON_PADDING: PropertyName<Length> = PropertyName("--vaadin-upload-file-button-padding")
     /** `--vaadin-upload-file-button-text-color`. Feeds `color`. */
-    val FILE_BUTTON_TEXT_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-upload-file-button-text-color")
+    val FILE_BUTTON_TEXT_COLOR: PropertyName<Color> = PropertyName("--vaadin-upload-file-button-text-color")
     /** `--vaadin-upload-file-done-color`. Feeds `background`. */
-    val FILE_DONE_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-upload-file-done-color")
+    val FILE_DONE_COLOR: PropertyName<Color> = PropertyName("--vaadin-upload-file-done-color")
     /** `--vaadin-upload-file-error-color`. Feeds `color`. */
-    val FILE_ERROR_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-upload-file-error-color")
+    val FILE_ERROR_COLOR: PropertyName<Color> = PropertyName("--vaadin-upload-file-error-color")
     /** `--vaadin-upload-file-error-font-size`. Feeds `font-size`. */
-    val FILE_ERROR_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-upload-file-error-font-size")
+    val FILE_ERROR_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-upload-file-error-font-size")
     /** `--vaadin-upload-file-error-font-weight`. Feeds `font-weight`. */
-    val FILE_ERROR_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-upload-file-error-font-weight")
+    val FILE_ERROR_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-upload-file-error-font-weight")
     /** `--vaadin-upload-file-error-line-height`. Feeds `line-height`. */
-    val FILE_ERROR_LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-upload-file-error-line-height")
+    val FILE_ERROR_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-upload-file-error-line-height")
     /** `--vaadin-upload-file-gap`. Feeds `gap`. */
-    val FILE_GAP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-upload-file-gap")
+    val FILE_GAP: PropertyName<Length> = PropertyName("--vaadin-upload-file-gap")
     /** `--vaadin-upload-file-list-divider-color`. */
-    val FILE_LIST_DIVIDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-upload-file-list-divider-color")
+    val FILE_LIST_DIVIDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-upload-file-list-divider-color")
     /** `--vaadin-upload-file-list-divider-width`. Feeds `border-bottom`. */
-    val FILE_LIST_DIVIDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-upload-file-list-divider-width")
+    val FILE_LIST_DIVIDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-upload-file-list-divider-width")
     /** `--vaadin-upload-file-name-color`. Feeds `color`. */
-    val FILE_NAME_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-upload-file-name-color")
+    val FILE_NAME_COLOR: PropertyName<Color> = PropertyName("--vaadin-upload-file-name-color")
     /** `--vaadin-upload-file-name-font-size`. Feeds `font-size`. */
-    val FILE_NAME_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-upload-file-name-font-size")
+    val FILE_NAME_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-upload-file-name-font-size")
     /** `--vaadin-upload-file-name-font-weight`. Feeds `font-weight`. */
-    val FILE_NAME_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-upload-file-name-font-weight")
+    val FILE_NAME_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-upload-file-name-font-weight")
     /** `--vaadin-upload-file-name-line-height`. Feeds `line-height`. */
-    val FILE_NAME_LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-upload-file-name-line-height")
+    val FILE_NAME_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-upload-file-name-line-height")
     /** `--vaadin-upload-file-padding`. Feeds `padding`. */
-    val FILE_PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-upload-file-padding")
+    val FILE_PADDING: PropertyName<Length> = PropertyName("--vaadin-upload-file-padding")
     /** `--vaadin-upload-file-status-color`. Feeds `color`. */
-    val FILE_STATUS_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-upload-file-status-color")
+    val FILE_STATUS_COLOR: PropertyName<Color> = PropertyName("--vaadin-upload-file-status-color")
     /** `--vaadin-upload-file-status-font-size`. Feeds `font-size`. */
-    val FILE_STATUS_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-upload-file-status-font-size")
+    val FILE_STATUS_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-upload-file-status-font-size")
     /** `--vaadin-upload-file-status-font-weight`. Feeds `font-weight`. */
-    val FILE_STATUS_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-upload-file-status-font-weight")
+    val FILE_STATUS_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-upload-file-status-font-weight")
     /** `--vaadin-upload-file-status-line-height`. Feeds `line-height`. */
-    val FILE_STATUS_LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-upload-file-status-line-height")
+    val FILE_STATUS_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-upload-file-status-line-height")
     /** `--vaadin-upload-file-warning-color`. Feeds `background`. */
-    val FILE_WARNING_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-upload-file-warning-color")
+    val FILE_WARNING_COLOR: PropertyName<Color> = PropertyName("--vaadin-upload-file-warning-color")
     /** `--vaadin-upload-gap`. Feeds `margin-top`. */
-    val GAP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-upload-gap")
+    val GAP: PropertyName<Length> = PropertyName("--vaadin-upload-gap")
     /** `--vaadin-upload-icon-color`. Feeds `background`. */
-    val ICON_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-upload-icon-color")
+    val ICON_COLOR: PropertyName<Color> = PropertyName("--vaadin-upload-icon-color")
     /** `--vaadin-upload-padding`. Feeds `margin-inline-start`, `margin`, `margin-top`, `padding`. */
-    val PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-upload-padding")
+    val PADDING: PropertyName<Length> = PropertyName("--vaadin-upload-padding")
 }

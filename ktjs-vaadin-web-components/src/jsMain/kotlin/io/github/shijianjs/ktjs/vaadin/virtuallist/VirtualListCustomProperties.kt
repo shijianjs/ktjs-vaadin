@@ -2,12 +2,12 @@
 package io.github.shijianjs.ktjs.vaadin.virtuallist
 
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.Length
 import web.cssom.NumberType
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/virtual-list` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/virtual-list` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -21,15 +21,15 @@ import web.cssom.NumberType
  */
 object VirtualListCustomProperties {
     /** `--vaadin-virtual-list-overflow-indicator-bottom-opacity`. Feeds `opacity`. */
-    val OVERFLOW_INDICATOR_BOTTOM_OPACITY: CustomPropertyName<NumberType> = CustomPropertyName("--vaadin-virtual-list-overflow-indicator-bottom-opacity")
+    val OVERFLOW_INDICATOR_BOTTOM_OPACITY: PropertyName<NumberType> = PropertyName("--vaadin-virtual-list-overflow-indicator-bottom-opacity")
     /** `--vaadin-virtual-list-overflow-indicator-color`. */
-    val OVERFLOW_INDICATOR_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-virtual-list-overflow-indicator-color")
+    val OVERFLOW_INDICATOR_COLOR: PropertyName<Color> = PropertyName("--vaadin-virtual-list-overflow-indicator-color")
     /** `--vaadin-virtual-list-overflow-indicator-height`. */
-    val OVERFLOW_INDICATOR_HEIGHT: CustomPropertyName<Length> = CustomPropertyName("--vaadin-virtual-list-overflow-indicator-height")
+    val OVERFLOW_INDICATOR_HEIGHT: PropertyName<Length> = PropertyName("--vaadin-virtual-list-overflow-indicator-height")
     /** `--vaadin-virtual-list-overflow-indicator-top-opacity`. Feeds `opacity`. */
-    val OVERFLOW_INDICATOR_TOP_OPACITY: CustomPropertyName<NumberType> = CustomPropertyName("--vaadin-virtual-list-overflow-indicator-top-opacity")
+    val OVERFLOW_INDICATOR_TOP_OPACITY: PropertyName<NumberType> = PropertyName("--vaadin-virtual-list-overflow-indicator-top-opacity")
     /** `--vaadin-virtual-list-padding-block`. Feeds `margin-bottom`, `margin-top`. */
-    val PADDING_BLOCK: CustomPropertyName<Length> = CustomPropertyName("--vaadin-virtual-list-padding-block")
+    val PADDING_BLOCK: PropertyName<Length> = PropertyName("--vaadin-virtual-list-padding-block")
     /** `--vaadin-virtual-list-padding-inline`. Feeds `inset-inline`. */
-    val PADDING_INLINE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-virtual-list-padding-inline")
+    val PADDING_INLINE: PropertyName<Length> = PropertyName("--vaadin-virtual-list-padding-inline")
 }

@@ -2,11 +2,11 @@
 package io.github.shijianjs.ktjs.vaadin.tabsheet
 
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.Length
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/tabsheet` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/tabsheet` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -20,13 +20,13 @@ import web.cssom.Length
  */
 object TabsheetCustomProperties {
     /** `--vaadin-tabsheet-border-color`. */
-    val BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-tabsheet-border-color")
+    val BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-tabsheet-border-color")
     /** `--vaadin-tabsheet-border-radius`. Feeds `border-radius`. */
-    val BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-tabsheet-border-radius")
+    val BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-tabsheet-border-radius")
     /** `--vaadin-tabsheet-border-width`. Feeds `border`. */
-    val BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-tabsheet-border-width")
+    val BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-tabsheet-border-width")
     /** `--vaadin-tabsheet-gap`. Feeds `gap`. */
-    val GAP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-tabsheet-gap")
+    val GAP: PropertyName<Length> = PropertyName("--vaadin-tabsheet-gap")
     /** `--vaadin-tabsheet-padding`. Feeds `padding`. */
-    val PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-tabsheet-padding")
+    val PADDING: PropertyName<Length> = PropertyName("--vaadin-tabsheet-padding")
 }

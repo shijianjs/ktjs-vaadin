@@ -375,7 +375,7 @@ for (const [owner, group] of groups) {
   const cssomImports = [...new Set([...members.values()].map((member) => member.type))]
     .filter((type) => type !== 'String')
     .map((type) => `web.cssom.${type}`)
-  const imports = ['web.cssom.CustomPropertyName', ...cssomImports].sort()
+  const imports = ['web.cssom.PropertyName', ...cssomImports].sort()
   // Show the example on a member whose value type has an obvious Lumo counterpart, so the
   // snippet is valid Kotlin rather than a placeholder.
   const examples = {
@@ -399,7 +399,7 @@ for (const [owner, group] of groups) {
     ...imports.map((imported) => `import ${imported}`),
     '',
     '/**',
-    ` * The custom properties of \`${npm}\` as typed [custom property names][CustomPropertyName].`,
+    ` * The custom properties of \`${npm}\` as typed [property names][PropertyName].`,
     ' *',
     ' * A custom property is set through the CSSOM custom-property API, which keeps the value tied to',
     ' * the kind of value the component expects:',
@@ -414,7 +414,7 @@ for (const [owner, group] of groups) {
   for (const [member, { name, type: memberType, props }] of members) {
     const feeds = props.length ? ` Feeds ${props.map(show).join(', ')}.` : ''
     lines.push(`    /** \`${name}\`.${feeds} */`)
-    lines.push(`    val ${member}: CustomPropertyName<${memberType}> = CustomPropertyName("${name}")`)
+    lines.push(`    val ${member}: PropertyName<${memberType}> = PropertyName("${name}")`)
   }
   lines.push('}', '')
 

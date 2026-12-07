@@ -2,12 +2,12 @@
 package io.github.shijianjs.ktjs.vaadin.datepicker
 
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.FontWeight
 import web.cssom.Length
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/date-picker` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/date-picker` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -21,51 +21,51 @@ import web.cssom.Length
  */
 object DatePickerCustomProperties {
     /** `--vaadin-date-picker-date-border-radius`. Feeds `border-radius`. */
-    val DATE_BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-date-picker-date-border-radius")
+    val DATE_BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-date-picker-date-border-radius")
     /** `--vaadin-date-picker-date-disabled-color`. Feeds `color`. */
-    val DATE_DISABLED_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-date-picker-date-disabled-color")
+    val DATE_DISABLED_COLOR: PropertyName<Color> = PropertyName("--vaadin-date-picker-date-disabled-color")
     /** `--vaadin-date-picker-date-height`. Feeds `height`. */
-    val DATE_HEIGHT: CustomPropertyName<Length> = CustomPropertyName("--vaadin-date-picker-date-height")
+    val DATE_HEIGHT: PropertyName<Length> = PropertyName("--vaadin-date-picker-date-height")
     /** `--vaadin-date-picker-date-selected-background`. Feeds `background`. */
-    val DATE_SELECTED_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-date-picker-date-selected-background")
+    val DATE_SELECTED_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-date-picker-date-selected-background")
     /** `--vaadin-date-picker-date-selected-color`. Feeds `color`. */
-    val DATE_SELECTED_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-date-picker-date-selected-color")
+    val DATE_SELECTED_COLOR: PropertyName<Color> = PropertyName("--vaadin-date-picker-date-selected-color")
     /** `--vaadin-date-picker-date-today-color`. Feeds `color`. */
-    val DATE_TODAY_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-date-picker-date-today-color")
+    val DATE_TODAY_COLOR: PropertyName<Color> = PropertyName("--vaadin-date-picker-date-today-color")
     /** `--vaadin-date-picker-date-width`. Feeds `width`. */
-    val DATE_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-date-picker-date-width")
+    val DATE_WIDTH: PropertyName<Length> = PropertyName("--vaadin-date-picker-date-width")
     /** `--vaadin-date-picker-month-header-color`. Feeds `color`. */
-    val MONTH_HEADER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-date-picker-month-header-color")
+    val MONTH_HEADER_COLOR: PropertyName<Color> = PropertyName("--vaadin-date-picker-month-header-color")
     /** `--vaadin-date-picker-month-header-font-size`. Feeds `inset-block-start`, `font-size`, `height`. */
-    val MONTH_HEADER_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-date-picker-month-header-font-size")
+    val MONTH_HEADER_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-date-picker-month-header-font-size")
     /** `--vaadin-date-picker-month-header-font-weight`. Feeds `font-weight`. */
-    val MONTH_HEADER_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-date-picker-month-header-font-weight")
+    val MONTH_HEADER_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-date-picker-month-header-font-weight")
     /** `--vaadin-date-picker-month-padding`. Feeds `padding`. */
-    val MONTH_PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-date-picker-month-padding")
+    val MONTH_PADDING: PropertyName<Length> = PropertyName("--vaadin-date-picker-month-padding")
     /** `--vaadin-date-picker-overlay-max-height`. Feeds `max-height`. */
-    val OVERLAY_MAX_HEIGHT: CustomPropertyName<Length> = CustomPropertyName("--vaadin-date-picker-overlay-max-height")
+    val OVERLAY_MAX_HEIGHT: PropertyName<Length> = PropertyName("--vaadin-date-picker-overlay-max-height")
     /** `--vaadin-date-picker-overlay-width`. */
-    val OVERLAY_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-date-picker-overlay-width")
+    val OVERLAY_WIDTH: PropertyName<Length> = PropertyName("--vaadin-date-picker-overlay-width")
     /** `--vaadin-date-picker-toolbar-padding`. Feeds `padding`. */
-    val TOOLBAR_PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-date-picker-toolbar-padding")
+    val TOOLBAR_PADDING: PropertyName<Length> = PropertyName("--vaadin-date-picker-toolbar-padding")
     /** `--vaadin-date-picker-week-divider-color`. */
-    val WEEK_DIVIDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-date-picker-week-divider-color")
+    val WEEK_DIVIDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-date-picker-week-divider-color")
     /** `--vaadin-date-picker-week-number-color`. Feeds `color`. */
-    val WEEK_NUMBER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-date-picker-week-number-color")
+    val WEEK_NUMBER_COLOR: PropertyName<Color> = PropertyName("--vaadin-date-picker-week-number-color")
     /** `--vaadin-date-picker-week-number-font-size`. Feeds `font-size`. */
-    val WEEK_NUMBER_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-date-picker-week-number-font-size")
+    val WEEK_NUMBER_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-date-picker-week-number-font-size")
     /** `--vaadin-date-picker-weekday-color`. Feeds `color`. */
-    val WEEKDAY_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-date-picker-weekday-color")
+    val WEEKDAY_COLOR: PropertyName<Color> = PropertyName("--vaadin-date-picker-weekday-color")
     /** `--vaadin-date-picker-weekday-font-size`. Feeds `font-size`. */
-    val WEEKDAY_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-date-picker-weekday-font-size")
+    val WEEKDAY_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-date-picker-weekday-font-size")
     /** `--vaadin-date-picker-weekday-font-weight`. Feeds `font-weight`. */
-    val WEEKDAY_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-date-picker-weekday-font-weight")
+    val WEEKDAY_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-date-picker-weekday-font-weight")
     /** `--vaadin-date-picker-year-scroller-background`. Feeds `background`. */
-    val YEAR_SCROLLER_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-date-picker-year-scroller-background")
+    val YEAR_SCROLLER_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-date-picker-year-scroller-background")
     /** `--vaadin-date-picker-year-scroller-border-color`. Feeds `border-inline-start`, `border`. */
-    val YEAR_SCROLLER_BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-date-picker-year-scroller-border-color")
+    val YEAR_SCROLLER_BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-date-picker-year-scroller-border-color")
     /** `--vaadin-date-picker-year-scroller-current-year-color`. Feeds `color`. */
-    val YEAR_SCROLLER_CURRENT_YEAR_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-date-picker-year-scroller-current-year-color")
+    val YEAR_SCROLLER_CURRENT_YEAR_COLOR: PropertyName<Color> = PropertyName("--vaadin-date-picker-year-scroller-current-year-color")
     /** `--vaadin-date-picker-year-scroller-width`. Feeds `width`. */
-    val YEAR_SCROLLER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-date-picker-year-scroller-width")
+    val YEAR_SCROLLER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-date-picker-year-scroller-width")
 }

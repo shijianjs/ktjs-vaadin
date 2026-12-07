@@ -2,13 +2,13 @@
 package io.github.shijianjs.ktjs.vaadin.grid
 
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.FontWeight
 import web.cssom.Length
+import web.cssom.PropertyName
 import web.cssom.TextOverflow
 
 /**
- * The custom properties of `@vaadin/grid` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/grid` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -22,43 +22,43 @@ import web.cssom.TextOverflow
  */
 object GridCustomProperties {
     /** `--vaadin-grid-background`. Feeds `background`. */
-    val BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-grid-background")
+    val BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-grid-background")
     /** `--vaadin-grid-border-color`. */
-    val BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-grid-border-color")
+    val BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-grid-border-color")
     /** `--vaadin-grid-border-radius`. Feeds `border-radius`. */
-    val BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-grid-border-radius")
+    val BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-grid-border-radius")
     /** `--vaadin-grid-border-width`. Feeds `border`, `outline-offset`. */
-    val BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-grid-border-width")
+    val BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-grid-border-width")
     /** `--vaadin-grid-cell-background`. Feeds `background-color`. */
-    val CELL_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-grid-cell-background")
+    val CELL_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-grid-cell-background")
     /** `--vaadin-grid-cell-background-color`. */
-    val CELL_BACKGROUND_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-grid-cell-background-color")
+    val CELL_BACKGROUND_COLOR: PropertyName<Color> = PropertyName("--vaadin-grid-cell-background-color")
     /** `--vaadin-grid-cell-padding`. Feeds `padding`. */
-    val CELL_PADDING: CustomPropertyName<Length> = CustomPropertyName("--vaadin-grid-cell-padding")
+    val CELL_PADDING: PropertyName<Length> = PropertyName("--vaadin-grid-cell-padding")
     /** `--vaadin-grid-cell-text-overflow`. Feeds `text-overflow`. */
-    val CELL_TEXT_OVERFLOW: CustomPropertyName<TextOverflow> = CustomPropertyName("--vaadin-grid-cell-text-overflow")
+    val CELL_TEXT_OVERFLOW: PropertyName<TextOverflow> = PropertyName("--vaadin-grid-cell-text-overflow")
     /** `--vaadin-grid-column-border-width`. */
-    val COLUMN_BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-grid-column-border-width")
+    val COLUMN_BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-grid-column-border-width")
     /** `--vaadin-grid-column-resize-handle-color`. Feeds `background`. */
-    val COLUMN_RESIZE_HANDLE_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-grid-column-resize-handle-color")
+    val COLUMN_RESIZE_HANDLE_COLOR: PropertyName<Color> = PropertyName("--vaadin-grid-column-resize-handle-color")
     /** `--vaadin-grid-header-font-size`. Feeds `font-size`. */
-    val HEADER_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-grid-header-font-size")
+    val HEADER_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-grid-header-font-size")
     /** `--vaadin-grid-header-font-weight`. Feeds `font-weight`. */
-    val HEADER_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-grid-header-font-weight")
+    val HEADER_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-grid-header-font-weight")
     /** `--vaadin-grid-header-text-color`. Feeds `color`. */
-    val HEADER_TEXT_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-grid-header-text-color")
+    val HEADER_TEXT_COLOR: PropertyName<Color> = PropertyName("--vaadin-grid-header-text-color")
     /** `--vaadin-grid-row-background-color`. Feeds `background-color`. */
-    val ROW_BACKGROUND_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-grid-row-background-color")
+    val ROW_BACKGROUND_COLOR: PropertyName<Color> = PropertyName("--vaadin-grid-row-background-color")
     /** `--vaadin-grid-row-border-width`. */
-    val ROW_BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-grid-row-border-width")
+    val ROW_BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-grid-row-border-width")
     /** `--vaadin-grid-row-highlight-background-color`. */
-    val ROW_HIGHLIGHT_BACKGROUND_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-grid-row-highlight-background-color")
+    val ROW_HIGHLIGHT_BACKGROUND_COLOR: PropertyName<Color> = PropertyName("--vaadin-grid-row-highlight-background-color")
     /** `--vaadin-grid-row-hover-background-color`. */
-    val ROW_HOVER_BACKGROUND_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-grid-row-hover-background-color")
+    val ROW_HOVER_BACKGROUND_COLOR: PropertyName<Color> = PropertyName("--vaadin-grid-row-hover-background-color")
     /** `--vaadin-grid-row-odd-background-color`. */
-    val ROW_ODD_BACKGROUND_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-grid-row-odd-background-color")
+    val ROW_ODD_BACKGROUND_COLOR: PropertyName<Color> = PropertyName("--vaadin-grid-row-odd-background-color")
     /** `--vaadin-grid-row-selected-background-color`. */
-    val ROW_SELECTED_BACKGROUND_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-grid-row-selected-background-color")
+    val ROW_SELECTED_BACKGROUND_COLOR: PropertyName<Color> = PropertyName("--vaadin-grid-row-selected-background-color")
     /** `--vaadin-grid-tree-toggle-level-offset`. Feeds `width`. */
-    val TREE_TOGGLE_LEVEL_OFFSET: CustomPropertyName<Length> = CustomPropertyName("--vaadin-grid-tree-toggle-level-offset")
+    val TREE_TOGGLE_LEVEL_OFFSET: PropertyName<Length> = PropertyName("--vaadin-grid-tree-toggle-level-offset")
 }

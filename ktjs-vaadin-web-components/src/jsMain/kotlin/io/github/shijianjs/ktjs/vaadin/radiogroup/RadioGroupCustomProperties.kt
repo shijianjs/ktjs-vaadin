@@ -2,13 +2,13 @@
 package io.github.shijianjs.ktjs.vaadin.radiogroup
 
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.FontWeight
 import web.cssom.Length
 import web.cssom.LineHeight
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/radio-group` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/radio-group` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -22,27 +22,27 @@ import web.cssom.LineHeight
  */
 object RadioGroupCustomProperties {
     /** `--vaadin-radio-button-background`. Feeds `background`. */
-    val RADIO_BUTTON_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-radio-button-background")
+    val RADIO_BUTTON_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-radio-button-background")
     /** `--vaadin-radio-button-border-color`. */
-    val RADIO_BUTTON_BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-radio-button-border-color")
+    val RADIO_BUTTON_BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-radio-button-border-color")
     /** `--vaadin-radio-button-border-width`. */
-    val RADIO_BUTTON_BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-radio-button-border-width")
+    val RADIO_BUTTON_BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-radio-button-border-width")
     /** `--vaadin-radio-button-dot-color`. Feeds `color`, `filter`. */
-    val RADIO_BUTTON_DOT_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-radio-button-dot-color")
+    val RADIO_BUTTON_DOT_COLOR: PropertyName<Color> = PropertyName("--vaadin-radio-button-dot-color")
     /** `--vaadin-radio-button-gap`. */
-    val RADIO_BUTTON_GAP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-radio-button-gap")
+    val RADIO_BUTTON_GAP: PropertyName<Length> = PropertyName("--vaadin-radio-button-gap")
     /** `--vaadin-radio-button-label-color`. Feeds `color`. */
-    val RADIO_BUTTON_LABEL_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-radio-button-label-color")
+    val RADIO_BUTTON_LABEL_COLOR: PropertyName<Color> = PropertyName("--vaadin-radio-button-label-color")
     /** `--vaadin-radio-button-label-font-size`. Feeds `font-size`. */
-    val RADIO_BUTTON_LABEL_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-radio-button-label-font-size")
+    val RADIO_BUTTON_LABEL_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-radio-button-label-font-size")
     /** `--vaadin-radio-button-label-font-weight`. */
-    val RADIO_BUTTON_LABEL_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-radio-button-label-font-weight")
+    val RADIO_BUTTON_LABEL_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-radio-button-label-font-weight")
     /** `--vaadin-radio-button-label-line-height`. */
-    val RADIO_BUTTON_LABEL_LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-radio-button-label-line-height")
+    val RADIO_BUTTON_LABEL_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-radio-button-label-line-height")
     /** `--vaadin-radio-button-marker-color`. */
-    val RADIO_BUTTON_MARKER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-radio-button-marker-color")
+    val RADIO_BUTTON_MARKER_COLOR: PropertyName<Color> = PropertyName("--vaadin-radio-button-marker-color")
     /** `--vaadin-radio-button-marker-size`. */
-    val RADIO_BUTTON_MARKER_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-radio-button-marker-size")
+    val RADIO_BUTTON_MARKER_SIZE: PropertyName<Length> = PropertyName("--vaadin-radio-button-marker-size")
     /** `--vaadin-radio-button-size`. */
-    val RADIO_BUTTON_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-radio-button-size")
+    val RADIO_BUTTON_SIZE: PropertyName<Length> = PropertyName("--vaadin-radio-button-size")
 }

@@ -4,13 +4,13 @@ package io.github.shijianjs.ktjs.vaadin.checkbox
 import web.cssom.Background
 import web.cssom.Color
 import web.cssom.Content
-import web.cssom.CustomPropertyName
 import web.cssom.FontWeight
 import web.cssom.Length
 import web.cssom.LineHeight
+import web.cssom.PropertyName
 
 /**
- * The custom properties of `@vaadin/checkbox` as typed [custom property names][CustomPropertyName].
+ * The custom properties of `@vaadin/checkbox` as typed [property names][PropertyName].
  *
  * A custom property is set through the CSSOM custom-property API, which keeps the value tied to
  * the kind of value the component expects:
@@ -24,43 +24,43 @@ import web.cssom.LineHeight
  */
 object CheckboxCustomProperties {
     /** `--vaadin-checkbox-background`. Feeds `background`. */
-    val BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-checkbox-background")
+    val BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-checkbox-background")
     /** `--vaadin-checkbox-background-hover`. Feeds `background`. */
-    val BACKGROUND_HOVER: CustomPropertyName<Background> = CustomPropertyName("--vaadin-checkbox-background-hover")
+    val BACKGROUND_HOVER: PropertyName<Background> = PropertyName("--vaadin-checkbox-background-hover")
     /** `--vaadin-checkbox-border-color`. */
-    val BORDER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-checkbox-border-color")
+    val BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-checkbox-border-color")
     /** `--vaadin-checkbox-border-radius`. Feeds `border-radius`. */
-    val BORDER_RADIUS: CustomPropertyName<Length> = CustomPropertyName("--vaadin-checkbox-border-radius")
+    val BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-checkbox-border-radius")
     /** `--vaadin-checkbox-border-width`. */
-    val BORDER_WIDTH: CustomPropertyName<Length> = CustomPropertyName("--vaadin-checkbox-border-width")
+    val BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-checkbox-border-width")
     /** `--vaadin-checkbox-checkmark-char`. Feeds `content`. */
-    val CHECKMARK_CHAR: CustomPropertyName<Content> = CustomPropertyName("--vaadin-checkbox-checkmark-char")
+    val CHECKMARK_CHAR: PropertyName<Content> = PropertyName("--vaadin-checkbox-checkmark-char")
     /** `--vaadin-checkbox-checkmark-char-indeterminate`. Feeds `content`. */
-    val CHECKMARK_CHAR_INDETERMINATE: CustomPropertyName<Content> = CustomPropertyName("--vaadin-checkbox-checkmark-char-indeterminate")
+    val CHECKMARK_CHAR_INDETERMINATE: PropertyName<Content> = PropertyName("--vaadin-checkbox-checkmark-char-indeterminate")
     /** `--vaadin-checkbox-checkmark-color`. Feeds `color`, `filter`. */
-    val CHECKMARK_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-checkbox-checkmark-color")
+    val CHECKMARK_COLOR: PropertyName<Color> = PropertyName("--vaadin-checkbox-checkmark-color")
     /** `--vaadin-checkbox-checkmark-size`. Feeds `mask`, `font-size`. */
-    val CHECKMARK_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-checkbox-checkmark-size")
+    val CHECKMARK_SIZE: PropertyName<Length> = PropertyName("--vaadin-checkbox-checkmark-size")
     /** `--vaadin-checkbox-disabled-background`. Feeds `background-color`. */
-    val DISABLED_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-checkbox-disabled-background")
+    val DISABLED_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-checkbox-disabled-background")
     /** `--vaadin-checkbox-disabled-checkmark-color`. */
-    val DISABLED_CHECKMARK_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-checkbox-disabled-checkmark-color")
+    val DISABLED_CHECKMARK_COLOR: PropertyName<Color> = PropertyName("--vaadin-checkbox-disabled-checkmark-color")
     /** `--vaadin-checkbox-gap`. */
-    val GAP: CustomPropertyName<Length> = CustomPropertyName("--vaadin-checkbox-gap")
+    val GAP: PropertyName<Length> = PropertyName("--vaadin-checkbox-gap")
     /** `--vaadin-checkbox-label-color`. Feeds `color`. */
-    val LABEL_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-checkbox-label-color")
+    val LABEL_COLOR: PropertyName<Color> = PropertyName("--vaadin-checkbox-label-color")
     /** `--vaadin-checkbox-label-font-size`. Feeds `font-size`. */
-    val LABEL_FONT_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-checkbox-label-font-size")
+    val LABEL_FONT_SIZE: PropertyName<Length> = PropertyName("--vaadin-checkbox-label-font-size")
     /** `--vaadin-checkbox-label-font-weight`. */
-    val LABEL_FONT_WEIGHT: CustomPropertyName<FontWeight> = CustomPropertyName("--vaadin-checkbox-label-font-weight")
+    val LABEL_FONT_WEIGHT: PropertyName<FontWeight> = PropertyName("--vaadin-checkbox-label-font-weight")
     /** `--vaadin-checkbox-label-line-height`. */
-    val LABEL_LINE_HEIGHT: CustomPropertyName<LineHeight> = CustomPropertyName("--vaadin-checkbox-label-line-height")
+    val LABEL_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-checkbox-label-line-height")
     /** `--vaadin-checkbox-marker-color`. */
-    val MARKER_COLOR: CustomPropertyName<Color> = CustomPropertyName("--vaadin-checkbox-marker-color")
+    val MARKER_COLOR: PropertyName<Color> = PropertyName("--vaadin-checkbox-marker-color")
     /** `--vaadin-checkbox-marker-size`. */
-    val MARKER_SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-checkbox-marker-size")
+    val MARKER_SIZE: PropertyName<Length> = PropertyName("--vaadin-checkbox-marker-size")
     /** `--vaadin-checkbox-readonly-checked-background`. Feeds `background-color`. */
-    val READONLY_CHECKED_BACKGROUND: CustomPropertyName<Color> = CustomPropertyName("--vaadin-checkbox-readonly-checked-background")
+    val READONLY_CHECKED_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-checkbox-readonly-checked-background")
     /** `--vaadin-checkbox-size`. */
-    val SIZE: CustomPropertyName<Length> = CustomPropertyName("--vaadin-checkbox-size")
+    val SIZE: PropertyName<Length> = PropertyName("--vaadin-checkbox-size")
 }
