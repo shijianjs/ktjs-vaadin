@@ -1,5 +1,7 @@
 # ktjs-vaadin
 
+<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-vaadin-logo.svg" width="120" alt="ktjs-vaadin"></p>
+
 免费版 [Vaadin Web Components](https://github.com/vaadin/web-components) 的 Kotlin/JS wrapper。
 
 [English](README.md) | [简体中文](README.zh-CN.md)

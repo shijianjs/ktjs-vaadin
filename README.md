@@ -1,5 +1,7 @@
 # ktjs-vaadin
 
+<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-vaadin-logo.svg" width="120" alt="ktjs-vaadin"></p>
+
 Kotlin/JS wrappers for the free [Vaadin Web Components](https://github.com/vaadin/web-components).
 
 [English](README.md) | [简体中文](README.zh-CN.md)
