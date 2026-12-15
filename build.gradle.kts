@@ -259,7 +259,8 @@ tasks.register<Sync>("pagesSite") {
     dependsOn(":docs:docusaurusBuild", ":demo:jsBrowserDistribution", "dokkaGeneratePublicationHtml")
     into(layout.buildDirectory.dir("pages"))
     // `docusaurusBuild` writes each locale next to the site, with the default locale at the top.
-    from(project(":docs").layout.buildDirectory.dir("js/docusaurus/docs/build"))
+    // The plugin puts the site under the root project's build directory, not `:docs`'s.
+    from(layout.buildDirectory.dir("js/docusaurus/docs/build"))
     from(project(":demo").layout.buildDirectory.dir("dist/js/productionExecutable")) {
         into("demo")
     }
