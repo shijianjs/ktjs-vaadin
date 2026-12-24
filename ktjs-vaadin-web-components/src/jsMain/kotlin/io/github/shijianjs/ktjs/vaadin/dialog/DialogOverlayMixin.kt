@@ -23,7 +23,22 @@ external interface DialogOverlayMixin : io.github.shijianjs.ktjs.vaadin.overlay.
      */
     var headerTitle: String
     /**
+     * The ARIA heading level of the title.
+     */
+    var headingLevel: Double
+    /**
      * Whether to keep the overlay within the viewport.
      */
     var keepInViewport: Boolean
+    /**
+     * Requests an update for the content of the overlay.
+     * While performing the update, it invokes the renderer passed in the `renderer` property.
+     *
+     * It is not guaranteed that the update happens immediately (synchronously) after it is requested.
+     */
+    override fun requestContentUpdate()
+    /**
+     * Override method from OverlayMixin to adjust the position of the overlay if `keepInViewport` is true.
+     */
+    override fun setBounds(bounds: io.github.shijianjs.ktjs.vaadin.overlay.OverlayBoundsParam, absolute: Boolean)
 }

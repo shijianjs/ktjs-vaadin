@@ -4,6 +4,15 @@ package io.github.shijianjs.ktjs.vaadin.datepicker
 external interface MonthCalendarMixin : io.github.shijianjs.ktjs.vaadin.a11ybase.FocusMixin {
     var disabled: Boolean
     var enteredDate: kotlin.js.Date
+    /**
+     * The button inside the cell of the focused date. Screen readers get the date's name and state
+     * from this element, so it is also the element that takes DOM focus.
+     */
+    val focusableDateButton: kotlin.js.JsAny?
+    /**
+     * The date cell of the focused date. It carries the `date` property and the date part names,
+     * while the button inside it is the element that takes DOM focus.
+     */
     val focusableDateElement: web.html.HTMLElement?
     /**
      * A `Date` object for the currently focused date.

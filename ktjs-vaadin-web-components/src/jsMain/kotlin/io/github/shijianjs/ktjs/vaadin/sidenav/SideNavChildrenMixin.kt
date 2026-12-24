@@ -2,5 +2,20 @@
 package io.github.shijianjs.ktjs.vaadin.sidenav
 
 external interface SideNavChildrenMixin : io.github.shijianjs.ktjs.vaadin.componentbase.I18nMixin {
-
+    /**
+     * The object used to localize this component. To change the default
+     * localization, set this to an object that provides all properties, or
+     * just the individual properties you want to change.
+     *
+     * When not set, defaults to `undefined`.
+     *
+     * The object has the following structure and default values:
+     * ```js
+     * {
+     *   toggle: 'Toggle child items'
+     * }
+     * ```
+     */
+    @JsName("i18n")
+    var i18nProperty: io.github.shijianjs.ktjs.vaadin.sidenav.SideNavI18n?
 }

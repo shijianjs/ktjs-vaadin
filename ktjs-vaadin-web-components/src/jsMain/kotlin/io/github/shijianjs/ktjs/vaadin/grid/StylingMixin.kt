@@ -18,6 +18,7 @@ external interface StylingMixin {
      *   - `model.expanded` Sublevel toggle state.
      *   - `model.level` Level of the tree represented with a horizontal offset of the toggle button.
      *   - `model.selected` Selected state.
+     *   - `model.detailsOpened` Details opened state.
      */
     var cellPartNameGenerator: io.github.shijianjs.ktjs.vaadin.grid.GridCellPartNameGenerator?
     /**

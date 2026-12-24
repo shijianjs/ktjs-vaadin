@@ -22,10 +22,6 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 
 /**
  * Translated from `packages/card/test/card.test.ts` and `packages/card/test/accessibility.test.js`.
- *
- * The upstream suite of the source tree tracks 25.4 (`headingLevel`); the wrapper pins the 25.3 npm
- * release, where the same feature is still called `titleHeadingLevel` and reflects to
- * `title-heading-level`. The cases are translated against the API that the pinned version exposes.
  */
 class CardTest {
     private val attached = mutableListOf<HTMLElement>()
@@ -87,7 +83,7 @@ class CardTest {
 
         return nextRender(card)
             .then {
-                card.titleHeadingLevel = 3.0
+                card.headingLevel = 3.0
                 nextRender(card)
             }
             .then { assertEquals("3", stringTitleElement(card)?.getAttribute("aria-level")) }
@@ -100,14 +96,14 @@ class CardTest {
 
         return nextRender(card)
             .then {
-                card.titleHeadingLevel = 3.0
+                card.headingLevel = 3.0
                 nextRender(card)
             }
             .then {
-                // `titleHeadingLevel` is typed as a non-null `Double`; the pinned release accepts
-                // `null` to fall back to the default level, so the reset goes through the property
-                // as the upstream test writes it.
-                js("(card) => { card.titleHeadingLevel = null; }")(card)
+                // `headingLevel` is typed as a non-null `Double`; the component accepts `null` to
+                // fall back to the default level, so the reset goes through the property as the
+                // upstream test writes it.
+                js("(card) => { card.headingLevel = null; }")(card)
                 nextRender(card)
             }
             .then { assertEquals("2", stringTitleElement(card)?.getAttribute("aria-level")) }
@@ -120,7 +116,7 @@ class CardTest {
 
         return nextRender(card)
             .then {
-                card.setAttribute("title-heading-level", "4")
+                card.setAttribute("heading-level", "4")
                 nextRender(card)
             }
             .then { assertEquals("4", stringTitleElement(card)?.getAttribute("aria-level")) }
@@ -133,14 +129,30 @@ class CardTest {
 
         return nextRender(card)
             .then {
-                card.titleHeadingLevel = 3.0
+                card.headingLevel = 3.0
                 nextRender(card)
             }
-            .then { assertEquals("3", card.getAttribute("title-heading-level")) }
+            .then { assertEquals("3", card.getAttribute("heading-level")) }
     }
 
     @Test
-    fun clearsTheStringTitleWhenACustomTitleElementIsUsed(): Promise<Unit> {
+    fun deprecatedTitleHeadingLevelUpdatesHeadingLevel(): Promise<Unit> {
+        val card = newCard()
+        card.cardTitle = "Some title"
+
+        return nextRender(card)
+            .then {
+                card.titleHeadingLevel = 3.0
+                nextRender(card)
+            }
+            .then {
+                assertEquals(3.0, card.headingLevel)
+                assertEquals("3", stringTitleElement(card)?.getAttribute("aria-level"))
+            }
+    }
+
+    @Test
+    fun keepsTheStringTitleWhenACustomTitleElementIsUsed(): Promise<Unit> {
         val card = newCard()
         card.cardTitle = "Some title"
 
@@ -153,9 +165,32 @@ class CardTest {
                 nextRender(card)
             }
             .then {
-                assertTrue(card.cardTitle.isEmpty(), "expected the string title to be cleared")
+                assertEquals("Some title", card.cardTitle)
                 assertNull(stringTitleElement(card))
                 assertNotNull(customTitleElement(card))
+            }
+    }
+
+    @Test
+    fun restoresTheStringTitleWhenTheCustomTitleElementIsRemoved(): Promise<Unit> {
+        val card = newCard()
+        val custom = document.createElement("span")
+        custom.setAttribute("slot", "title")
+        text(custom, "Custom title element")
+        card.appendChild(custom)
+
+        return nextRender(card)
+            .then {
+                card.cardTitle = "Some title"
+                nextRender(card)
+            }
+            .then {
+                custom.remove()
+                nextRender(card)
+            }
+            .then {
+                val title = assertNotNull(stringTitleElement(card))
+                assertEquals("Some title", js("(element) => element.textContent")(title) as String)
             }
     }
 
@@ -173,7 +208,7 @@ class CardTest {
     }
 
     @Test
-    fun clearsTheCustomTitleElementWhenAStringTitleIsSet(): Promise<Unit> {
+    fun keepsTheCustomTitleElementWhenAStringTitleIsSet(): Promise<Unit> {
         val card = newCard()
         val custom = document.createElement("span")
         custom.setAttribute("slot", "title")
@@ -186,8 +221,8 @@ class CardTest {
                 nextRender(card)
             }
             .then {
-                assertNull(customTitleElement(card))
-                assertNotNull(stringTitleElement(card))
+                assertNotNull(customTitleElement(card))
+                assertNull(stringTitleElement(card))
             }
     }
 
@@ -205,6 +240,7 @@ class CardTest {
         val card = document.createElement(io.github.shijianjs.ktjs.vaadin.VaadinTagName.card)
         assertEquals("vaadin-card", card.tagName.lowercase())
         assertEquals("card-title", VaadinTagName.card().cardTitleAttr.name)
+        assertEquals("heading-level", VaadinTagName.card().headingLevelAttr.name)
         assertEquals("title-heading-level", VaadinTagName.card().titleHeadingLevelAttr.name)
     }
 

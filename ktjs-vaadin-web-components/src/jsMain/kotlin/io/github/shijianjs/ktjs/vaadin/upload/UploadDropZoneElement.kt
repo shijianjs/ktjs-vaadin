@@ -71,10 +71,3 @@ fun registerUploadDropZone(): web.components.CustomElementConstructor<UploadDrop
 
 val UploadDropZoneElement.disabledAttr: Attribute<Boolean>
     get() = booleanAttribute("disabled")
-
-/**
- * True when max files has been reached on the manager.
- */
-
-val UploadDropZoneElement.maxFilesReachedAttr: Attribute<Boolean>
-    get() = booleanAttribute("max-files-reached")

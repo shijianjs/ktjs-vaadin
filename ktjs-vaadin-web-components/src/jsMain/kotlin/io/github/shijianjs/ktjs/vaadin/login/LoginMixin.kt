@@ -26,6 +26,42 @@ external interface LoginMixin : io.github.shijianjs.ktjs.vaadin.componentbase.I1
      */
     var headingLevel: Double
     /**
+     * The object used to localize this component. To change the default
+     * localization, set this to an object that provides all properties, or
+     * just the individual properties you want to change.
+     *
+     * When not set, defaults to `undefined`.
+     *
+     * The object has the following JSON structure (by default it doesn't include `additionalInformation`
+     * and `header` sections, `header` can be added to override `title` and `description` properties
+     * in `vaadin-login-overlay`):
+     *
+     * ```js
+     * {
+     *   header: {
+     *     title: 'App name',
+     *     description: 'Inspiring application description'
+     *   },
+     *   form: {
+     *     title: 'Log in',
+     *     username: 'Username',
+     *     password: 'Password',
+     *     submit: 'Log in',
+     *     forgotPassword: 'Forgot password'
+     *   },
+     *   errorMessage: {
+     *     title: 'Incorrect username or password',
+     *     message: 'Check that you have entered the correct username and password and try again.',
+     *     username: 'Username is required',
+     *     password: 'Password is required'
+     *   },
+     *   additionalInformation: 'In case you need to provide some additional info for the user.'
+     * }
+     * ```
+     */
+    @JsName("i18n")
+    var i18nProperty: io.github.shijianjs.ktjs.vaadin.login.LoginI18n?
+    /**
      * If set, the user name field automatically receives focus when the component is attached to the document.
      */
     var noAutofocus: Boolean

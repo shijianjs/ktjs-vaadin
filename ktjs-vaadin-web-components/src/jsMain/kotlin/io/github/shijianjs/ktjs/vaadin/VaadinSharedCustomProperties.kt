@@ -39,7 +39,7 @@ object VaadinSharedCustomProperties {
     val DIVIDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-divider-color")
     /** `--vaadin-focus-ring-color`. Feeds `caret-color`, `outline-color`, `border-color`, `https`. */
     val FOCUS_RING_COLOR: PropertyName<Color> = PropertyName("--vaadin-focus-ring-color")
-    /** `--vaadin-focus-ring-width`. Feeds `margin-top`, `margin-bottom`, `outline-offset`, `outline`, `border`, `margin`, `inset`, `width`, `translate`, `border-top`, `top`, `border-bottom`, `bottom`, `inset-block`, `inset-inline`, `outline-width`. */
+    /** `--vaadin-focus-ring-width`. Feeds `margin-top`, `margin-bottom`, `outline-offset`, `outline`, `border`, `margin`, `inset`, `width`, `translate`, `border-top`, `top`, `border-bottom`, `bottom`, `inset-block`, `inset-inline`, `outline-width`, `box-shadow`. */
     val FOCUS_RING_WIDTH: PropertyName<Length> = PropertyName("--vaadin-focus-ring-width")
     /** `--vaadin-gap-l`. Feeds `margin-top`. */
     val GAP_L: PropertyName<Length> = PropertyName("--vaadin-gap-l")
@@ -49,11 +49,11 @@ object VaadinSharedCustomProperties {
     val GAP_S: PropertyName<Length> = PropertyName("--vaadin-gap-s")
     /** `--vaadin-gap-xl`. */
     val GAP_XL: PropertyName<Length> = PropertyName("--vaadin-gap-xl")
-    /** `--vaadin-gap-xs`. Feeds `padding-inline`, `margin-block`, `margin-inline`, `gap`, `margin-top`, `padding-bottom`. */
+    /** `--vaadin-gap-xs`. Feeds `padding-inline`, `margin-block`, `margin-inline`, `margin-inline-end`, `gap`, `margin-top`, `padding-bottom`. */
     val GAP_XS: PropertyName<Length> = PropertyName("--vaadin-gap-xs")
-    /** `--vaadin-padding-block-container`. Feeds `padding`, `margin-bottom`, `padding-block`, `margin`, `scroll-padding`. */
+    /** `--vaadin-padding-block-container`. Feeds `padding`, `on`, `padding-block`, `padding-block-start`, `margin`, `scroll-padding`. */
     val PADDING_BLOCK_CONTAINER: PropertyName<Length> = PropertyName("--vaadin-padding-block-container")
-    /** `--vaadin-padding-inline-container`. Feeds `padding-inline-start`, `padding-inline-end`, `margin-inline`. */
+    /** `--vaadin-padding-inline-container`. Feeds `padding-inline-start`, `padding-inline-end`, `padding-inline`, `margin-inline`. */
     val PADDING_INLINE_CONTAINER: PropertyName<Length> = PropertyName("--vaadin-padding-inline-container")
     /** `--vaadin-padding-l`. */
     val PADDING_L: PropertyName<Length> = PropertyName("--vaadin-padding-l")

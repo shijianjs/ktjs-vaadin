@@ -3,6 +3,7 @@ package io.github.shijianjs.ktjs.vaadin.dialog
 import io.github.shijianjs.ktjs.dom.attribute.Attribute
 import io.github.shijianjs.ktjs.dom.attribute.attribute
 import io.github.shijianjs.ktjs.dom.attribute.booleanAttribute
+import io.github.shijianjs.ktjs.dom.attribute.intAttribute
 
 /**
  * `<vaadin-dialog>` is a Web Component for creating customized modal dialogs.
@@ -24,7 +25,7 @@ import io.github.shijianjs.ktjs.dom.attribute.booleanAttribute
  * `header-content` | Slot for the header content
  * `footer`         | Slot for the footer content
  *
- * #### Renderer (deprecated)
+ * ### Renderer (deprecated)
  *
  * The content of the dialog can also be populated by using the renderer callback functions,
  * although this approach is deprecated in favor of slotted content.
@@ -136,6 +137,15 @@ val DialogElement.draggableAttr: Attribute<Boolean>
 
 val DialogElement.headerTitleAttr: Attribute<String>
     get() = attribute("header-title")
+
+/**
+ * The ARIA heading level, used to set the `aria-level` attribute
+ * on the title element. When not set, defaults to `1` for modal
+ * dialogs and `2` for modeless dialogs.
+ */
+
+val DialogElement.headingLevelAttr: Attribute<Int>
+    get() = intAttribute("heading-level")
 
 /**
  * Set the height of the dialog.

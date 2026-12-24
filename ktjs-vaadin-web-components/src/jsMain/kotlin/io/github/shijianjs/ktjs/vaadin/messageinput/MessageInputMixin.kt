@@ -7,6 +7,32 @@ external interface MessageInputMixin : io.github.shijianjs.ktjs.vaadin.component
      */
     var disabled: Boolean
     /**
+     * The object used to localize this component. To change the default
+     * localization, set this to an object that provides all properties, or
+     * just the individual properties you want to change.
+     *
+     * When not set, defaults to `undefined`.
+     *
+     * The object has the following JSON structure and default values:
+     * ```js
+     * {
+     *   // Used as the button label
+     *   send: 'Send',
+     *
+     *   // Used as the input field's placeholder and aria-label
+     *   message: 'Message'
+     * }
+     * ```
+     */
+    @JsName("i18n")
+    var i18nProperty: io.github.shijianjs.ktjs.vaadin.messageinput.MessageInputI18n?
+    /**
+     * Set to true to prevent submitting the message. The send button is
+     * disabled and pressing Enter does not submit. The user can still type
+     * in the text area and the current value is kept.
+     */
+    var submitDisabled: Boolean
+    /**
      * Current content of the text input field
      */
     var value: String

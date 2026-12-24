@@ -37,6 +37,12 @@ external interface DialogRendererMixin {
      */
     var headerTitle: String
     /**
+     * The ARIA heading level, used to set the `aria-level` attribute
+     * on the title element. When not set, defaults to `1` for modal
+     * dialogs and `2` for modeless dialogs.
+     */
+    var headingLevel: Double
+    /**
      * Custom function for rendering the content of the dialog.
      * Receives two arguments:
      *

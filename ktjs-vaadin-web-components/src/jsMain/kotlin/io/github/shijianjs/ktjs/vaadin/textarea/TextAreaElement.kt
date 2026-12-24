@@ -78,10 +78,14 @@ import io.github.shijianjs.ktjs.dom.attribute.intAttribute
  * | `--vaadin-input-field-error-font-weight`         |
  * | `--vaadin-input-field-error-line-height`         |
  * | `--vaadin-input-field-gap`                       |
+ * | `--vaadin-input-field-height`                    |
  * | `--vaadin-input-field-helper-color`              |
  * | `--vaadin-input-field-helper-font-size`          |
  * | `--vaadin-input-field-helper-font-weight`        |
  * | `--vaadin-input-field-helper-line-height`        |
+ * | `--vaadin-input-field-label-aside-gap`           |
+ * | `--vaadin-input-field-label-aside-text-align`    |
+ * | `--vaadin-input-field-label-aside-width`         |
  * | `--vaadin-input-field-label-color`               |
  * | `--vaadin-input-field-label-font-size`           |
  * | `--vaadin-input-field-label-font-weight`         |
@@ -261,6 +265,9 @@ val TextAreaElement.manualValidationAttr: Attribute<Boolean>
  * Maximum number of rows to expand to before the text area starts scrolling. This effectively sets a max-height
  * on the `input-field` part. By default, it is not set, and the text area grows with the content without
  * constraints.
+ *
+ * Note, the `--vaadin-input-field-height` custom CSS property sets a minimum height that takes priority
+ * over `maxRows`: when it is larger, the text area starts scrolling only once the content exceeds it.
  */
 
 val TextAreaElement.maxRowsAttr: Attribute<Int>

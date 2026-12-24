@@ -49,12 +49,23 @@ package io.github.shijianjs.ktjs.vaadin.breadcrumbs
 
 abstract external class BreadcrumbsElement : web.html.HTMLElement, io.github.shijianjs.ktjs.vaadin.a11ybase.KeyboardDirectionMixin, io.github.shijianjs.ktjs.vaadin.componentbase.ResizeMixin, io.github.shijianjs.ktjs.vaadin.componentbase.I18nMixin, io.github.shijianjs.ktjs.vaadin.componentbase.ElementMixin, io.github.shijianjs.ktjs.vaadin.componentbase.PolylitMixin, io.github.shijianjs.ktjs.vaadin.themablemixin.LumoInjectionMixin {
     /**
-     * The object used to localize the breadcrumbs.
+     * The object used to localize this component. To change the default
+     * localization, set this to an object that provides all properties, or
+     * just the individual properties you want to change.
      *
-     * Maps to the `i18n` property; renamed in Kotlin because the inherited `i18n` is untyped.
+     * When not set, defaults to `undefined`.
+     *
+     * The object has the following JSON structure and default values:
+     *
+     * ```
+     * {
+     *   // Accessible label of the overflow button revealing collapsed items.
+     *   moreItems: 'More items'
+     * }
+     * ```
      */
     @JsName("i18n")
-    var i18nProperty: io.github.shijianjs.ktjs.vaadin.breadcrumbs.BreadcrumbsI18n
+    var i18nProperty: io.github.shijianjs.ktjs.vaadin.breadcrumbs.BreadcrumbsI18n?
 }
 
 @JsModule("@vaadin/breadcrumbs/src/vaadin-breadcrumbs.js")

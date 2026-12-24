@@ -64,10 +64,14 @@ import io.github.shijianjs.ktjs.dom.attribute.intAttribute
  * | `--vaadin-input-field-error-font-weight`         |
  * | `--vaadin-input-field-error-line-height`         |
  * | `--vaadin-input-field-gap`                       |
+ * | `--vaadin-input-field-height`                    |
  * | `--vaadin-input-field-helper-color`              |
  * | `--vaadin-input-field-helper-font-size`          |
  * | `--vaadin-input-field-helper-font-weight`        |
  * | `--vaadin-input-field-helper-line-height`        |
+ * | `--vaadin-input-field-label-aside-gap`           |
+ * | `--vaadin-input-field-label-aside-text-align`    |
+ * | `--vaadin-input-field-label-aside-width`         |
  * | `--vaadin-input-field-label-color`               |
  * | `--vaadin-input-field-label-font-size`           |
  * | `--vaadin-input-field-label-font-weight`         |
@@ -87,7 +91,11 @@ import io.github.shijianjs.ktjs.dom.attribute.intAttribute
  */
 
 abstract external class EmailFieldElement : io.github.shijianjs.ktjs.vaadin.textfield.TextFieldElement {
-
+    /**
+     * A regular expression that the value is checked against.
+     * The pattern must match the entire value, not just some subset.
+     */
+    override var pattern: String
 }
 
 @JsModule("@vaadin/email-field/src/vaadin-email-field.js")

@@ -66,10 +66,14 @@ import io.github.shijianjs.ktjs.dom.attribute.intAttribute
  * | `--vaadin-input-field-error-font-weight`         |
  * | `--vaadin-input-field-error-line-height`         |
  * | `--vaadin-input-field-gap`                       |
+ * | `--vaadin-input-field-height`                    |
  * | `--vaadin-input-field-helper-color`              |
  * | `--vaadin-input-field-helper-font-size`          |
  * | `--vaadin-input-field-helper-font-weight`        |
  * | `--vaadin-input-field-helper-line-height`        |
+ * | `--vaadin-input-field-label-aside-gap`           |
+ * | `--vaadin-input-field-label-aside-text-align`    |
+ * | `--vaadin-input-field-label-aside-width`         |
  * | `--vaadin-input-field-label-color`               |
  * | `--vaadin-input-field-label-font-size`           |
  * | `--vaadin-input-field-label-font-weight`         |
@@ -277,13 +281,6 @@ val PasswordFieldElement.nameAttr: Attribute<String>
     get() = attribute("name")
 
 /**
- * True if the password is visible ([type=text]).
- */
-
-val PasswordFieldElement.passwordVisibleAttr: Attribute<Boolean>
-    get() = booleanAttribute("password-visible")
-
-/**
  * A regular expression that the value is checked against.
  * The pattern must match the entire value, not just some subset.
  */
@@ -332,6 +329,13 @@ val PasswordFieldElement.titleAttr: Attribute<String>
 
 val PasswordFieldElement.valueAttr: Attribute<String>
     get() = attribute("value")
+
+/**
+ * True if the password is visible (`[type=text]`).
+ */
+
+val PasswordFieldElement.passwordVisibleAttr: Attribute<Boolean>
+    get() = booleanAttribute("password-visible")
 
 /** Typed event names of `<vaadin-password-field>`, for use with `addEventHandler`. */
 object PasswordFieldEvents {

@@ -2,5 +2,8 @@
 package io.github.shijianjs.ktjs.vaadin.fieldbase
 
 external interface InputConstraintsMixin : io.github.shijianjs.ktjs.vaadin.componentbase.DelegateStateMixin, io.github.shijianjs.ktjs.vaadin.fieldbase.ValidateMixin, io.github.shijianjs.ktjs.vaadin.fieldbase.InputMixin {
-
+    /**
+     * Returns true if the current input value satisfies all constraints (if any).
+     */
+    override fun checkValidity(): Boolean
 }

@@ -6,6 +6,13 @@ package io.github.shijianjs.ktjs.vaadin.numberfield
  */
 external interface NumberFieldMixin : io.github.shijianjs.ktjs.vaadin.fieldbase.InputFieldMixin {
     /**
+     * Override the method from `InputConstraintsMixin`
+     * to enforce HTML constraint validation even if
+     * the user didn't add any constraints explicitly:
+     * the field has to be regardless checked for bad input.
+     */
+    override fun checkValidity(): Boolean
+    /**
      * The maximum value of the field.
      */
     var max: Double

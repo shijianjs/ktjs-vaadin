@@ -6,6 +6,37 @@ package io.github.shijianjs.ktjs.vaadin.avatargroup
  */
 external interface AvatarGroupMixin : io.github.shijianjs.ktjs.vaadin.componentbase.I18nMixin, io.github.shijianjs.ktjs.vaadin.componentbase.ResizeMixin {
     /**
+     * The object used to localize this component. To change the default
+     * localization, set this to an object that provides all properties, or
+     * just the individual properties you want to change.
+     *
+     * When not set, defaults to `undefined`.
+     *
+     * The object has the following JSON structure and default values:
+     * ```js
+     * {
+     *   // Translation of the anonymous user avatar tooltip.
+     *   anonymous: 'anonymous',
+     *   // Translation of the avatar group accessible label.
+     *   // {count} is replaced with the actual count of users.
+     *   activeUsers: {
+     *     one: 'Currently one active user',
+     *     many: 'Currently {count} active users'
+     *   },
+     *   // Screen reader announcement when user joins group.
+     *   // {user} is replaced with the name or abbreviation.
+     *   // When neither is set, "anonymous" is used instead.
+     *   joined: '{user} joined',
+     *   // Screen reader announcement when user leaves group.
+     *   // {user} is replaced with the name or abbreviation.
+     *   // When neither is set, "anonymous" is used instead.
+     *   left: '{user} left'
+     * }
+     * ```
+     */
+    @JsName("i18n")
+    var i18nProperty: io.github.shijianjs.ktjs.vaadin.avatargroup.AvatarGroupI18n?
+    /**
      * An array containing the items which will be stamped as avatars.
      *
      * The items objects allow to configure [`name`](#/elements/vaadin-avatar#property-name),

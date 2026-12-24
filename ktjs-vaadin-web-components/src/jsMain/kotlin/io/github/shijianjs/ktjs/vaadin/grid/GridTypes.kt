@@ -27,6 +27,42 @@ external interface GridItemModel {
     var hasChildren: Boolean?
 }
 
+/**
+ * Localization of `<vaadin-grid>`.
+ *
+ * Upstream declares `i18n` with this type in `vaadin-grid.d.ts`.
+ */
+external interface GridI18n {
+    /** The accessible name of the Select All checkbox in the selection column header cell. */
+    var selectAll: String?
+
+    /** The accessible name announced for the selection column header cell when the Select All checkbox is hidden. */
+    var selectAllUnavailable: String?
+
+    /**
+     * The accessible name template of the Select Row checkbox in each selection column body cell;
+     * `{rowHeader}` is replaced with the row header cell text content or the row index.
+     */
+    var selectRow: String?
+
+    /** The accessible name of the grid sorters; `{column}` is replaced with the sorter text content. */
+    var sorter: String?
+}
+
+/** Where relative to the target row a drag-and-drop landed. Upstream: `'above' | 'below' | 'empty' | 'on-top'`. */
+sealed external interface GridDropLocation
+
+/** Wraps a value from JavaScript. Prefer the constants in [GridDropLocations]. */
+fun GridDropLocation(value: String): GridDropLocation = unsafeCast(value)
+
+/** All values of [GridDropLocation]. */
+object GridDropLocations {
+    inline val above: GridDropLocation get() = GridDropLocation("above")
+    inline val below: GridDropLocation get() = GridDropLocation("below")
+    inline val empty: GridDropLocation get() = GridDropLocation("empty")
+    inline val onTop: GridDropLocation get() = GridDropLocation("on-top")
+}
+
 /** A filter applied by a [GridDataProvider]. */
 external interface GridFilterDefinition {
     /** The property path of the filtered field. */

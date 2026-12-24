@@ -56,11 +56,15 @@ import io.github.shijianjs.ktjs.dom.attribute.intAttribute
 
 abstract external class CardElement : web.html.HTMLElement, io.github.shijianjs.ktjs.vaadin.componentbase.ElementMixin, io.github.shijianjs.ktjs.vaadin.themablemixin.ThemableMixin, io.github.shijianjs.ktjs.vaadin.componentbase.PolylitMixin, io.github.shijianjs.ktjs.vaadin.themablemixin.LumoInjectionMixin {
     /**
-     * The title of the card. When set, any custom slotted title is removed and this string-based title is used instead. If this title is used, an `aria-labelledby` attribute that points to the generated title element is set.
+     * The title of the card. A custom slotted title takes precedence over this property. The card is labelled with `aria-labelledby` by the title element in the `title` slot, generated or custom.
      */
     var cardTitle: String
     /**
      * Sets the heading level (`aria-level`) for the string-based title. If not set, the level defaults to 2. Setting values outside the range [1, 6] can cause accessibility issues.
+     */
+    var headingLevel: Double
+    /**
+     * Sets the heading level (`aria-level`) for the string-based title.
      */
     var titleHeadingLevel: Double
 }
@@ -75,7 +79,7 @@ fun registerCard(): web.components.CustomElementConstructor<CardElement> = CardE
 
 /** Typed attributes of `<vaadin-card>`: read and write them through an `Attribute` instead of a name string. */
 /**
- * The title of the card. When set, any custom slotted title is removed and this string-based title is used instead. If this title is used, an `aria-labelledby` attribute that points to the generated title element is set.
+ * The title of the card. A custom slotted title takes precedence over this property. The card is labelled with `aria-labelledby` by the title element in the `title` slot, generated or custom.
  */
 
 val CardElement.cardTitleAttr: Attribute<String>
@@ -83,6 +87,13 @@ val CardElement.cardTitleAttr: Attribute<String>
 
 /**
  * Sets the heading level (`aria-level`) for the string-based title. If not set, the level defaults to 2. Setting values outside the range [1, 6] can cause accessibility issues.
+ */
+
+val CardElement.headingLevelAttr: Attribute<Int>
+    get() = intAttribute("heading-level")
+
+/**
+ * Sets the heading level (`aria-level`) for the string-based title.
  */
 
 val CardElement.titleHeadingLevelAttr: Attribute<Int>

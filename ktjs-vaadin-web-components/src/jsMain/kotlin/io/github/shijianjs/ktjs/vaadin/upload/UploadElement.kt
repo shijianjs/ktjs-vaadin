@@ -156,13 +156,6 @@ val UploadElement.maxFilesAttr: Attribute<Int>
     get() = intAttribute("max-files")
 
 /**
- * Specifies if the maximum number of files have been uploaded
- */
-
-val UploadElement.maxFilesReachedAttr: Attribute<Boolean>
-    get() = booleanAttribute("max-files-reached")
-
-/**
  * HTTP Method used to send the files. Only POST and PUT are allowed.
  */
 
@@ -219,6 +212,13 @@ val UploadElement.uploadFormatAttr: Attribute<String>
 
 val UploadElement.withCredentialsAttr: Attribute<Boolean>
     get() = booleanAttribute("with-credentials")
+
+/**
+ * Specifies if the maximum number of files have been uploaded.
+ */
+
+val UploadElement.maxFilesReachedAttr: Attribute<Boolean>
+    get() = booleanAttribute("max-files-reached")
 
 /** Typed event names of `<vaadin-upload>`, for use with `addEventHandler`. */
 object UploadEvents {

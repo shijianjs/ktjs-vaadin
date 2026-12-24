@@ -2,5 +2,11 @@
 package io.github.shijianjs.ktjs.vaadin.combobox
 
 external interface ComboBoxOverlayMixin : io.github.shijianjs.ktjs.vaadin.overlay.PositionMixin {
-
+    /**
+     * If the overlay content has no intrinsic height, this property can be used to set
+     * the minimum vertical space (in pixels) required by the overlay. Setting a value to
+     * the property effectively disables the content measurement in favor of using this
+     * fixed value for determining the open direction.
+     */
+    override var requiredVerticalSpace: Double
 }

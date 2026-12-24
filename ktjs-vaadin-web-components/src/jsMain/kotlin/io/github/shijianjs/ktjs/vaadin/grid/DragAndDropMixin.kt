@@ -14,6 +14,7 @@ external interface DragAndDropMixin {
      *   - `model.expanded` Sublevel toggle state.
      *   - `model.level` Level of the tree represented with a horizontal offset of the toggle button.
      *   - `model.selected` Selected state.
+     *   - `model.detailsOpened` Details opened state.
      */
     var dragFilter: io.github.shijianjs.ktjs.vaadin.grid.GridDragAndDropFilter?
     /**
@@ -28,6 +29,7 @@ external interface DragAndDropMixin {
      *   - `model.expanded` Sublevel toggle state.
      *   - `model.level` Level of the tree represented with a horizontal offset of the toggle button.
      *   - `model.selected` Selected state.
+     *   - `model.detailsOpened` Details opened state.
      */
     var dropFilter: io.github.shijianjs.ktjs.vaadin.grid.GridDragAndDropFilter?
     /**

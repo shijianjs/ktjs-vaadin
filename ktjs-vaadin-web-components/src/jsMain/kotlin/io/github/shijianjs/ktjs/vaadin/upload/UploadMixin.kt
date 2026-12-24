@@ -57,6 +57,68 @@ external interface UploadMixin : io.github.shijianjs.ktjs.vaadin.componentbase.I
      */
     var headers: kotlin.js.JsAny?
     /**
+     * The object used to localize this component. To change the default
+     * localization, set this to an object that provides all properties, or
+     * just the individual properties you want to change.
+     *
+     * When not set, defaults to `undefined`.
+     *
+     * The object has the following JSON structure and default values:
+     *
+     * ```js
+     * {
+     *   dropFiles: {
+     *     one: 'Drop file here',
+     *     many: 'Drop files here'
+     *   },
+     *   addFiles: {
+     *     one: 'Upload File...',
+     *     many: 'Upload Files...'
+     *   },
+     *   error: {
+     *     tooManyFiles: 'Too Many Files.',
+     *     fileIsTooBig: 'File is Too Big.',
+     *     incorrectFileType: 'Incorrect File Type.'
+     *   },
+     *   uploading: {
+     *     status: {
+     *       connecting: 'Connecting...',
+     *       stalled: 'Stalled',
+     *       processing: 'Processing File...',
+     *       held: 'Queued'
+     *     },
+     *     remainingTime: {
+     *       prefix: 'remaining time: ',
+     *       unknown: 'unknown remaining time'
+     *     },
+     *     error: {
+     *       serverUnavailable: 'Upload failed, please try again later',
+     *       unexpectedServerError: 'Upload failed due to server error',
+     *       forbidden: 'Upload forbidden',
+     *       fileTooLarge: 'File is too large'
+     *     }
+     *   },
+     *   file: {
+     *     retry: 'Retry',
+     *     start: 'Start',
+     *     remove: 'Remove'
+     *   },
+     *   units: {
+     *     size: ['B', 'kB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'],
+     *     sizeBase: 1000
+     *   },
+     *   formatSize: function(bytes) {
+     *     // returns the size followed by the best suitable unit
+     *   },
+     *   formatTime: function(seconds, [secs, mins, hours]) {
+     *     // returns a 'HH:MM:SS' string
+     *   }
+     * }
+     * ```
+     */
+    @JsName("i18n")
+    var i18nProperty: io.github.shijianjs.ktjs.vaadin.upload.UploadI18n?
+    /**
      * Specifies the maximum number of files that can be uploaded simultaneously.
      * This helps prevent browser performance degradation and XHR limitations when
      * uploading large numbers of files. Files exceeding this limit will be queued
@@ -120,11 +182,4 @@ external interface UploadMixin : io.github.shijianjs.ktjs.vaadin.componentbase.I
      * Set the withCredentials flag on the request.
      */
     var withCredentials: Boolean
-    /**
-     * The object used to localize the upload element.
-     *
-     * Maps to the `i18n` property; renamed in Kotlin because the inherited `i18n` is untyped.
-     */
-    @JsName("i18n")
-    var i18nProperty: io.github.shijianjs.ktjs.vaadin.upload.UploadI18n
 }

@@ -170,7 +170,24 @@ import io.github.shijianjs.ktjs.dom.attribute.attribute
  */
 
 abstract external class SplitLayoutElement : web.html.HTMLElement, io.github.shijianjs.ktjs.vaadin.splitlayout.SplitLayoutMixin, io.github.shijianjs.ktjs.vaadin.componentbase.I18nMixin, io.github.shijianjs.ktjs.vaadin.a11ybase.FocusMixin, io.github.shijianjs.ktjs.vaadin.a11ybase.KeyboardMixin, io.github.shijianjs.ktjs.vaadin.componentbase.ElementMixin, io.github.shijianjs.ktjs.vaadin.themablemixin.ThemableMixin, io.github.shijianjs.ktjs.vaadin.componentbase.PolylitMixin, io.github.shijianjs.ktjs.vaadin.themablemixin.LumoInjectionMixin {
-
+    /**
+     * The object used to localize this component. To change the default
+     * localization, set this to an object that provides all properties, or
+     * just the individual properties you want to change.
+     *
+     * When not set, defaults to `undefined`.
+     *
+     * The object has the following JSON structure and default values:
+     *
+     * ```
+     * {
+     *   // Accessible label of the resize separator.
+     *   separator: 'Resize separator'
+     * }
+     * ```
+     */
+    @JsName("i18n")
+    var i18nProperty: io.github.shijianjs.ktjs.vaadin.splitlayout.SplitLayoutI18n?
 }
 
 @JsModule("@vaadin/split-layout/src/vaadin-split-layout.js")

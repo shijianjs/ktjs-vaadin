@@ -47,6 +47,7 @@ import io.github.shijianjs.ktjs.dom.attribute.intAttribute
  * `has-label`            | Set when the element has a label
  * `has-helper`           | Set when the element has helper text or slot
  * `has-error-message`    | Set when the element has an error message
+ * `has-select-all`       | Set when the select all button is shown in the dropdown
  * `has-tooltip`          | Set when the element has a slotted tooltip
  * `invalid`              | Set when the element is invalid
  * `focused`              | Set when the element is focused
@@ -90,6 +91,9 @@ import io.github.shijianjs.ktjs.dom.attribute.intAttribute
  * | `--vaadin-input-field-helper-font-size`               |
  * | `--vaadin-input-field-helper-font-weight`             |
  * | `--vaadin-input-field-helper-line-height`             |
+ * | `--vaadin-input-field-label-aside-gap`                |
+ * | `--vaadin-input-field-label-aside-text-align`         |
+ * | `--vaadin-input-field-label-aside-width`              |
  * | `--vaadin-input-field-label-color`                    |
  * | `--vaadin-input-field-label-font-size`                |
  * | `--vaadin-input-field-label-font-weight`              |
@@ -118,6 +122,7 @@ import io.github.shijianjs.ktjs.dom.attribute.intAttribute
  *
  * - `<vaadin-multi-select-combo-box-chip>`
  * - `<vaadin-multi-select-combo-box-item>` - has the same API as `<vaadin-item>`.
+ * - `<vaadin-multi-select-combo-box-select-all-button>`
  *
  * See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.
  */
@@ -410,6 +415,18 @@ val MultiSelectComboBoxElement.readonlyAttr: Attribute<Boolean>
 
 val MultiSelectComboBoxElement.requiredAttr: Attribute<Boolean>
     get() = booleanAttribute("required")
+
+/**
+ * Set to true to show a button above the dropdown items for selecting
+ * or deselecting all items matching the current filter at once. Items
+ * that do not match the filter keep their selection state.
+ *
+ * The button is only supported with the `items` API. It is not shown
+ * when using `dataProvider`.
+ */
+
+val MultiSelectComboBoxElement.selectAllButtonVisibleAttr: Attribute<Boolean>
+    get() = booleanAttribute("select-all-button-visible")
 
 /**
  * Set to true to group selected items at the top of the overlay.

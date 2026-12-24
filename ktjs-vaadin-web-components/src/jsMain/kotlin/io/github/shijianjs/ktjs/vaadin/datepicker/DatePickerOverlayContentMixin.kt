@@ -8,6 +8,7 @@ external interface DatePickerOverlayContentMixin {
      */
     fun cancelLoadVisibleDateMetadata()
     var enteredDate: kotlin.js.Date
+    val focusableDateButton: kotlin.js.JsAny?
     val focusableDateElement: web.html.HTMLElement?
     /**
      * Focuses the cancel button

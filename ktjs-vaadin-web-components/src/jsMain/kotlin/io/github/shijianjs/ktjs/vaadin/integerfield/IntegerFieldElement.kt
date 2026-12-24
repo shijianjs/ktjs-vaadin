@@ -64,10 +64,14 @@ import io.github.shijianjs.ktjs.dom.attribute.doubleAttribute
  * | `--vaadin-input-field-error-font-weight`         |
  * | `--vaadin-input-field-error-line-height`         |
  * | `--vaadin-input-field-gap`                       |
+ * | `--vaadin-input-field-height`                    |
  * | `--vaadin-input-field-helper-color`              |
  * | `--vaadin-input-field-helper-font-size`          |
  * | `--vaadin-input-field-helper-font-weight`        |
  * | `--vaadin-input-field-helper-line-height`        |
+ * | `--vaadin-input-field-label-aside-gap`           |
+ * | `--vaadin-input-field-label-aside-text-align`    |
+ * | `--vaadin-input-field-label-aside-width`         |
  * | `--vaadin-input-field-label-color`               |
  * | `--vaadin-input-field-label-font-size`           |
  * | `--vaadin-input-field-label-font-weight`         |
@@ -106,7 +110,18 @@ import io.github.shijianjs.ktjs.dom.attribute.doubleAttribute
  */
 
 abstract external class IntegerFieldElement : io.github.shijianjs.ktjs.vaadin.numberfield.NumberFieldElement {
-
+    /**
+     * A pattern matched against individual characters the user inputs.
+     *
+     * When set, the field will prevent:
+     * - `keydown` events if the entered key doesn't match `/^allowedCharPattern$/`
+     * - `paste` events if the pasted text doesn't match `/^allowedCharPattern*$/`
+     * - `drop` events if the dropped text doesn't match `/^allowedCharPattern*$/`
+     *
+     * For example, to allow entering only numbers and minus signs, use:
+     * `allowedCharPattern = "[\\d-]"`
+     */
+    override var allowedCharPattern: String
 }
 
 @JsModule("@vaadin/integer-field/src/vaadin-integer-field.js")

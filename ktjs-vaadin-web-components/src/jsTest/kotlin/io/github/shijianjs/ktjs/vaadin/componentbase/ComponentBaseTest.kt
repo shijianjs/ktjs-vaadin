@@ -9,6 +9,7 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import io.github.shijianjs.ktjs.vaadin.attach
 import io.github.shijianjs.ktjs.vaadin.avatar.AvatarElement
@@ -76,11 +77,14 @@ class ComponentBaseTest {
     // I18nMixin
 
     @Test
-    fun i18nMixinExposesTheBundle(): Promise<Unit> {
+    fun i18nMixinLeavesTheBundleUnsetUntilConfigured(): Promise<Unit> {
         val avatar: AvatarElement = attach(VaadinTagName.avatar())
 
         return nextRender(avatar).then {
-            assertNotNull(js("(avatar) => avatar.i18n")(avatar))
+            // Since 25.4 the property is only the custom overlay: defaults live in the effective
+            // bundle the mixin merges for the component itself.
+            assertNull(avatar.i18nProperty)
+            assertEquals("anonymous", js("(avatar) => avatar.__effectiveI18n.anonymous")(avatar) as String)
         }
     }
 

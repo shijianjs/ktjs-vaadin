@@ -3,13 +3,17 @@ package io.github.shijianjs.ktjs.vaadin.contextmenu
 
 external interface ContextMenuMixin : io.github.shijianjs.ktjs.vaadin.contextmenu.ItemsMixin {
     /**
+     * Closes the overlay.
+     */
+    override fun close()
+    /**
      * Event name to listen for closing the context menu.
      */
     var closeOn: String
     /**
      * The target element that's listened to for context menu opening events.
      * By default the vaadin-context-menu listens to the target's `vaadin-contextmenu`
-     * events.
+     * events. Defaults to the context menu element itself.
      */
     var listenOn: web.html.HTMLElement
     /**

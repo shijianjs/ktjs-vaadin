@@ -1,6 +1,7 @@
 package io.github.shijianjs.ktjs.vaadin.avatargroup
 
 import web.cssom.px
+import js.objects.unsafeJso
 import kotlin.js.JsAny
 import kotlin.js.Promise
 import kotlin.js.js
@@ -11,6 +12,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import io.github.shijianjs.ktjs.vaadin.attach
 import io.github.shijianjs.ktjs.vaadin.click
@@ -688,10 +690,12 @@ class AvatarGroupTest {
     }
 
     @Test
-    fun i18nObjectIsExposed() {
+    fun i18nStaysUnsetUntilConfigured() {
         val group = newGroup()
 
-        assertNotNull(js("(group) => group.i18n")(group) as JsAny?)
+        assertNull(group.i18nProperty)
+        group.i18nProperty = unsafeJso<AvatarGroupI18n> { anonymous = "someone" }
+        assertEquals("someone", group.i18nProperty?.anonymous)
     }
 
     @Test

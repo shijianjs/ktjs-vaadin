@@ -64,21 +64,19 @@ val ListBoxElement.multipleAttr: Attribute<Boolean>
     get() = booleanAttribute("multiple")
 
 /**
- * Define how items are disposed in the dom.
- * Possible values are: `horizontal|vertical`.
- * It also changes navigation keys from left/right to up/down.
- */
-
-val ListBoxElement.orientationAttr: Attribute<String>
-    get() = attribute("orientation")
-
-/**
  * The index of the item selected in the items array.
  * Note: Not updated when used in `multiple` selection mode.
  */
 
 val ListBoxElement.selectedAttr: Attribute<Int>
     get() = intAttribute("selected")
+
+/**
+ * Defines how items are disposed in the DOM. Possible values are: `horizontal|vertical`.
+ */
+
+val ListBoxElement.orientationAttr: Attribute<String>
+    get() = attribute("orientation")
 
 /** Typed event names of `<vaadin-list-box>`, for use with `addEventHandler`. */
 object ListBoxEvents {

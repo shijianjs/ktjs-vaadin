@@ -42,7 +42,7 @@ fun registerGridSelectionColumn(): web.components.CustomElementConstructor<GridS
 
 /** Typed attributes of `<vaadin-grid-selection-column>`: read and write them through an `Attribute` instead of a name string. */
 /**
- * When true, the active item gets automatically selected.
+ * When true, activating a row by click or keyboard toggles its selection.
  */
 
 val GridSelectionColumnElement.autoSelectAttr: Attribute<Boolean>

@@ -3,12 +3,14 @@ package io.github.shijianjs.ktjs.vaadin.avatar
 import kotlin.js.Promise
 import kotlin.js.js
 import kotlin.js.unsafeCast
+import js.objects.unsafeJso
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import io.github.shijianjs.ktjs.vaadin.attach
 import io.github.shijianjs.ktjs.vaadin.detachAll
@@ -239,10 +241,12 @@ class AvatarTest {
     }
 
     @Test
-    fun i18nObjectIsExposed() {
+    fun i18nStaysUnsetUntilConfigured() {
         val avatar = attach(VaadinTagName.avatar())
 
-        assertNotNull(js("(element) => element.i18n")(avatar))
+        assertNull(avatar.i18nProperty)
+        avatar.i18nProperty = unsafeJso<AvatarI18n> { anonymous = "Anonyme" }
+        assertEquals("Anonyme", avatar.i18nProperty?.anonymous)
     }
 
     @Test

@@ -6,6 +6,49 @@ package io.github.shijianjs.ktjs.vaadin.timepicker
  */
 external interface TimePickerMixin : io.github.shijianjs.ktjs.vaadin.componentbase.I18nMixin, io.github.shijianjs.ktjs.vaadin.fieldbase.PatternMixin, io.github.shijianjs.ktjs.vaadin.combobox.ComboBoxBaseMixin, io.github.shijianjs.ktjs.vaadin.fieldbase.InputControlMixin {
     /**
+     * Returns true if the current input value satisfies all constraints (if any).
+     * You can override this method for custom validations.
+     */
+    override fun checkValidity(): Boolean
+    /**
+     * The object used to localize this component. To change the default
+     * localization, set this to an object that provides both the
+     * time parsing and formatting functions.
+     *
+     * When not set, defaults to `undefined`.
+     *
+     * The object has the following JSON structure:
+     *
+     * ```js
+     * {
+     *   // A function to format given `Object` as
+     *   // time string. Object is in the format `{ hours: ..., minutes: ..., seconds: ..., milliseconds: ... }`
+     *   formatTime: (time) => {
+     *     // returns a string representation of the given
+     *     // object in `hh` / 'hh:mm' / 'hh:mm:ss' / 'hh:mm:ss.fff' - formats
+     *   },
+     *
+     *   // A function to parse the given text to an `Object` in the format
+     *   // `{ hours: ..., minutes: ..., seconds: ..., milliseconds: ... }`.
+     *   // Must properly parse (at least) text
+     *   // formatted by `formatTime`.
+     *   parseTime: text => {
+     *     // Parses a string in object/string that can be formatted by`formatTime`.
+     *   }
+     * }
+     * ```
+     *
+     * NOTE: `formatTime` and `parseTime` must be implemented in a
+     * compatible manner to ensure the component works properly.
+     *
+     * NOTE: these functions only apply to the text shown in the input field and
+     * in the dropdown. The `value`, `min` and `max` properties always use the
+     * ISO 8601 format, and are never passed to `parseTime`, so implementations
+     * do not need to accept ISO 8601 input.
+     */
+    @JsName("i18n")
+    var i18nProperty: io.github.shijianjs.ktjs.vaadin.timepicker.TimePickerI18n?
+    /**
      * Maximum time allowed.
      *
      * Supported time formats are in ISO 8601:
@@ -40,4 +83,13 @@ external interface TimePickerMixin : io.github.shijianjs.ktjs.vaadin.componentba
      * not recommended to use it for better UX experience.
      */
     var step: Double
+    /**
+     * The time value for this element.
+     *
+     * Supported time formats are in ISO 8601:
+     * - `hh:mm` (default)
+     * - `hh:mm:ss`
+     * - `hh:mm:ss.fff`
+     */
+    override var value: String
 }

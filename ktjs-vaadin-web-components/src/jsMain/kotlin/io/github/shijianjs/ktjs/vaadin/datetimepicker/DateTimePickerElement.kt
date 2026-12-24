@@ -54,6 +54,9 @@ import io.github.shijianjs.ktjs.dom.attribute.doubleAttribute
  * | `--vaadin-input-field-error-font-size`           |
  * | `--vaadin-input-field-error-font-weight`         |
  * | `--vaadin-input-field-error-line-height`         |
+ * | `--vaadin-input-field-label-aside-gap`           |
+ * | `--vaadin-input-field-label-aside-text-align`    |
+ * | `--vaadin-input-field-label-aside-width`         |
  * | `--vaadin-input-field-label-color`               |
  * | `--vaadin-input-field-label-font-size`           |
  * | `--vaadin-input-field-label-font-weight`         |
@@ -98,13 +101,7 @@ import io.github.shijianjs.ktjs.dom.attribute.doubleAttribute
  */
 
 abstract external class DateTimePickerElement : web.html.HTMLElement, io.github.shijianjs.ktjs.vaadin.datetimepicker.DateTimePickerMixin, io.github.shijianjs.ktjs.vaadin.themablemixin.ThemableMixin, io.github.shijianjs.ktjs.vaadin.componentbase.ElementMixin, io.github.shijianjs.ktjs.vaadin.componentbase.PolylitMixin, io.github.shijianjs.ktjs.vaadin.themablemixin.LumoInjectionMixin {
-    /**
-     * The object used to localize the field, including the accessible labels of the inner date and time pickers.
-     *
-     * Maps to the `i18n` property; renamed in Kotlin because the inherited `i18n` is untyped.
-     */
-    @JsName("i18n")
-    var i18nProperty: io.github.shijianjs.ktjs.vaadin.datetimepicker.DateTimePickerI18n
+
 }
 
 @JsModule("@vaadin/date-time-picker/src/vaadin-date-time-picker.js")
