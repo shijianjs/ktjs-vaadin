@@ -143,6 +143,25 @@ const MANUAL_TAGS = new Map([
 const TYPE_ALIASES = new Map([
   ['ReactiveElement', 'web.html.HTMLElement'],
   ['AvatarGroupItem', 'io.github.shijianjs.ktjs.vaadin.avatargroup.AvatarGroupItem'],
+  // 25.4 manifests name each component's localization interface explicitly; the Kotlin
+  // counterparts live in the package's hand-written Types.kt.
+  ['AppLayoutI18n', 'io.github.shijianjs.ktjs.vaadin.applayout.AppLayoutI18n'],
+  ['AvatarI18n', 'io.github.shijianjs.ktjs.vaadin.avatar.AvatarI18n'],
+  ['AvatarGroupI18n', 'io.github.shijianjs.ktjs.vaadin.avatargroup.AvatarGroupI18n'],
+  ['BreadcrumbsI18n', 'io.github.shijianjs.ktjs.vaadin.breadcrumbs.BreadcrumbsI18n'],
+  ['DatePickerI18n', 'io.github.shijianjs.ktjs.vaadin.datepicker.DatePickerI18n'],
+  ['DateTimePickerI18n', 'io.github.shijianjs.ktjs.vaadin.datetimepicker.DateTimePickerI18n'],
+  ['GridI18n', 'io.github.shijianjs.ktjs.vaadin.grid.GridI18n'],
+  ['LoginI18n', 'io.github.shijianjs.ktjs.vaadin.login.LoginI18n'],
+  ['MenuBarI18n', 'io.github.shijianjs.ktjs.vaadin.menubar.MenuBarI18n'],
+  ['MessageInputI18n', 'io.github.shijianjs.ktjs.vaadin.messageinput.MessageInputI18n'],
+  ['MultiSelectComboBoxI18n', 'io.github.shijianjs.ktjs.vaadin.multiselectcombobox.MultiSelectComboBoxI18n'],
+  ['PasswordFieldI18n', 'io.github.shijianjs.ktjs.vaadin.passwordfield.PasswordFieldI18n'],
+  ['SideNavI18n', 'io.github.shijianjs.ktjs.vaadin.sidenav.SideNavI18n'],
+  ['SplitLayoutI18n', 'io.github.shijianjs.ktjs.vaadin.splitlayout.SplitLayoutI18n'],
+  ['TimePickerI18n', 'io.github.shijianjs.ktjs.vaadin.timepicker.TimePickerI18n'],
+  ['UploadI18n', 'io.github.shijianjs.ktjs.vaadin.upload.UploadI18n'],
+  ['UploadFileListI18n', 'io.github.shijianjs.ktjs.vaadin.upload.UploadFileListI18n'],
   // The upstream defaults for these type parameters are `any` / `unknown`.
   ['ComboBoxItem', 'kotlin.js.JsAny'],
   ['ComboBoxItemModel', 'io.github.shijianjs.ktjs.vaadin.combobox.ComboBoxItemModel'],
@@ -212,14 +231,6 @@ const MEMBER_TYPES = new Map([
   ['@vaadin/virtual-list|VirtualListMixin|itemAccessibleNameGenerator', '((kotlin.js.JsAny?) -> String)?'],
   ['@vaadin/virtual-list|VirtualList|itemAccessibleNameGenerator', '((kotlin.js.JsAny?) -> String)?'],
   ['@vaadin/date-picker|DateMetadataController|provider', 'io.github.shijianjs.ktjs.vaadin.datepicker.DatePickerDateMetadataProvider?'],
-  ['@vaadin/date-time-picker|DateTimePicker|i18n', 'io.github.shijianjs.ktjs.vaadin.datetimepicker.DateTimePickerI18n'],
-  ['@vaadin/breadcrumbs|Breadcrumbs|i18n', 'io.github.shijianjs.ktjs.vaadin.breadcrumbs.BreadcrumbsI18n'],
-  ['@vaadin/upload|UploadMixin|i18n', 'io.github.shijianjs.ktjs.vaadin.upload.UploadI18n'],
-  ['@vaadin/upload|UploadFileListMixin|i18n', 'io.github.shijianjs.ktjs.vaadin.upload.UploadFileListI18n'],
-  // The manifest records the login localization object as a bare `object`; upstream `.d.ts`
-  // declares `interface LoginI18n`. See `vaadin/login/LoginTypes.kt`.
-  ['@vaadin/login|LoginForm|i18n', 'io.github.shijianjs.ktjs.vaadin.login.LoginI18n'],
-  ['@vaadin/login|LoginOverlay|i18n', 'io.github.shijianjs.ktjs.vaadin.login.LoginI18n'],
   // The manifest says `string`, while the `.d.ts` allows `null` to disable the POST call.
   ['@vaadin/login|LoginMixin|action', 'String?'],
   ['@vaadin/login|LoginFormMixin|action', 'String?'],
@@ -346,93 +357,6 @@ const EXTRA_MEMBERS = new Map([
       },
     ],
   ],
-  // The manifest marks `i18n` as inherited from `I18nMixin` (`JsAny`), while upstream declares
-  // `interface LoginI18n` (`vaadin-login-mixin.d.ts`). See `vaadin/login/LoginTypes.kt`.
-  [
-    '@vaadin/login|LoginForm',
-    [
-      {
-        kind: 'field',
-        name: 'i18n',
-        type: { text: 'object' },
-        description:
-          'The object used to localize the login form. Maps to the `i18n` property; renamed in ' +
-          'Kotlin because the inherited `i18n` is untyped.',
-      },
-    ],
-  ],
-  [
-    '@vaadin/login|LoginOverlay',
-    [
-      {
-        kind: 'field',
-        name: 'i18n',
-        type: { text: 'object' },
-        description:
-          'The object used to localize the login overlay. Maps to the `i18n` property; renamed in ' +
-          'Kotlin because the inherited `i18n` is untyped.',
-      },
-    ],
-  ],
-  // The manifest marks `i18n` as inherited from `I18nMixin` (`JsAny`), while upstream types it
-  // with the wider `DateTimePickerI18n` that adds `dateLabel` / `timeLabel`.
-  [
-    '@vaadin/date-time-picker|DateTimePicker',
-    [
-      {
-        kind: 'field',
-        name: 'i18n',
-        type: { text: 'object' },
-        description:
-          'The object used to localize the field, including the accessible labels of the inner date ' +
-          'and time pickers.\n\nMaps to the `i18n` property; renamed in Kotlin because the inherited ' +
-          '`i18n` is untyped.',
-      },
-    ],
-  ],
-  // The manifest marks `i18n` as inherited from `I18nMixin` (`JsAny`), while upstream declares
-  // `interface BreadcrumbsI18n` (`vaadin-breadcrumbs.d.ts`). See `vaadin/breadcrumbs/BreadcrumbsTypes.kt`.
-  [
-    '@vaadin/breadcrumbs|Breadcrumbs',
-    [
-      {
-        kind: 'field',
-        name: 'i18n',
-        type: { text: 'object' },
-        description:
-          'The object used to localize the breadcrumbs.\n\nMaps to the `i18n` property; renamed in ' +
-          'Kotlin because the inherited `i18n` is untyped.',
-      },
-    ],
-  ],
-  // Same `I18nMixin` gap: upstream `vaadin-upload-mixin.d.ts` / `vaadin-upload-file-list-mixin.d.ts`
-  // declare `i18n` against the structured types that already live in `vaadin/upload/UploadTypes.kt`.
-  [
-    '@vaadin/upload|UploadMixin',
-    [
-      {
-        kind: 'field',
-        name: 'i18n',
-        type: { text: 'object' },
-        description:
-          'The object used to localize the upload element.\n\nMaps to the `i18n` property; renamed in ' +
-          'Kotlin because the inherited `i18n` is untyped.',
-      },
-    ],
-  ],
-  [
-    '@vaadin/upload|UploadFileListMixin',
-    [
-      {
-        kind: 'field',
-        name: 'i18n',
-        type: { text: 'object' },
-        description:
-          'The object used to localize the file list.\n\nMaps to the `i18n` property; renamed in ' +
-          'Kotlin because the inherited `i18n` is untyped.',
-      },
-    ],
-  ],
 ]);
 
 // Module-level functions whose manifest signature is too vague (a bare `Function`), typed after
@@ -556,6 +480,12 @@ const MEMBER_SIGNATURES = new Map([
   [
     '@vaadin/date-picker|DatePickerOverlayContentMixin|scrollToDate',
     '(date: kotlin.js.Date?, animate: Boolean?)',
+  ],
+  // `vaadin-dialog-overlay-mixin.js` overrides `OverlayMixin.setBounds`; the manifest drops the
+  // parameter types and only lists the override, so the base signature is restored.
+  [
+    '@vaadin/dialog|DialogOverlayMixin|setBounds',
+    '(bounds: io.github.shijianjs.ktjs.vaadin.overlay.OverlayBoundsParam, absolute: Boolean)',
   ],
 ]);
 
@@ -854,7 +784,9 @@ function mapType(text, pkg) {
     base = registerUnion(mapped, pkg);
   }
 
-  if (nullable && base !== 'Unit') return `${base}?`;
+  // An unresolved type already maps to `kotlin.js.JsAny?`, so adding another `?` would produce an
+  // invalid `JsAny??`.
+  if (nullable && base !== 'Unit' && !base.endsWith('?')) return `${base}?`;
   return base;
 }
 
@@ -1251,8 +1183,9 @@ function renderMember(member, pkg, spaces, inherited, declaration = null) {
   return `${doc}${annotation}${override}fun ${id(name)}${parameters}${type === 'Unit' ? '' : `: ${type}`}`;
 }
 
-function renderMembers(declaration, spaces, inherited) {
+function renderMembers(declaration, spaces, inherited, skip = null) {
   return ownMembers(declaration)
+    .filter((member) => !skip || !skip.has(member.name))
     .map((member) => renderMember(member, declaration.pkg, spaces, inherited, declaration))
     .filter(Boolean)
     .join('\n');
@@ -1373,6 +1306,25 @@ const EVENT_DETAIL_OVERRIDES = [
     detail: 'io.github.shijianjs.ktjs.vaadin.upload.UploadRequestDetail',
   },
 ];
+
+// Events whose payload is a generic detail the `.d.ts` writes against `TItem`: the wrapper's
+// elements are not generic, so each event pins the item type itself. The detail types live in
+// hand-written `grid/GridEventDetails.kt` and `events/EventDetails.kt`. Key: `package|event`.
+const EVENT_DETAIL_TYPES = new Map([
+  ['@vaadin/grid|active-item-changed', `${VAADIN_EVENTS}.ItemValueDetail<io.github.shijianjs.ktjs.vaadin.grid.GridItem>`],
+  ['@vaadin/grid|cell-activate', 'io.github.shijianjs.ktjs.vaadin.grid.GridItemModelDetail'],
+  ['@vaadin/grid|cell-focus', 'io.github.shijianjs.ktjs.vaadin.grid.GridCellFocusDetail'],
+  ['@vaadin/grid|column-reorder', 'io.github.shijianjs.ktjs.vaadin.grid.GridColumnsDetail'],
+  ['@vaadin/grid|column-resize', 'io.github.shijianjs.ktjs.vaadin.grid.GridColumnResizeDetail'],
+  ['@vaadin/grid|data-provider-changed', `${VAADIN_EVENTS}.ValueDetail<io.github.shijianjs.ktjs.vaadin.grid.GridDataProvider>`],
+  ['@vaadin/grid|expanded-items-changed', `${VAADIN_EVENTS}.ItemsValueDetail<io.github.shijianjs.ktjs.vaadin.grid.GridItem>`],
+  ['@vaadin/grid|grid-dragstart', 'io.github.shijianjs.ktjs.vaadin.grid.GridDragStartDetail<io.github.shijianjs.ktjs.vaadin.grid.GridItem>'],
+  ['@vaadin/grid|grid-drop', 'io.github.shijianjs.ktjs.vaadin.grid.GridDropDetail<io.github.shijianjs.ktjs.vaadin.grid.GridItem>'],
+  ['@vaadin/grid|item-toggle', 'io.github.shijianjs.ktjs.vaadin.grid.GridItemToggleDetail<io.github.shijianjs.ktjs.vaadin.grid.GridItem>'],
+  ['@vaadin/grid|selected-items-changed', `${VAADIN_EVENTS}.ItemsValueDetail<io.github.shijianjs.ktjs.vaadin.grid.GridItem>`],
+  ['@vaadin/combo-box|selected-item-changed', `${VAADIN_EVENTS}.ItemValueDetail<kotlin.js.JsAny>`],
+  ['@vaadin/multi-select-combo-box|selected-items-changed', `${VAADIN_EVENTS}.ItemsValueDetail<kotlin.js.JsAny>`],
+]);
 
 /** `{ file: UploadFile, error: FileRejectError }` → `[['file', 'UploadFile'], ['error', 'FileRejectError']]`. */
 function shapeFields(inner) {
@@ -1624,6 +1576,11 @@ const untypedPayloads = [];
 
 /** The Kotlin `detail` type of one event, or `null` when upstream declares no payload for it. */
 function eventDetailKotlin(declaration, event) {
+  const explicit = EVENT_DETAIL_TYPES.get(`${declaration.pkg}|${event.name}`);
+  if (explicit) {
+    typedEvents.push(`${declaration.pkg}|${event.name}`);
+    return explicit;
+  }
   const dir = packageDirs.get(declaration.pkg);
   if (!dir) return null;
   const aliases = typeAliases(declaration.pkg, dir);
@@ -1663,11 +1620,6 @@ function eventDetailKotlin(declaration, event) {
   } else {
     untypedPayloads.push(`${declaration.pkg}|${event.name}: ${inner}`);
   }
-  if (override) {
-    typedEvents.push(`${declaration.pkg}|${event.name}`);
-  } else {
-    untypedPayloads.push(`${declaration.pkg}|${event.name}: ${inner}`);
-  }
   return override ?? null;
 }
 
@@ -1680,9 +1632,91 @@ function eventTypeType(declaration, event) {
 }
 
 
+// Attributes the 25.4 manifests no longer list: they belong to `readOnly` properties that upstream
+// still reflects to the DOM (`reflectToAttribute: true` in the source), so the typed accessor
+// stays valid and keeps the previous API. Key format: `package|declaration`.
+const EXTRA_ATTRIBUTES = new Map([
+  [
+    '@vaadin/app-layout|AppLayout',
+    [
+      {
+        name: 'overlay',
+        type: { text: 'boolean' },
+        description:
+          'Drawer is an overlay on top of the content. Controlled via CSS using ' +
+          '`--vaadin-app-layout-drawer-overlay: true|false`;',
+      },
+    ],
+  ],
+  [
+    '@vaadin/breadcrumbs|BreadcrumbsItem',
+    [
+      {
+        name: 'current',
+        type: { text: 'boolean' },
+        description: 'When true, the item represents the current page.',
+      },
+    ],
+  ],
+  [
+    '@vaadin/context-menu|ContextMenu',
+    [
+      {
+        name: 'opened',
+        type: { text: 'boolean' },
+        description: 'True if the overlay is currently displayed.',
+      },
+    ],
+  ],
+  [
+    '@vaadin/list-box|ListBox',
+    [
+      {
+        name: 'orientation',
+        type: { text: 'string' },
+        description:
+          'Defines how items are disposed in the DOM. Possible values are: `horizontal|vertical`.',
+      },
+    ],
+  ],
+  [
+    '@vaadin/password-field|PasswordField',
+    [
+      {
+        name: 'password-visible',
+        type: { text: 'boolean' },
+        description: 'True if the password is visible (`[type=text]`).',
+      },
+    ],
+  ],
+  [
+    '@vaadin/side-nav|SideNavItem',
+    [
+      {
+        name: 'current',
+        type: { text: 'boolean' },
+        description: 'When true, the item represents the current page.',
+      },
+    ],
+  ],
+  [
+    '@vaadin/upload|Upload',
+    [
+      {
+        name: 'max-files-reached',
+        type: { text: 'boolean' },
+        description: 'Specifies if the maximum number of files have been uploaded.',
+      },
+    ],
+  ],
+]);
+
 function collectAttributes(declaration) {
   const result = new Map();
   for (const attribute of declaration.attributes || []) {
+    if (!result.has(attribute.name)) result.set(attribute.name, attribute);
+  }
+  for (const attribute of EXTRA_ATTRIBUTES.get(`${declaration.pkg}|${declaration.name}`) || []) {
     if (!result.has(attribute.name)) result.set(attribute.name, attribute);
   }
   return [...result.values()];
@@ -1888,7 +1922,14 @@ function emitClass(declaration) {
   const mixins = removeRedundantMixins(directMixins(declaration));
   const superTypes = [...(base ? [base] : []), ...mixins.map((mixin) => mixin.fqn)];
   const inherited = inheritedMembers(declaration);
-  const body = renderMembers(declaration, 4, inherited);
+  // Kotlin/Js external class members are final, so a subclass cannot redeclare a member its
+  // generated superclass already exposes (e.g. `InternalUploadManager` overrides `files` and
+  // `retryUpload` at runtime only); the inherited declaration already carries the signature.
+  const finalClassMembers = new Set();
+  for (const parent of superclassClosure(declaration)) {
+    for (const member of ownMembers(parent)) finalClassMembers.add(member.name);
+  }
+  const body = renderMembers(declaration, 4, inherited, finalClassMembers);
   const doc = kdoc(declaration.description);
   const extendsClause = superTypes.length > 0 ? ` : ${[...new Set(superTypes)].join(', ')}` : '';
   const attributes = typedAttributes(declaration);

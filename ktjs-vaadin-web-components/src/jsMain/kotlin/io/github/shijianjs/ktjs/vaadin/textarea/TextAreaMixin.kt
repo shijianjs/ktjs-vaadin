@@ -6,6 +6,10 @@ package io.github.shijianjs.ktjs.vaadin.textarea
  */
 external interface TextAreaMixin : io.github.shijianjs.ktjs.vaadin.componentbase.ResizeMixin, io.github.shijianjs.ktjs.vaadin.fieldbase.InputFieldMixin {
     /**
+     * Returns true if the current textarea value satisfies all constraints (if any).
+     */
+    override fun checkValidity(): Boolean
+    /**
      * Maximum number of characters (in Unicode code points) that the user can enter.
      */
     var maxlength: Double
@@ -13,6 +17,9 @@ external interface TextAreaMixin : io.github.shijianjs.ktjs.vaadin.componentbase
      * Maximum number of rows to expand to before the text area starts scrolling. This effectively sets a max-height
      * on the `input-field` part. By default, it is not set, and the text area grows with the content without
      * constraints.
+     *
+     * Note, the `--vaadin-input-field-height` custom CSS property sets a minimum height that takes priority
+     * over `maxRows`: when it is larger, the text area starts scrolling only once the content exceeds it.
      */
     var maxRows: Double
     /**

@@ -17,5 +17,6 @@ object MultiSelectComboBoxSlots {
     const val label: String = "label"
     const val overflow: String = "overflow"
     const val overlay: String = "overlay"
+    const val selectAll: String = "select-all"
     const val tooltip: String = "tooltip"
 }

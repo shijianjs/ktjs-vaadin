@@ -3,6 +3,7 @@ package io.github.shijianjs.ktjs.vaadin.confirmdialog
 import io.github.shijianjs.ktjs.dom.attribute.Attribute
 import io.github.shijianjs.ktjs.dom.attribute.attribute
 import io.github.shijianjs.ktjs.dom.attribute.booleanAttribute
+import io.github.shijianjs.ktjs.dom.attribute.intAttribute
 
 /**
  * `<vaadin-confirm-dialog>` is a Web Component for showing alerts and asking for user confirmation.
@@ -136,6 +137,17 @@ val ConfirmDialogElement.confirmThemeAttr: Attribute<String>
 
 val ConfirmDialogElement.headerAttr: Attribute<String>
     get() = attribute("header")
+
+/**
+ * The ARIA heading level, used to set the `aria-level` attribute
+ * on the header element. When not set, defaults to `1`.
+ *
+ * This only affects the default header element, a custom slotted
+ * header will not be altered.
+ */
+
+val ConfirmDialogElement.headingLevelAttr: Attribute<Int>
+    get() = intAttribute("heading-level")
 
 /**
  * Set the height of the dialog.

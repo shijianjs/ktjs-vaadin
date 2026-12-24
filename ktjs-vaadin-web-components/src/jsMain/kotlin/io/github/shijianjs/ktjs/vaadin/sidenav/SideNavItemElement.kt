@@ -137,22 +137,6 @@ fun registerSideNavItem(): web.components.CustomElementConstructor<SideNavItemEl
 
 /** Typed attributes of `<vaadin-side-nav-item>`: read and write them through an `Attribute` instead of a name string. */
 /**
- * Whether the item's path matches the current browser URL.
- *
- * A match occurs when both share the same base origin (like https://example.com),
- * the same path (like /path/to/page), and the browser URL contains at least
- * all the query parameters with the same values from the item's path.
- *
- * See [`matchNested`](#/elements/vaadin-side-nav-item#property-matchNested) for how to change the path matching behavior.
- *
- * The state is updated when the item is added to the DOM or when the browser
- * navigates to a new page.
- */
-
-val SideNavItemElement.currentAttr: Attribute<Boolean>
-    get() = booleanAttribute("current")
-
-/**
  * If true, the user cannot interact with this element.
  */
 
@@ -203,6 +187,13 @@ val SideNavItemElement.routerIgnoreAttr: Attribute<Boolean>
 
 val SideNavItemElement.targetAttr: Attribute<String>
     get() = attribute("target")
+
+/**
+ * When true, the item represents the current page.
+ */
+
+val SideNavItemElement.currentAttr: Attribute<Boolean>
+    get() = booleanAttribute("current")
 
 /** Typed event names of `<vaadin-side-nav-item>`, for use with `addEventHandler`. */
 object SideNavItemEvents {

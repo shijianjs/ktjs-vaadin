@@ -163,14 +163,6 @@ val AppLayoutElement.drawerOpenedAttr: Attribute<Boolean>
     get() = booleanAttribute("drawer-opened")
 
 /**
- * Drawer is an overlay on top of the content
- * Controlled via CSS using `--vaadin-app-layout-drawer-overlay: true|false`;
- */
-
-val AppLayoutElement.overlayAttr: Attribute<Boolean>
-    get() = booleanAttribute("overlay")
-
-/**
  * Defines whether navbar or drawer will come first visually.
  * - By default (`primary-section="navbar"`), the navbar takes the full available width and moves the drawer down.
  * - If `primary-section="drawer"` is set, then the drawer will move the navbar, taking the full available height.
@@ -178,6 +170,13 @@ val AppLayoutElement.overlayAttr: Attribute<Boolean>
 
 val AppLayoutElement.primarySectionAttr: Attribute<String>
     get() = attribute("primary-section")
+
+/**
+ * Drawer is an overlay on top of the content. Controlled via CSS using `--vaadin-app-layout-drawer-overlay: true|false`;
+ */
+
+val AppLayoutElement.overlayAttr: Attribute<Boolean>
+    get() = booleanAttribute("overlay")
 
 /** Typed event names of `<vaadin-app-layout>`, for use with `addEventHandler`. */
 object AppLayoutEvents {

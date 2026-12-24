@@ -266,7 +266,35 @@ import io.github.shijianjs.ktjs.dom.attribute.intAttribute
  */
 
 abstract external class GridElement : web.html.HTMLElement, io.github.shijianjs.ktjs.vaadin.grid.GridMixin, io.github.shijianjs.ktjs.vaadin.componentbase.I18nMixin, io.github.shijianjs.ktjs.vaadin.componentbase.ElementMixin, io.github.shijianjs.ktjs.vaadin.themablemixin.ThemableMixin, io.github.shijianjs.ktjs.vaadin.componentbase.PolylitMixin, io.github.shijianjs.ktjs.vaadin.themablemixin.LumoInjectionMixin {
-
+    /**
+     * The object used to localize this component. To change the default
+     * localization, set this to an object that provides all properties, or
+     * just the individual properties you want to change.
+     *
+     * When not set, defaults to `undefined`.
+     *
+     * The object has the following JSON structure and default values:
+     *
+     * ```js
+     * {
+     *   // Accessible name (aria-label) for the select all checkbox in the
+     *   // selection column header cell.
+     *   selectAll: 'Select All',
+     *   // Screen-reader-only label announced for the selection column header cell
+     *   // when the Select All checkbox is hidden (data provider or conditional selection).
+     *   selectAllUnavailable: 'Select All unavailable',
+     *   // Accessible name (aria-label) for the select row checkbox in each
+     *   // selection column body cell. The `{rowHeader}` placeholder is replaced with the
+     *   // row header cell text content or row index if there is no row header column.
+     *   selectRow: 'Select Row {rowHeader}',
+     *   // Accessible name (aria-label) for the grid sorters. The `{column}`
+     *   // placeholder is replaced with the sorter text content.
+     *   sorter: 'Sort by {column}',
+     * }
+     * ```
+     */
+    @JsName("i18n")
+    var i18nProperty: io.github.shijianjs.ktjs.vaadin.grid.GridI18n?
 }
 
 private external interface GridElementStaticMembers : web.components.CustomElementConstructor<GridElement> {
@@ -393,13 +421,6 @@ val GridElement.itemHasChildrenPathAttr: Attribute<String>
 
 val GridElement.itemIdPathAttr: Attribute<String>
     get() = attribute("item-id-path")
-
-/**
- * `true` while data is being requested from the data provider.
- */
-
-val GridElement.loadingAttr: Attribute<Boolean>
-    get() = booleanAttribute("loading")
 
 /**
  * When `true`, all `<vaadin-grid-sorter>` are applied for sorting.

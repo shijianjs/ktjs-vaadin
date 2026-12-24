@@ -256,10 +256,14 @@ class LoginFormTest {
     }
 
     @Test
-    fun i18nObjectIsExposed() {
-        val form = newForm()
+    fun i18nStaysUnsetUntilConfigured() {
+        val loginForm = newForm()
 
-        assertNotNull(js("(form) => form.i18n")(form))
+        assertNull(loginForm.i18nProperty)
+        loginForm.i18nProperty = unsafeJso<LoginI18n> {
+            form = unsafeJso<LoginI18nForm> { submit = "Kirjaudu sisään" }
+        }
+        assertEquals("Kirjaudu sisään", loginForm.i18nProperty?.form?.submit)
     }
 
     @Test
@@ -271,7 +275,8 @@ class LoginFormTest {
             errorMessage = unsafeJso<LoginI18nErrorMessage> { title = "Väärä tunnus" }
         }
 
-        // The manifest records `i18n` as an untyped `object`; `i18nProperty` maps back to it.
+        // `i18nProperty` maps to `i18n`, the nullable custom bundle; the component merges defaults
+        // into its own effective copy.
         loginForm.i18nProperty = i18n
 
         assertEquals("Kirjaudu sisään", js("(form) => form.i18n.form.submit")(loginForm))

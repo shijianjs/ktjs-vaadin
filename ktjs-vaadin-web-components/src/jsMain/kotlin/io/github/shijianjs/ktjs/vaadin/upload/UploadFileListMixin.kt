@@ -7,6 +7,53 @@ external interface UploadFileListMixin : io.github.shijianjs.ktjs.vaadin.compone
      */
     var disabled: Boolean
     /**
+     * The object used to localize this component.
+     * To change the default localization, set this to an object
+     * that provides all properties, or just the individual properties
+     * you want to change.
+     *
+     * When not set, defaults to `undefined`.
+     *
+     * The object has the following JSON structure and default values:
+     * ```js
+     * {
+     *   file: {
+     *     retry: 'Retry',
+     *     start: 'Start',
+     *     remove: 'Remove'
+     *   },
+     *   error: {
+     *     tooManyFiles: 'Too Many Files.',
+     *     fileIsTooBig: 'File is Too Big.',
+     *     incorrectFileType: 'Incorrect File Type.'
+     *   },
+     *   uploading: {
+     *     status: {
+     *       connecting: 'Connecting...',
+     *       stalled: 'Stalled',
+     *       processing: 'Processing File...',
+     *       held: 'Queued'
+     *     },
+     *     remainingTime: {
+     *       prefix: 'remaining time: ',
+     *       unknown: 'unknown remaining time'
+     *     },
+     *     error: {
+     *       serverUnavailable: 'Upload failed, please try again later',
+     *       unexpectedServerError: 'Upload failed due to server error',
+     *       forbidden: 'Upload forbidden',
+     *       fileTooLarge: 'File is too large'
+     *     }
+     *   },
+     *   units: {
+     *     size: ['B', 'kB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB']
+     *   }
+     * }
+     * ```
+     */
+    @JsName("i18n")
+    var i18nProperty: io.github.shijianjs.ktjs.vaadin.upload.UploadFileListI18n?
+    /**
      * The array of files being processed, or already uploaded.
      */
     val items: Array<io.github.shijianjs.ktjs.vaadin.upload.UploadFile>
@@ -17,11 +64,4 @@ external interface UploadFileListMixin : io.github.shijianjs.ktjs.vaadin.compone
      * - Forwards retry/abort/start/remove events back to the manager
      */
     var manager: io.github.shijianjs.ktjs.vaadin.upload.UploadManager?
-    /**
-     * The object used to localize the file list.
-     *
-     * Maps to the `i18n` property; renamed in Kotlin because the inherited `i18n` is untyped.
-     */
-    @JsName("i18n")
-    var i18nProperty: io.github.shijianjs.ktjs.vaadin.upload.UploadFileListI18n
 }

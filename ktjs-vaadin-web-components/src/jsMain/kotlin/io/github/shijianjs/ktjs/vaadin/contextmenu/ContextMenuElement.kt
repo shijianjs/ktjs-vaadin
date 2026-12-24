@@ -272,13 +272,6 @@ val ContextMenuElement.openOnAttr: Attribute<String>
     get() = attribute("open-on")
 
 /**
- * True if the overlay is currently displayed.
- */
-
-val ContextMenuElement.openedAttr: Attribute<Boolean>
-    get() = booleanAttribute("opened")
-
-/**
  * Position of the overlay with respect to the target.
  * Supported values: null, `top-start`, `top`, `top-end`,
  * `bottom-start`, `bottom`, `bottom-end`, `start-top`,
@@ -295,6 +288,13 @@ val ContextMenuElement.positionAttr: Attribute<String>
 
 val ContextMenuElement.selectorAttr: Attribute<String>
     get() = attribute("selector")
+
+/**
+ * True if the overlay is currently displayed.
+ */
+
+val ContextMenuElement.openedAttr: Attribute<Boolean>
+    get() = booleanAttribute("opened")
 
 /** Typed event names of `<vaadin-context-menu>`, for use with `addEventHandler`. */
 object ContextMenuEvents {

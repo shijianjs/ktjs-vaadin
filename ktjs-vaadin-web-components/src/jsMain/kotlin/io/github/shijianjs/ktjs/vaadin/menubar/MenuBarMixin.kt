@@ -7,6 +7,22 @@ external interface MenuBarMixin : io.github.shijianjs.ktjs.vaadin.componentbase.
      */
     fun close()
     /**
+     * The object used to localize this component. To change the default
+     * localization, set this to an object that provides all properties, or
+     * just the individual properties you want to change.
+     *
+     * When not set, defaults to `undefined`.
+     *
+     * The object has the following JSON structure and default values:
+     * ```js
+     * {
+     *   moreOptions: 'More options'
+     * }
+     * ```
+     */
+    @JsName("i18n")
+    var i18nProperty: io.github.shijianjs.ktjs.vaadin.menubar.MenuBarI18n?
+    /**
      * Defines a hierarchical structure, where root level items represent menu bar buttons,
      * and `children` property configures a submenu with items to be opened below
      * the button on click, Enter, Space, Up and Down arrow keys.

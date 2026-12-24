@@ -27,6 +27,7 @@ external interface RowDetailsMixin {
      *   - `model.level` The number of the item's tree sublevel, starts from 0.
      *   - `model.expanded` True if the item's tree sublevel is expanded.
      *   - `model.selected` True if the item is selected.
+     *   - `model.detailsOpened` True if the details of the item are opened.
      */
     var rowDetailsRenderer: io.github.shijianjs.ktjs.vaadin.grid.GridRowDetailsRenderer?
 }

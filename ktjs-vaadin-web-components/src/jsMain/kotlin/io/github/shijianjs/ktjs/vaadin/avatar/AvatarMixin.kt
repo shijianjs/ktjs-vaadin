@@ -15,6 +15,23 @@ external interface AvatarMixin : io.github.shijianjs.ktjs.vaadin.componentbase.I
      */
     var colorIndex: Double
     /**
+     * The object used to localize this component. To change the default
+     * localization, set this to an object that provides all properties, or
+     * just the individual properties you want to change.
+     *
+     * When not set, defaults to `undefined`.
+     *
+     * The object has the following JSON structure and default values:
+     * ```js
+     * {
+     *   // Translation of the anonymous user avatar tooltip.
+     *   anonymous: 'anonymous'
+     * }
+     * ```
+     */
+    @JsName("i18n")
+    var i18nProperty: io.github.shijianjs.ktjs.vaadin.avatar.AvatarI18n?
+    /**
      * The path to the image
      */
     var img: String

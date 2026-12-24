@@ -6,6 +6,11 @@ package io.github.shijianjs.ktjs.vaadin.checkboxgroup
  */
 external interface CheckboxGroupMixin : io.github.shijianjs.ktjs.vaadin.fieldbase.FieldMixin, io.github.shijianjs.ktjs.vaadin.a11ybase.FocusMixin, io.github.shijianjs.ktjs.vaadin.a11ybase.DisabledMixin {
     /**
+     * Override method inherited from `ValidateMixin`
+     * to validate the value array.
+     */
+    override fun checkValidity(): Boolean
+    /**
      * When true, the user cannot modify the value of the checkbox group.
      * The difference between `disabled` and `readonly` is that in the
      * read-only checkbox group, all the checkboxes are also read-only,

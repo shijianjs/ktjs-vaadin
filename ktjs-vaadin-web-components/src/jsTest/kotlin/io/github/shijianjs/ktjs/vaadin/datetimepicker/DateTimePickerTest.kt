@@ -63,9 +63,10 @@ class DateTimePickerTest {
                     dateLabel = "Date"
                     timeLabel = "Time"
                 }
-            assertEquals("Date", picker.i18nProperty.dateLabel)
-            assertEquals("Time", picker.i18nProperty.timeLabel)
-            // `i18nProperty` maps to `i18n`, the property the component merges defaults into.
+            val custom = picker.i18nProperty
+            assertEquals("Date", custom?.dateLabel)
+            assertEquals("Time", custom?.timeLabel)
+            // `i18nProperty` maps to `i18n`, the nullable custom bundle the component reads from.
             assertEquals("Date", js("(picker) => picker.i18n.dateLabel")(picker) as String)
         }
     }

@@ -3,6 +3,10 @@ package io.github.shijianjs.ktjs.vaadin.select
 
 external interface SelectBaseMixin : io.github.shijianjs.ktjs.vaadin.a11ybase.DelegateFocusMixin, io.github.shijianjs.ktjs.vaadin.componentbase.DelegateStateMixin, io.github.shijianjs.ktjs.vaadin.a11ybase.KeyboardMixin, io.github.shijianjs.ktjs.vaadin.fieldbase.FieldMixin {
     /**
+     * Returns true if the current value satisfies all constraints (if any)
+     */
+    override fun checkValidity(): Boolean
+    /**
      * An array containing items that will be rendered as the options of the select.
      *
      * #### Example

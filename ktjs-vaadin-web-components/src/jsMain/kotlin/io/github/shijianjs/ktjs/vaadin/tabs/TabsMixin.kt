@@ -2,5 +2,13 @@
 package io.github.shijianjs.ktjs.vaadin.tabs
 
 external interface TabsMixin : io.github.shijianjs.ktjs.vaadin.componentbase.ResizeMixin, io.github.shijianjs.ktjs.vaadin.a11ybase.ListMixin {
-
+    /**
+     * Set tabs disposition. Possible values are `horizontal|vertical`
+     */
+    @JsName("orientation")
+    var orientationProperty: io.github.shijianjs.ktjs.vaadin.tabs.TabsOrientation
+    /**
+     * The index of the selected tab.
+     */
+    override var selected: Double
 }

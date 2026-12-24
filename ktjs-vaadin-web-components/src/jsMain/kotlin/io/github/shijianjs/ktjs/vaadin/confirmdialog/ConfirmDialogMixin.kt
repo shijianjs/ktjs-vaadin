@@ -42,6 +42,14 @@ external interface ConfirmDialogMixin : io.github.shijianjs.ktjs.vaadin.dialog.D
      */
     var header: String
     /**
+     * The ARIA heading level, used to set the `aria-level` attribute
+     * on the header element. When not set, defaults to `1`.
+     *
+     * This only affects the default header element, a custom slotted
+     * header will not be altered.
+     */
+    var headingLevel: Double
+    /**
      * Set the message or confirmation question.
      */
     var message: String

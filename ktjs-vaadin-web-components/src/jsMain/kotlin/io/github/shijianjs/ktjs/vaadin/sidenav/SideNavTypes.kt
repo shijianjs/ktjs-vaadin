@@ -24,3 +24,13 @@ external interface NavigateEvent {
     /** The original click event. */
     var originalEvent: web.mouse.MouseEvent
 }
+
+/**
+ * Localization of `<vaadin-side-nav>`.
+ *
+ * Upstream declares `i18n` with this type in `vaadin-side-nav-children-mixin.d.ts`.
+ */
+external interface SideNavI18n {
+    /** The accessible label of the button that toggles child items. Defaults to `Toggle child items`. */
+    var toggle: String?
+}

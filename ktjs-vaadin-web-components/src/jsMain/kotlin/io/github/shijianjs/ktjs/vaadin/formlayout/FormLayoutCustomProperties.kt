@@ -6,6 +6,7 @@ import web.cssom.FontWeight
 import web.cssom.Length
 import web.cssom.LineHeight
 import web.cssom.PropertyName
+import web.cssom.TextAlign
 
 /**
  * The custom properties of `@vaadin/form-layout` as typed [property names][PropertyName].
@@ -31,9 +32,11 @@ object FormLayoutCustomProperties {
     val FORM_ITEM_LABEL_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-form-item-label-line-height")
     /** `--vaadin-form-layout-column-spacing`. */
     val COLUMN_SPACING: PropertyName<Length> = PropertyName("--vaadin-form-layout-column-spacing")
-    /** `--vaadin-form-layout-label-spacing`. */
+    /** `--vaadin-form-layout-label-spacing`. Feeds `column-gap`, `width`. */
     val LABEL_SPACING: PropertyName<Length> = PropertyName("--vaadin-form-layout-label-spacing")
-    /** `--vaadin-form-layout-label-width`. */
+    /** `--vaadin-form-layout-label-text-align`. Feeds `text-align`. */
+    val LABEL_TEXT_ALIGN: PropertyName<TextAlign> = PropertyName("--vaadin-form-layout-label-text-align")
+    /** `--vaadin-form-layout-label-width`. Feeds `padding-inline-start`, `grid-template-columns`, `width`, `margin-inline-start`. */
     val LABEL_WIDTH: PropertyName<Length> = PropertyName("--vaadin-form-layout-label-width")
     /** `--vaadin-form-layout-row-spacing`. */
     val ROW_SPACING: PropertyName<Length> = PropertyName("--vaadin-form-layout-row-spacing")

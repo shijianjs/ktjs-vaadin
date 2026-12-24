@@ -52,11 +52,7 @@ import io.github.shijianjs.ktjs.dom.attribute.intAttribute
  */
 
 abstract external class LoginFormElement : web.html.HTMLElement, io.github.shijianjs.ktjs.vaadin.login.LoginFormMixin, io.github.shijianjs.ktjs.vaadin.componentbase.ElementMixin, io.github.shijianjs.ktjs.vaadin.themablemixin.ThemableMixin, io.github.shijianjs.ktjs.vaadin.componentbase.PolylitMixin {
-    /**
-     * The object used to localize the login form. Maps to the `i18n` property; renamed in Kotlin because the inherited `i18n` is untyped.
-     */
-    @JsName("i18n")
-    var i18nProperty: io.github.shijianjs.ktjs.vaadin.login.LoginI18n
+
 }
 
 @JsModule("@vaadin/login/src/vaadin-login-form.js")

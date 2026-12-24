@@ -10,6 +10,12 @@ external interface DateTimePickerMixin : io.github.shijianjs.ktjs.vaadin.compone
      */
     var autoOpenDisabled: Boolean
     /**
+     * Returns true if the current input value satisfies all constraints (if any)
+     *
+     * You can override the `checkValidity` method for custom validations.
+     */
+    override fun checkValidity(): Boolean
+    /**
      * Clears the `dateMetadataProvider` cache and reloads the date metadata.
      */
     fun clearCache()
@@ -72,6 +78,37 @@ external interface DateTimePickerMixin : io.github.shijianjs.ktjs.vaadin.compone
      * that is not a valid ISO 8601 time is ignored and logs a warning.
      */
     var defaultTime: String
+    /**
+     * The object used to localize this component. To change the default
+     * localization, set this to an object that provides all properties, or
+     * just the individual properties you want to change.
+     *
+     * When not set, defaults to `undefined`.
+     *
+     * The object has the following structure and default values:
+     *
+     * ```js
+     * {
+     *   // Accessible label to the date picker.
+     *   // The property works in conjunction with label and accessibleName defined on the field.
+     *   // If both properties are defined, then accessibleName takes precedence.
+     *   // Then, the dateLabel value is concatenated with it.
+     *   dateLabel: undefined;
+     *
+     *   // Accessible label to the time picker.
+     *   // The property works in conjunction with label and accessibleName defined on the field.
+     *   // If both properties are defined, then accessibleName takes precedence.
+     *   // Then, the dateLabel value is concatenated with it.
+     *   timeLabel: undefined;
+     * }
+     * ```
+     *
+     * Additionally, all i18n properties from
+     * [`<vaadin-date-picker>`](#/elements/vaadin-date-picker) and
+     * [`<vaadin-time-picker>`](#/elements/vaadin-time-picker) are supported.
+     */
+    @JsName("i18n")
+    var i18nProperty: io.github.shijianjs.ktjs.vaadin.datetimepicker.DateTimePickerI18n?
     /**
      * Date which should be visible in the date picker overlay when there is no value selected.
      *

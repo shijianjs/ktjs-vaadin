@@ -27,11 +27,11 @@ object ItemCustomProperties {
     val CHECKMARK_COLOR: PropertyName<Color> = PropertyName("--vaadin-item-checkmark-color")
     /** `--vaadin-item-checkmark-display`. Feeds `display`. */
     val CHECKMARK_DISPLAY: PropertyName<Display> = PropertyName("--vaadin-item-checkmark-display")
-    /** `--vaadin-item-gap`. Feeds `gap`, `column-gap`. */
+    /** `--vaadin-item-gap`. Feeds `gap`, `column-gap`, `margin-inline-end`. */
     val GAP: PropertyName<Length> = PropertyName("--vaadin-item-gap")
     /** `--vaadin-item-height`. Feeds `height`. */
     val HEIGHT: PropertyName<Length> = PropertyName("--vaadin-item-height")
-    /** `--vaadin-item-overlay-padding`. Feeds `padding`, `inset`, `border-width`. */
+    /** `--vaadin-item-overlay-padding`. Feeds `padding`, `inset`, `border-width`, `margin`. */
     val OVERLAY_PADDING: PropertyName<Length> = PropertyName("--vaadin-item-overlay-padding")
     /** `--vaadin-item-padding`. Feeds `padding`. */
     val PADDING: PropertyName<Length> = PropertyName("--vaadin-item-padding")

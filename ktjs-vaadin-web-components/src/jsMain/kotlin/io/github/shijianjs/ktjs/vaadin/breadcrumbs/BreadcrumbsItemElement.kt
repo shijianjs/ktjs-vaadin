@@ -67,16 +67,6 @@ fun registerBreadcrumbsItem(): web.components.CustomElementConstructor<Breadcrum
 
 /** Typed attributes of `<vaadin-breadcrumbs-item>`: read and write them through an `Attribute` instead of a name string. */
 /**
- * When true, the item represents the current page. Set by the parent
- * `<vaadin-breadcrumbs>` on the last item when it has no `path`. The
- * item reflects this state by applying `aria-current="page"` to its
- * inner `[part="nolink"]` element.
- */
-
-val BreadcrumbsItemElement.currentAttr: Attribute<Boolean>
-    get() = booleanAttribute("current")
-
-/**
  * If true, the user cannot interact with this element.
  */
 
@@ -91,3 +81,10 @@ val BreadcrumbsItemElement.disabledAttr: Attribute<Boolean>
 
 val BreadcrumbsItemElement.pathAttr: Attribute<String>
     get() = attribute("path")
+
+/**
+ * When true, the item represents the current page.
+ */
+
+val BreadcrumbsItemElement.currentAttr: Attribute<Boolean>
+    get() = booleanAttribute("current")

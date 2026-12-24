@@ -2,5 +2,11 @@
 package io.github.shijianjs.ktjs.vaadin.select
 
 external interface SelectOverlayMixin : io.github.shijianjs.ktjs.vaadin.overlay.PositionMixin, io.github.shijianjs.ktjs.vaadin.overlay.OverlayMixin, io.github.shijianjs.ktjs.vaadin.componentbase.DirMixin {
-
+    /**
+     * Requests an update for the content of the overlay.
+     * While performing the update, it invokes the renderer passed in the `renderer` property.
+     *
+     * It is not guaranteed that the update happens immediately (synchronously) after it is requested.
+     */
+    override fun requestContentUpdate()
 }

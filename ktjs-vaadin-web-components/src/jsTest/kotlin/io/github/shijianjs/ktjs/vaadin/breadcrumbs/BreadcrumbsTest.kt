@@ -11,6 +11,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import io.github.shijianjs.ktjs.vaadin.attach
 import io.github.shijianjs.ktjs.vaadin.detachAll
@@ -170,10 +171,11 @@ class BreadcrumbsTest {
     }
 
     @Test
-    fun i18nIsTypedAndDefaultsToMoreItems() {
+    fun i18nIsUnsetByDefaultAndDefaultsLiveInTheEffectiveBundle() {
         val host = newBreadcrumbs()
 
-        assertEquals("More items", host.i18nProperty.moreItems)
+        assertNull(host.i18nProperty)
+        assertEquals("More items", js("(host) => host.__effectiveI18n.moreItems")(host))
     }
 
     @Test
@@ -182,7 +184,7 @@ class BreadcrumbsTest {
 
         host.i18nProperty = unsafeJso { moreItems = "More" }
 
-        assertEquals("More", host.i18nProperty.moreItems)
-        assertNotNull(js("(host) => host.i18n")(host))
+        assertEquals("More", host.i18nProperty?.moreItems)
+        assertEquals("More", js("(host) => host.__effectiveI18n.moreItems")(host))
     }
 }

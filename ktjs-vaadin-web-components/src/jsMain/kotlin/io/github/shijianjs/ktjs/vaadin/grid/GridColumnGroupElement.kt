@@ -3,7 +3,6 @@ package io.github.shijianjs.ktjs.vaadin.grid
 import io.github.shijianjs.ktjs.dom.attribute.Attribute
 import io.github.shijianjs.ktjs.dom.attribute.attribute
 import io.github.shijianjs.ktjs.dom.attribute.booleanAttribute
-import io.github.shijianjs.ktjs.dom.attribute.doubleAttribute
 
 /**
  * A `<vaadin-grid-column-group>` is used to make groups of columns in `<vaadin-grid>` and
@@ -48,13 +47,6 @@ private external object GridColumnGroupElementModule {
 fun registerGridColumnGroup(): web.components.CustomElementConstructor<GridColumnGroupElement> = GridColumnGroupElementModule.GridColumnGroup
 
 /** Typed attributes of `<vaadin-grid-column-group>`: read and write them through an `Attribute` instead of a name string. */
-/**
- * Flex grow ratio for the column group as the sum of the ratios of its child columns.
- */
-
-val GridColumnGroupElement.flexGrowAttr: Attribute<Double>
-    get() = doubleAttribute("flex-grow")
-
 /**
  * Custom part name for the footer cell.
  */
@@ -127,10 +119,3 @@ val GridColumnGroupElement.rowHeaderAttr: Attribute<Boolean>
 
 val GridColumnGroupElement.textAlignAttr: Attribute<String>
     get() = attribute("text-align")
-
-/**
- * Width of the column group as the sum of the widths of its child columns.
- */
-
-val GridColumnGroupElement.widthAttr: Attribute<String>
-    get() = attribute("width")

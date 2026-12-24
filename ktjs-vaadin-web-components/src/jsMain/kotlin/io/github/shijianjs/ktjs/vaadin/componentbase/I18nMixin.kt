@@ -16,11 +16,13 @@ package io.github.shijianjs.ktjs.vaadin.componentbase
 external interface I18nMixin {
     /**
      * The object used to localize this component. To change the default
-     * localization, replace this with an object that provides all properties, or
+     * localization, set this to an object that provides all properties, or
      * just the individual properties you want to change.
+     *
+     * When not set, defaults to `undefined`.
      *
      * Should be overridden by subclasses to provide a custom JSDoc with the
      * default I18N properties.
      */
-    var i18n: kotlin.js.JsAny
+    var i18n: kotlin.js.JsAny?
 }

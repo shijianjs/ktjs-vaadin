@@ -9,6 +9,7 @@ import web.cssom.Length
 import web.cssom.LineHeight
 import web.cssom.NumberType
 import web.cssom.PropertyName
+import web.cssom.TextAlign
 
 /**
  * The custom properties of `@vaadin/field-base` as typed [property names][PropertyName].
@@ -17,13 +18,15 @@ import web.cssom.PropertyName
  * the kind of value the component expects:
  *
  * ```kotlin
- * setCustomProperty(FieldBaseCustomProperties.DEFAULT_WIDTH, var(LumoCustomProperties.SPACE_M))
+ * setCustomProperty(FieldBaseCustomProperties.BASELINE_INPUT_HEIGHT, var(LumoCustomProperties.SPACE_M))
  * ```
  *
  * Members keep their upstream names verbatim; the KDoc lists the CSS properties the component
  * feeds them into. Their defaults come from the Lumo and Aura themes, see `LumoCustomProperties`.
  */
 object FieldBaseCustomProperties {
+    /** `--vaadin-field-baseline-input-height`. */
+    val BASELINE_INPUT_HEIGHT: PropertyName<Length> = PropertyName("--vaadin-field-baseline-input-height")
     /** `--vaadin-field-default-width`. Feeds `width`. */
     val DEFAULT_WIDTH: PropertyName<Length> = PropertyName("--vaadin-field-default-width")
     /** `--vaadin-input-field-autofill-background`. */
@@ -36,7 +39,7 @@ object FieldBaseCustomProperties {
     val BORDER_COLOR: PropertyName<Color> = PropertyName("--vaadin-input-field-border-color")
     /** `--vaadin-input-field-border-radius`. */
     val BORDER_RADIUS: PropertyName<Length> = PropertyName("--vaadin-input-field-border-radius")
-    /** `--vaadin-input-field-border-width`. Feeds `inset`, `border`, `border-block`, `outline-offset`. */
+    /** `--vaadin-input-field-border-width`. Feeds `inset`, `border`, `border-block`, `border-block-start`, `outline-offset`. */
     val BORDER_WIDTH: PropertyName<Length> = PropertyName("--vaadin-input-field-border-width")
     /** `--vaadin-input-field-bottom-end-radius`. */
     val BOTTOM_END_RADIUS: PropertyName<Length> = PropertyName("--vaadin-input-field-bottom-end-radius")
@@ -62,9 +65,9 @@ object FieldBaseCustomProperties {
     val ERROR_LINE_HEIGHT: PropertyName<LineHeight> = PropertyName("--vaadin-input-field-error-line-height")
     /** `--vaadin-input-field-focused-label-color`. Feeds `color`. */
     val FOCUSED_LABEL_COLOR: PropertyName<Color> = PropertyName("--vaadin-input-field-focused-label-color")
-    /** `--vaadin-input-field-gap`. Feeds `gap`. */
+    /** `--vaadin-input-field-gap`. Feeds `gap`, `margin-inline-end`. */
     val GAP: PropertyName<Length> = PropertyName("--vaadin-input-field-gap")
-    /** `--vaadin-input-field-height`. Feeds `min-height`. */
+    /** `--vaadin-input-field-height`. Feeds `min-height`, `line-height`. */
     val HEIGHT: PropertyName<Length> = PropertyName("--vaadin-input-field-height")
     /** `--vaadin-input-field-helper-color`. Feeds `color`. */
     val HELPER_COLOR: PropertyName<Color> = PropertyName("--vaadin-input-field-helper-color")
@@ -90,6 +93,12 @@ object FieldBaseCustomProperties {
     val INVALID_BACKGROUND: PropertyName<Color> = PropertyName("--vaadin-input-field-invalid-background")
     /** `--vaadin-input-field-invalid-hover-highlight`. */
     val INVALID_HOVER_HIGHLIGHT: PropertyName<Color> = PropertyName("--vaadin-input-field-invalid-hover-highlight")
+    /** `--vaadin-input-field-label-aside-gap`. */
+    val LABEL_ASIDE_GAP: PropertyName<Length> = PropertyName("--vaadin-input-field-label-aside-gap")
+    /** `--vaadin-input-field-label-aside-text-align`. Feeds `text-align`. */
+    val LABEL_ASIDE_TEXT_ALIGN: PropertyName<TextAlign> = PropertyName("--vaadin-input-field-label-aside-text-align")
+    /** `--vaadin-input-field-label-aside-width`. */
+    val LABEL_ASIDE_WIDTH: PropertyName<Length> = PropertyName("--vaadin-input-field-label-aside-width")
     /** `--vaadin-input-field-label-color`. Feeds `color`. */
     val LABEL_COLOR: PropertyName<Color> = PropertyName("--vaadin-input-field-label-color")
     /** `--vaadin-input-field-label-font-size`. Feeds `font-size`. */

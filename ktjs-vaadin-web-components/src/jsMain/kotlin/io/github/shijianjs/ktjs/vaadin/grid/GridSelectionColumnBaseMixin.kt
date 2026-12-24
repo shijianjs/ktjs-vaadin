@@ -14,7 +14,7 @@ package io.github.shijianjs.ktjs.vaadin.grid
  */
 external interface GridSelectionColumnBaseMixin {
     /**
-     * When true, the active item gets automatically selected.
+     * When true, activating a row by click or keyboard toggles its selection.
      */
     var autoSelect: Boolean
     /**

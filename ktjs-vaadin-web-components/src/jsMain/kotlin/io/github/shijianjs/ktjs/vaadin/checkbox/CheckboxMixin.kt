@@ -6,6 +6,10 @@ package io.github.shijianjs.ktjs.vaadin.checkbox
  */
 external interface CheckboxMixin : io.github.shijianjs.ktjs.vaadin.componentbase.SlotStylesMixin, io.github.shijianjs.ktjs.vaadin.fieldbase.FieldMixin, io.github.shijianjs.ktjs.vaadin.fieldbase.CheckedMixin, io.github.shijianjs.ktjs.vaadin.a11ybase.DelegateFocusMixin, io.github.shijianjs.ktjs.vaadin.a11ybase.ActiveMixin {
     /**
+     * Returns true if the field value satisfies all constraints (if any).
+     */
+    override fun checkValidity(): Boolean
+    /**
      * The name of the control, which is submitted with the form data.
      */
     var name: String

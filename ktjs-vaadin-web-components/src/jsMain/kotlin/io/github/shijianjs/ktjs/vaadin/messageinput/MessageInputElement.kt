@@ -76,6 +76,15 @@ val MessageInputElement.disabledAttr: Attribute<Boolean>
     get() = booleanAttribute("disabled")
 
 /**
+ * Set to true to prevent submitting the message. The send button is
+ * disabled and pressing Enter does not submit. The user can still type
+ * in the text area and the current value is kept.
+ */
+
+val MessageInputElement.submitDisabledAttr: Attribute<Boolean>
+    get() = booleanAttribute("submit-disabled")
+
+/**
  * Current content of the text input field
  */
 

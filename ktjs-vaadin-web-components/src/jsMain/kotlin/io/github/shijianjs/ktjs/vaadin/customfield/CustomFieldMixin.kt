@@ -3,6 +3,10 @@ package io.github.shijianjs.ktjs.vaadin.customfield
 
 external interface CustomFieldMixin : io.github.shijianjs.ktjs.vaadin.fieldbase.FieldMixin, io.github.shijianjs.ktjs.vaadin.a11ybase.FocusMixin, io.github.shijianjs.ktjs.vaadin.a11ybase.KeyboardMixin {
     /**
+     * Returns true if the current inputs values satisfy all constraints (if any).
+     */
+    override fun checkValidity(): Boolean
+    /**
      * A function to format the values of the individual fields contained by
      * the custom field into a single component value. The function receives
      * an array of all values of the individual fields in the order of their

@@ -1,5 +1,6 @@
 package io.github.shijianjs.ktjs.vaadin.splitlayout
 
+import js.objects.unsafeJso
 import kotlin.js.Promise
 import kotlin.js.js
 import kotlin.js.unsafeCast
@@ -8,6 +9,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import io.github.shijianjs.ktjs.vaadin.attach
 import io.github.shijianjs.ktjs.vaadin.detachAll
@@ -231,17 +233,18 @@ class SplitLayoutTest {
         val layout = attach(VaadinTagName.splitLayout())
 
         return nextFrame().then {
-            assertEquals("Resize separator", js("(layout) => layout.i18n.separator")(layout) as String)
+            assertNull(layout.i18nProperty)
+            assertEquals("Resize separator", js("(layout) => layout.__effectiveI18n.separator")(layout) as String)
         }
     }
 
     @Test
     fun i18nCanBeReplaced(): Promise<Unit> {
         val layout = attach(VaadinTagName.splitLayout())
-        layout.i18n = js("({ separator: 'Resize' })")
+        layout.i18nProperty = unsafeJso<SplitLayoutI18n> { separator = "Resize" }
 
         return nextFrame().then {
-            assertEquals("Resize", js("(layout) => layout.i18n.separator")(layout) as String)
+            assertEquals("Resize", layout.i18nProperty?.separator)
         }
     }
 

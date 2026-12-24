@@ -15,7 +15,6 @@ object SelectSlots {
     const val label: String = "label"
     const val overlay: String = "overlay"
     const val prefix: String = "prefix"
-    const val srLabel: String = "sr-label"
     const val tooltip: String = "tooltip"
     const val value: String = "value"
 }

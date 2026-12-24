@@ -15,6 +15,22 @@ external interface AppLayoutMixin : io.github.shijianjs.ktjs.vaadin.componentbas
      */
     var drawerOpened: Boolean
     /**
+     * The object used to localize this component. To change the default
+     * localization, set this to an object that provides all properties, or
+     * just the individual properties you want to change.
+     *
+     * When not set, defaults to `undefined`.
+     *
+     * The object has the following structure and default values:
+     * ```js
+     * {
+     *   drawer: 'Drawer'
+     * }
+     * ```
+     */
+    @JsName("i18n")
+    var i18nProperty: io.github.shijianjs.ktjs.vaadin.applayout.AppLayoutI18n?
+    /**
      * Drawer is an overlay on top of the content
      * Controlled via CSS using `--vaadin-app-layout-drawer-overlay: true|false`;
      */
