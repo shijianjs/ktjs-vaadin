@@ -38,7 +38,7 @@ ktjs-docusaurus-kit = "0.1.3"
 # Siblings from this account, all consumed as SNAPSHOTs from `mavenLocal` while the demo/docs
 # refactor is in flight: the typed attribute layer (`ktjs-wrapper-kit`), the demo shell
 # (`ktjs-demo-kit`) and the processor that writes the elements' tag references (`ktjs-dom-kit-ksp`).
-ktjs-wrapper-kit = "0.1.0"
+ktjs-wrapper-kit = "0.1.1"
 ktjs-demo-kit = "0.2.0"
 ktjs-dom-kit = "0.3.0"
 # The kit's KSP processor carries its own version in that build (0.1.0 while the klib is 0.2.0),
