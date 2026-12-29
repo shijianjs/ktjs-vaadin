@@ -3,6 +3,9 @@ package demo.pages.data
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
+import web.cssom.center
+import web.cssom.column
+import web.cssom.flex
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.demo.style.Palette

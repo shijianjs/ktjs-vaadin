@@ -10,6 +10,7 @@ import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.vaadin.badge.BadgeSlots
 import io.github.shijianjs.ktjs.vaadin.details.DetailsSlots
 import web.cssom.AlignItems
+import web.cssom.center
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme

@@ -12,6 +12,7 @@ import io.github.shijianjs.ktjs.vaadin.attach
 import io.github.shijianjs.ktjs.vaadin.detachAll
 import io.github.shijianjs.ktjs.vaadin.nextFrame
 import io.github.shijianjs.ktjs.vaadin.nextRender
+import web.cssom.px
 import web.html.HTMLElement
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -110,7 +111,7 @@ class FileListTest {
 
         return nextRender(upload)
             .then {
-                upload.style.width = "180px"
+                upload.style.width = 180.px
                 upload.files = createFiles(1)
                 nextRender(upload)
             }

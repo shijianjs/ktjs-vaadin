@@ -25,6 +25,8 @@ import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.dialog.DialogElement
 import io.github.shijianjs.ktjs.vaadin.dialog.DialogEvents
 import web.cssom.Auto
+import web.cssom.auto
+import web.cssom.constants.auto
 import web.dom.clickEvent
 import web.events.addHandler
 import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
@@ -219,7 +221,7 @@ internal class DialogPage : DemoPage() {
         dialogTexts.bind(deleteDialog) { deleteDialog.headerTitle = it.deleteTitle(user.displayName) }
         val deleteText = paragraphOf { it.deleteQuestion }
         val deleteButton = button { it.delete }.addTheme(ButtonVariants.primary, ButtonVariants.error)
-        deleteButton.inlineStyle.marginInlineEnd = Auto.auto
+        deleteButton.inlineStyle.marginInlineEnd = auto
         deleteButton.clickEvent.addHandler { deleteDialog.opened = false }
         val keepButton = button { it.cancel }.addTheme(ButtonVariants.tertiary)
         keepButton.clickEvent.addHandler { deleteDialog.opened = false }

@@ -8,6 +8,7 @@ import io.github.shijianjs.ktjs.vaadin.card.CardSlots
 import web.cssom.TextTransform
 import web.cssom.number
 import web.cssom.rem
+import web.cssom.uppercase
 import web.html.HtmlTagName
 
 /**

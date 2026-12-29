@@ -23,6 +23,8 @@ import io.github.shijianjs.ktjs.vaadin.nextResize
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
 import io.github.shijianjs.ktjs.vaadin.on
 import io.github.shijianjs.ktjs.vaadin.timeout
+import web.cssom.Display
+import web.cssom.contents
 import web.dom.document
 import web.html.HTMLElement
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
@@ -345,7 +347,7 @@ class TabSheetTest {
             }
             .then {
                 val panel = panels(host)[2]
-                panel.style.display = "contents"
+                panel.style.display = Display.contents
                 assertEquals("none", computedStyle(panel, "display"))
             }
     }

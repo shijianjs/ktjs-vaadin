@@ -9,6 +9,7 @@ import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.vaadin.login.LoginOverlaySlots
 import web.cssom.Color
 import web.cssom.TextAlign
+import web.cssom.center
 import web.cssom.deg
 import web.cssom.linearGradient
 import web.cssom.pct

@@ -28,6 +28,7 @@ import io.github.shijianjs.ktjs.vaadin.lumostyles.registerLumoIcons
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import web.cssom.Color
 import web.cssom.Length
+import web.cssom.color.red
 import web.cssom.rem
 import web.cssom.`var`
 import web.dom.clickEvent
@@ -92,12 +93,12 @@ internal class IconPage : DemoPage() {
         val colours = SectionBlock.NAME { show() }
         iconTexts.bind(colours.heading) { textContent = it.colourHeading }
         iconTexts.bind(colours.hint) { textContent = it.colourHint }
-        val redSvg = VaadinTagName.icon { src = Images.codeBranchIcon }.apply { style.color = "red" }
+        val redSvg = VaadinTagName.icon { src = Images.codeBranchIcon }.apply { style.color = red }
         val redFont =
             VaadinTagName.icon {
                 fontFamily = "lumo-icons"
                 char = "ea26"
-            }.apply { style.color = "red" }
+            }.apply { style.color = red }
         fun tintedIcon(fill: Color): HTMLElement =
             VaadinTagName.icon { icon = "lumo:bell" }.apply { setCustomProperty(IconCustomProperties.COLOR, fill) }
         colours.body.append(

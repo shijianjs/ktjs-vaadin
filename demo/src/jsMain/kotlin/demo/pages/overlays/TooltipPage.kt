@@ -12,6 +12,8 @@ import web.cssom.Border
 import web.cssom.None
 import web.cssom.Padding
 import web.cssom.`var`
+import web.cssom.constants.none
+import web.cssom.none
 import web.cssom.px
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
@@ -104,7 +106,7 @@ internal class TooltipPage : DemoPage() {
         manualTooltip.slot = TextFieldSlots.tooltip
         val infoButton = VaadinTagName.button { textContent = "" }.addTheme(ButtonVariants.tertiary).apply {
             inlineStyle.padding = Padding(0.px, 0.px)
-            inlineStyle.border = Border(0.px, None.none)
+            inlineStyle.border = Border(0.px, none)
             inlineStyle.minWidth = 0.px
             append(VaadinTagName.icon { icon = "vaadin:info-circle" })
             clickEvent.addHandler { manualTooltip.opened = !manualTooltip.opened }

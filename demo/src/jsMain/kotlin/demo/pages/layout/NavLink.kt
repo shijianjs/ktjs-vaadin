@@ -10,7 +10,12 @@ import web.cssom.Display
 import web.cssom.Globals
 import web.cssom.None
 import web.cssom.Padding
+import web.cssom.center
+import web.cssom.constants.none
+import web.cssom.flex
+import web.cssom.globals.inherit
 import web.cssom.integer
+import web.cssom.none
 import web.cssom.px
 import web.cssom.rem
 import web.html.HtmlTagName
@@ -27,8 +32,8 @@ internal class NavLink : CustomElementAdapter() {
         inlineStyle.alignItems = AlignItems.center
         inlineStyle.padding = Padding(0.px, 1.rem)
         inlineStyle.fontWeight = integer(500)
-        inlineStyle.textDecoration = None.none
-        inlineStyle.color = Globals.inherit
+        inlineStyle.textDecoration = none
+        inlineStyle.color = inherit
     }
 
     init {

@@ -5,7 +5,9 @@ import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
 import web.cssom.Display
 import web.cssom.`var`
+import web.cssom.block
 import web.cssom.fr
+import web.cssom.grid
 import web.cssom.px
 import web.cssom.repeat
 import web.html.HtmlTagName

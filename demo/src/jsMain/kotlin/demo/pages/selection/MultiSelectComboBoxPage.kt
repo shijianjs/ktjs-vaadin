@@ -26,6 +26,7 @@ import io.github.shijianjs.ktjs.vaadin.checkbox.CheckboxEvents
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.multiselectcombobox.MultiSelectComboBoxElement
 import io.github.shijianjs.ktjs.vaadin.multiselectcombobox.MultiSelectComboBoxEvents
+import web.cssom.px
 
 internal class MultiSelectComboBoxPage : DemoPage() {
 
@@ -50,7 +51,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
         multi.items = countries
         multiSelectComboBoxTexts.bind(multi) { multi.label = it.countries }
         multi.dataTestAttr.value = "multi-select-combo-box"
-        multi.style.width = "300px"
+        multi.style.width = 300.px
         multi.listen(MultiSelectComboBoxEvents.selectedItemsChanged) { showSelection() }
         basic.body.append(ExampleBox.NAME { add(Col.NAME { add(multi, readout.root) }) })
         body.append(basic.root)
@@ -66,7 +67,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
                 selectedItems = countries.copyOfRange(0, 4)
             }
         multiSelectComboBoxTexts.bind(preset) { preset.label = it.countries }
-        preset.style.width = "300px"
+        preset.style.width = 300.px
         selection.body.append(ExampleBox.NAME { add(preset) })
         body.append(selection.root)
 
@@ -100,7 +101,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
                 this.readonly = true
             }
         multiSelectComboBoxTexts.bind(readonlyBox) { readonlyBox.label = it.countries }
-        readonlyBox.style.width = "300px"
+        readonlyBox.style.width = 300.px
         readonly.body.append(ExampleBox.NAME { add(readonlyBox) })
         body.append(readonly.root)
 
@@ -147,7 +148,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
                 collapseChips = true
             }
         multiSelectComboBoxTexts.bind(collapsing) { collapsing.label = it.countries }
-        collapsing.style.width = "250px"
+        collapsing.style.width = 250.px
         val collapseToggle = VaadinTagName.checkbox()
         multiSelectComboBoxTexts.bind(collapseToggle) { collapseToggle.label = it.collapseChips }
         collapseToggle.checked = true
@@ -166,7 +167,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
                 itemClassNameGenerator = { item -> fruitClass(item.unsafeCast<String>()) }
             }
         multiSelectComboBoxTexts.bind(fruit) { fruit.label = it.fruit }
-        fruit.style.width = "300px"
+        fruit.style.width = 300.px
         classNames.body.append(ExampleBox.NAME { add(fruit) })
         body.append(classNames.root)
 
@@ -192,7 +193,7 @@ internal class MultiSelectComboBoxPage : DemoPage() {
                         """,
                     )
             }
-        localized.style.width = "300px"
+        localized.style.width = 300.px
         i18nSection.body.append(ExampleBox.NAME { add(localized) })
         body.append(i18nSection.root)
 

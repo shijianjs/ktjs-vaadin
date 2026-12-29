@@ -10,6 +10,9 @@ import io.github.shijianjs.ktjs.demo.page.DemoPage
 import web.aria.AriaRole
 import web.aria.img
 import web.cssom.AlignItems
+import web.cssom.color.crimson
+import web.cssom.color.goldenrod
+import web.cssom.flexEnd
 import web.dom.ElementId
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -171,7 +174,7 @@ internal class IconSetsPage : DemoPage() {
         iconset.size = 24.0
         // Setting the name last registers the set: the element collects every `[id]` child at that point.
         iconset.name = "demo"
-        val generatorCard = ExampleBox.NAME { add(Col.NAME { add(HtmlTagName.code { ink(); textContent = "<vaadin-iconset name=\"demo\" size=\"24\">…</vaadin-iconset>" }, Row.NAME { add(VaadinTagName.icon { icon = "demo:heart" }.apply { style.color = "crimson" }, VaadinTagName.icon { icon = "demo:star" }.apply { style.color = "goldenrod" }, iconset) }) }) }
+        val generatorCard = ExampleBox.NAME { add(Col.NAME { add(HtmlTagName.code { ink(); textContent = "<vaadin-iconset name=\"demo\" size=\"24\">…</vaadin-iconset>" }, Row.NAME { add(VaadinTagName.icon { icon = "demo:heart" }.apply { style.color = crimson }, VaadinTagName.icon { icon = "demo:star" }.apply { style.color = goldenrod }, iconset) }) }) }
         iconSetsTexts.bind(generatorCard) { setCaption(it.generatorCaption) }
         generator.body.append(generatorCard)
         body.append(generator.root)

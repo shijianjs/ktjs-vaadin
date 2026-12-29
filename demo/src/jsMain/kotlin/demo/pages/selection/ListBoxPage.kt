@@ -23,6 +23,7 @@ import io.github.shijianjs.ktjs.vaadin.a11ybase.ListOrientations
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.item.ItemElement
 import io.github.shijianjs.ktjs.vaadin.listbox.ListBoxEvents
+import web.cssom.px
 import web.html.HTMLSpanElement
 import web.html.HtmlTagName
 
@@ -109,7 +110,7 @@ internal class ListBoxPage : DemoPage() {
         listBoxTexts.bind(multipleSection.hint) { textContent = it.multipleHint }
         val multiBox = VaadinTagName.listBox { multiple = true }
         multiBox.selectedValues = arrayOf(0.0, 3.0)
-        multiBox.style.height = "200px"
+        multiBox.style.height = 200.px
         multiBox.append(
             *people(20).map { person -> VaadinTagName.item { textContent = person.displayName } }.toTypedArray(),
         )

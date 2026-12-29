@@ -12,6 +12,7 @@ import io.github.shijianjs.ktjs.vaadin.button.ButtonSlots
 import web.cssom.Margin
 import web.cssom.Padding
 import web.cssom.Position
+import web.cssom.absolute
 import web.cssom.em
 import web.cssom.px
 import web.cssom.rem

@@ -52,10 +52,12 @@ import kotlin.js.unsafeCast
 import web.cssom.FontVariantNumeric
 import web.cssom.Length
 import web.cssom.TextAlign
+import web.cssom.end
 import web.cssom.number
 import web.cssom.pct
 import web.cssom.rem
 import web.cssom.`var`
+import web.cssom.tabularNums
 import web.html.HtmlTagName
 import web.dom.clickEvent
 import web.dom.contextMenuEvent

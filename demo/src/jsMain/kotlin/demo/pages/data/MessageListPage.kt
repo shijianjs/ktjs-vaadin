@@ -13,7 +13,11 @@ import web.aria.polite
 import web.cssom.Overflow
 import web.cssom.Position
 import web.cssom.WhiteSpace
+import web.cssom.absolute
+import web.cssom.bold
+import web.cssom.hidden
 import web.cssom.inset
+import web.cssom.nowrap
 import web.cssom.pct
 import web.cssom.px
 import web.html.HtmlTagName
