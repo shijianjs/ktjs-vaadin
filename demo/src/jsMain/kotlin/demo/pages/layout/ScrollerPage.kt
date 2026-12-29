@@ -26,9 +26,12 @@ import web.cssom.Padding
 import web.cssom.`var`
 import web.cssom.Border
 import web.cssom.LineStyle
+import web.cssom.block
+import web.cssom.inlineFlex
 import web.cssom.pct
 import web.cssom.px
 import web.cssom.rem
+import web.cssom.solid
 import web.html.HTMLHeadingElement
 import web.html.HTMLImageElement
 import web.html.HtmlTagName

@@ -39,11 +39,16 @@ import web.cssom.LineStyle
 import web.cssom.Margin
 import web.cssom.Overflow
 import web.cssom.Padding
+import web.cssom.center
+import web.cssom.hidden
 import web.cssom.number
+import web.cssom.paint
 import web.cssom.pct
 import web.cssom.px
 import web.cssom.rem
 import web.cssom.`var`
+import web.cssom.solid
+import web.cssom.spaceEvenly
 import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLElement

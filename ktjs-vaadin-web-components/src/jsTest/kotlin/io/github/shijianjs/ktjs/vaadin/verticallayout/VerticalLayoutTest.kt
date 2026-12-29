@@ -10,6 +10,7 @@ import io.github.shijianjs.ktjs.vaadin.attach
 import io.github.shijianjs.ktjs.vaadin.detachAll
 import io.github.shijianjs.ktjs.vaadin.themablemixin.themeAttr
 import io.github.shijianjs.ktjs.vaadin.nextFrame
+import web.cssom.px
 import web.dom.document
 import web.html.HTMLElement
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
@@ -55,8 +56,8 @@ class VerticalLayoutTest {
         wrapper.appendChild(layout)
 
         layout.setAttribute("theme", "spacing")
-        wrapper.style.height = "200px"
-        layout.style.minHeight = "200px"
+        wrapper.style.height = 200.px
+        layout.style.minHeight = 200.px
 
         assertEquals(200, js("(element) => element.scrollHeight")(wrapper) as Int)
     }

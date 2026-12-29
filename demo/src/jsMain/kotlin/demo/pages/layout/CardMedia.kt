@@ -9,6 +9,10 @@ import io.github.shijianjs.ktjs.vaadin.card.CardSlots
 import web.cssom.Auto
 import web.cssom.Display
 import web.cssom.ObjectFit
+import web.cssom.auto
+import web.cssom.block
+import web.cssom.constants.auto
+import web.cssom.cover
 import web.cssom.pct
 import web.cssom.px
 import web.html.HTMLImageElement
@@ -54,7 +58,7 @@ internal class CardMediaImage : CustomElementAdapter() {
         fixedWidth = width
         if (width != null) {
             inlineStyle.width = width.px
-            inlineStyle.height = Auto.auto
+            inlineStyle.height = auto
         } else {
             inlineStyle.width = 100.pct
             inlineStyle.height = 100.pct

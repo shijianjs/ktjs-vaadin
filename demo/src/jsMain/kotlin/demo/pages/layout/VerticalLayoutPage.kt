@@ -15,8 +15,13 @@ import web.cssom.Margin
 import web.cssom.`var`
 import web.cssom.Border
 import web.cssom.LineStyle
+import web.cssom.center
+import web.cssom.dashed
+import web.cssom.end
 import web.cssom.px
 import web.cssom.rem
+import web.cssom.start
+import web.cssom.stretch
 import web.html.HTMLElement
 import web.html.HTMLParagraphElement
 import web.html.HtmlTagName

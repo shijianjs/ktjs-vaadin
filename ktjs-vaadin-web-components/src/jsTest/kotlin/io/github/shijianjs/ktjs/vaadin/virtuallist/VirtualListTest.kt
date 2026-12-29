@@ -15,6 +15,7 @@ import io.github.shijianjs.ktjs.vaadin.detachAll
 import io.github.shijianjs.ktjs.vaadin.nextFrame
 import io.github.shijianjs.ktjs.vaadin.nextResize
 import io.github.shijianjs.ktjs.vaadin.nextUpdate
+import web.cssom.px
 import web.dom.document
 import web.html.HTMLElement
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
@@ -65,7 +66,7 @@ class VirtualListTest {
     @Test
     fun defaultHeightCanBeOverridden() {
         val list = fixture()
-        list.style.height = "100px"
+        list.style.height = 100.px
         assertEquals(100, js("(element) => element.offsetHeight")(list) as Int)
     }
 

@@ -11,8 +11,10 @@ import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import web.cssom.Clear
 import web.cssom.Float
 import web.cssom.Overflow
+import web.cssom.hidden
 import web.cssom.pct
 import web.cssom.rem
+import web.cssom.right
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import demo.CatalogEntry

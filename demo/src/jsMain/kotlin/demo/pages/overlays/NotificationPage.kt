@@ -8,6 +8,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.vaadin.horizontallayout.HorizontalLayoutSlots
 import web.cssom.AlignItems
+import web.cssom.center
 import web.cssom.px
 import web.cssom.rem
 import web.html.HtmlTagName

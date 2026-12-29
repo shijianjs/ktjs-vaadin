@@ -6,6 +6,7 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import web.cssom.Display
 import web.cssom.`var`
+import web.cssom.block
 
 /** `<vaadin-demo-app-content>`: padding filler for the app layout examples' content area. */
 internal class AppContent : CustomElementAdapter() {

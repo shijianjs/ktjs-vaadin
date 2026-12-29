@@ -7,8 +7,10 @@ import web.cssom.Display
 import web.cssom.`var`
 import web.cssom.Border
 import web.cssom.LineStyle
+import web.cssom.block
 import web.cssom.pct
 import web.cssom.px
+import web.cssom.solid
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties

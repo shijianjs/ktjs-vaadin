@@ -11,6 +11,8 @@ import web.cssom.TextAlign
 import web.cssom.`var`
 import web.cssom.Border
 import web.cssom.LineStyle
+import web.cssom.center
+import web.cssom.dashed
 import web.cssom.px
 import web.html.HTMLElement
 import web.html.HtmlTagName

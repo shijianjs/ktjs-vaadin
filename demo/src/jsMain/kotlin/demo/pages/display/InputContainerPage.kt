@@ -22,9 +22,11 @@ import web.cssom.Color
 import web.cssom.Globals
 import web.cssom.LineStyle
 import web.cssom.Outline
+import web.cssom.globals.inherit
 import web.cssom.pct
 import web.cssom.px
 import web.cssom.rem
+import web.cssom.solid
 import web.html.HTMLAnchorElement
 import web.html.HTMLElement
 import web.html.HtmlTagName
@@ -54,7 +56,7 @@ internal fun containerInput(value: String = "") =
             color = Color("inherit")
             width = 100.pct
         }
-        inlineStyle.font = Globals.inherit
+        inlineStyle.font = inherit
     }
 
 /**

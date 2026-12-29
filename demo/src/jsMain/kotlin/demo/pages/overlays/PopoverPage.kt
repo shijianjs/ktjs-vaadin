@@ -14,8 +14,15 @@ import web.aria.menu
 import web.aria.menuitem
 import web.cssom.JustifyContent
 import web.cssom.None
+import web.cssom.block
+import web.cssom.center
+import web.cssom.constants.none
+import web.cssom.flex
+import web.cssom.flexStart
+import web.cssom.none
 import web.cssom.pct
 import web.cssom.rem
+import web.cssom.spaceBetween
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
@@ -351,7 +358,7 @@ internal class PopoverPage : DemoPage() {
                 role = AriaRole.menuitem
                 inlineStyle.display = Display.block
                 inlineStyle.padding = Padding(4.px, 16.px)
-                inlineStyle.textDecoration = None.none
+                inlineStyle.textDecoration = none
             }
             popoverTexts.bind(anchor) { anchor.textContent = copy(it) }
             menuLinks.append(anchor)

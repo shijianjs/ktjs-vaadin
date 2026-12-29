@@ -35,6 +35,10 @@ import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.cssom.ClassName
 import web.cssom.HtmlAttributes
 import web.cssom.None
+import web.cssom.constants.none
+import web.cssom.flex
+import web.cssom.hidden
+import web.cssom.none
 import web.cssom.number
 import web.cssom.Color
 import web.cssom.CSSStyleSheet
@@ -277,7 +281,7 @@ internal class OverviewPage : DemoPage() {
                 color = Color("inherit")
                 // `TextDecorationLine` has a `None` subtype (`None.none` is the `none` keyword), so the
                 // declaration stays typed - no text goes into this sheet.
-                textDecorationLine = None.none
+                textDecorationLine = none
             }
         }
     }

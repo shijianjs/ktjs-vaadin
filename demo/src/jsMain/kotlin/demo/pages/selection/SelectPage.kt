@@ -9,6 +9,7 @@ import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.vaadin.select.SelectSlots
+import web.cssom.em
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.element.setCustomProperty
@@ -164,7 +165,7 @@ internal class SelectPage : DemoPage() {
         selectTexts.bind(presentation.heading) { textContent = it.presentationHeading }
         selectTexts.bind(presentation.hint) { textContent = it.presentationHint }
         val doctors = field { it.chooseDoctor }
-        doctors.style.width = "15em"
+        doctors.style.width = 15.em
         val doctorBox = VaadinTagName.selectListBox().apply { slot = SelectSlots.overlay }
         employees.forEach { person ->
             doctorBox.append(

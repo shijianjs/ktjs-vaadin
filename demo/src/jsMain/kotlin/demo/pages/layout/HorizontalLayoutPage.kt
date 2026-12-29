@@ -16,10 +16,15 @@ import web.cssom.JustifyContent
 import web.cssom.Length
 import web.cssom.LineStyle
 import web.cssom.Margin
+import web.cssom.center
+import web.cssom.dashed
+import web.cssom.end
 import web.cssom.number
 import web.cssom.px
 import web.cssom.rem
 import web.cssom.`var`
+import web.cssom.start
+import web.cssom.stretch
 import web.html.HTMLElement
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke

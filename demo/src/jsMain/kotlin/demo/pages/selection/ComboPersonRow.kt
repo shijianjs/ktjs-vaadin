@@ -5,6 +5,7 @@ import io.github.shijianjs.ktjs.demo.page.Col
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import web.cssom.Display
+import web.cssom.block
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.invoke
 import demo.pages.fixtures.Person
