@@ -30,7 +30,7 @@ import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.notification.Notification
 import io.github.shijianjs.ktjs.vaadin.notification.NotificationShowOptions
 import web.dom.clickEvent
-import web.cssom.`var`
+import web.cssom.functions.`var`
 import web.dom.document
 import web.events.addHandler
 import web.html.HTMLElement

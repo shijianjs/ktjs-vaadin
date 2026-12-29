@@ -4,7 +4,7 @@ import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
-import web.cssom.`var`
+import web.cssom.functions.`var`
 import web.cssom.Length
 import web.cssom.Padding
 

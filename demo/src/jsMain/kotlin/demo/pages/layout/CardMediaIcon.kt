@@ -7,7 +7,7 @@ import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
 import io.github.shijianjs.ktjs.vaadin.card.CardSlots
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
-import web.cssom.`var`
+import web.cssom.functions.`var`
 
 /**
  * `<demo-card-media-icon>`: the card's media slot filled with the photo icon, tinted so it reads as an

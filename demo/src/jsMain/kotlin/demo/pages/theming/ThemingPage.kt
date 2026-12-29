@@ -34,7 +34,7 @@ import io.github.shijianjs.ktjs.dom.css.cssSheet
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import web.cssom.CSSStyleSheet
 import web.cssom.ClassName
-import web.cssom.`var`
+import web.cssom.functions.`var`
 import web.dom.clickEvent
 import web.events.addHandler
 import demo.ui.SMALL

@@ -10,7 +10,7 @@ import io.github.shijianjs.ktjs.vaadin.masterdetaillayout.MasterDetailLayoutSlot
 import web.aria.AriaCurrent
 import web.aria.`false`
 import web.aria.`true`
-import web.cssom.`var`
+import web.cssom.functions.`var`
 import web.cssom.pct
 import web.cssom.rem
 import web.html.HtmlTagName

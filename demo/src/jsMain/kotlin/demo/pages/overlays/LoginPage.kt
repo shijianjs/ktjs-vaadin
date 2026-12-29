@@ -11,10 +11,10 @@ import web.cssom.Color
 import web.cssom.TextAlign
 import web.cssom.center
 import web.cssom.deg
-import web.cssom.linearGradient
+import web.cssom.functions.linearGradient
 import web.cssom.pct
 import web.cssom.stop
-import web.cssom.`var`
+import web.cssom.functions.`var`
 import web.html.HtmlTagName
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke

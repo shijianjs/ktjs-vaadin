@@ -10,7 +10,7 @@ import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import web.cssom.AlignItems
 import web.cssom.Margin
 import web.cssom.WhiteSpace
-import web.cssom.`var`
+import web.cssom.functions.`var`
 import web.cssom.center
 import web.cssom.nowrap
 import web.cssom.px

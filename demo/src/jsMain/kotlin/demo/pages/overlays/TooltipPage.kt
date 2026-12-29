@@ -11,7 +11,7 @@ import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldSlots
 import web.cssom.Border
 import web.cssom.None
 import web.cssom.Padding
-import web.cssom.`var`
+import web.cssom.functions.`var`
 import web.cssom.constants.none
 import web.cssom.none
 import web.cssom.px

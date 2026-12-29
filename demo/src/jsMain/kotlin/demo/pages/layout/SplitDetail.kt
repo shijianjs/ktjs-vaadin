@@ -4,7 +4,7 @@ import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachShadowRoot
 import web.cssom.Display
-import web.cssom.`var`
+import web.cssom.functions.`var`
 import web.cssom.Border
 import web.cssom.LineStyle
 import web.cssom.block

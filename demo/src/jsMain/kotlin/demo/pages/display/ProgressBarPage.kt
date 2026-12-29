@@ -23,7 +23,7 @@ import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.switch.SwitchEvents
 import web.cssom.JustifyContent
-import web.cssom.`var`
+import web.cssom.functions.`var`
 import web.cssom.Margin
 import web.cssom.px
 import web.cssom.spaceBetween

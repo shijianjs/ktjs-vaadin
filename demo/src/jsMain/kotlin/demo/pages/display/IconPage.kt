@@ -30,7 +30,7 @@ import web.cssom.Color
 import web.cssom.Length
 import web.cssom.color.red
 import web.cssom.rem
-import web.cssom.`var`
+import web.cssom.functions.`var`
 import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLElement

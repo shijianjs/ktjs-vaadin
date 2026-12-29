@@ -8,7 +8,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.vaadin.menubar.MenuBarSlots
 import web.cssom.TextAlign
-import web.cssom.`var`
+import web.cssom.functions.`var`
 import web.cssom.Border
 import web.cssom.LineStyle
 import web.cssom.center

@@ -12,7 +12,7 @@ import web.cssom.AlignItems
 import web.cssom.AlignSelf
 import web.cssom.JustifyContent
 import web.cssom.Margin
-import web.cssom.`var`
+import web.cssom.functions.`var`
 import web.cssom.Border
 import web.cssom.LineStyle
 import web.cssom.center

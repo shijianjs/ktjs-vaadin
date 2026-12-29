@@ -45,7 +45,7 @@ import web.cssom.AlignItems
 import web.cssom.Display
 import web.cssom.Padding
 import web.cssom.px
-import web.cssom.`var`
+import web.cssom.functions.`var`
 import js.objects.unsafeJso
 import kotlin.js.Date
 import kotlin.js.JsAny

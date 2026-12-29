@@ -38,7 +38,7 @@ import io.github.shijianjs.ktjs.vaadin.menubar.createMenuBarItem
 import io.github.shijianjs.ktjs.vaadin.switch.SwitchEvents
 import web.cssom.pct
 import web.dom.document
-import web.cssom.`var`
+import web.cssom.functions.`var`
 import web.cssom.rem
 import web.html.HTMLElement
 import web.html.HtmlTagName

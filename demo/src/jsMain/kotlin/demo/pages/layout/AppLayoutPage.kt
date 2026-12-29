@@ -46,7 +46,7 @@ import web.cssom.paint
 import web.cssom.pct
 import web.cssom.px
 import web.cssom.rem
-import web.cssom.`var`
+import web.cssom.functions.`var`
 import web.cssom.solid
 import web.cssom.spaceEvenly
 import web.dom.clickEvent

@@ -24,7 +24,7 @@ import demo.ui.listen
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.vaadin.upload.UploadSlots
 import web.cssom.BoxSizing
-import web.cssom.`var`
+import web.cssom.functions.`var`
 import web.cssom.Border
 import web.cssom.LineStyle
 import web.cssom.borderBox

@@ -10,7 +10,7 @@ import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.marker.dataTestAttr
 import io.github.shijianjs.ktjs.vaadin.textarea.TextAreaSlots
 import web.cssom.Margin
-import web.cssom.`var`
+import web.cssom.functions.`var`
 import web.cssom.pct
 import web.cssom.px
 import web.cssom.rem

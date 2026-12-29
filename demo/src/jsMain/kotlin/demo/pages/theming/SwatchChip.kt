@@ -13,7 +13,7 @@ import web.cssom.LineStyle
 import web.cssom.block
 import web.cssom.px
 import web.cssom.rem
-import web.cssom.`var`
+import web.cssom.functions.`var`
 import web.cssom.solid
 
         /**

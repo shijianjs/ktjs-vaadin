@@ -5,7 +5,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import web.cssom.StandardProperties
 import web.cssom.Color
-import web.cssom.`var`
+import web.cssom.functions.`var`
 import web.dom.document
 
 /**

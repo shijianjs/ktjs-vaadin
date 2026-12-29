@@ -23,7 +23,7 @@ import io.github.shijianjs.ktjs.vaadin.card.CardElement
 import io.github.shijianjs.ktjs.vaadin.scroller.ScrollerScrollDirections
 import web.cssom.Display
 import web.cssom.Padding
-import web.cssom.`var`
+import web.cssom.functions.`var`
 import web.cssom.Border
 import web.cssom.LineStyle
 import web.cssom.block
