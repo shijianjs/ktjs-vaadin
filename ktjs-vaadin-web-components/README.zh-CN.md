@@ -14,7 +14,7 @@ Dashboard、Grid Pro、Map、Rich Text Editor）、React 绑定以及 `vaadin` /
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-vaadin-web-components:25.3.4-kt.1")
+    implementation("io.github.shijianjs:ktjs-vaadin-web-components:25.4.1-kt.11")
 }
 ```
 

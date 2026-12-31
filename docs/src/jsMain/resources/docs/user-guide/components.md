@@ -95,7 +95,7 @@ card.classList.add(LumoUtility.Padding.MEDIUM, LumoUtility.Gap.SMALL)
 `LumoUtility` is a tree of `ClassName` constants that mirrors Flow's `LumoUtility` class one to one, so
 `LumoUtility.AlignItems.Breakpoint.Small.CENTER` is `sm:items-center`.
 
-They require `utility.css` on the page (see [Getting started](/guide/getting-started)).
+They require `utility.css` on the page (see [Getting started](/user-guide/getting-started)).
 
 ## Events
 

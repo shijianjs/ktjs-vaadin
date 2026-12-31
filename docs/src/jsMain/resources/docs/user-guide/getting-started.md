@@ -11,7 +11,7 @@ Releases are on Maven Central under the `io.github.shijianjs` group:
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-vaadin-web-components:25.3.5-kt.8")
+    implementation("io.github.shijianjs:ktjs-vaadin-web-components:25.4.1-kt.11")
 }
 ```
 
@@ -118,4 +118,4 @@ Vaadin ships an icon set of its own (`Icons`, rendered by `<vaadin-icon>`). Any 
 The Kotlin side of that element is the `ktjs-iconify` wrapper (`iconify-icon:3.0.x` in npm terms);
 the demo uses it for every sidebar and button icon.
 
-Next: [Components and capabilities](/guide/components).
+Next: [Components and capabilities](/user-guide/components).

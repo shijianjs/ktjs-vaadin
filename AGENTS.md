@@ -254,7 +254,7 @@ Gradle 9 / JDK 25。升级时注意 2.0 的插件 ID 是 `dev.detekt`，规则�
   指到国内镜像：设环境变量 `PLAYWRIGHT_DOWNLOAD_HOST=https://npmmirror.com/mirrors/playwright/`
   （**就用这个地址**；`https://cdn.npmmirror.com/binaries/playwright` 看似可用、实测会直接报错，别用）。
   先 `./gradlew --stop` 让新 daemon 继承变量，再跑安装任务，实测 20 多秒装完。
-  `kotlinInstallPlaywrightBrowsers` 是 `DefaultTask`、内部用 `ExecOperations` 起 node，任务本身不接受
+  `kotlinInstallPlaywrightChromium` 是 `DefaultTask`、内部用 `ExecOperations` 起 node，任务本身不接受
   `environment` 配置，所以只能靠环境变量注入，不能用 `init.d` 脚本改任务。**只在本机生效，不要提交到仓库，
   也不要写进工作流——CI 走官方源。**
 - 大文件或网络盘上 Gradle 的文件监听可能漏掉改动，`compileTestKotlinJs` 会误报 UP-TO-DATE；本机加
@@ -674,12 +674,12 @@ klibs.io 从 Maven Central 与 GitHub 自动抓取，无需提交元数据文件
 - 端到端测试是 `demo` 的 JVM 目标里的 Playwright JUnit 5 套件（`demo/src/jvmTest/kotlin/demo/e2e`）：
   `ShowcaseTest` 覆盖外壳 / 全路由遍历 / 历史前进后退 / 主题切换 / 窄屏抽屉，`FieldsTest`、
   `OverlaysTest`、`DataTest` 覆盖真实交互。运行 `./gradlew :demo:e2eTest`（它先跑
-  `jsBrowserDistribution`，再依赖 `:ktjs-vaadin-web-components:kotlinInstallPlaywrightBrowsers`）；
+  `jsBrowserDistribution`，再依赖 `:ktjs-vaadin-web-components:kotlinInstallPlaywrightChromium`）；
   不在 `check` 里，CI 在 `pagesSite` 之后单独执行。`DemoServer` 用 Hutool 的 `SimpleServer` 在
   测试 JVM 内提供静态文件，`DemoOptions` 复刻原 Playwright Test 配置（baseUrl、`data-test`、
   locale、timezone、viewport、trace 保留策略）。
 - `com.microsoft.playwright:playwright` 必须与 Kotlin Gradle 插件安装的 `playwright` npm 版本一致
-  （当前都是 1.61.0），这样 Java 驱动与 `kotlinInstallPlaywrightBrowsers` 共用
+  （当前都是 1.61.0），这样 Java 驱动与 `kotlinInstallPlaywrightChromium` 共用
   `%LOCALAPPDATA%/ms-playwright` 里同一份 Chromium；升级 KGP 后若浏览器版本不匹配，重新跑安装任务。
 - 并行执行按官方建议用类级并发（`demo/src/jvmTest/resources/junit-platform.properties`：
   `mode.default=same_thread`、`mode.classes.default=concurrent`），Playwright 实例按线程创建。4 个

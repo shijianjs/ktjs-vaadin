@@ -1,4 +1,5 @@
 ---
+slug: /intro
 sidebar_position: 1
 id: intro
 title: Introduction
@@ -21,7 +22,7 @@ between them is a patch number. Tree shaking removes the declarations an applica
 
 ```mermaid
 flowchart LR
-    upstream["@vaadin/* 25.3.5<br/>65 npm packages"] --> gen["generate-wrappers.mjs<br/>(custom-elements.json)"]
+    upstream["@vaadin/* 25.4.1<br/>65 npm packages"] --> gen["generate-wrappers.mjs<br/>(custom-elements.json)"]
     gen --> wrappers["ktjs-vaadin-web-components<br/>92 elements + mixins"]
     wrappers --> app["Kotlin/JS application"]
     app --> npm["npm: @vaadin/*<br/>resolved through the klib"]
@@ -50,10 +51,10 @@ flowchart LR
 
 ## Versioning
 
-`{upstream npm version}-kt.{revision}`, e.g. `25.3.5-kt.8`:
+`{upstream npm version}-kt.{revision}`, e.g. `25.4.1-kt.11`:
 
-- the upstream version comes from the root [`package.json`](https://github.com/shijianjs/ktjs-vaadin/blob/master/package.json);
+- the upstream version comes from the root [`package.json`](https://github.com/shijianjs/ktjs-vaadin/blob/main/package.json);
 - the revision comes from `wrapper-revisions.properties` and only increases;
 - only `-kt.N` versions are published — a version without the suffix never exists.
 
-Next: [Getting started](/guide/getting-started).
+Next: [Getting started](/user-guide/getting-started).

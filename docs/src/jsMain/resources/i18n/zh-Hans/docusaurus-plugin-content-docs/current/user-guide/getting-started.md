@@ -11,7 +11,7 @@ title: 快速开始
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-vaadin-web-components:25.3.5-kt.8")
+    implementation("io.github.shijianjs:ktjs-vaadin-web-components:25.4.1-kt.11")
 }
 ```
 
@@ -114,4 +114,4 @@ Vaadin 自带一套图标（`Icons`，由 `<vaadin-icon>` 渲染）。其他图�
 它在 Kotlin 侧对应 `ktjs-iconify` 这个 wrapper（npm 坐标 `iconify-icon:3.0.x`）；demo 的侧栏与按钮图标
 全走它。
 
-下一步：[组件与能力](/guide/components)。
+下一步：[组件与能力](/user-guide/components)。

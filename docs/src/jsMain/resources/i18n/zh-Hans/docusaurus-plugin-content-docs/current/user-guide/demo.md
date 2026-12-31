@@ -86,4 +86,4 @@ flowchart LR
 
 因此 demo 的深链形如 `https://shijianjs.github.io/ktjs-vaadin/demo/#/button`。
 
-下一步：[API 文档与源码](/guide/api-overview)。
+下一步：[API 文档与源码](/user-guide/api-overview)。

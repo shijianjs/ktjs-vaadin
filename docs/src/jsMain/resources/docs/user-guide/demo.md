@@ -90,4 +90,4 @@ flowchart LR
 Deep links into the demo therefore look like
 `https://shijianjs.github.io/ktjs-vaadin/demo/#/button`.
 
-Next: [API reference](/guide/api-overview).
+Next: [API reference](/user-guide/api-overview).

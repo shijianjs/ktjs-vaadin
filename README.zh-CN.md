@@ -21,7 +21,7 @@
 
 | 模块 | npm 包 | wrapper 版本 | Maven Central |
 | --- | --- | --- | --- |
-| [ktjs-vaadin-web-components](ktjs-vaadin-web-components/README.zh-CN.md) | 65 个免费 `@vaadin/*` 包 | `25.3.4-kt.1` | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-vaadin-web-components?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-vaadin-web-components) |
+| [ktjs-vaadin-web-components](ktjs-vaadin-web-components/README.zh-CN.md) | 65 个免费 `@vaadin/*` 包 | `25.4.1-kt.11` | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-vaadin-web-components?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-vaadin-web-components) |
 
 ## 版本约定
 
@@ -71,7 +71,7 @@ Gradle 从这两份文件推导基础版本和 `npm(...)` 依赖：
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-vaadin-web-components:25.3.4-kt.1")
+    implementation("io.github.shijianjs:ktjs-vaadin-web-components:25.4.1-kt.11")
 }
 ```
 

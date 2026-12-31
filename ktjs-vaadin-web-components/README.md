@@ -17,7 +17,7 @@ Replace the version with the one you need (`{upstream version}-kt.{revision}`):
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-vaadin-web-components:25.3.4-kt.1")
+    implementation("io.github.shijianjs:ktjs-vaadin-web-components:25.4.1-kt.11")
 }
 ```
 

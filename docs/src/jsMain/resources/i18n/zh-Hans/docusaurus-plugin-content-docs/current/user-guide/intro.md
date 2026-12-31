@@ -1,4 +1,5 @@
 ---
+slug: /intro
 sidebar_position: 1
 id: intro
 title: 介绍
@@ -20,7 +21,7 @@ title: 介绍
 
 ```mermaid
 flowchart LR
-    upstream["@vaadin/* 25.3.5<br/>65 个 npm 包"] --> gen["generate-wrappers.mjs<br/>（读 custom-elements.json）"]
+    upstream["@vaadin/* 25.4.1<br/>65 个 npm 包"] --> gen["generate-wrappers.mjs<br/>（读 custom-elements.json）"]
     gen --> wrappers["ktjs-vaadin-web-components<br/>92 个元素 + mixin"]
     wrappers --> app["Kotlin/JS 应用"]
     app --> npm["npm: @vaadin/*<br/>经 klib 传递安装"]
@@ -49,10 +50,10 @@ flowchart LR
 
 ## 版本口径
 
-`{上游 npm 版本}-kt.{修订号}`，例如 `25.3.5-kt.8`：
+`{上游 npm 版本}-kt.{修订号}`，例如 `25.4.1-kt.11`：
 
-- 上游版本取自根目录 [`package.json`](https://github.com/shijianjs/ktjs-vaadin/blob/master/package.json)；
+- 上游版本取自根目录 [`package.json`](https://github.com/shijianjs/ktjs-vaadin/blob/main/package.json)；
 - 修订号取自 `wrapper-revisions.properties`，只增不减；
 - 只发布 `-kt.N` 版本，不带后缀的版本从不发布。
 
-下一步：[快速开始](/guide/getting-started)。
+下一步：[快速开始](/user-guide/getting-started)。

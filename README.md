@@ -23,7 +23,7 @@ Charts, CRUD, Dashboard, Grid Pro, Map, Rich Text Editor), the React bindings an
 
 | Module | npm packages | Wrapper version | Maven Central |
 | --- | --- | --- | --- |
-| [ktjs-vaadin-web-components](ktjs-vaadin-web-components/README.md) | 65 free `@vaadin/*` packages | `25.3.4-kt.1` | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-vaadin-web-components?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-vaadin-web-components) |
+| [ktjs-vaadin-web-components](ktjs-vaadin-web-components/README.md) | 65 free `@vaadin/*` packages | `25.4.1-kt.11` | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-vaadin-web-components?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-vaadin-web-components) |
 
 ## Versioning
 
@@ -76,7 +76,7 @@ with the one you need (`{upstream version}-kt.{revision}`):
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-vaadin-web-components:25.3.4-kt.1")
+    implementation("io.github.shijianjs:ktjs-vaadin-web-components:25.4.1-kt.11")
 }
 ```
 

@@ -54,5 +54,5 @@ node scripts/generate-wrappers.mjs  # rewrite the generated packages
 | `tree-grid` | as of V25 it is a grid tree column plus a data provider, not a custom element |
 
 The repository's
-[`TODO.md`](https://github.com/shijianjs/ktjs-vaadin/blob/master/TODO.md) keeps the per-page coverage
+[`TODO.md`](https://github.com/shijianjs/ktjs-vaadin/blob/main/TODO.md) keeps the per-page coverage
 table and the list of wrapper bugs found while writing the demo.

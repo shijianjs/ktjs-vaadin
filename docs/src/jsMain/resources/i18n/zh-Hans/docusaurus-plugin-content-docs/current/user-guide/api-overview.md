@@ -49,5 +49,5 @@ node scripts/generate-wrappers.mjs  # 重写生成的包
 | React 绑定、`vaadin` / `vaadin-core` 元包 | 不是本库要暴露的东西 |
 | `tree-grid` | V25 起它是 grid 的 tree column 加数据提供者，不再是独立自定义元素 |
 
-仓库的 [`TODO.md`](https://github.com/shijianjs/ktjs-vaadin/blob/master/TODO.md) 保存着逐页覆盖表，
+仓库的 [`TODO.md`](https://github.com/shijianjs/ktjs-vaadin/blob/main/TODO.md) 保存着逐页覆盖表，
 以及写 demo 时发现的 wrapper 问题清单。

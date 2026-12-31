@@ -91,7 +91,7 @@ card.classList.add(LumoUtility.Padding.MEDIUM, LumoUtility.Gap.SMALL)
 `LumoUtility` 是一棵 `ClassName` 常量树，与 Flow 的 `LumoUtility` 类逐项对应，所以
 `LumoUtility.AlignItems.Breakpoint.Small.CENTER` 就是 `sm:items-center`。
 
-它们要求页面引入 `utility.css`（见[快速开始](/guide/getting-started)）。
+它们要求页面引入 `utility.css`（见[快速开始](/user-guide/getting-started)）。
 
 ## 事件
 
